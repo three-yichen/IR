@@ -1,0 +1,30 @@
+15:21:33 [   index] database=/home/three/ir-work/results/swebench_fts5.sqlite corpus_files=3 corpus_rows_available=58058 target_rows=58058
+15:21:33 [   index] created documents_fts; inserting in batches of 2048 rows (one transaction per batch)
+15:21:38 [   index] 13000/58058 docs (22.4%), 2,509 docs/s, 5.2s
+15:21:43 [   index] 26353/58058 docs (45.4%), 2,534 docs/s, 10.4s
+15:21:48 [   index] 41706/58058 docs (71.8%), 2,679 docs/s, 15.6s
+15:21:54 [   index] 50706/58058 docs (87.3%), 2,416 docs/s, 21.0s
+15:21:59 [   index] index built: 58058 docs in 60 batches, 25.6s (2,271 docs/s); FTS5 optimize step skipped
+15:21:59 [   index] database size: 1.659 GB
+15:21:59 [   index] stage finished in 26.1s
+15:21:59 [retrieve] queries=10 top_k=10 candidate_docs=58058 candidate scope=all corpus files; gold labels are withheld from retrieval
+15:22:04 [retrieve] BM25 direction check passed on 200 rows (best=-105.8834, worst=-0.0000)
+15:22:06 [retrieve] 1/10 astropy__astropy-12907: 10 hits in 2.78s
+15:22:16 [retrieve] 2/10 astropy__astropy-13033: 10 hits in 6.96s
+15:22:29 [retrieve] 3/10 astropy__astropy-13236: 10 hits in 5.84s
+15:22:47 [retrieve] 4/10 astropy__astropy-13398: 10 hits in 11.59s
+15:23:08 [retrieve] 5/10 astropy__astropy-13453: 10 hits in 10.36s
+15:23:31 [retrieve] 6/10 astropy__astropy-13579: 10 hits in 12.58s
+15:23:54 [retrieve] 7/10 astropy__astropy-13977: 10 hits in 9.98s
+15:24:07 [retrieve] 8/10 astropy__astropy-14096: 10 hits in 3.44s
+15:24:14 [retrieve] 9/10 astropy__astropy-14182: 10 hits in 3.84s
+15:24:29 [retrieve] 10/10 astropy__astropy-14309: 10 hits in 10.92s
+15:24:40 [evaluate] scoring 10 queries at k in (1, 5, 10); binary file-level relevance
+15:24:40 [evaluate] wrote 11 JSONL records to /home/three/ir-work/results/swebench_bm25_10.jsonl
+15:24:40 [evaluate] mean_recall_at_1 = 0.0000
+15:24:40 [evaluate] mean_recall_at_5 = 0.2000
+15:24:40 [evaluate] mean_recall_at_10 = 0.3000
+15:24:40 [evaluate] mean_mrr_at_10 = 0.0958
+15:24:40 [evaluate] mean_ndcg_at_5 = 0.1131
+15:24:40 [evaluate] mean_ndcg_at_10 = 0.1446
+15:24:40 [evaluate] total wall time 187.3s

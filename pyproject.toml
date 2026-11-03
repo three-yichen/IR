@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ir-defect-retrieval"
+version = "0.1.0"
+description = "Auditable CPU-first retrieval baselines for software issue localization"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["ir_tool*"]

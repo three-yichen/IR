@@ -1,0 +1,11 @@
+astropy__astropy-12907: matched=57587 gold_rank=3 gold_path_rank=1 top10_dup_paths=8 gold_cov={'astropy/astropy:d16bfe05:astropy/modeling/separable.py': 0.5479} top10_cov=0.6219
+astropy__astropy-13033: matched=57857 gold_rank=4168 gold_path_rank=None top10_dup_paths=7 gold_cov={'astropy/astropy:d16bfe05:astropy/timeseries/core.py': 0.22} top10_cov=0.5155
+astropy__astropy-13236: matched=57233 gold_rank=2 gold_path_rank=1 top10_dup_paths=7 gold_cov={'astropy/astropy:6ed769d5:astropy/table/table.py': 0.7066} top10_cov=0.6485
+astropy__astropy-13398: matched=57864 gold_rank=23 gold_path_rank=5 top10_dup_paths=7 gold_cov={'astropy/astropy:6500928d:astropy/coordinates/builtin_frames/__init__.py': 0.2401, 'astropy/astropy:6500928d:astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py': 0.3226, 'astropy/astropy:6500928d:astropy/coordinates/builtin_frames/itrs.py': 0.1326} top10_cov=0.4279
+astropy__astropy-13453: matched=57791 gold_rank=834 gold_path_rank=None top10_dup_paths=7 gold_cov={'astropy/astropy:d16bfe05:astropy/io/ascii/html.py': 0.3184} top10_cov=0.5306
+astropy__astropy-13579: matched=58058 gold_rank=5111 gold_path_rank=None top10_dup_paths=8 gold_cov={'astropy/astropy:6500928d:astropy/wcs/wcsapi/wrappers/sliced_wcs.py': 0.1943} top10_cov=0.4287
+astropy__astropy-13977: matched=58058 gold_rank=8 gold_path_rank=1 top10_dup_paths=9 gold_cov={'astropy/astropy:5250b244:astropy/units/quantity.py': 0.7053} top10_cov=0.7039
+astropy__astropy-14096: matched=58058 gold_rank=21 gold_path_rank=3 top10_dup_paths=8 gold_cov={'astropy/astropy:1a4462d7:astropy/coordinates/sky_coordinate.py': 0.5876} top10_cov=0.6485
+astropy__astropy-14182: matched=58058 gold_rank=3021 gold_path_rank=1 top10_dup_paths=7 gold_cov={'astropy/astropy:5250b244:astropy/io/ascii/rst.py': 0.2035} top10_cov=0.5354
+astropy__astropy-14309: matched=58058 gold_rank=14 gold_path_rank=2 top10_dup_paths=7 gold_cov={'astropy/astropy:cdb66059:astropy/io/fits/connect.py': 0.3985} top10_cov=0.4575
+wrote /home/three/ir-work/results/swebench_bm25_10_diagnostics.json

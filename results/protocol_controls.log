@@ -1,0 +1,109 @@
+=== condition repo ===
+  astropy__astropy-12907: pool=5079 gold_in_pool=1/1 r@1=0.00 r@10=1.00 mrr10=0.333 path_mrr=1.000 2.5s
+  astropy__astropy-13033: pool=5079 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.007 3.3s
+  astropy__astropy-13236: pool=5079 gold_in_pool=1/1 r@1=0.00 r@10=1.00 mrr10=0.333 path_mrr=0.500 3.4s
+  astropy__astropy-13398: pool=5079 gold_in_pool=3/3 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.200 4.3s
+  astropy__astropy-13453: pool=5079 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.030 3.7s
+  astropy__astropy-13579: pool=5079 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.005 4.7s
+  astropy__astropy-13977: pool=5079 gold_in_pool=1/1 r@1=0.00 r@10=1.00 mrr10=0.125 path_mrr=1.000 4.1s
+  astropy__astropy-14096: pool=5079 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.333 2.5s
+  astropy__astropy-14182: pool=5079 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=1.000 2.6s
+  astropy__astropy-14309: pool=5079 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.333 4.1s
+{
+  "query_count": 10,
+  "mean_pool_size": 5079.0,
+  "gold_in_pool_total": "12/12",
+  "metrics": {
+    "hit_at_1": 0.0,
+    "hit_at_10": 0.3,
+    "hit_at_5": 0.2,
+    "mrr_at_1": 0.0,
+    "mrr_at_10": 0.0792,
+    "mrr_at_5": 0.0667,
+    "ndcg_at_1": 0.0,
+    "ndcg_at_10": 0.1315,
+    "ndcg_at_5": 0.1,
+    "recall_at_1": 0.0,
+    "recall_at_10": 0.3,
+    "recall_at_5": 0.2
+  },
+  "path_diagnostics": {
+    "path_recall_at_1": 0.3,
+    "path_recall_at_5": 0.6333,
+    "path_recall_at_10": 0.6667,
+    "path_mrr_at_10": 0.441
+  }
+}
+=== condition version ===
+  astropy__astropy-12907: pool=945 gold_in_pool=1/1 r@1=1.00 r@10=1.00 mrr10=1.000 path_mrr=1.000 0.3s
+  astropy__astropy-13033: pool=963 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.008 0.5s
+  astropy__astropy-13236: pool=967 gold_in_pool=1/1 r@1=0.00 r@10=1.00 mrr10=0.333 path_mrr=0.333 0.4s
+  astropy__astropy-13398: pool=972 gold_in_pool=3/3 r@1=0.00 r@10=0.33 mrr10=0.333 path_mrr=0.333 0.6s
+  astropy__astropy-13453: pool=972 gold_in_pool=0/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.032 0.5s
+  astropy__astropy-13579: pool=973 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.005 0.6s
+  astropy__astropy-13977: pool=982 gold_in_pool=1/1 r@1=1.00 r@10=1.00 mrr10=1.000 path_mrr=1.000 0.5s
+  astropy__astropy-14096: pool=982 gold_in_pool=1/1 r@1=0.00 r@10=1.00 mrr10=0.500 path_mrr=0.500 0.3s
+  astropy__astropy-14182: pool=982 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.009 0.3s
+  astropy__astropy-14309: pool=993 gold_in_pool=1/1 r@1=0.00 r@10=1.00 mrr10=0.333 path_mrr=0.333 0.5s
+{
+  "query_count": 10,
+  "mean_pool_size": 973.1,
+  "gold_in_pool_total": "11/12",
+  "metrics": {
+    "hit_at_1": 0.2,
+    "hit_at_10": 0.6,
+    "hit_at_5": 0.6,
+    "mrr_at_1": 0.2,
+    "mrr_at_10": 0.35,
+    "mrr_at_5": 0.35,
+    "ndcg_at_1": 0.2,
+    "ndcg_at_10": 0.3866,
+    "ndcg_at_5": 0.3866,
+    "recall_at_1": 0.2,
+    "recall_at_10": 0.5333,
+    "recall_at_5": 0.5333
+  },
+  "path_diagnostics": {
+    "path_recall_at_1": 0.2,
+    "path_recall_at_5": 0.5333,
+    "path_recall_at_10": 0.5333,
+    "path_mrr_at_10": 0.3554
+  }
+}
+=== condition version_superset ===
+  astropy__astropy-12907: pool=2498 gold_in_pool=1/1 r@1=0.00 r@10=1.00 mrr10=0.500 path_mrr=1.000 1.0s
+  astropy__astropy-13033: pool=2664 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.008 1.4s
+  astropy__astropy-13236: pool=2890 gold_in_pool=1/1 r@1=0.00 r@10=1.00 mrr10=0.333 path_mrr=0.500 1.6s
+  astropy__astropy-13398: pool=3233 gold_in_pool=3/3 r@1=0.00 r@10=0.33 mrr10=0.143 path_mrr=0.250 2.4s
+  astropy__astropy-13453: pool=3240 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.028 2.2s
+  astropy__astropy-13579: pool=3265 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.006 2.6s
+  astropy__astropy-13977: pool=4092 gold_in_pool=1/1 r@1=1.00 r@10=1.00 mrr10=1.000 path_mrr=1.000 2.7s
+  astropy__astropy-14096: pool=4170 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.333 1.8s
+  astropy__astropy-14182: pool=4215 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.008 2.0s
+  astropy__astropy-14309: pool=4526 gold_in_pool=1/1 r@1=0.00 r@10=0.00 mrr10=0.000 path_mrr=0.333 3.2s
+{
+  "query_count": 10,
+  "mean_pool_size": 3479.3,
+  "gold_in_pool_total": "12/12",
+  "metrics": {
+    "hit_at_1": 0.1,
+    "hit_at_10": 0.4,
+    "hit_at_5": 0.3,
+    "mrr_at_1": 0.1,
+    "mrr_at_10": 0.1976,
+    "mrr_at_5": 0.1833,
+    "ndcg_at_1": 0.1,
+    "ndcg_at_10": 0.2287,
+    "ndcg_at_5": 0.2131,
+    "recall_at_1": 0.1,
+    "recall_at_10": 0.3333,
+    "recall_at_5": 0.3
+  },
+  "path_diagnostics": {
+    "path_recall_at_1": 0.2,
+    "path_recall_at_5": 0.5333,
+    "path_recall_at_10": 0.5333,
+    "path_mrr_at_10": 0.3466
+  }
+}
+wrote 30 records to /home/three/ir-work/results/protocol_controls.jsonl

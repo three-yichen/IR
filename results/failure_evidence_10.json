@@ -1,0 +1,962 @@
+{
+  "cause_taxonomy": {
+    "version_crowding": "不同 Commit 的同路径代码挤占排名",
+    "query_noise": "Query 过长、停用词或噪声过多",
+    "semantic_gap": "自然语言与代码语义不匹配",
+    "cross_file": "需要跨文件结构信息"
+  },
+  "status_legend": {
+    "confirmed": "the executed runs contain direct evidence for this cause",
+    "refuted": "the executed runs show this cause does not change the outcome",
+    "hypothesis": "consistent with the results but not isolated by an experiment"
+  },
+  "queries": [
+    {
+      "query_id": "astropy__astropy-12907",
+      "gold_count": 1,
+      "gold_paths": [
+        "astropy/modeling/separable.py"
+      ],
+      "global_baseline": {
+        "rank": 3,
+        "gold_path_rank": 1,
+        "gold_term_coverage_max": 0.5479,
+        "matched_doc_share": 0.9919
+      },
+      "controls": {
+        "repo": {
+          "rank": 3,
+          "gold_path_rank": 1,
+          "gold_path_ranks": {
+            "astropy/modeling/separable.py": 1
+          },
+          "pool_size": 5079,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.3333333333333333
+        },
+        "version": {
+          "rank": 1,
+          "gold_path_rank": 1,
+          "gold_path_ranks": {
+            "astropy/modeling/separable.py": 1
+          },
+          "pool_size": 945,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0
+        },
+        "version_superset": {
+          "rank": 2,
+          "gold_path_rank": 1,
+          "gold_path_ranks": {
+            "astropy/modeling/separable.py": 1
+          },
+          "pool_size": 2498,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.5
+        }
+      },
+      "cleaning": {
+        "raw": {
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.3333333333333333,
+          "term_count": 73
+        },
+        "clean": {
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.3333333333333333,
+          "term_count": 72
+        },
+        "clean_stop": {
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.3333333333333333,
+          "term_count": 45
+        },
+        "clean_stop_df": {
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.3333333333333333,
+          "term_count": 14
+        }
+      },
+      "findings": [
+        {
+          "cause": "version_crowding",
+          "status": "confirmed",
+          "subtype": "same_path_other_commit",
+          "evidence": "6 of the top-10 slots hold the gold path at a different commit (best such rank 1)"
+        },
+        {
+          "cause": "query_noise",
+          "status": "refuted",
+          "evidence": "cleaned queries (72/45 terms vs 73) leave recall@10 unchanged"
+        }
+      ],
+      "residual": {
+        "retrieved_in_global_top_10": true,
+        "retrieved_in_version_top_10": true,
+        "retrieved_in_superset_top_10": true,
+        "unexplained_after_version_control": false
+      }
+    },
+    {
+      "query_id": "astropy__astropy-13033",
+      "gold_count": 1,
+      "gold_paths": [
+        "astropy/timeseries/core.py"
+      ],
+      "global_baseline": {
+        "rank": null,
+        "gold_path_rank": null,
+        "gold_term_coverage_max": 0.22,
+        "matched_doc_share": 0.9965
+      },
+      "controls": {
+        "repo": {
+          "rank": null,
+          "gold_path_rank": 135,
+          "gold_path_ranks": {
+            "astropy/timeseries/core.py": 135
+          },
+          "pool_size": 5079,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        },
+        "version": {
+          "rank": null,
+          "gold_path_rank": 127,
+          "gold_path_ranks": {
+            "astropy/timeseries/core.py": 127
+          },
+          "pool_size": 963,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        },
+        "version_superset": {
+          "rank": null,
+          "gold_path_rank": 120,
+          "gold_path_ranks": {
+            "astropy/timeseries/core.py": 120
+          },
+          "pool_size": 2664,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        }
+      },
+      "cleaning": {
+        "raw": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 200
+        },
+        "clean": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 100
+        },
+        "clean_stop": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 84
+        },
+        "clean_stop_df": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 41
+        }
+      },
+      "findings": [
+        {
+          "cause": "semantic_gap",
+          "status": "confirmed",
+          "evidence": "gold content sits in the version pool yet is not in its top-10; best gold path rank 127; issue terms cover 0.22 of the gold file"
+        },
+        {
+          "cause": "query_noise",
+          "status": "refuted",
+          "evidence": "cleaned queries (100/84 terms vs 200) leave recall@10 unchanged"
+        }
+      ],
+      "residual": {
+        "retrieved_in_global_top_10": false,
+        "retrieved_in_version_top_10": false,
+        "retrieved_in_superset_top_10": false,
+        "unexplained_after_version_control": true
+      }
+    },
+    {
+      "query_id": "astropy__astropy-13236",
+      "gold_count": 1,
+      "gold_paths": [
+        "astropy/table/table.py"
+      ],
+      "global_baseline": {
+        "rank": 2,
+        "gold_path_rank": 1,
+        "gold_term_coverage_max": 0.7066,
+        "matched_doc_share": 0.9858
+      },
+      "controls": {
+        "repo": {
+          "rank": 3,
+          "gold_path_rank": 2,
+          "gold_path_ranks": {
+            "astropy/table/table.py": 2
+          },
+          "pool_size": 5079,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.3333333333333333
+        },
+        "version": {
+          "rank": 3,
+          "gold_path_rank": 3,
+          "gold_path_ranks": {
+            "astropy/table/table.py": 3
+          },
+          "pool_size": 967,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.3333333333333333
+        },
+        "version_superset": {
+          "rank": 3,
+          "gold_path_rank": 2,
+          "gold_path_ranks": {
+            "astropy/table/table.py": 2
+          },
+          "pool_size": 2890,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.3333333333333333
+        }
+      },
+      "cleaning": {
+        "raw": {
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.5,
+          "term_count": 167
+        },
+        "clean": {
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.5,
+          "term_count": 114
+        },
+        "clean_stop": {
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.5,
+          "term_count": 76
+        },
+        "clean_stop_df": {
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.5,
+          "term_count": 30
+        }
+      },
+      "findings": [
+        {
+          "cause": "version_crowding",
+          "status": "confirmed",
+          "subtype": "same_path_other_commit",
+          "evidence": "1 of the top-10 slots hold the gold path at a different commit (best such rank 1)"
+        },
+        {
+          "cause": "query_noise",
+          "status": "refuted",
+          "evidence": "cleaned queries (114/76 terms vs 167) leave recall@10 unchanged"
+        }
+      ],
+      "residual": {
+        "retrieved_in_global_top_10": true,
+        "retrieved_in_version_top_10": true,
+        "retrieved_in_superset_top_10": true,
+        "unexplained_after_version_control": false
+      }
+    },
+    {
+      "query_id": "astropy__astropy-13398",
+      "gold_count": 3,
+      "gold_paths": [
+        "astropy/coordinates/builtin_frames/__init__.py",
+        "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+        "astropy/coordinates/builtin_frames/itrs.py"
+      ],
+      "global_baseline": {
+        "rank": null,
+        "gold_path_rank": 5,
+        "gold_term_coverage_max": 0.3226,
+        "matched_doc_share": 0.9967
+      },
+      "controls": {
+        "repo": {
+          "rank": null,
+          "gold_path_rank": 5,
+          "gold_path_ranks": {
+            "astropy/coordinates/builtin_frames/__init__.py": 61,
+            "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py": 5,
+            "astropy/coordinates/builtin_frames/itrs.py": 9
+          },
+          "pool_size": 5079,
+          "gold_in_pool": 3,
+          "gold_count": 3,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        },
+        "version": {
+          "rank": 3,
+          "gold_path_rank": 3,
+          "gold_path_ranks": {
+            "astropy/coordinates/builtin_frames/__init__.py": 54,
+            "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py": 3,
+            "astropy/coordinates/builtin_frames/itrs.py": 220
+          },
+          "pool_size": 972,
+          "gold_in_pool": 3,
+          "gold_count": 3,
+          "recall_at_10": 0.3333333333333333,
+          "mrr_at_10": 0.3333333333333333
+        },
+        "version_superset": {
+          "rank": 7,
+          "gold_path_rank": 4,
+          "gold_path_ranks": {
+            "astropy/coordinates/builtin_frames/__init__.py": 59,
+            "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py": 4,
+            "astropy/coordinates/builtin_frames/itrs.py": 212
+          },
+          "pool_size": 3233,
+          "gold_in_pool": 3,
+          "gold_count": 3,
+          "recall_at_10": 0.3333333333333333,
+          "mrr_at_10": 0.14285714285714285
+        }
+      },
+      "cleaning": {
+        "raw": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 279
+        },
+        "clean": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 222
+        },
+        "clean_stop": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 176
+        },
+        "clean_stop_df": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 112
+        }
+      },
+      "findings": [
+        {
+          "cause": "version_crowding",
+          "status": "confirmed",
+          "subtype": "recovers_after_collapse",
+          "evidence": "not in the global top-10, rank 3 once other-commit copies are collapsed"
+        },
+        {
+          "cause": "query_noise",
+          "status": "refuted",
+          "evidence": "cleaned queries (222/176 terms vs 279) leave recall@10 unchanged"
+        },
+        {
+          "cause": "cross_file",
+          "status": "hypothesis",
+          "evidence": "3 gold files in one module; version-aware retrieval recovers 1/3 of them, so a single-file lexical ranking leaves the rest unexplained"
+        }
+      ],
+      "residual": {
+        "retrieved_in_global_top_10": false,
+        "retrieved_in_version_top_10": true,
+        "retrieved_in_superset_top_10": true,
+        "unexplained_after_version_control": false
+      }
+    },
+    {
+      "query_id": "astropy__astropy-13453",
+      "gold_count": 1,
+      "gold_paths": [
+        "astropy/io/ascii/html.py"
+      ],
+      "global_baseline": {
+        "rank": null,
+        "gold_path_rank": null,
+        "gold_term_coverage_max": 0.3184,
+        "matched_doc_share": 0.9954
+      },
+      "controls": {
+        "repo": {
+          "rank": null,
+          "gold_path_rank": 33,
+          "gold_path_ranks": {
+            "astropy/io/ascii/html.py": 33
+          },
+          "pool_size": 5079,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        },
+        "version": {
+          "rank": null,
+          "gold_path_rank": 31,
+          "gold_path_ranks": {
+            "astropy/io/ascii/html.py": 31
+          },
+          "pool_size": 972,
+          "gold_in_pool": 0,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        },
+        "version_superset": {
+          "rank": null,
+          "gold_path_rank": 36,
+          "gold_path_ranks": {
+            "astropy/io/ascii/html.py": 36
+          },
+          "pool_size": 3240,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        }
+      },
+      "cleaning": {
+        "raw": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 245
+        },
+        "clean": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 121
+        },
+        "clean_stop": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 101
+        },
+        "clean_stop_df": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 39
+        }
+      },
+      "findings": [
+        {
+          "cause": "version_crowding",
+          "status": "confirmed",
+          "subtype": "mapping_gap",
+          "evidence": "the commit-ordering proxy kept only 0/1 gold files in the base-commit pool; the version_superset pool has 1/1"
+        },
+        {
+          "cause": "semantic_gap",
+          "status": "confirmed",
+          "evidence": "gold content sits in the version_superset pool yet is not in its top-10; best gold path rank 36; issue terms cover 0.32 of the gold file"
+        },
+        {
+          "cause": "query_noise",
+          "status": "refuted",
+          "evidence": "cleaned queries (121/101 terms vs 245) leave recall@10 unchanged"
+        }
+      ],
+      "residual": {
+        "retrieved_in_global_top_10": false,
+        "retrieved_in_version_top_10": false,
+        "retrieved_in_superset_top_10": false,
+        "unexplained_after_version_control": true
+      }
+    },
+    {
+      "query_id": "astropy__astropy-13579",
+      "gold_count": 1,
+      "gold_paths": [
+        "astropy/wcs/wcsapi/wrappers/sliced_wcs.py"
+      ],
+      "global_baseline": {
+        "rank": null,
+        "gold_path_rank": null,
+        "gold_term_coverage_max": 0.1943,
+        "matched_doc_share": 1.0
+      },
+      "controls": {
+        "repo": {
+          "rank": null,
+          "gold_path_rank": 193,
+          "gold_path_ranks": {
+            "astropy/wcs/wcsapi/wrappers/sliced_wcs.py": 193
+          },
+          "pool_size": 5079,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        },
+        "version": {
+          "rank": null,
+          "gold_path_rank": 188,
+          "gold_path_ranks": {
+            "astropy/wcs/wcsapi/wrappers/sliced_wcs.py": 188
+          },
+          "pool_size": 973,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        },
+        "version_superset": {
+          "rank": null,
+          "gold_path_rank": 180,
+          "gold_path_ranks": {
+            "astropy/wcs/wcsapi/wrappers/sliced_wcs.py": 180
+          },
+          "pool_size": 3265,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        }
+      },
+      "cleaning": {
+        "raw": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 314
+        },
+        "clean": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 214
+        },
+        "clean_stop": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 175
+        },
+        "clean_stop_df": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 101
+        }
+      },
+      "findings": [
+        {
+          "cause": "semantic_gap",
+          "status": "confirmed",
+          "evidence": "gold content sits in the version pool yet is not in its top-10; best gold path rank 188; issue terms cover 0.19 of the gold file"
+        },
+        {
+          "cause": "query_noise",
+          "status": "refuted",
+          "evidence": "cleaned queries (214/175 terms vs 314) leave recall@10 unchanged"
+        }
+      ],
+      "residual": {
+        "retrieved_in_global_top_10": false,
+        "retrieved_in_version_top_10": false,
+        "retrieved_in_superset_top_10": false,
+        "unexplained_after_version_control": true
+      }
+    },
+    {
+      "query_id": "astropy__astropy-13977",
+      "gold_count": 1,
+      "gold_paths": [
+        "astropy/units/quantity.py"
+      ],
+      "global_baseline": {
+        "rank": 8,
+        "gold_path_rank": 1,
+        "gold_term_coverage_max": 0.7053,
+        "matched_doc_share": 1.0
+      },
+      "controls": {
+        "repo": {
+          "rank": 8,
+          "gold_path_rank": 1,
+          "gold_path_ranks": {
+            "astropy/units/quantity.py": 1
+          },
+          "pool_size": 5079,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.125
+        },
+        "version": {
+          "rank": 1,
+          "gold_path_rank": 1,
+          "gold_path_ranks": {
+            "astropy/units/quantity.py": 1
+          },
+          "pool_size": 982,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0
+        },
+        "version_superset": {
+          "rank": 1,
+          "gold_path_rank": 1,
+          "gold_path_ranks": {
+            "astropy/units/quantity.py": 1
+          },
+          "pool_size": 4092,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0
+        }
+      },
+      "cleaning": {
+        "raw": {
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.125,
+          "term_count": 207
+        },
+        "clean": {
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.125,
+          "term_count": 191
+        },
+        "clean_stop": {
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.125,
+          "term_count": 146
+        },
+        "clean_stop_df": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 55
+        }
+      },
+      "findings": [
+        {
+          "cause": "version_crowding",
+          "status": "confirmed",
+          "subtype": "same_path_other_commit",
+          "evidence": "9 of the top-10 slots hold the gold path at a different commit (best such rank 1)"
+        },
+        {
+          "cause": "query_noise",
+          "status": "refuted",
+          "evidence": "cleaned queries (191/146 terms vs 207) leave recall@10 unchanged"
+        }
+      ],
+      "residual": {
+        "retrieved_in_global_top_10": true,
+        "retrieved_in_version_top_10": true,
+        "retrieved_in_superset_top_10": true,
+        "unexplained_after_version_control": false
+      }
+    },
+    {
+      "query_id": "astropy__astropy-14096",
+      "gold_count": 1,
+      "gold_paths": [
+        "astropy/coordinates/sky_coordinate.py"
+      ],
+      "global_baseline": {
+        "rank": null,
+        "gold_path_rank": 3,
+        "gold_term_coverage_max": 0.5876,
+        "matched_doc_share": 1.0
+      },
+      "controls": {
+        "repo": {
+          "rank": null,
+          "gold_path_rank": 3,
+          "gold_path_ranks": {
+            "astropy/coordinates/sky_coordinate.py": 3
+          },
+          "pool_size": 5079,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        },
+        "version": {
+          "rank": 2,
+          "gold_path_rank": 2,
+          "gold_path_ranks": {
+            "astropy/coordinates/sky_coordinate.py": 2
+          },
+          "pool_size": 982,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.5
+        },
+        "version_superset": {
+          "rank": null,
+          "gold_path_rank": 3,
+          "gold_path_ranks": {
+            "astropy/coordinates/sky_coordinate.py": 3
+          },
+          "pool_size": 4170,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        }
+      },
+      "cleaning": {
+        "raw": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 97
+        },
+        "clean": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 95
+        },
+        "clean_stop": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 71
+        },
+        "clean_stop_df": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 30
+        }
+      },
+      "findings": [
+        {
+          "cause": "version_crowding",
+          "status": "confirmed",
+          "subtype": "recovers_after_collapse",
+          "evidence": "not in the global top-10, rank 2 once other-commit copies are collapsed"
+        },
+        {
+          "cause": "query_noise",
+          "status": "refuted",
+          "evidence": "cleaned queries (95/71 terms vs 97) leave recall@10 unchanged"
+        }
+      ],
+      "residual": {
+        "retrieved_in_global_top_10": false,
+        "retrieved_in_version_top_10": true,
+        "retrieved_in_superset_top_10": false,
+        "unexplained_after_version_control": false
+      }
+    },
+    {
+      "query_id": "astropy__astropy-14182",
+      "gold_count": 1,
+      "gold_paths": [
+        "astropy/io/ascii/rst.py"
+      ],
+      "global_baseline": {
+        "rank": null,
+        "gold_path_rank": 1,
+        "gold_term_coverage_max": 0.2035,
+        "matched_doc_share": 1.0
+      },
+      "controls": {
+        "repo": {
+          "rank": null,
+          "gold_path_rank": 1,
+          "gold_path_ranks": {
+            "astropy/io/ascii/rst.py": 1
+          },
+          "pool_size": 5079,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        },
+        "version": {
+          "rank": null,
+          "gold_path_rank": 116,
+          "gold_path_ranks": {
+            "astropy/io/ascii/rst.py": 116
+          },
+          "pool_size": 982,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        },
+        "version_superset": {
+          "rank": null,
+          "gold_path_rank": 124,
+          "gold_path_ranks": {
+            "astropy/io/ascii/rst.py": 124
+          },
+          "pool_size": 4215,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        }
+      },
+      "cleaning": {
+        "raw": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 113
+        },
+        "clean": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 110
+        },
+        "clean_stop": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 92
+        },
+        "clean_stop_df": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 41
+        }
+      },
+      "findings": [
+        {
+          "cause": "version_crowding",
+          "status": "confirmed",
+          "subtype": "same_path_other_commit",
+          "evidence": "1 of the top-10 slots hold the gold path at a different commit (best such rank 1)"
+        },
+        {
+          "cause": "semantic_gap",
+          "status": "confirmed",
+          "evidence": "gold content sits in the version pool yet is not in its top-10; best gold path rank 116; issue terms cover 0.20 of the gold file"
+        },
+        {
+          "cause": "query_noise",
+          "status": "refuted",
+          "evidence": "cleaned queries (110/92 terms vs 113) leave recall@10 unchanged"
+        }
+      ],
+      "residual": {
+        "retrieved_in_global_top_10": false,
+        "retrieved_in_version_top_10": false,
+        "retrieved_in_superset_top_10": false,
+        "unexplained_after_version_control": true
+      }
+    },
+    {
+      "query_id": "astropy__astropy-14309",
+      "gold_count": 1,
+      "gold_paths": [
+        "astropy/io/fits/connect.py"
+      ],
+      "global_baseline": {
+        "rank": null,
+        "gold_path_rank": 2,
+        "gold_term_coverage_max": 0.3985,
+        "matched_doc_share": 1.0
+      },
+      "controls": {
+        "repo": {
+          "rank": null,
+          "gold_path_rank": 3,
+          "gold_path_ranks": {
+            "astropy/io/fits/connect.py": 3
+          },
+          "pool_size": 5079,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        },
+        "version": {
+          "rank": 3,
+          "gold_path_rank": 3,
+          "gold_path_ranks": {
+            "astropy/io/fits/connect.py": 3
+          },
+          "pool_size": 993,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.3333333333333333
+        },
+        "version_superset": {
+          "rank": null,
+          "gold_path_rank": 3,
+          "gold_path_ranks": {
+            "astropy/io/fits/connect.py": 3
+          },
+          "pool_size": 4526,
+          "gold_in_pool": 1,
+          "gold_count": 1,
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0
+        }
+      },
+      "cleaning": {
+        "raw": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 261
+        },
+        "clean": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 151
+        },
+        "clean_stop": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 128
+        },
+        "clean_stop_df": {
+          "recall_at_10": 0.0,
+          "mrr_at_10": 0.0,
+          "term_count": 71
+        }
+      },
+      "findings": [
+        {
+          "cause": "version_crowding",
+          "status": "confirmed",
+          "subtype": "same_path_other_commit",
+          "evidence": "3 of the top-10 slots hold the gold path at a different commit (best such rank 7)"
+        },
+        {
+          "cause": "version_crowding",
+          "status": "confirmed",
+          "subtype": "recovers_after_collapse",
+          "evidence": "not in the global top-10, rank 3 once other-commit copies are collapsed"
+        },
+        {
+          "cause": "query_noise",
+          "status": "refuted",
+          "evidence": "cleaned queries (151/128 terms vs 261) leave recall@10 unchanged"
+        }
+      ],
+      "residual": {
+        "retrieved_in_global_top_10": false,
+        "retrieved_in_version_top_10": true,
+        "retrieved_in_superset_top_10": false,
+        "unexplained_after_version_control": false
+      }
+    }
+  ]
+}

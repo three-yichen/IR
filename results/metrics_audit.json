@@ -1,0 +1,546 @@
+{
+  "results_file": "results/swebench_bm25_10.jsonl",
+  "query_count": 10,
+  "audited_metrics": [
+    "recall_at_1",
+    "recall_at_5",
+    "recall_at_10",
+    "hit_at_1",
+    "hit_at_5",
+    "hit_at_10",
+    "mrr_at_10",
+    "ndcg_at_5",
+    "ndcg_at_10"
+  ],
+  "stored_metric_keys": [
+    "mrr_at_10",
+    "ndcg_at_10",
+    "ndcg_at_5",
+    "recall_at_1",
+    "recall_at_10",
+    "recall_at_5"
+  ],
+  "definition_audit": {
+    "recall_at_k": "|relevant ∩ top-k| / |relevant|; denominator is the full gold count, not the retrieved count",
+    "hit_at_k": "1 if any gold document appears in the top-k, else 0; averaged over queries",
+    "mrr_at_k": "1 / rank of the first gold document within the top-k; 0 when no gold is inside the cut",
+    "ndcg_at_k": "DCG@k / IDCG@k; IDCG uses min(k, |gold|) ideal positions; binary gains (all qrel scores are 1)",
+    "multi_gold": "gold sets are deduplicated before scoring; queries with several gold files keep their full denominator"
+  },
+  "per_query": [
+    {
+      "query_id": "astropy__astropy-12907",
+      "granularity": "file",
+      "gold_count": 1,
+      "ranking_length": 10,
+      "ranked_ids": [
+        "astropy/astropy:a85a0747:astropy/modeling/separable.py",
+        "astropy/astropy:298ccb47:astropy/modeling/separable.py",
+        "astropy/astropy:d16bfe05:astropy/modeling/separable.py",
+        "astropy/astropy:5250b244:astropy/modeling/separable.py",
+        "astropy/astropy:7269fa3e:astropy/modeling/separable.py",
+        "astropy/astropy:cdb66059:astropy/modeling/separable.py",
+        "astropy/astropy:6ed769d5:astropy/modeling/separable.py",
+        "astropy/astropy:6500928d:astropy/modeling/core.py",
+        "astropy/astropy:6ed769d5:astropy/modeling/core.py",
+        "astropy/astropy:d16bfe05:astropy/modeling/core.py"
+      ],
+      "relevant_doc_ids": [
+        "astropy/astropy:d16bfe05:astropy/modeling/separable.py"
+      ],
+      "stored_metrics": {
+        "mrr_at_10": 0.3333333333333333,
+        "ndcg_at_10": 0.5,
+        "ndcg_at_5": 0.5,
+        "recall_at_1": 0.0,
+        "recall_at_10": 1.0,
+        "recall_at_5": 1.0
+      },
+      "recomputed": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "mrr_at_10": 0.3333333333333333,
+        "ndcg_at_5": 0.5,
+        "ndcg_at_10": 0.5
+      },
+      "abs_delta": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "multi_gold_note": null
+    },
+    {
+      "query_id": "astropy__astropy-13033",
+      "granularity": "file",
+      "gold_count": 1,
+      "ranking_length": 10,
+      "ranked_ids": [
+        "scikit-learn/scikit-learn:586f4318:build_tools/update_environments_and_lock_files.py",
+        "pydata/xarray:69c7e01e:versioneer.py",
+        "pydata/xarray:1757dffa:versioneer.py",
+        "sympy/sympy:360290c4:release/fabfile.py",
+        "sympy/sympy:aefdd023:release/fabfile.py",
+        "sympy/sympy:a3475b3f:release/fabfile.py",
+        "sympy/sympy:5e17a90c:release/fabfile.py",
+        "sympy/sympy:2dfa7457:release/fabfile.py",
+        "sympy/sympy:a5e6a101:release/fabfile.py",
+        "matplotlib/matplotlib:a3e2897b:versioneer.py"
+      ],
+      "relevant_doc_ids": [
+        "astropy/astropy:d16bfe05:astropy/timeseries/core.py"
+      ],
+      "stored_metrics": {
+        "mrr_at_10": 0.0,
+        "ndcg_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "recall_at_1": 0.0,
+        "recall_at_10": 0.0,
+        "recall_at_5": 0.0
+      },
+      "recomputed": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "hit_at_1": 0.0,
+        "hit_at_5": 0.0,
+        "hit_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "abs_delta": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "multi_gold_note": null
+    },
+    {
+      "query_id": "astropy__astropy-13236",
+      "granularity": "file",
+      "gold_count": 1,
+      "ranking_length": 10,
+      "ranked_ids": [
+        "astropy/astropy:d16bfe05:astropy/table/table.py",
+        "astropy/astropy:6ed769d5:astropy/table/table.py",
+        "astropy/astropy:6ed769d5:astropy/table/column.py",
+        "astropy/astropy:7269fa3e:astropy/units/quantity.py",
+        "astropy/astropy:80c3854a:astropy/units/quantity.py",
+        "astropy/astropy:b16c7d12:astropy/units/quantity.py",
+        "astropy/astropy:d16bfe05:astropy/units/quantity.py",
+        "astropy/astropy:b16c7d12:astropy/table/column.py",
+        "astropy/astropy:5250b244:astropy/table/column.py",
+        "astropy/astropy:cdb66059:astropy/table/column.py"
+      ],
+      "relevant_doc_ids": [
+        "astropy/astropy:6ed769d5:astropy/table/table.py"
+      ],
+      "stored_metrics": {
+        "mrr_at_10": 0.5,
+        "ndcg_at_10": 0.6309297535714575,
+        "ndcg_at_5": 0.6309297535714575,
+        "recall_at_1": 0.0,
+        "recall_at_10": 1.0,
+        "recall_at_5": 1.0
+      },
+      "recomputed": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "hit_at_1": 0.0,
+        "hit_at_5": 1.0,
+        "hit_at_10": 1.0,
+        "mrr_at_10": 0.5,
+        "ndcg_at_5": 0.6309297535714575,
+        "ndcg_at_10": 0.6309297535714575
+      },
+      "abs_delta": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "multi_gold_note": null
+    },
+    {
+      "query_id": "astropy__astropy-13398",
+      "granularity": "file",
+      "gold_count": 3,
+      "ranking_length": 10,
+      "ranked_ids": [
+        "astropy/astropy:0df94ff7:astropy/coordinates/builtin_frames/itrs_observed_transforms.py",
+        "astropy/astropy:5250b244:astropy/coordinates/builtin_frames/itrs_observed_transforms.py",
+        "astropy/astropy:0df94ff7:astropy/coordinates/tests/test_intermediate_transformations.py",
+        "astropy/astropy:5250b244:astropy/coordinates/tests/test_intermediate_transformations.py",
+        "astropy/astropy:a3f4ae6c:astropy/coordinates/tests/test_intermediate_transformations.py",
+        "astropy/astropy:b16c7d12:astropy/coordinates/tests/test_intermediate_transformations.py",
+        "astropy/astropy:7269fa3e:astropy/coordinates/tests/test_intermediate_transformations.py",
+        "astropy/astropy:7269fa3e:astropy/coordinates/earth.py",
+        "astropy/astropy:b16c7d12:astropy/coordinates/earth.py",
+        "astropy/astropy:a3f4ae6c:astropy/coordinates/earth.py"
+      ],
+      "relevant_doc_ids": [
+        "astropy/astropy:6500928d:astropy/coordinates/builtin_frames/__init__.py",
+        "astropy/astropy:6500928d:astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+        "astropy/astropy:6500928d:astropy/coordinates/builtin_frames/itrs.py"
+      ],
+      "stored_metrics": {
+        "mrr_at_10": 0.0,
+        "ndcg_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "recall_at_1": 0.0,
+        "recall_at_10": 0.0,
+        "recall_at_5": 0.0
+      },
+      "recomputed": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "hit_at_1": 0.0,
+        "hit_at_5": 0.0,
+        "hit_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "abs_delta": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "multi_gold_note": "recall denominator = 3 gold files"
+    },
+    {
+      "query_id": "astropy__astropy-13453",
+      "granularity": "file",
+      "gold_count": 1,
+      "ranking_length": 10,
+      "ranked_ids": [
+        "sympy/sympy:360290c4:release/fabfile.py",
+        "sympy/sympy:2dfa7457:release/fabfile.py",
+        "sympy/sympy:a5e6a101:release/fabfile.py",
+        "sympy/sympy:aefdd023:release/fabfile.py",
+        "sympy/sympy:a3475b3f:release/fabfile.py",
+        "sympy/sympy:5e17a90c:release/fabfile.py",
+        "pydata/xarray:69c7e01e:versioneer.py",
+        "pydata/xarray:1757dffa:versioneer.py",
+        "matplotlib/matplotlib:a3e2897b:versioneer.py",
+        "scikit-learn/scikit-learn:586f4318:doc/conf.py"
+      ],
+      "relevant_doc_ids": [
+        "astropy/astropy:d16bfe05:astropy/io/ascii/html.py"
+      ],
+      "stored_metrics": {
+        "mrr_at_10": 0.0,
+        "ndcg_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "recall_at_1": 0.0,
+        "recall_at_10": 0.0,
+        "recall_at_5": 0.0
+      },
+      "recomputed": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "hit_at_1": 0.0,
+        "hit_at_5": 0.0,
+        "hit_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "abs_delta": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "multi_gold_note": null
+    },
+    {
+      "query_id": "astropy__astropy-13579",
+      "granularity": "file",
+      "gold_count": 1,
+      "ranking_length": 10,
+      "ranked_ids": [
+        "astropy/astropy:b16c7d12:astropy/wcs/wcsapi/tests/test_fitswcs.py",
+        "astropy/astropy:a5917978:astropy/wcs/wcsapi/tests/test_fitswcs.py",
+        "astropy/astropy:5250b244:astropy/wcs/wcsapi/tests/test_fitswcs.py",
+        "astropy/astropy:6500928d:astropy/wcs/wcsapi/tests/test_fitswcs.py",
+        "astropy/astropy:6ed769d5:astropy/wcs/wcsapi/tests/test_fitswcs.py",
+        "astropy/astropy:19cc8047:astropy/wcs/wcsapi/tests/test_fitswcs.py",
+        "astropy/astropy:d16bfe05:astropy/wcs/wcsapi/tests/test_fitswcs.py",
+        "astropy/astropy:5250b244:astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py",
+        "astropy/astropy:b16c7d12:astropy/wcs/wcsapi/wrappers/tests/test_sliced_wcs.py",
+        "astropy/astropy:a85a0747:astropy/wcs/wcsapi/tests/test_fitswcs.py"
+      ],
+      "relevant_doc_ids": [
+        "astropy/astropy:6500928d:astropy/wcs/wcsapi/wrappers/sliced_wcs.py"
+      ],
+      "stored_metrics": {
+        "mrr_at_10": 0.0,
+        "ndcg_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "recall_at_1": 0.0,
+        "recall_at_10": 0.0,
+        "recall_at_5": 0.0
+      },
+      "recomputed": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "hit_at_1": 0.0,
+        "hit_at_5": 0.0,
+        "hit_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "abs_delta": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "multi_gold_note": null
+    },
+    {
+      "query_id": "astropy__astropy-13977",
+      "granularity": "file",
+      "gold_count": 1,
+      "ranking_length": 10,
+      "ranked_ids": [
+        "astropy/astropy:cdb66059:astropy/units/quantity.py",
+        "astropy/astropy:fa4e8d1c:astropy/units/quantity.py",
+        "astropy/astropy:a3f4ae6c:astropy/units/quantity.py",
+        "astropy/astropy:7269fa3e:astropy/units/quantity.py",
+        "astropy/astropy:a5917978:astropy/units/quantity.py",
+        "astropy/astropy:80c3854a:astropy/units/quantity.py",
+        "astropy/astropy:b16c7d12:astropy/units/quantity.py",
+        "astropy/astropy:5250b244:astropy/units/quantity.py",
+        "astropy/astropy:6500928d:astropy/units/quantity.py",
+        "astropy/astropy:d16bfe05:astropy/units/quantity.py"
+      ],
+      "relevant_doc_ids": [
+        "astropy/astropy:5250b244:astropy/units/quantity.py"
+      ],
+      "stored_metrics": {
+        "mrr_at_10": 0.125,
+        "ndcg_at_10": 0.31546487678572877,
+        "ndcg_at_5": 0.0,
+        "recall_at_1": 0.0,
+        "recall_at_10": 1.0,
+        "recall_at_5": 0.0
+      },
+      "recomputed": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "hit_at_1": 0.0,
+        "hit_at_5": 0.0,
+        "hit_at_10": 1.0,
+        "mrr_at_10": 0.125,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.31546487678572877
+      },
+      "abs_delta": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "multi_gold_note": null
+    },
+    {
+      "query_id": "astropy__astropy-14096",
+      "granularity": "file",
+      "gold_count": 1,
+      "ranking_length": 10,
+      "ranked_ids": [
+        "astropy/astropy:a5917978:astropy/coordinates/tests/test_sky_coord.py",
+        "astropy/astropy:b16c7d12:astropy/coordinates/tests/test_sky_coord.py",
+        "astropy/astropy:5250b244:astropy/coordinates/tests/test_sky_coord.py",
+        "astropy/astropy:26d14786:astropy/coordinates/baseframe.py",
+        "astropy/astropy:732d89c2:astropy/coordinates/baseframe.py",
+        "astropy/astropy:3cedd79e:astropy/coordinates/baseframe.py",
+        "astropy/astropy:a85a0747:astropy/coordinates/baseframe.py",
+        "astropy/astropy:5250b244:astropy/coordinates/baseframe.py",
+        "astropy/astropy:cdb66059:astropy/coordinates/baseframe.py",
+        "astropy/astropy:b16c7d12:astropy/coordinates/baseframe.py"
+      ],
+      "relevant_doc_ids": [
+        "astropy/astropy:1a4462d7:astropy/coordinates/sky_coordinate.py"
+      ],
+      "stored_metrics": {
+        "mrr_at_10": 0.0,
+        "ndcg_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "recall_at_1": 0.0,
+        "recall_at_10": 0.0,
+        "recall_at_5": 0.0
+      },
+      "recomputed": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "hit_at_1": 0.0,
+        "hit_at_5": 0.0,
+        "hit_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "abs_delta": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "multi_gold_note": null
+    },
+    {
+      "query_id": "astropy__astropy-14182",
+      "granularity": "file",
+      "gold_count": 1,
+      "ranking_length": 10,
+      "ranked_ids": [
+        "astropy/astropy:cdb66059:astropy/io/ascii/rst.py",
+        "astropy/astropy:cdb66059:astropy/io/ascii/tests/test_rst.py",
+        "astropy/astropy:b16c7d12:astropy/io/ascii/ui.py",
+        "astropy/astropy:5250b244:astropy/io/ascii/ui.py",
+        "astropy/astropy:cdb66059:astropy/io/ascii/ui.py",
+        "astropy/astropy:d16bfe05:astropy/io/ascii/ui.py",
+        "astropy/astropy:6500928d:astropy/io/ascii/ui.py",
+        "astropy/astropy:6ed769d5:astropy/io/ascii/ui.py",
+        "astropy/astropy:3cedd79e:astropy/io/ascii/ui.py",
+        "astropy/astropy:a85a0747:astropy/io/ascii/ui.py"
+      ],
+      "relevant_doc_ids": [
+        "astropy/astropy:5250b244:astropy/io/ascii/rst.py"
+      ],
+      "stored_metrics": {
+        "mrr_at_10": 0.0,
+        "ndcg_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "recall_at_1": 0.0,
+        "recall_at_10": 0.0,
+        "recall_at_5": 0.0
+      },
+      "recomputed": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "hit_at_1": 0.0,
+        "hit_at_5": 0.0,
+        "hit_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "abs_delta": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "multi_gold_note": null
+    },
+    {
+      "query_id": "astropy__astropy-14309",
+      "granularity": "file",
+      "gold_count": 1,
+      "ranking_length": 10,
+      "ranked_ids": [
+        "sympy/sympy:360290c4:release/fabfile.py",
+        "sympy/sympy:aefdd023:release/fabfile.py",
+        "sympy/sympy:a3475b3f:release/fabfile.py",
+        "sympy/sympy:5e17a90c:release/fabfile.py",
+        "sympy/sympy:2dfa7457:release/fabfile.py",
+        "sympy/sympy:a5e6a101:release/fabfile.py",
+        "astropy/astropy:26d14786:astropy/io/fits/connect.py",
+        "astropy/astropy:a85a0747:astropy/io/fits/connect.py",
+        "astropy/astropy:3cedd79e:astropy/io/fits/connect.py",
+        "astropy/astropy:a85a0747:astropy/io/registry.py"
+      ],
+      "relevant_doc_ids": [
+        "astropy/astropy:cdb66059:astropy/io/fits/connect.py"
+      ],
+      "stored_metrics": {
+        "mrr_at_10": 0.0,
+        "ndcg_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "recall_at_1": 0.0,
+        "recall_at_10": 0.0,
+        "recall_at_5": 0.0
+      },
+      "recomputed": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "hit_at_1": 0.0,
+        "hit_at_5": 0.0,
+        "hit_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "abs_delta": {
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_5": 0.0,
+        "ndcg_at_10": 0.0
+      },
+      "multi_gold_note": null
+    }
+  ],
+  "recomputed_means": {
+    "recall_at_1": 0.0,
+    "recall_at_5": 0.2,
+    "recall_at_10": 0.3,
+    "hit_at_1": 0.0,
+    "hit_at_5": 0.2,
+    "hit_at_10": 0.3,
+    "mrr_at_10": 0.09583333333333333,
+    "ndcg_at_5": 0.11309297535714576,
+    "ndcg_at_10": 0.14463946303571862
+  },
+  "stored_means": {
+    "recall_at_1": 0.0,
+    "recall_at_5": 0.2,
+    "recall_at_10": 0.3,
+    "mrr_at_10": 0.09583333333333333,
+    "ndcg_at_5": 0.11309297535714576,
+    "ndcg_at_10": 0.14463946303571862
+  },
+  "max_abs_delta": 0.0,
+  "mismatches": [],
+  "aggregate_record_matches": true
+}

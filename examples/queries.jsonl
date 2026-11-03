@@ -1,0 +1,2 @@
+{"query_id":"q1","repo":"demo","base_commit":"demo-base","granularity":"file","text":"connection timeout should retry"}
+{"query_id":"q2","repo":"demo","base_commit":"demo-base","granularity":"file","text":"render the response template"}

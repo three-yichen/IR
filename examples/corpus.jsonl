@@ -1,0 +1,3 @@
+{"doc_id":"network.py","path":"network.py","granularity":"file","text":"def request(): connection timeout retry handling"}
+{"doc_id":"views.py","path":"views.py","granularity":"file","text":"def render_response(): response template rendering"}
+{"doc_id":"models.py","path":"models.py","granularity":"file","text":"database model serialization"}

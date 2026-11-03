@@ -1,0 +1,109 @@
+{
+  "protocol": "MTEB-style global retrieval, unchanged candidate pool",
+  "variants": {
+    "raw": {
+      "query_count": 10,
+      "mean_term_count": 195.6,
+      "metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_10": 0.3,
+        "hit_at_5": 0.2,
+        "mrr_at_1": 0.0,
+        "mrr_at_10": 0.0958,
+        "mrr_at_5": 0.0833,
+        "ndcg_at_1": 0.0,
+        "ndcg_at_10": 0.1446,
+        "ndcg_at_5": 0.1131,
+        "recall_at_1": 0.0,
+        "recall_at_10": 0.3,
+        "recall_at_5": 0.2
+      },
+      "path_diagnostics": {
+        "path_recall_at_1": 0.4,
+        "path_recall_at_5": 0.6333,
+        "path_recall_at_10": 0.6667,
+        "path_mrr_at_10": 0.5048
+      },
+      "retrieve_seconds_total": 104.1
+    },
+    "clean": {
+      "query_count": 10,
+      "mean_term_count": 139.0,
+      "metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_10": 0.3,
+        "hit_at_5": 0.2,
+        "mrr_at_1": 0.0,
+        "mrr_at_10": 0.0958,
+        "mrr_at_5": 0.0833,
+        "ndcg_at_1": 0.0,
+        "ndcg_at_10": 0.1446,
+        "ndcg_at_5": 0.1131,
+        "recall_at_1": 0.0,
+        "recall_at_10": 0.3,
+        "recall_at_5": 0.2
+      },
+      "path_diagnostics": {
+        "path_recall_at_1": 0.4,
+        "path_recall_at_5": 0.6333,
+        "path_recall_at_10": 0.6667,
+        "path_mrr_at_10": 0.4982
+      },
+      "retrieve_seconds_total": 62.0
+    },
+    "clean_stop": {
+      "query_count": 10,
+      "mean_term_count": 109.4,
+      "metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_10": 0.3,
+        "hit_at_5": 0.2,
+        "mrr_at_1": 0.0,
+        "mrr_at_10": 0.0958,
+        "mrr_at_5": 0.0833,
+        "ndcg_at_1": 0.0,
+        "ndcg_at_10": 0.1446,
+        "ndcg_at_5": 0.1131,
+        "recall_at_1": 0.0,
+        "recall_at_10": 0.3,
+        "recall_at_5": 0.2
+      },
+      "path_diagnostics": {
+        "path_recall_at_1": 0.4,
+        "path_recall_at_5": 0.6333,
+        "path_recall_at_10": 0.6667,
+        "path_mrr_at_10": 0.4983
+      },
+      "retrieve_seconds_total": 24.0
+    },
+    "clean_stop_df": {
+      "query_count": 10,
+      "mean_term_count": 53.4,
+      "metrics": {
+        "hit_at_1": 0.0,
+        "hit_at_10": 0.2,
+        "hit_at_5": 0.2,
+        "mrr_at_1": 0.0,
+        "mrr_at_10": 0.0833,
+        "mrr_at_5": 0.0833,
+        "ndcg_at_1": 0.0,
+        "ndcg_at_10": 0.1131,
+        "ndcg_at_5": 0.1131,
+        "recall_at_1": 0.0,
+        "recall_at_10": 0.2,
+        "recall_at_5": 0.2
+      },
+      "path_diagnostics": {
+        "path_recall_at_1": 0.3,
+        "path_recall_at_5": 0.5333,
+        "path_recall_at_10": 0.7667,
+        "path_mrr_at_10": 0.4349
+      },
+      "retrieve_seconds_total": 5.9
+    }
+  },
+  "dataset": "/home/three/ir-work/datasets/SWEbenchCodeRetrieval",
+  "database": "/home/three/ir-work/results/swebench_fts5.sqlite",
+  "top_k": 10,
+  "df_threshold": 0.05
+}

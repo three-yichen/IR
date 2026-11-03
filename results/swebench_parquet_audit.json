@@ -1,0 +1,131 @@
+{
+  "dataset_dir": "datasets/SWEbenchCodeRetrieval",
+  "pyarrow_version": "18.1.0",
+  "corpus": {
+    "file_count": 3,
+    "row_count": 58058,
+    "files": [
+      {
+        "path": "datasets/SWEbenchCodeRetrieval/corpus/corpus-00000-of-00003.parquet",
+        "rows": 19353,
+        "row_groups": 20,
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "text",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "path": "datasets/SWEbenchCodeRetrieval/corpus/corpus-00001-of-00003.parquet",
+        "rows": 19353,
+        "row_groups": 20,
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "text",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "path": "datasets/SWEbenchCodeRetrieval/corpus/corpus-00002-of-00003.parquet",
+        "rows": 19352,
+        "row_groups": 20,
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "text",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "schemas_identical": true
+  },
+  "queries": {
+    "file_count": 1,
+    "row_count": 500,
+    "files": [
+      {
+        "path": "datasets/SWEbenchCodeRetrieval/queries/queries-00000-of-00001.parquet",
+        "rows": 500,
+        "row_groups": 1,
+        "fields": [
+          {
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "name": "text",
+            "type": "string"
+          }
+        ]
+      }
+    ],
+    "schemas_identical": true
+  },
+  "qrels": {
+    "file_count": 1,
+    "row_count": 621,
+    "files": [
+      {
+        "path": "datasets/SWEbenchCodeRetrieval/data/test-00000-of-00001.parquet",
+        "rows": 621,
+        "row_groups": 1,
+        "fields": [
+          {
+            "name": "query-id",
+            "type": "string"
+          },
+          {
+            "name": "corpus-id",
+            "type": "string"
+          },
+          {
+            "name": "score",
+            "type": "int64"
+          }
+        ]
+      }
+    ],
+    "schemas_identical": true
+  },
+  "consistency": {
+    "corpus_unique_id_count": 58058,
+    "corpus_duplicate_id_count": 0,
+    "query_unique_id_count": 500,
+    "query_duplicate_id_count": 0,
+    "qrel_unique_query_count": 500,
+    "qrel_unique_corpus_count": 621,
+    "qrel_pair_duplicate_count": 0,
+    "qrels_per_query_min": 1,
+    "qrels_per_query_max": 21,
+    "missing_query_reference_count": 0,
+    "missing_query_reference_examples": [],
+    "missing_corpus_reference_count": 0,
+    "missing_corpus_reference_examples": []
+  }
+}

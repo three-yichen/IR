@@ -1,0 +1,300 @@
+[
+  {
+    "query_id": "astropy__astropy-12907",
+    "matched_docs": 57587,
+    "matched_doc_share": 0.9919,
+    "query_unique_terms": 73,
+    "gold_docs": [
+      {
+        "doc_id": "astropy/astropy:d16bfe05:astropy/modeling/separable.py",
+        "rank": 3,
+        "score": -105.80914410987108,
+        "lexically_matched": true,
+        "unit": "commit-exact global rank over all matched corpus documents"
+      }
+    ],
+    "gold_best_commit_exact_rank": 3,
+    "gold_path_ranks_deduplicated": {
+      "astropy/modeling/separable.py": 1
+    },
+    "gold_best_path_rank": 1,
+    "top10_distinct_paths": 2,
+    "top10_same_repo_as_gold": 10,
+    "top10_duplicate_path_count": 8,
+    "gold_term_coverage": {
+      "astropy/astropy:d16bfe05:astropy/modeling/separable.py": 0.5479
+    },
+    "top10_term_coverage_mean": 0.6219,
+    "elapsed_seconds": 16.03
+  },
+  {
+    "query_id": "astropy__astropy-13033",
+    "matched_docs": 57857,
+    "matched_doc_share": 0.9965,
+    "query_unique_terms": 200,
+    "gold_docs": [
+      {
+        "doc_id": "astropy/astropy:d16bfe05:astropy/timeseries/core.py",
+        "rank": 4168,
+        "score": -77.18846702769156,
+        "lexically_matched": true,
+        "unit": "commit-exact global rank over all matched corpus documents"
+      }
+    ],
+    "gold_best_commit_exact_rank": 4168,
+    "gold_path_ranks_deduplicated": {
+      "astropy/timeseries/core.py": null
+    },
+    "gold_best_path_rank": null,
+    "top10_distinct_paths": 3,
+    "top10_same_repo_as_gold": 0,
+    "top10_duplicate_path_count": 7,
+    "gold_term_coverage": {
+      "astropy/astropy:d16bfe05:astropy/timeseries/core.py": 0.22
+    },
+    "top10_term_coverage_mean": 0.5155,
+    "elapsed_seconds": 39.83
+  },
+  {
+    "query_id": "astropy__astropy-13236",
+    "matched_docs": 57233,
+    "matched_doc_share": 0.9858,
+    "query_unique_terms": 167,
+    "gold_docs": [
+      {
+        "doc_id": "astropy/astropy:6ed769d5:astropy/table/table.py",
+        "rank": 2,
+        "score": -157.5043737209723,
+        "lexically_matched": true,
+        "unit": "commit-exact global rank over all matched corpus documents"
+      }
+    ],
+    "gold_best_commit_exact_rank": 2,
+    "gold_path_ranks_deduplicated": {
+      "astropy/table/table.py": 1
+    },
+    "gold_best_path_rank": 1,
+    "top10_distinct_paths": 3,
+    "top10_same_repo_as_gold": 10,
+    "top10_duplicate_path_count": 7,
+    "gold_term_coverage": {
+      "astropy/astropy:6ed769d5:astropy/table/table.py": 0.7066
+    },
+    "top10_term_coverage_mean": 0.6485,
+    "elapsed_seconds": 32.44
+  },
+  {
+    "query_id": "astropy__astropy-13398",
+    "matched_docs": 57864,
+    "matched_doc_share": 0.9967,
+    "query_unique_terms": 279,
+    "gold_docs": [
+      {
+        "doc_id": "astropy/astropy:6500928d:astropy/coordinates/builtin_frames/__init__.py",
+        "rank": 808,
+        "score": -134.20535825957467,
+        "lexically_matched": true,
+        "unit": "commit-exact global rank over all matched corpus documents"
+      },
+      {
+        "doc_id": "astropy/astropy:6500928d:astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py",
+        "rank": 23,
+        "score": -283.26720661613035,
+        "lexically_matched": true,
+        "unit": "commit-exact global rank over all matched corpus documents"
+      },
+      {
+        "doc_id": "astropy/astropy:6500928d:astropy/coordinates/builtin_frames/itrs.py",
+        "rank": 6983,
+        "score": -81.71575286307278,
+        "lexically_matched": true,
+        "unit": "commit-exact global rank over all matched corpus documents"
+      }
+    ],
+    "gold_best_commit_exact_rank": 23,
+    "gold_path_ranks_deduplicated": {
+      "astropy/coordinates/builtin_frames/__init__.py": null,
+      "astropy/coordinates/builtin_frames/itrs.py": 10,
+      "astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py": 5
+    },
+    "gold_best_path_rank": 5,
+    "top10_distinct_paths": 3,
+    "top10_same_repo_as_gold": 10,
+    "top10_duplicate_path_count": 7,
+    "gold_term_coverage": {
+      "astropy/astropy:6500928d:astropy/coordinates/builtin_frames/__init__.py": 0.2401,
+      "astropy/astropy:6500928d:astropy/coordinates/builtin_frames/intermediate_rotation_transforms.py": 0.3226,
+      "astropy/astropy:6500928d:astropy/coordinates/builtin_frames/itrs.py": 0.1326
+    },
+    "top10_term_coverage_mean": 0.4279,
+    "elapsed_seconds": 77.01
+  },
+  {
+    "query_id": "astropy__astropy-13453",
+    "matched_docs": 57791,
+    "matched_doc_share": 0.9954,
+    "query_unique_terms": 245,
+    "gold_docs": [
+      {
+        "doc_id": "astropy/astropy:d16bfe05:astropy/io/ascii/html.py",
+        "rank": 834,
+        "score": -137.5865519841806,
+        "lexically_matched": true,
+        "unit": "commit-exact global rank over all matched corpus documents"
+      }
+    ],
+    "gold_best_commit_exact_rank": 834,
+    "gold_path_ranks_deduplicated": {
+      "astropy/io/ascii/html.py": null
+    },
+    "gold_best_path_rank": null,
+    "top10_distinct_paths": 3,
+    "top10_same_repo_as_gold": 0,
+    "top10_duplicate_path_count": 7,
+    "gold_term_coverage": {
+      "astropy/astropy:d16bfe05:astropy/io/ascii/html.py": 0.3184
+    },
+    "top10_term_coverage_mean": 0.5306,
+    "elapsed_seconds": 32.14
+  },
+  {
+    "query_id": "astropy__astropy-13579",
+    "matched_docs": 58058,
+    "matched_doc_share": 1.0,
+    "query_unique_terms": 314,
+    "gold_docs": [
+      {
+        "doc_id": "astropy/astropy:6500928d:astropy/wcs/wcsapi/wrappers/sliced_wcs.py",
+        "rank": 5111,
+        "score": -104.9141316048621,
+        "lexically_matched": true,
+        "unit": "commit-exact global rank over all matched corpus documents"
+      }
+    ],
+    "gold_best_commit_exact_rank": 5111,
+    "gold_path_ranks_deduplicated": {
+      "astropy/wcs/wcsapi/wrappers/sliced_wcs.py": null
+    },
+    "gold_best_path_rank": null,
+    "top10_distinct_paths": 2,
+    "top10_same_repo_as_gold": 10,
+    "top10_duplicate_path_count": 8,
+    "gold_term_coverage": {
+      "astropy/astropy:6500928d:astropy/wcs/wcsapi/wrappers/sliced_wcs.py": 0.1943
+    },
+    "top10_term_coverage_mean": 0.4287,
+    "elapsed_seconds": 40.44
+  },
+  {
+    "query_id": "astropy__astropy-13977",
+    "matched_docs": 58058,
+    "matched_doc_share": 1.0,
+    "query_unique_terms": 207,
+    "gold_docs": [
+      {
+        "doc_id": "astropy/astropy:5250b244:astropy/units/quantity.py",
+        "rank": 8,
+        "score": -256.12827269132583,
+        "lexically_matched": true,
+        "unit": "commit-exact global rank over all matched corpus documents"
+      }
+    ],
+    "gold_best_commit_exact_rank": 8,
+    "gold_path_ranks_deduplicated": {
+      "astropy/units/quantity.py": 1
+    },
+    "gold_best_path_rank": 1,
+    "top10_distinct_paths": 1,
+    "top10_same_repo_as_gold": 10,
+    "top10_duplicate_path_count": 9,
+    "gold_term_coverage": {
+      "astropy/astropy:5250b244:astropy/units/quantity.py": 0.7053
+    },
+    "top10_term_coverage_mean": 0.7039,
+    "elapsed_seconds": 29.61
+  },
+  {
+    "query_id": "astropy__astropy-14096",
+    "matched_docs": 58058,
+    "matched_doc_share": 1.0,
+    "query_unique_terms": 97,
+    "gold_docs": [
+      {
+        "doc_id": "astropy/astropy:1a4462d7:astropy/coordinates/sky_coordinate.py",
+        "rank": 21,
+        "score": -94.32718206737849,
+        "lexically_matched": true,
+        "unit": "commit-exact global rank over all matched corpus documents"
+      }
+    ],
+    "gold_best_commit_exact_rank": 21,
+    "gold_path_ranks_deduplicated": {
+      "astropy/coordinates/sky_coordinate.py": 3
+    },
+    "gold_best_path_rank": 3,
+    "top10_distinct_paths": 2,
+    "top10_same_repo_as_gold": 10,
+    "top10_duplicate_path_count": 8,
+    "gold_term_coverage": {
+      "astropy/astropy:1a4462d7:astropy/coordinates/sky_coordinate.py": 0.5876
+    },
+    "top10_term_coverage_mean": 0.6485,
+    "elapsed_seconds": 11.56
+  },
+  {
+    "query_id": "astropy__astropy-14182",
+    "matched_docs": 58058,
+    "matched_doc_share": 1.0,
+    "query_unique_terms": 113,
+    "gold_docs": [
+      {
+        "doc_id": "astropy/astropy:5250b244:astropy/io/ascii/rst.py",
+        "rank": 3021,
+        "score": -52.727175709330155,
+        "lexically_matched": true,
+        "unit": "commit-exact global rank over all matched corpus documents"
+      }
+    ],
+    "gold_best_commit_exact_rank": 3021,
+    "gold_path_ranks_deduplicated": {
+      "astropy/io/ascii/rst.py": 1
+    },
+    "gold_best_path_rank": 1,
+    "top10_distinct_paths": 3,
+    "top10_same_repo_as_gold": 10,
+    "top10_duplicate_path_count": 7,
+    "gold_term_coverage": {
+      "astropy/astropy:5250b244:astropy/io/ascii/rst.py": 0.2035
+    },
+    "top10_term_coverage_mean": 0.5354,
+    "elapsed_seconds": 15.32
+  },
+  {
+    "query_id": "astropy__astropy-14309",
+    "matched_docs": 58058,
+    "matched_doc_share": 1.0,
+    "query_unique_terms": 261,
+    "gold_docs": [
+      {
+        "doc_id": "astropy/astropy:cdb66059:astropy/io/fits/connect.py",
+        "rank": 14,
+        "score": -245.20219132760752,
+        "lexically_matched": true,
+        "unit": "commit-exact global rank over all matched corpus documents"
+      }
+    ],
+    "gold_best_commit_exact_rank": 14,
+    "gold_path_ranks_deduplicated": {
+      "astropy/io/fits/connect.py": 2
+    },
+    "gold_best_path_rank": 2,
+    "top10_distinct_paths": 3,
+    "top10_same_repo_as_gold": 4,
+    "top10_duplicate_path_count": 7,
+    "gold_term_coverage": {
+      "astropy/astropy:cdb66059:astropy/io/fits/connect.py": 0.3985
+    },
+    "top10_term_coverage_mean": 0.4575,
+    "elapsed_seconds": 33.76
+  }
+]

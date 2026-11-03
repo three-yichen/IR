@@ -1,0 +1,11 @@
+{
+  "method": "bm25",
+  "queries": "examples/queries.jsonl",
+  "corpus": "examples/corpus.jsonl",
+  "qrels": "examples/qrels.jsonl",
+  "output": "results/smoke_bm25.jsonl",
+  "top_k": 3,
+  "seed": 0,
+  "granularity": "file",
+  "gold_patch_in_retrieval_input": false
+}

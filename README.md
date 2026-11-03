@@ -1,0 +1,30 @@
+# 面向软件缺陷修复的自适应代码检索与验证系统
+
+本仓库当前处于“传统 IR 基线与复现准备”阶段：已在真实 SWE-bench Code Retrieval 数据上完成全语料 BM25 检索（58,058 文件、10 条 Bug Query）。不训练模型、不下载大模型、不运行 SWE-bench 自动修复评测。
+
+## 当前交付物
+
+- `LITERATURE_REVIEW.md`：SWERank、LocAgent、SWE-Explore 与检索/修复基准的事实审计。
+- `REPRODUCTION.md`：官方实现、版本、依赖、资源与复现边界。
+- `BASELINE_RESULTS.md`：10 条真实 Bug Query 的 BM25 指标、逐 Query 排名与耗时。
+- `FAILURE_ANALYSIS.md`：这 10 条 Query 的逐条失败归因，区分已确认、已否定与假设。
+- `EVALUATION_AUDIT.md`：Recall@K / Hit@K / MRR@K / nDCG@K 的定义审计与多 Gold 处理。
+- `PROTOCOL_CONTROLS.md`：版本感知检索对照（repo / base-commit 池）的设计、结果与局限。
+- `RESEARCH_OPPORTUNITIES.md`：基于已审计局限提出的研究机会。
+- `REPRODUCTION_FEASIBILITY.md`、`BASELINE_PLAN.md`、`RESEARCH_GAPS.md`：首轮复现审计的补充版本。
+- `configs/`、`results/`、`logs/`：样例配置、原始 smoke-test 结果和运行记录。
+
+## 最小工具
+
+`ir_tool/` 提供无第三方依赖的 JSONL 数据格式、BM25 风格稀疏检索和 Recall@K、MRR、NDCG@K 评价。它可以在 CPU 上用合成数据运行，用于先验证工程链路；真实数据和官方模型需要单独准备并通过配置显式传入。
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 -m ir_tool.cli --help
+```
+
+建议后续流程：先用 3--10 个脱敏/公开样例完成端到端 smoke test，再在获得批准后准备有限数据；任何模型下载、GPU 使用、外部 API 调用或 SWE-bench harness 运行都应单独记录并先确认资源预算。
+
+## 数据隔离约定
+
+检索器只接收 issue/query 与 base-commit 代码库。Gold patch、修改文件列表和测试标签只进入离线评价器；它们不得写入 query、索引文本、reranker 输入或运行时提示。所有逐 Query 原始排名和配置应保留，不以汇总表替代原始结果。
