@@ -1,0 +1,150 @@
+{
+  "scope": "global",
+  "queries": 83,
+  "route_version": "route-v2",
+  "routing_counts": {
+    "R1": 11,
+    "R3": 69,
+    "R2": 3
+  },
+  "conditions": {
+    "bm25": {
+      "recall_at_1": 0.012,
+      "recall_at_5": 0.1024,
+      "recall_at_10": 0.2108,
+      "recall_at_20": 0.2952,
+      "mrr_at_10": 0.0652,
+      "ndcg_at_10": 0.0973,
+      "recall_at_100": 0.506
+    },
+    "dense": {
+      "recall_at_1": 0.0181,
+      "recall_at_5": 0.0703,
+      "recall_at_10": 0.2189,
+      "recall_at_20": 0.3875,
+      "mrr_at_10": 0.0706,
+      "ndcg_at_10": 0.099,
+      "recall_at_100": 0.5974
+    },
+    "fuse": {
+      "recall_at_1": 0.0602,
+      "recall_at_5": 0.1265,
+      "recall_at_10": 0.254,
+      "recall_at_20": 0.3665,
+      "mrr_at_10": 0.1064,
+      "ndcg_at_10": 0.1388,
+      "recall_at_100": 0.6747
+    },
+    "adaptive": {
+      "recall_at_1": 0.0723,
+      "recall_at_5": 0.1386,
+      "recall_at_10": 0.2661,
+      "recall_at_20": 0.3785,
+      "mrr_at_10": 0.1183,
+      "ndcg_at_10": 0.1499,
+      "recall_at_100": 0.6386
+    }
+  },
+  "ablations": {
+    "note": "expansion unavailable in global pool"
+  },
+  "per_repo_recall_at_10": {
+    "astropy__astropy": {
+      "queries": 8,
+      "bm25": 0.125,
+      "dense": 0.375,
+      "fuse": 0.375,
+      "adaptive": 0.5
+    },
+    "django__django": {
+      "queries": 8,
+      "bm25": 0.25,
+      "dense": 0.25,
+      "fuse": 0.25,
+      "adaptive": 0.25
+    },
+    "matplotlib__matplotlib": {
+      "queries": 8,
+      "bm25": 0.0,
+      "dense": 0.2292,
+      "fuse": 0.0417,
+      "adaptive": 0.0417
+    },
+    "mwaskom__seaborn": {
+      "queries": 2,
+      "bm25": 0.75,
+      "dense": 0.0,
+      "fuse": 0.25,
+      "adaptive": 0.25
+    },
+    "pallets__flask": {
+      "queries": 1,
+      "bm25": 1.0,
+      "dense": 1.0,
+      "fuse": 1.0,
+      "adaptive": 1.0
+    },
+    "psf__requests": {
+      "queries": 8,
+      "bm25": 0.25,
+      "dense": 0.125,
+      "fuse": 0.5,
+      "adaptive": 0.5
+    },
+    "pydata__xarray": {
+      "queries": 8,
+      "bm25": 0.125,
+      "dense": 0.25,
+      "fuse": 0.125,
+      "adaptive": 0.125
+    },
+    "pylint-dev__pylint": {
+      "queries": 8,
+      "bm25": 0.25,
+      "dense": 0.0,
+      "fuse": 0.2812,
+      "adaptive": 0.2812
+    },
+    "pytest-dev__pytest": {
+      "queries": 8,
+      "bm25": 0.375,
+      "dense": 0.125,
+      "fuse": 0.125,
+      "adaptive": 0.125
+    },
+    "scikit-learn__scikit-learn": {
+      "queries": 8,
+      "bm25": 0.5,
+      "dense": 0.625,
+      "fuse": 0.75,
+      "adaptive": 0.75
+    },
+    "sphinx-doc__sphinx": {
+      "queries": 8,
+      "bm25": 0.0,
+      "dense": 0.0,
+      "fuse": 0.0,
+      "adaptive": 0.0
+    },
+    "sympy__sympy": {
+      "queries": 8,
+      "bm25": 0.0,
+      "dense": 0.1667,
+      "fuse": 0.0,
+      "adaptive": 0.0
+    }
+  },
+  "latency_seconds": {
+    "bm25_s": 5.3462,
+    "dense_encode_s": 0.3484,
+    "encoder_load_s": 0.0194,
+    "dense_score_s": 0.1576,
+    "fuse_s": 0.0005,
+    "total_s": 5.8528
+  },
+  "route_definitions": {
+    "R1": ">=3 code symbols, or traceback+symbol, or path+2 symbols -> BM25 0.70 / dense 0.30",
+    "R2": "<=1 code symbol, no paths/errors, >=300 words -> BM25 0.30 / dense 0.70",
+    "R3": "mixed or weak evidence (default) -> BM25 0.50 / dense 0.50"
+  }
+}

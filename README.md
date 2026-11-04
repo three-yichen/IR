@@ -2,6 +2,18 @@
 
 本仓库当前处于“传统 IR 基线与复现准备”阶段：已在真实 SWE-bench Code Retrieval 数据上完成全语料 BM25 检索（58,058 文件、10 条 Bug Query）。不训练模型、不下载大模型、不运行 SWE-bench 自动修复评测。
 
+## 本轮新增：可运行的自适应代码检索原型
+
+`app/` 现在提供一个真实的本地搜索应用：选择已索引仓库快照、粘贴 Bug 描述，查看严格文件排序、独立的结构扩展、检索策略、实际耗时和索引覆盖。后端支持 fixed BM25、fixed SweRank dense、fixed 50/50 fusion 与 evidence-routed adaptive 四种策略，并提供离线消融评测。
+
+启动（WSL Ubuntu，复用已有 CPU 环境与索引）：
+
+```powershell
+wsl.exe -- bash -lc 'cd /mnt/f/IR/IR && /home/three/ir-work/venvs/swerank/bin/python -m uvicorn app.server:app --host 127.0.0.1 --port 8010'
+```
+
+设计与接口见 `ADAPTIVE_RETRIEVAL.md`，真实结果、消融、成本和失败案例见 `ADAPTIVE_RESULTS.md`。
+
 ## 当前交付物
 
 - `LITERATURE_REVIEW.md`：SWERank、LocAgent、SWE-Explore 与检索/修复基准的事实审计。

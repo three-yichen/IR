@@ -1,0 +1,49 @@
+{
+  "queries": 41,
+  "adaptive_vs_fusion": {
+    "wins": 0,
+    "losses": 0,
+    "ties": 41,
+    "win_cases": [],
+    "loss_cases": []
+  },
+  "two_tier_vs_flat20": {
+    "gain_cases": [
+      {
+        "query_id": "pydata__xarray-3095",
+        "route": "R3",
+        "delta_coverage20": 0.5,
+        "expanded": [
+          "xarray/core/indexing.py",
+          "xarray/core/common.py",
+          "asv_bench/benchmarks/dataset_io.py",
+          "xarray/core/utils.py",
+          "xarray/core/groupby.py",
+          "xarray/core/alignment.py",
+          "xarray/conventions.py",
+          "xarray/core/merge.py",
+          "xarray/core/computation.py",
+          "xarray/core/coordinates.py"
+        ]
+      },
+      {
+        "query_id": "scikit-learn__scikit-learn-25102",
+        "route": "R2",
+        "delta_coverage20": 0.5,
+        "expanded": [
+          "sklearn/preprocessing/_data.py",
+          "sklearn/preprocessing/_label.py",
+          "sklearn/utils/estimator_checks.py",
+          "sklearn/preprocessing/_polynomial.py",
+          "sklearn/preprocessing/_discretization.py",
+          "sklearn/base.py",
+          "sklearn/pipeline.py",
+          "sklearn/compose/_target.py",
+          "sklearn/feature_extraction/text.py",
+          "sklearn/metrics/_classification.py"
+        ]
+      }
+    ],
+    "loss_cases": []
+  }
+}

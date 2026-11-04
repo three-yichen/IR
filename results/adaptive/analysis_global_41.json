@@ -1,0 +1,33 @@
+{
+  "queries": 41,
+  "adaptive_vs_fusion": {
+    "wins": 1,
+    "losses": 2,
+    "ties": 38,
+    "win_cases": [
+      {
+        "query_id": "astropy__astropy-14598",
+        "route": "R2",
+        "delta_recall10": 1.0,
+        "delta_mrr10": 0.1429
+      }
+    ],
+    "loss_cases": [
+      {
+        "query_id": "pylint-dev__pylint-7277",
+        "route": "R1",
+        "delta_recall10": -1.0,
+        "delta_mrr10": -0.125
+      },
+      {
+        "query_id": "astropy__astropy-8707",
+        "route": "R1",
+        "delta_recall10": -0.5,
+        "delta_mrr10": -0.125
+      }
+    ]
+  },
+  "two_tier_vs_flat20": {
+    "note": "not applicable"
+  }
+}

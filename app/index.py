@@ -1,0 +1,232 @@
+"""Indexes backing the search app: corpus snapshot, BM25, dense vectors, code graph."""
+
+from __future__ import annotations
+
+import json
+import os
+import pickle
+import threading
+import time
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+
+from app.text import BM25, tokenize
+
+WORK = Path(os.environ.get("IR_WORK", "/home/three/ir-work"))
+DATASET = WORK / "datasets/SWEbenchCodeRetrieval"
+REPOS = WORK / "repos"
+GRAPHS = WORK / "graphs"
+EMB_CACHE = WORK / "cache/swerank"
+
+
+def manifest_path() -> Path:
+    return REPOS / "manifest.json"
+
+
+def load_manifest() -> dict[str, dict]:
+    path = manifest_path()
+    if not path.exists():
+        raise RuntimeError(f"missing snapshot manifest: {path}")
+    return json.loads(path.read_text())
+
+
+class DenseStore:
+    """Float16 document matrix + id map, loaded lazily and shared process-wide."""
+
+    _instance: "DenseStore | None" = None
+    _lock = threading.Lock()
+
+    def __init__(self) -> None:
+        ids_path = EMB_CACHE / "docs_ids.json"
+        matrix_path = EMB_CACHE / "docs_seq256_path1.npy"
+        self.available = ids_path.exists() and matrix_path.exists()
+        self.ids: list[str] = []
+        self.row: dict[str, int] = {}
+        self.matrix = None
+        if self.available:
+            self.ids = json.loads(ids_path.read_text())["ids"]
+            self.row = {doc_id: i for i, doc_id in enumerate(self.ids)}
+            self.matrix = np.load(matrix_path, mmap_mode="r")
+
+    @classmethod
+    def get(cls) -> "DenseStore":
+        with cls._lock:
+            if cls._instance is None:
+                cls._instance = cls()
+        return cls._instance
+
+    def rows_for(self, doc_ids: list[str]) -> tuple[np.ndarray, list[int]]:
+        rows, keep = [], []
+        for i, doc_id in enumerate(doc_ids):
+            row = self.row.get(doc_id)
+            if row is not None:
+                rows.append(row)
+                keep.append(i)
+        return np.asarray(rows, dtype=np.int64), keep
+
+
+class RepoPaths:
+    """Distinct corpus paths per repository (coverage only, never ranking)."""
+
+    _instance: "RepoPaths | None" = None
+
+    def __init__(self) -> None:
+        self.by_repo: dict[str, set[str]] = defaultdict(set)
+        self.docs_per_commit: Counter = Counter()
+        store = DenseStore.get()
+        if store.available:
+            for doc_id in store.ids:
+                repo, commit, path = doc_id.split(":", 2)
+                self.by_repo[repo].add(path)
+                self.docs_per_commit[f"{repo}:{commit}"] += 1
+        else:
+            for info in load_manifest().values():
+                self.docs_per_commit[f"{info['repo']}:{info['commit']}"] = int(info["files"])
+
+    @classmethod
+    def get(cls) -> "RepoPaths":
+        if cls._instance is None:
+            cls._instance = cls()
+        return cls._instance
+
+
+class SnapshotIndex:
+    """One repository snapshot: files, BM25, dense rows and (optional) code graph."""
+
+    _cache: dict[str, "SnapshotIndex"] = {}
+    _lock = threading.Lock()
+
+    def __init__(self, key: str, info: dict) -> None:
+        self.key = key
+        self.info = info
+        self.repo = info["repo"]
+        self.commit = info["commit"]
+        self.full_commit = info["full_commit"]
+        self.root = Path(info["root"])
+        self.files: list[str] = []
+        self.doc_ids: list[str] = []
+        self._bm25: BM25 | None = None
+        self.bm25_build_seconds = 0.0
+        self._graph = None
+        self._graph_loaded = False
+        self.graph_load_seconds = 0.0
+        self._build_doc_table()
+
+    def _build_doc_table(self) -> None:
+        files = sorted(
+            str(p.relative_to(self.root)).replace("\\", "/")
+            for p in self.root.rglob("*")
+            if p.is_file()
+        )
+        self.files = files
+        self.doc_ids = [f"{self.repo}:{self.commit}:{f}" for f in files]
+
+    @classmethod
+    def get(cls, key: str) -> "SnapshotIndex":
+        with cls._lock:
+            if key not in cls._cache:
+                manifest = load_manifest()
+                info = manifest.get(key)
+                if info is None:
+                    raise KeyError(key)
+                cls._cache[key] = SnapshotIndex(key, info)
+        return cls._cache[key]
+
+    @property
+    def bm25(self) -> BM25:
+        if self._bm25 is None:
+            started = time.perf_counter()
+            docs = [tokenize(f"{f}\n{(self.root / f).read_text(errors='replace')}") for f in self.files]
+            self._bm25 = BM25(docs)
+            self.bm25_build_seconds = time.perf_counter() - started
+        return self._bm25
+
+    def dense_rows(self) -> tuple[np.ndarray, list[int]]:
+        return DenseStore.get().rows_for(self.doc_ids)
+
+    @property
+    def graph(self):
+        if not self._graph_loaded:
+            path = GRAPHS / f"{self.full_commit}.pkl"
+            started = time.perf_counter()
+            if path.exists():
+                with path.open("rb") as fh:
+                    self._graph = pickle.load(fh)
+            self.graph_load_seconds = time.perf_counter() - started
+            self._graph_loaded = True
+        return self._graph
+
+    def read(self, path: str) -> str:
+        try:
+            return (self.root / path).read_text(errors="replace")
+        except OSError:
+            return ""
+
+    def coverage(self) -> dict:
+        repo_paths = RepoPaths.get()
+        present = set(self.files)
+        repo_union = repo_paths.by_repo.get(self.repo, set())
+        repo_union_coverage = len(present & repo_union) / len(repo_union) if repo_union else 0.0
+        corpus_docs = repo_paths.docs_per_commit.get(f"{self.repo}:{self.commit}", 0)
+        corpus_alignment = (len(self.files) / corpus_docs) if corpus_docs else 0.0
+
+        graph = self.graph
+        _, dense_keep = self.dense_rows()
+        dense_path_coverage = len(dense_keep) / len(self.files) if self.files else 0.0
+        graph_paths: set[str] = set()
+        if graph is not None:
+            for node, data in graph.nodes(data=True):
+                if data.get("type") in ("file", "function", "class"):
+                    graph_paths.add(node.split(":", 1)[0])
+        graph_path_coverage = len(present & graph_paths) / len(present) if present else 0.0
+
+        warnings: list[str] = []
+        if repo_union and repo_union_coverage < 0.5:
+            warnings.append(
+                f"this snapshot covers {repo_union_coverage:.1%} of the {len(repo_union)} paths "
+                "observed for this repository across the corpus; the corpus view itself may be partial"
+            )
+        if corpus_docs and len(self.files) != corpus_docs:
+            warnings.append(
+                f"exported snapshot has {len(self.files)} files but the corpus holds {corpus_docs} "
+                "documents for this commit; some files are missing from the local snapshot"
+            )
+        if len(dense_keep) != len(self.files):
+            warnings.append(
+                f"dense embeddings cover {len(dense_keep)}/{len(self.files)} snapshot files; "
+                "unembedded files are ranked after embedded files"
+            )
+        if graph is None:
+            warnings.append("no code graph for this snapshot: structural expansion disabled")
+        elif graph_path_coverage < 0.5:
+            warnings.append(
+                f"code graph covers {graph_path_coverage:.1%} of snapshot files; "
+                "structural expansion may be incomplete"
+            )
+        if not DenseStore.get().available:
+            warnings.append("dense embeddings missing: semantic retrieval disabled")
+        if corpus_alignment and corpus_alignment < 1.0:
+            warnings.append(
+                f"snapshot/corpus alignment is {corpus_alignment:.1%}; results may miss indexed files"
+            )
+
+        return {
+            "repo": self.repo,
+            "commit": self.commit,
+            "snapshot_files": len(self.files),
+            "corpus_docs_for_commit": corpus_docs,
+            "snapshot_corpus_alignment": round(corpus_alignment, 3),
+            "repo_distinct_paths": len(repo_union),
+            "repo_path_coverage": round(repo_union_coverage, 3),
+            "dense_embedded_docs": len(dense_keep),
+            "dense_path_coverage": round(dense_path_coverage, 3),
+            "global_dense_docs": len(DenseStore.get().ids) if DenseStore.get().available else 0,
+            "graph_available": graph is not None,
+            "graph_path_coverage": round(graph_path_coverage, 3),
+            "graph_nodes": graph.number_of_nodes() if graph is not None else 0,
+            "graph_edges": graph.number_of_edges() if graph is not None else 0,
+            "warnings": warnings,
+        }
+

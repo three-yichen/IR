@@ -1,0 +1,14 @@
+{
+  "queries": 22,
+  "adaptive_vs_fusion": {
+    "wins": 0,
+    "losses": 0,
+    "ties": 22,
+    "win_cases": [],
+    "loss_cases": []
+  },
+  "two_tier_vs_flat20": {
+    "gain_cases": [],
+    "loss_cases": []
+  }
+}

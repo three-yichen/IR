@@ -1,0 +1,453 @@
+{
+  "c0a24c1dc957a3b565294213f435fefb2ec99714": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-14539"
+    ],
+    "snapshot_files": 4,
+    "status": "ok",
+    "seconds": 0.8,
+    "nodes": 623,
+    "edges": 2794
+  },
+  "80c3854a5f4f4a6ab86c03d9db7854767fcd83c1": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-14598"
+    ],
+    "snapshot_files": 37,
+    "status": "ok",
+    "seconds": 2.5,
+    "nodes": 1945,
+    "edges": 3734
+  },
+  "b16c7d12ccbc7b2d20364b89fb44285bcbfede54": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-14995"
+    ],
+    "snapshot_files": 240,
+    "status": "ok",
+    "seconds": 15.6,
+    "nodes": 9508,
+    "edges": 27104
+  },
+  "a85a0747c54bac75e9c3b2fe436b105ea029d6cf": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-8707"
+    ],
+    "snapshot_files": 574,
+    "status": "ok",
+    "seconds": 22.0,
+    "nodes": 12221,
+    "edges": 43005
+  },
+  "b750a0e6ee76fb6b8a099a4d16ec51977be46bf6": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-8872"
+    ],
+    "snapshot_files": 79,
+    "status": "ok",
+    "seconds": 4.9,
+    "nodes": 3226,
+    "edges": 7414
+  },
+  "838e432e3e5519c5383d12018e6c78f8ec7833c1": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-10880"
+    ],
+    "snapshot_files": 330,
+    "status": "ok",
+    "seconds": 20.5,
+    "nodes": 14842,
+    "edges": 32346
+  },
+  "7d49ad76562e8c0597a0eb66046ab423b12888d8": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-11095"
+    ],
+    "snapshot_files": 2,
+    "status": "ok",
+    "seconds": 0.2,
+    "nodes": 185,
+    "edges": 421
+  },
+  "447980e72ac01da1594dd3373a03ba40b7ee6f80": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-12708"
+    ],
+    "snapshot_files": 37,
+    "status": "ok",
+    "seconds": 5.0,
+    "nodes": 2576,
+    "edges": 4269
+  },
+  "fe886eee36be8022f34cfe59aa61ff1c21fe01d9": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-13794"
+    ],
+    "snapshot_files": 3,
+    "status": "ok",
+    "seconds": 0.1,
+    "nodes": 162,
+    "edges": 294
+  },
+  "59ab3fd0e9e606d7f0f7ca26609c06ee679ece97": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-15554"
+    ],
+    "snapshot_files": 59,
+    "status": "ok",
+    "seconds": 6.6,
+    "nodes": 3614,
+    "edges": 7525
+  },
+  "64619e53e9d0ed417daba287ac0d3a06943a54d5": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-20859"
+    ],
+    "snapshot_files": 37,
+    "status": "ok",
+    "seconds": 5.7,
+    "nodes": 2683,
+    "edges": 5280
+  },
+  "5ec2bd279729ff534719b8bf238dbbca907b93c5": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-25122"
+    ],
+    "snapshot_files": 394,
+    "status": "ok",
+    "seconds": 12.6,
+    "nodes": 7389,
+    "edges": 15536
+  },
+  "f8ffce6d44127d4ea7d6491262ab30046b03294b": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-25287"
+    ],
+    "snapshot_files": 504,
+    "status": "ok",
+    "seconds": 10.6,
+    "nodes": 5781,
+    "edges": 11886
+  },
+  "430fb1db88843300fb4baae3edc499bbfe073b0c": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-25311"
+    ],
+    "snapshot_files": 600,
+    "status": "ok",
+    "seconds": 4.5,
+    "nodes": 3330,
+    "edges": 6584
+  },
+  "f0f133943d3e4f1e2e665291fe1c8f658a84cc09": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-26208"
+    ],
+    "snapshot_files": 25,
+    "status": "ok",
+    "seconds": 4.9,
+    "nodes": 1749,
+    "edges": 2808
+  },
+  "1757dffac2fa493d7b9a074b84cf8c830a706688": {
+    "repo": "pydata/xarray",
+    "query_ids": [
+      "pydata__xarray-3095"
+    ],
+    "snapshot_files": 132,
+    "status": "ok",
+    "seconds": 9.1,
+    "nodes": 4082,
+    "edges": 18336
+  },
+  "ef6e6a7b86f8479b9a1fecf15ad5b88a2326b31e": {
+    "repo": "pydata/xarray",
+    "query_ids": [
+      "pydata__xarray-3677"
+    ],
+    "snapshot_files": 102,
+    "status": "ok",
+    "seconds": 9.8,
+    "nodes": 4214,
+    "edges": 19400
+  },
+  "a41edc7bf5302f2ea327943c0c48c532b12009bc": {
+    "repo": "pydata/xarray",
+    "query_ids": [
+      "pydata__xarray-4629"
+    ],
+    "snapshot_files": 55,
+    "status": "ok",
+    "seconds": 7.8,
+    "nodes": 3331,
+    "edges": 9150
+  },
+  "37522e991a32ee3c0ad1a5ff8afe8e3eb1885550": {
+    "repo": "pydata/xarray",
+    "query_ids": [
+      "pydata__xarray-4966"
+    ],
+    "snapshot_files": 32,
+    "status": "ok",
+    "seconds": 6.3,
+    "nodes": 2468,
+    "edges": 5712
+  },
+  "41fef6f1352be994cd90056d47440fe9aa4c068f": {
+    "repo": "pydata/xarray",
+    "query_ids": [
+      "pydata__xarray-7393"
+    ],
+    "snapshot_files": 114,
+    "status": "ok",
+    "seconds": 16.8,
+    "nodes": 5781,
+    "edges": 29486
+  },
+  "684a1d6aa0a6791e20078bc524f97c8906332390": {
+    "repo": "pylint-dev/pylint",
+    "query_ids": [
+      "pylint-dev__pylint-7277"
+    ],
+    "snapshot_files": 128,
+    "status": "ok",
+    "seconds": 1.8,
+    "nodes": 1825,
+    "edges": 3366
+  },
+  "3c1534944cbd34e8a41bc9e76818018fadefc9a1": {
+    "repo": "pytest-dev/pytest",
+    "query_ids": [
+      "pytest-dev__pytest-10356"
+    ],
+    "snapshot_files": 42,
+    "status": "ok",
+    "seconds": 2.2,
+    "nodes": 2250,
+    "edges": 3816
+  },
+  "58e6a09db49f34886ff13f3b7520dd0bcd7063cd": {
+    "repo": "pytest-dev/pytest",
+    "query_ids": [
+      "pytest-dev__pytest-5262"
+    ],
+    "snapshot_files": 153,
+    "status": "ok",
+    "seconds": 3.4,
+    "nodes": 4343,
+    "edges": 6384
+  },
+  "e856638ba086fcf5bebf1bebea32d5cf78de87b4": {
+    "repo": "pytest-dev/pytest",
+    "query_ids": [
+      "pytest-dev__pytest-6197"
+    ],
+    "snapshot_files": 56,
+    "status": "ok",
+    "seconds": 2.5,
+    "nodes": 2647,
+    "edges": 3839
+  },
+  "3a668ea6ff24b0c8f00498c3144c63bac561d925": {
+    "repo": "pytest-dev/pytest",
+    "query_ids": [
+      "pytest-dev__pytest-6202"
+    ],
+    "snapshot_files": 2,
+    "status": "ok",
+    "seconds": 0.2,
+    "nodes": 173,
+    "edges": 283
+  },
+  "5e7f1ab4bf58e473e5d7f878eb2b499d7deabd29": {
+    "repo": "pytest-dev/pytest",
+    "query_ids": [
+      "pytest-dev__pytest-7205"
+    ],
+    "snapshot_files": 123,
+    "status": "ok",
+    "seconds": 3.9,
+    "nodes": 4561,
+    "edges": 6683
+  },
+  "bfc4a566423e036fbdc9fb02765fd893e4860c85": {
+    "repo": "scikit-learn/scikit-learn",
+    "query_ids": [
+      "scikit-learn__scikit-learn-12585"
+    ],
+    "snapshot_files": 431,
+    "status": "ok",
+    "seconds": 11.1,
+    "nodes": 6987,
+    "edges": 44814
+  },
+  "a061ada48efccf0845acae17009553e01764452b": {
+    "repo": "scikit-learn/scikit-learn",
+    "query_ids": [
+      "scikit-learn__scikit-learn-13135"
+    ],
+    "snapshot_files": 3,
+    "status": "ok",
+    "seconds": 0.1,
+    "nodes": 37,
+    "edges": 79
+  },
+  "b34751b7ed02b2cfcc36037fb729d4360480a299": {
+    "repo": "scikit-learn/scikit-learn",
+    "query_ids": [
+      "scikit-learn__scikit-learn-13779"
+    ],
+    "snapshot_files": 114,
+    "status": "ok",
+    "seconds": 4.4,
+    "nodes": 3069,
+    "edges": 10099
+  },
+  "f9a1cf072da9d7375d6c2163f68a6038b13b310f": {
+    "repo": "scikit-learn/scikit-learn",
+    "query_ids": [
+      "scikit-learn__scikit-learn-25102"
+    ],
+    "snapshot_files": 846,
+    "status": "ok",
+    "seconds": 21.0,
+    "nodes": 10913,
+    "edges": 147677
+  },
+  "e886ce4e1444c61b865e7839c9cff5464ee20ace": {
+    "repo": "scikit-learn/scikit-learn",
+    "query_ids": [
+      "scikit-learn__scikit-learn-26194"
+    ],
+    "snapshot_files": 228,
+    "status": "ok",
+    "seconds": 8.2,
+    "nodes": 5257,
+    "edges": 18288
+  },
+  "567ff22716ac258b9edd2c1711d766b440ac0b11": {
+    "repo": "sphinx-doc/sphinx",
+    "query_ids": [
+      "sphinx-doc__sphinx-9230"
+    ],
+    "snapshot_files": 21,
+    "status": "ok",
+    "seconds": 0.6,
+    "nodes": 504,
+    "edges": 1342
+  },
+  "232dbe41c5250eb7d559d40438c4743483e95f15": {
+    "repo": "sphinx-doc/sphinx",
+    "query_ids": [
+      "sphinx-doc__sphinx-9658"
+    ],
+    "snapshot_files": 52,
+    "status": "ok",
+    "seconds": 5.4,
+    "nodes": 2804,
+    "edges": 18658
+  },
+  "5fb51fb1467dc5eea7505402c3c5d9b378d3b441": {
+    "repo": "sphinx-doc/sphinx",
+    "query_ids": [
+      "sphinx-doc__sphinx-9673"
+    ],
+    "snapshot_files": 1,
+    "status": "ok",
+    "seconds": 0.1,
+    "nodes": 28,
+    "edges": 27
+  },
+  "f050a7775dfc9000f55d023d36d925a8d02ccfa8": {
+    "repo": "sphinx-doc/sphinx",
+    "query_ids": [
+      "sphinx-doc__sphinx-9698"
+    ],
+    "snapshot_files": 20,
+    "status": "ok",
+    "seconds": 4.4,
+    "nodes": 1787,
+    "edges": 17224
+  },
+  "81a4fd973d4cfcb25d01a7b0be62cdb28f82406d": {
+    "repo": "sphinx-doc/sphinx",
+    "query_ids": [
+      "sphinx-doc__sphinx-9711"
+    ],
+    "snapshot_files": 3,
+    "status": "ok",
+    "seconds": 0.3,
+    "nodes": 194,
+    "edges": 386
+  },
+  "28d913d3cead6c5646307ffa6540b21d65059dfd": {
+    "repo": "sympy/sympy",
+    "query_ids": [
+      "sympy__sympy-15809"
+    ],
+    "snapshot_files": 99,
+    "status": "ok",
+    "seconds": 15.1,
+    "nodes": 6036,
+    "edges": 16250
+  },
+  "b8fe457a02cc24b3470ff678d0099c350b7fef43": {
+    "repo": "sympy/sympy",
+    "query_ids": [
+      "sympy__sympy-16766"
+    ],
+    "snapshot_files": 121,
+    "status": "ok",
+    "seconds": 20.4,
+    "nodes": 7396,
+    "edges": 22376
+  },
+  "94fb720696f5f5d12bad8bc813699fd696afd2fb": {
+    "repo": "sympy/sympy",
+    "query_ids": [
+      "sympy__sympy-19346"
+    ],
+    "snapshot_files": 403,
+    "status": "ok",
+    "seconds": 76.5,
+    "nodes": 17819,
+    "edges": 70853
+  },
+  "3f8c8c2377cb8e0daaf8073e8d03ac7d87580813": {
+    "repo": "sympy/sympy",
+    "query_ids": [
+      "sympy__sympy-22080"
+    ],
+    "snapshot_files": 206,
+    "status": "ok",
+    "seconds": 29.3,
+    "nodes": 11405,
+    "edges": 37953
+  },
+  "10de1a18a0efac0b19b611e40c928250dda688bf": {
+    "repo": "sympy/sympy",
+    "query_ids": [
+      "sympy__sympy-23413"
+    ],
+    "snapshot_files": 93,
+    "status": "ok",
+    "seconds": 16.4,
+    "nodes": 5508,
+    "edges": 15706
+  }
+}

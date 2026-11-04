@@ -9,5 +9,16 @@ description = "Auditable CPU-first retrieval baselines for software issue locali
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+app = [
+  "numpy",
+  "networkx",
+  "pyarrow",
+  "fastapi",
+  "uvicorn",
+  "sentence-transformers",
+  "torch",
+]
+
 [tool.setuptools.packages.find]
-include = ["ir_tool*"]
+include = ["ir_tool*", "app*"]

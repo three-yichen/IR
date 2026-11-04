@@ -1,0 +1,129 @@
+{
+  "scope": "global",
+  "queries": 41,
+  "route_version": "route-v2",
+  "routing_counts": {
+    "R1": 11,
+    "R2": 2,
+    "R3": 28
+  },
+  "conditions": {
+    "bm25": {
+      "recall_at_1": 0.0244,
+      "recall_at_5": 0.0732,
+      "recall_at_10": 0.1707,
+      "recall_at_20": 0.2927,
+      "mrr_at_10": 0.0522,
+      "ndcg_at_10": 0.0789,
+      "recall_at_100": 0.5
+    },
+    "dense": {
+      "recall_at_1": 0.0488,
+      "recall_at_5": 0.122,
+      "recall_at_10": 0.2073,
+      "recall_at_20": 0.2561,
+      "mrr_at_10": 0.0787,
+      "ndcg_at_10": 0.1077,
+      "recall_at_100": 0.5244
+    },
+    "fuse": {
+      "recall_at_1": 0.0244,
+      "recall_at_5": 0.0732,
+      "recall_at_10": 0.1829,
+      "recall_at_20": 0.3293,
+      "mrr_at_10": 0.0614,
+      "ndcg_at_10": 0.0888,
+      "recall_at_100": 0.6098
+    },
+    "adaptive": {
+      "recall_at_1": 0.0244,
+      "recall_at_5": 0.0732,
+      "recall_at_10": 0.1707,
+      "recall_at_20": 0.3293,
+      "mrr_at_10": 0.0628,
+      "ndcg_at_10": 0.0877,
+      "recall_at_100": 0.6098
+    }
+  },
+  "ablations": {
+    "note": "expansion unavailable in global pool"
+  },
+  "per_repo_recall_at_10": {
+    "astropy__astropy": {
+      "queries": 5,
+      "bm25": 0.2,
+      "dense": 0.9,
+      "fuse": 0.3,
+      "adaptive": 0.4
+    },
+    "django__django": {
+      "queries": 5,
+      "bm25": 0.0,
+      "dense": 0.2,
+      "fuse": 0.0,
+      "adaptive": 0.0
+    },
+    "matplotlib__matplotlib": {
+      "queries": 5,
+      "bm25": 0.4,
+      "dense": 0.2,
+      "fuse": 0.4,
+      "adaptive": 0.4
+    },
+    "pydata__xarray": {
+      "queries": 5,
+      "bm25": 0.0,
+      "dense": 0.0,
+      "fuse": 0.0,
+      "adaptive": 0.0
+    },
+    "pylint-dev__pylint": {
+      "queries": 1,
+      "bm25": 0.0,
+      "dense": 1.0,
+      "fuse": 1.0,
+      "adaptive": 0.0
+    },
+    "pytest-dev__pytest": {
+      "queries": 5,
+      "bm25": 0.4,
+      "dense": 0.0,
+      "fuse": 0.4,
+      "adaptive": 0.4
+    },
+    "scikit-learn__scikit-learn": {
+      "queries": 5,
+      "bm25": 0.2,
+      "dense": 0.0,
+      "fuse": 0.0,
+      "adaptive": 0.0
+    },
+    "sphinx-doc__sphinx": {
+      "queries": 5,
+      "bm25": 0.0,
+      "dense": 0.2,
+      "fuse": 0.2,
+      "adaptive": 0.2
+    },
+    "sympy__sympy": {
+      "queries": 5,
+      "bm25": 0.2,
+      "dense": 0.0,
+      "fuse": 0.0,
+      "adaptive": 0.0
+    }
+  },
+  "latency_seconds": {
+    "bm25_s": 4.6564,
+    "dense_encode_s": 0.3681,
+    "encoder_load_s": 0.0323,
+    "dense_score_s": 0.1437,
+    "fuse_s": 0.0002,
+    "total_s": 5.1687
+  },
+  "route_definitions": {
+    "R1": ">=3 code symbols, or traceback+symbol, or path+2 symbols -> BM25 0.70 / dense 0.30",
+    "R2": "<=1 code symbol, no paths/errors, >=300 words -> BM25 0.30 / dense 0.70",
+    "R3": "mixed or weak evidence (default) -> BM25 0.50 / dense 0.50"
+  }
+}

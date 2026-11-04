@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Evidence-Aware Code Search</title>
+<style>
+  :root {
+    --bg:#0d1015; --panel:#161a22; --panel2:#1b202a; --line:#2b3240;
+    --text:#e8ecf3; --muted:#96a0b1; --accent:#74a9ff; --accent2:#6ee7b7;
+    --warn:#f5b942; --bad:#ff8a8a; --mark:#3a3117;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  header { padding:16px 24px; border-bottom:1px solid var(--line);
+    display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:18px; font-weight:650; letter-spacing:.01em; }
+  header .sub { color:var(--muted); font-size:12px; }
+  .version { margin-left:auto; font-size:11px; color:var(--accent2);
+    border:1px solid #2c5f4c; padding:2px 9px; border-radius:999px; }
+  main { display:grid; grid-template-columns:390px minmax(0,1fr); gap:16px;
+    padding:16px 24px 48px; align-items:start; }
+  @media (max-width: 980px) { main { grid-template-columns:1fr; } }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:16px; margin-bottom:14px; }
+  .panel h2 { margin:0 0 12px; font-size:12px; text-transform:uppercase;
+    letter-spacing:.09em; color:var(--muted); font-weight:600; }
+  .panel h3 { margin:14px 0 8px; font-size:13px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:10px 0 5px; }
+  select, textarea, input, button { width:100%; background:#0a0d12; color:var(--text);
+    border:1px solid var(--line); border-radius:8px; padding:9px 10px; font:inherit; }
+  textarea { min-height:210px; resize:vertical; line-height:1.45; }
+  button { cursor:pointer; background:#20324f; border-color:#31527f; font-weight:600; }
+  button:hover { background:#284067; }
+  button.secondary { background:#141923; border-color:var(--line); font-weight:500; }
+  button.small { width:auto; padding:5px 10px; font-size:12px; }
+  .row { display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap; }
+  .row > button { flex:1; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; }
+  .meta { color:var(--muted); font-size:12px; }
+  .status { min-height:20px; }
+  .path { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color:var(--accent); word-break:break-all; font-size:13px; }
+  pre { background:#090c11; border:1px solid var(--line); border-radius:8px;
+    padding:10px; overflow:auto; max-height:300px; font-size:12px; margin:8px 0 0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:pre; }
+  mark { background:var(--mark); color:#ffe28a; border-radius:3px; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:999px;
+    border:1px solid var(--line); font-size:11px; color:var(--muted); margin-right:6px; }
+  .pill.rule { border-color:#3d5c92; color:#a9c6ff; }
+  .pill.good { border-color:#2c5f4c; color:var(--accent2); }
+  .warn { color:var(--warn); font-size:12px; margin:6px 0; }
+  .bad { color:var(--bad); }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line);
+    vertical-align:top; }
+  th { color:var(--muted); font-weight:500; }
+  .ranked-item { border-top:1px solid var(--line); padding:12px 0; }
+  .ranked-item:first-child { border-top:none; padding-top:0; }
+  .rank-head { display:flex; gap:10px; align-items:baseline; }
+  .rank-no { min-width:34px; height:24px; display:inline-flex; align-items:center;
+    justify-content:center; background:#1e293b; border:1px solid #334155;
+    border-radius:6px; font-weight:700; color:#cbd5e1; font-size:12px; }
+  .scoreline { margin-top:4px; display:flex; gap:12px; flex-wrap:wrap; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
+  .chip { font-size:11px; border:1px solid var(--line); border-radius:999px;
+    padding:2px 9px; color:var(--muted); }
+  .chip.on { border-color:#3d5c92; color:#b7ccf5; background:#16233a; }
+  .weights { display:flex; height:10px; border-radius:999px; overflow:hidden;
+    background:#0a0d12; border:1px solid var(--line); margin:8px 0 4px; }
+  .w-bm25 { background:#6d9eff; } .w-dense { background:#54c79a; }
+  .bars { font-size:11px; color:var(--muted); display:flex; justify-content:space-between; }
+  details { margin-top:10px; }
+  summary { cursor:pointer; color:var(--muted); font-size:12px; }
+  .empty { color:var(--muted); }
+  .coverage-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  @media (max-width: 680px) { .coverage-grid { grid-template-columns:1fr 1fr; } }
+  .metric { background:var(--panel2); border:1px solid var(--line);
+    border-radius:8px; padding:9px 10px; }
+  .metric .v { font-size:17px; font-weight:650; }
+  .metric .k { font-size:11px; color:var(--muted); }
+  .method-grid { display:grid; grid-template-columns:1.1fr .8fr .8fr 1.2fr; gap:8px;
+    align-items:center; padding:8px; border-top:1px solid var(--line); font-size:12px; }
+  .method-grid.head { color:var(--muted); border-top:none; }
+  .method-card { border:1px solid var(--line); border-radius:8px; padding:8px;
+    background:var(--panel2); }
+  .hidden { display:none !important; }
+  .flex-between { display:flex; justify-content:space-between; gap:10px;
+    align-items:baseline; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Evidence-Aware Code Search</h1>
+  <span class="sub">BM25 + SweRank dense + LocAgent code graph, routed by observable bug evidence</span>
+  <span class="version" id="routeVersion">route-v2</span>
+</header>
+<main>
+  <aside>
+    <section class="panel">
+      <h2>Query setup</h2>
+      <label for="repo">Indexed repository snapshot</label>
+      <select id="repo"></select>
+      <label for="query">Natural-language bug description</label>
+      <textarea id="query" placeholder="Paste a GitHub issue, traceback or behaviour description here."></textarea>
+      <div class="row">
+        <button id="sampleBtn" class="secondary small" type="button">Load example issue</button>
+        <span id="sampleInfo" class="meta"></span>
+      </div>
+      <div class="grid2">
+        <div>
+          <label for="method">Strategy</label>
+          <select id="method">
+            <option value="adaptive">D. adaptive (routed)</option>
+            <option value="bm25">A. fixed BM25</option>
+            <option value="dense">B. fixed SWERank dense</option>
+            <option value="fuse">C. fixed fusion 50/50</option>
+          </select>
+        </div>
+        <div>
+          <label for="topk">Ranked Top-K</label>
+          <input id="topk" type="number" value="10" min="1" max="50" />
+        </div>
+        <div>
+          <label for="expandBudget">Expanded budget</label>
+          <input id="expandBudget" type="number" value="10" min="0" max="50" />
+        </div>
+        <div>
+          <label for="hops">Graph hops</label>
+          <select id="hops">
+            <option value="1">1 hop</option>
+            <option value="2">2 hops</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <button id="search" type="button">Search</button>
+        <button id="compare" class="secondary" type="button">Compare A-D</button>
+      </div>
+      <p id="status" class="meta status"></p>
+      <details>
+        <summary>Frozen routing rules (no gold labels used)</summary>
+        <p class="meta"><b>R1 lexical-first</b> 0.70 BM25 / 0.30 dense: at least 3 code-like symbols, a traceback with a symbol, or a path with 2 symbols.</p>
+        <p class="meta"><b>R2 semantic-first</b> 0.30 BM25 / 0.70 dense: at least 300 words with no paths, errors or code symbols.</p>
+        <p class="meta"><b>R3 hedged fusion</b> 0.50 / 0.50: the default when evidence is mixed or weak.</p>
+      </details>
+    </section>
+    <section class="panel">
+      <h2>Scopes</h2>
+      <p class="meta">Ranked files are the strict Top-K list. Structural neighbours are reported separately and never take a ranked slot.</p>
+    </section>
+  </aside>
+
+  <section>
+    <div id="notice" class="panel empty">Choose a snapshot, paste a bug description and run a search.</div>
+
+    <section class="panel hidden" id="strategyPanel">
+      <h2>Strategy and evidence</h2>
+      <div id="strategyBody"></div>
+    </section>
+
+    <section class="panel hidden" id="rankedPanel">
+      <div class="flex-between">
+        <h2>Ranked files</h2>
+        <span class="meta" id="rankedMeta"></span>
+      </div>
+      <div id="ranked"></div>
+    </section>
+
+    <section class="panel hidden" id="expandedPanel">
+      <div class="flex-between">
+        <h2>Structure expansion</h2>
+        <span class="meta" id="expandedMeta"></span>
+      </div>
+      <div id="expanded"></div>
+    </section>
+
+    <section class="panel hidden" id="coveragePanel">
+      <h2>Index coverage and cost</h2>
+      <div id="coverage"></div>
+    </section>
+
+    <section class="panel hidden" id="comparePanel">
+      <h2>Method comparison on this query</h2>
+      <div id="compareBody"></div>
+    </section>
+  </section>
+</main>
+<script>
+const $ = function (id) { return document.getElementById(id); };
+let snapshots = [];
+let lastResult = null;
+
+function esc(value) {
+  return String(value == null ? '' : value).replace(/[&<>"]/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+  });
+}
+
+function highlight(text, terms) {
+  let out = esc(text);
+  const lowerOut = out.toLowerCase();
+  (terms || []).slice(0, 10).forEach(function (term) {
+    if (!term || term.length < 2) return;
+    const needle = String(term).toLowerCase();
+    let at = out.toLowerCase().indexOf(needle);
+    if (at >= 0) {
+      out = out.slice(0, at) + '<mark>' + out.slice(at, at + needle.length) + '</mark>' + out.slice(at + needle.length);
+    }
+  });
+  return out;
+}
+
+function show(id, visible) {
+  $(id).classList.toggle('hidden', !visible);
+}
+
+async function loadRepos() {
+  const res = await fetch('/api/repos');
+  snapshots = await res.json();
+  const sel = $('repo');
+  sel.innerHTML = '';
+  snapshots.forEach(function (s, i) {
+    const opt = document.createElement('option');
+    opt.value = String(i);
+    opt.textContent = s.repo + ' @ ' + s.commit + '  (' + s.files + ' files' + (s.graph ? ', graph' : ', no graph') + ')';
+    sel.appendChild(opt);
+  });
+  const pref = snapshots.findIndex(function (s) { return s.repo === 'astropy/astropy' && s.commit === '6ed769d5'; });
+  if (pref >= 0) sel.value = String(pref);
+  $('sampleInfo').textContent = '';
+}
+
+function current() {
+  return snapshots[Number($('repo').value)];
+}
+
+async function loadSample() {
+  const snap = current();
+  if (!snap) return;
+  $('status').textContent = 'loading example issue...';
+  const url = '/api/sample?repo=' + encodeURIComponent(snap.repo) + '&commit=' + encodeURIComponent(snap.commit);
+  const res = await fetch(url);
+  if (!res.ok) { $('status').textContent = 'no example issue for this snapshot'; return; }
+  const data = await res.json();
+  $('query').value = data.text;
+  $('sampleInfo').textContent = data.query_id;
+  $('status').textContent = 'example issue loaded: ' + data.query_id;
+}
+
+function payload() {
+  const snap = current();
+  return {
+    repo: snap.repo, commit: snap.commit, query: $('query').value.trim(),
+    method: $('method').value, top_k: Number($('topk').value) || 10,
+    expand: true, expand_budget: Number($('expandBudget').value) || 0,
+    hops: Number($('hops').value) || 1
+  };
+}
+
+function renderStrategy(result) {
+  const s = result.strategy;
+  const r = s.routing;
+  const evidence = s.evidence;
+  const wb = s.effective_weights.bm25, wd = s.effective_weights.dense;
+  const chips = (s.signals || []).map(function (x) {
+    const on = x.value && x.value !== '0' && x.value !== 0;
+    return '<span class="chip ' + (on ? 'on' : '') + '">' + esc(x.name) + ': ' + esc(x.value) + '</span>';
+  }).join('');
+  $('strategyBody').innerHTML =
+    '<div class="flex-between">' +
+      '<div><span class="pill rule">' + esc(r.rule) + '</span><b>' + esc(r.strategy) + '</b></div>' +
+      '<span class="meta">requested: ' + esc(result.method_label) + '</span>' +
+    '</div>' +
+    '<div class="weights"><span class="w-bm25" style="width:' + (wb * 100) + '%"></span><span class="w-dense" style="width:' + (wd * 100) + '%"></span></div>' +
+    '<div class="bars"><span>BM25 ' + wb + '</span><span>dense ' + wd + '</span></div>' +
+    '<p class="meta" style="margin-top:10px">' + esc(r.reason) + '</p>' +
+    '<div class="chips">' + chips + '</div>' +
+    '<p class="meta">' + evidence.words + ' words, ' + evidence.exact_anchors + ' exact anchors, anchor density ' +
+      evidence.anchor_density + ' per 100 words. Dense index ' + (s.dense_available ? 'available' : 'unavailable') + '.</p>' +
+    '<table><tr><th>stage</th><th>ms</th></tr>' +
+      Object.keys(result.timing).map(function (k) {
+        return '<tr><td>' + esc(k) + '</td><td>' + esc(result.timing[k]) + '</td></tr>';
+      }).join('') +
+    '</table>';
+}
+
+function renderRanked(result) {
+  $('rankedMeta').textContent = result.ranked.length + ' strict results, layout ' + result.layout;
+  $('ranked').innerHTML = result.ranked.map(function (item) {
+    const ev = item.evidence || {};
+    return '<article class="ranked-item">' +
+      '<div class="rank-head"><span class="rank-no">#' + item.rank + '</span><span class="path">' + esc(item.path) + '</span></div>' +
+      '<div class="scoreline meta">' +
+        '<span>score ' + esc(item.score) + '</span>' +
+        '<span>matched by ' + esc(ev.matched_by || 'n/a') + '</span>' +
+        '<span>BM25 rank ' + esc(ev.bm25_rank == null ? 'outside' : ev.bm25_rank) + '</span>' +
+        '<span>dense rank ' + esc(ev.dense_rank == null ? 'outside' : ev.dense_rank) + '</span>' +
+        '<span>line ' + esc(item.snippet_start_line) + '</span>' +
+      '</div>' +
+      '<pre>' + highlight(item.snippet || '', item.matched_terms || []) + '</pre>' +
+    '</article>';
+  }).join('') || '<p class="meta">No ranked results.</p>';
+}
+
+function renderExpanded(result) {
+  $('expandedMeta').textContent = result.expanded.length + ' neighbours, separate from the strict list';
+  $('expanded').innerHTML = result.expanded.map(function (item) {
+    return '<article class="ranked-item">' +
+      '<div class="path">' + esc(item.path) + '</div>' +
+      '<div class="meta">' + esc(item.relation) + ' | ' + item.hops + ' hop | seed ' + esc(item.seed) +
+        ' | support ' + item.support + '</div>' +
+      '<details><summary>view snippet</summary><pre>' + esc(item.snippet || '') + '</pre></details>' +
+    '</article>';
+  }).join('') || '<p class="meta">No structural neighbours (graph missing or no matching edges).</p>';
+}
+
+function renderCoverage(result) {
+  const c = result.coverage;
+  const cost = result.cost;
+  function metric(k, v) { return '<div class="metric"><div class="v">' + esc(v) + '</div><div class="k">' + esc(k) + '</div></div>'; }
+  const warnings = (c.warnings || []).map(function (w) { return '<p class="warn">' + esc(w) + '</p>'; }).join('');
+  $('coverage').innerHTML =
+    '<div class="coverage-grid">' +
+      metric('snapshot files', c.snapshot_files) +
+      metric('corpus docs at commit', c.corpus_docs_for_commit) +
+      metric('snapshot / corpus', Math.round(c.snapshot_corpus_alignment * 100) + '%') +
+      metric('repo path union covered', Math.round(c.repo_path_coverage * 100) + '% of ' + c.repo_distinct_paths) +
+      metric('dense path coverage', Math.round(c.dense_path_coverage * 100) + '%') +
+      metric('graph path coverage', c.graph_available ? Math.round(c.graph_path_coverage * 100) + '%' : 'unavailable') +
+      metric('graph size', c.graph_available ? c.graph_nodes + ' nodes / ' + c.graph_edges + ' edges' : '-') +
+      metric('BM25 docs scored', cost.bm25_documents) +
+      metric('dense docs scored', cost.dense_documents) +
+    '</div>' +
+    warnings +
+    '<p class="meta">Coverage is computed from the indexed corpus, snapshot manifest and graph; gold labels are never read.</p>';
+}
+
+function render(result) {
+  lastResult = result;
+  $('notice').classList.add('hidden');
+  show('strategyPanel', true); show('rankedPanel', true);
+  show('expandedPanel', true); show('coveragePanel', true);
+  renderStrategy(result);
+  renderRanked(result);
+  renderExpanded(result);
+  renderCoverage(result);
+  $('status').textContent = result.scope.repo + ' @ ' + result.scope.commit + ' | ' + result.timing.total_ms + ' ms total';
+}
+
+async function doSearch() {
+  const body = payload();
+  if (body.query.length < 3) { $('status').textContent = 'Enter a longer bug description.'; return; }
+  $('status').textContent = 'searching...';
+  show('comparePanel', false);
+  const res = await fetch('/api/search', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+  });
+  if (!res.ok) { $('status').textContent = 'search failed: ' + res.status; return; }
+  render(await res.json());
+}
+
+function renderCompare(data) {
+  const order = ['bm25', 'dense', 'fuse', 'adaptive'];
+  const rows = order.map(function (m) {
+    const r = data.results[m];
+    const route = r.strategy.routing;
+    const w = r.strategy.effective_weights;
+    const top = r.ranked.slice(0, 3).map(function (x) { return esc(x.path); }).join('<br>');
+    return '<tr><td><b>' + esc(m) + '</b><br><span class="meta">' + esc(route.strategy) + '</span></td>' +
+      '<td>' + w.bm25 + ' / ' + w.dense + '</td>' +
+      '<td>' + r.timing.total_ms + ' ms</td>' +
+      '<td>' + top + '</td>' +
+      '<td>' + Math.round((r.overlap_with_adaptive || 0) * 100) + '%</td></tr>';
+  }).join('');
+  $('compareBody').innerHTML =
+    '<p class="meta">Same issue, same snapshot, same Top-K. Overlap is measured against the adaptive list.</p>' +
+    '<table><tr><th>method</th><th>BM25/dense</th><th>time</th><th>Top-3</th><th>overlap</th></tr>' + rows + '</table>';
+}
+
+async function doCompare() {
+  const body = payload();
+  if (body.query.length < 3) { $('status').textContent = 'Enter a longer bug description.'; return; }
+  $('status').textContent = 'running four methods...';
+  const res = await fetch('/api/compare', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+  });
+  if (!res.ok) { $('status').textContent = 'comparison failed: ' + res.status; return; }
+  const data = await res.json();
+  render(data.results.adaptive);
+  renderCompare(data);
+  show('comparePanel', true);
+  $('status').textContent = 'compared four methods on one snapshot';
+}
+
+$('search').addEventListener('click', doSearch);
+$('compare').addEventListener('click', doCompare);
+$('sampleBtn').addEventListener('click', loadSample);
+loadRepos();
+fetch('/api/params').then(function (r) { return r.json(); }).then(function (p) {
+  if (p.route_version) $('routeVersion').textContent = p.route_version;
+});
+</script>
+</body>
+</html>
+

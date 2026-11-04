@@ -1,0 +1,44 @@
+{
+  "route_version": "route-v2",
+  "rules": {
+    "R1": {
+      "weights": {
+        "bm25": 0.7,
+        "dense": 0.3
+      },
+      "condition": ">=3 code symbols OR (traceback AND >=1 code symbol) OR (path AND >=2 code symbols)"
+    },
+    "R2": {
+      "weights": {
+        "bm25": 0.3,
+        "dense": 0.7
+      },
+      "condition": "<=1 code symbol AND no paths/errors/traceback AND >=300 words"
+    },
+    "R3": {
+      "weights": {
+        "bm25": 0.5,
+        "dense": 0.5
+      },
+      "condition": "otherwise"
+    }
+  },
+  "methods": {
+    "bm25": "fixed BM25",
+    "dense": "fixed SweRankEmbed-Small",
+    "fuse": "fixed RRF 0.5/0.5",
+    "adaptive": "route-v2"
+  },
+  "top_k": 10,
+  "expanded_budget": 10,
+  "candidate_depth": 200,
+  "rrf_k": 60,
+  "split": {
+    "seed": 20261104,
+    "per_repo": 5,
+    "queries": 41,
+    "excluded_exploration": "22 snapshot-pool queries + 83 global-pool queries"
+  },
+  "gold_used_for_routing": false,
+  "created_utc": "2026-11-04T11:53:20.924288+00:00"
+}

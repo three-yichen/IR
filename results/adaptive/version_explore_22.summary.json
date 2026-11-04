@@ -1,0 +1,103 @@
+{
+  "scope": "version",
+  "queries": 22,
+  "route_version": "route-v2",
+  "routing_counts": {
+    "R3": 15,
+    "R1": 7
+  },
+  "conditions": {
+    "bm25": {
+      "recall_at_1": 0.2273,
+      "recall_at_5": 0.6061,
+      "recall_at_10": 0.6515,
+      "recall_at_20": 0.697,
+      "mrr_at_10": 0.3693,
+      "ndcg_at_10": 0.4362,
+      "recall_at_100": 0.7576
+    },
+    "dense": {
+      "recall_at_1": 0.1932,
+      "recall_at_5": 0.4129,
+      "recall_at_10": 0.4849,
+      "recall_at_20": 0.6667,
+      "mrr_at_10": 0.3201,
+      "ndcg_at_10": 0.3532,
+      "recall_at_100": 0.7576
+    },
+    "fuse": {
+      "recall_at_1": 0.3788,
+      "recall_at_5": 0.6742,
+      "recall_at_10": 0.7311,
+      "recall_at_20": 0.7576,
+      "mrr_at_10": 0.5432,
+      "ndcg_at_10": 0.5787,
+      "recall_at_100": 0.7727
+    },
+    "adaptive": {
+      "recall_at_1": 0.3333,
+      "recall_at_5": 0.6742,
+      "recall_at_10": 0.7311,
+      "recall_at_20": 0.7424,
+      "mrr_at_10": 0.5129,
+      "ndcg_at_10": 0.5559,
+      "recall_at_100": 0.7727
+    }
+  },
+  "ablations": {
+    "adaptive_ranked10": {
+      "coverage_all_gold": 0.7311,
+      "coverage_attainable": 0.7311,
+      "candidate_budget": 10
+    },
+    "adaptive_flat20": {
+      "coverage_all_gold": 0.7424,
+      "coverage_attainable": 0.7424,
+      "candidate_budget": 20
+    },
+    "adaptive_two_tier": {
+      "coverage_all_gold": 0.7424,
+      "coverage_attainable": 0.7424,
+      "candidate_budget": 20
+    },
+    "fuse_flat20": {
+      "coverage_all_gold": 0.7576,
+      "coverage_attainable": 0.7576,
+      "candidate_budget": 20
+    },
+    "fuse_two_tier": {
+      "coverage_all_gold": 0.7424,
+      "coverage_attainable": 0.7424,
+      "candidate_budget": 20
+    }
+  },
+  "routing_delta_recall10": 0.0,
+  "structure_delta_attainable": 0.0,
+  "paired_adaptive_minus_fuse": {
+    "recall_at_10": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    "mrr_at_10": {
+      "mean": -0.0303,
+      "lo": -0.0909,
+      "hi": 0.0
+    }
+  },
+  "latency_seconds": {
+    "bm25_index_s": 0.5655,
+    "bm25_query_s": 0.5725,
+    "dense_encode_s": 0.5096,
+    "encoder_load_s": 0.0599,
+    "dense_score_s": 0.005,
+    "fuse_s": 0.0,
+    "expand_s": 0.0809,
+    "total_s": 1.1688
+  },
+  "route_definitions": {
+    "R1": ">=3 code symbols, or traceback+symbol, or path+2 symbols -> BM25 0.70 / dense 0.30",
+    "R2": "<=1 code symbol, no paths/errors, >=300 words -> BM25 0.30 / dense 0.70",
+    "R3": "mixed or weak evidence (default) -> BM25 0.50 / dense 0.50"
+  }
+}

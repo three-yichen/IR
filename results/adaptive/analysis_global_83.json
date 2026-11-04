@@ -1,0 +1,20 @@
+{
+  "queries": 83,
+  "adaptive_vs_fusion": {
+    "wins": 1,
+    "losses": 0,
+    "ties": 82,
+    "win_cases": [
+      {
+        "query_id": "astropy__astropy-13236",
+        "route": "R1",
+        "delta_recall10": 1.0,
+        "delta_mrr10": 0.1667
+      }
+    ],
+    "loss_cases": []
+  },
+  "two_tier_vs_flat20": {
+    "note": "not applicable"
+  }
+}
