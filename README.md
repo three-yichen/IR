@@ -11,6 +11,10 @@
 - `EVALUATION_AUDIT.md`：Recall@K / Hit@K / MRR@K / nDCG@K 的定义审计与多 Gold 处理。
 - `PROTOCOL_CONTROLS.md`：版本感知检索对照（repo / base-commit 池）的设计、结果与局限。
 - `RESEARCH_OPPORTUNITIES.md`：基于已审计局限提出的研究机会。
+- `SWERANK_REPRODUCTION.md`：官方 SweRankEmbed-Small 在 CPU 上复现推理的资产审计、环境修复、协议与结果。
+- `LOCAGENT_REPRODUCTION.md`：LocAgent 官方代码图构建与结构检索基线（无 LLM）的复现边界与结果。
+- `METHOD_COMPARISON.md`：BM25 / SWERank / 结构检索 / 组合方法的同池对照。
+- `RESEARCH_GAPS.md`：基于真实检索结果的痛点、失败案例与自适应检索证据。
 - `REPRODUCTION_FEASIBILITY.md`、`BASELINE_PLAN.md`、`RESEARCH_GAPS.md`：首轮复现审计的补充版本。
 - `configs/`、`results/`、`logs/`：样例配置、原始 smoke-test 结果和运行记录。
 

@@ -22,3 +22,6 @@ logs/
 *.key
 secrets/
 credentials*
+
+# 本地临时脚本（scratch，不进版本库）
+tmp_*

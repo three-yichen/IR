@@ -1,0 +1,552 @@
+{
+  "d16bfe05a744909de4b27f5875fe0d4ed41ce607": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-12907"
+    ],
+    "snapshot_files": 873,
+    "snapshot_py_files": 873,
+    "status": "ok",
+    "nodes": 18075,
+    "edges": 80440,
+    "node_types": {
+      "directory": 130,
+      "file": 873,
+      "function": 14985,
+      "class": 2087
+    },
+    "edge_types": {
+      "contains": 18330,
+      "imports": 6542,
+      "invokes": 54009,
+      "inherits": 1559
+    },
+    "graph_build_seconds": 99.91068487699977,
+    "graph_path": "/home/three/ir-work/graphs/d16bfe05a744909de4b27f5875fe0d4ed41ce607.pkl"
+  },
+  "298ccb478e6bf092953bca67a3d29dc6c35f6752": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-13033"
+    ],
+    "snapshot_files": 166,
+    "snapshot_py_files": 166,
+    "status": "ok",
+    "nodes": 4906,
+    "edges": 14376,
+    "node_types": {
+      "directory": 48,
+      "file": 166,
+      "class": 602,
+      "function": 4090
+    },
+    "edge_types": {
+      "contains": 4975,
+      "imports": 1000,
+      "invokes": 7980,
+      "inherits": 421
+    },
+    "graph_build_seconds": 15.278703985999982,
+    "graph_path": "/home/three/ir-work/graphs/298ccb478e6bf092953bca67a3d29dc6c35f6752.pkl"
+  },
+  "6ed769d58d89380ebaa1ef52b300691eefda8928": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-13236"
+    ],
+    "snapshot_files": 226,
+    "snapshot_py_files": 226,
+    "status": "ok",
+    "nodes": 8979,
+    "edges": 25787,
+    "node_types": {
+      "directory": 68,
+      "file": 226,
+      "function": 7782,
+      "class": 903
+    },
+    "edge_types": {
+      "contains": 9086,
+      "imports": 1597,
+      "invokes": 14519,
+      "inherits": 585
+    },
+    "graph_build_seconds": 37.077449202000025,
+    "graph_path": "/home/three/ir-work/graphs/6ed769d58d89380ebaa1ef52b300691eefda8928.pkl"
+  },
+  "6500928dc0e57be8f06d1162eacc3ba5e2eff692": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-13398"
+    ],
+    "snapshot_files": 343,
+    "snapshot_py_files": 343,
+    "status": "ok",
+    "nodes": 10530,
+    "edges": 28704,
+    "node_types": {
+      "directory": 98,
+      "file": 343,
+      "function": 8818,
+      "class": 1271
+    },
+    "edge_types": {
+      "contains": 10699,
+      "imports": 1905,
+      "invokes": 15216,
+      "inherits": 884
+    },
+    "graph_build_seconds": 33.98889192000024,
+    "graph_path": "/home/three/ir-work/graphs/6500928dc0e57be8f06d1162eacc3ba5e2eff692.pkl"
+  },
+  "19cc80471739bcb67b7e8099246b391c355023ee": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-13453"
+    ],
+    "snapshot_files": 7,
+    "snapshot_py_files": 7,
+    "status": "ok",
+    "nodes": 255,
+    "edges": 408,
+    "node_types": {
+      "directory": 13,
+      "file": 7,
+      "function": 201,
+      "class": 34
+    },
+    "edge_types": {
+      "contains": 254,
+      "invokes": 131,
+      "inherits": 10,
+      "imports": 13
+    },
+    "graph_build_seconds": 0.776129315000162,
+    "graph_path": "/home/three/ir-work/graphs/19cc80471739bcb67b7e8099246b391c355023ee.pkl"
+  },
+  "0df94ff7097961e92fd7812036a24b145bc13ca8": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-13579"
+    ],
+    "snapshot_files": 25,
+    "snapshot_py_files": 25,
+    "status": "ok",
+    "nodes": 1007,
+    "edges": 2085,
+    "node_types": {
+      "directory": 20,
+      "file": 25,
+      "class": 69,
+      "function": 893
+    },
+    "edge_types": {
+      "contains": 1013,
+      "imports": 56,
+      "invokes": 989,
+      "inherits": 27
+    },
+    "graph_build_seconds": 4.190875896000307,
+    "graph_path": "/home/three/ir-work/graphs/0df94ff7097961e92fd7812036a24b145bc13ca8.pkl"
+  },
+  "5250b2442501e6c671c6b380536f1edb352602d1": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-13977"
+    ],
+    "snapshot_files": 827,
+    "snapshot_py_files": 827,
+    "status": "ok",
+    "nodes": 18001,
+    "edges": 79773,
+    "node_types": {
+      "directory": 126,
+      "file": 827,
+      "function": 14998,
+      "class": 2050
+    },
+    "edge_types": {
+      "contains": 18258,
+      "imports": 6550,
+      "invokes": 53418,
+      "inherits": 1547
+    },
+    "graph_build_seconds": 112.282709437,
+    "graph_path": "/home/three/ir-work/graphs/5250b2442501e6c671c6b380536f1edb352602d1.pkl"
+  },
+  "1a4462d72eb03f30dc83a879b1dd57aac8b2c18b": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-14096"
+    ],
+    "snapshot_files": 78,
+    "snapshot_py_files": 78,
+    "status": "ok",
+    "nodes": 3664,
+    "edges": 9878,
+    "node_types": {
+      "directory": 48,
+      "file": 78,
+      "function": 3160,
+      "class": 378
+    },
+    "edge_types": {
+      "contains": 3694,
+      "invokes": 5739,
+      "imports": 251,
+      "inherits": 194
+    },
+    "graph_build_seconds": 14.763676617999863,
+    "graph_path": "/home/three/ir-work/graphs/1a4462d72eb03f30dc83a879b1dd57aac8b2c18b.pkl"
+  },
+  "a5917978be39d13cd90b517e1de4e7a539ffaa48": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-14182"
+    ],
+    "snapshot_files": 45,
+    "snapshot_py_files": 45,
+    "status": "ok",
+    "nodes": 2547,
+    "edges": 5583,
+    "node_types": {
+      "directory": 37,
+      "file": 45,
+      "function": 2201,
+      "class": 264
+    },
+    "edge_types": {
+      "contains": 2573,
+      "imports": 69,
+      "inherits": 178,
+      "invokes": 2763
+    },
+    "graph_build_seconds": 9.487421896999876,
+    "graph_path": "/home/three/ir-work/graphs/a5917978be39d13cd90b517e1de4e7a539ffaa48.pkl"
+  },
+  "cdb66059a2feb44ee49021874605ba90801f9986": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-14309"
+    ],
+    "snapshot_files": 311,
+    "snapshot_py_files": 311,
+    "status": "ok",
+    "nodes": 9650,
+    "edges": 26897,
+    "node_types": {
+      "directory": 77,
+      "file": 311,
+      "function": 8042,
+      "class": 1220
+    },
+    "edge_types": {
+      "contains": 9898,
+      "imports": 1725,
+      "invokes": 14375,
+      "inherits": 899
+    },
+    "graph_build_seconds": 34.33308010000019,
+    "graph_path": "/home/three/ir-work/graphs/cdb66059a2feb44ee49021874605ba90801f9986.pkl"
+  },
+  "14d026cccb144c6877294ba4cd4e03ebf0842498": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-10554"
+    ],
+    "snapshot_files": 984,
+    "snapshot_py_files": 984,
+    "status": "ok",
+    "nodes": 24907,
+    "edges": 78316,
+    "node_types": {
+      "directory": 374,
+      "file": 984,
+      "function": 17634,
+      "class": 5915
+    },
+    "edge_types": {
+      "contains": 24993,
+      "imports": 5353,
+      "invokes": 44556,
+      "inherits": 3414
+    },
+    "graph_build_seconds": 148.90742606100002,
+    "graph_path": "/home/three/ir-work/graphs/14d026cccb144c6877294ba4cd4e03ebf0842498.pkl"
+  },
+  "e7fd69d051eaa67cb17f172a39b57253e9cb831a": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-10914"
+    ],
+    "snapshot_files": 94,
+    "snapshot_py_files": 94,
+    "status": "ok",
+    "nodes": 5389,
+    "edges": 11988,
+    "node_types": {
+      "directory": 69,
+      "file": 94,
+      "class": 839,
+      "function": 4387
+    },
+    "edge_types": {
+      "contains": 5397,
+      "invokes": 6059,
+      "inherits": 248,
+      "imports": 284
+    },
+    "graph_build_seconds": 17.70739056399998,
+    "graph_path": "/home/three/ir-work/graphs/e7fd69d051eaa67cb17f172a39b57253e9cb831a.pkl"
+  },
+  "a3e2897bfaf9eaac1d6649da535c4e721c89fa69": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-13989"
+    ],
+    "snapshot_files": 852,
+    "snapshot_py_files": 852,
+    "status": "ok",
+    "nodes": 10153,
+    "edges": 20890,
+    "node_types": {
+      "directory": 61,
+      "file": 852,
+      "function": 8138,
+      "class": 1102
+    },
+    "edge_types": {
+      "contains": 10219,
+      "imports": 385,
+      "invokes": 9745,
+      "inherits": 541
+    },
+    "graph_build_seconds": 33.290451676999965,
+    "graph_path": "/home/three/ir-work/graphs/a3e2897bfaf9eaac1d6649da535c4e721c89fa69.pkl"
+  },
+  "b7ce415c15eb39b026a097a2865da73fbcf15c9c": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-20488"
+    ],
+    "snapshot_files": 799,
+    "snapshot_py_files": 799,
+    "status": "ok",
+    "nodes": 10256,
+    "edges": 20789,
+    "node_types": {
+      "directory": 66,
+      "file": 799,
+      "function": 8344,
+      "class": 1047
+    },
+    "edge_types": {
+      "contains": 10321,
+      "invokes": 9609,
+      "inherits": 502,
+      "imports": 357
+    },
+    "graph_build_seconds": 34.93202725299989,
+    "graph_path": "/home/three/ir-work/graphs/b7ce415c15eb39b026a097a2865da73fbcf15c9c.pkl"
+  },
+  "54cab15bdacfaa05a88fbc5502a5b322d99f148e": {
+    "repo": "mwaskom/seaborn",
+    "query_ids": [
+      "mwaskom__seaborn-3069"
+    ],
+    "snapshot_files": 142,
+    "snapshot_py_files": 142,
+    "status": "ok",
+    "nodes": 2749,
+    "edges": 7909,
+    "node_types": {
+      "directory": 16,
+      "file": 142,
+      "class": 273,
+      "function": 2318
+    },
+    "edge_types": {
+      "contains": 2748,
+      "imports": 550,
+      "invokes": 4459,
+      "inherits": 152
+    },
+    "graph_build_seconds": 8.7119970990002,
+    "graph_path": "/home/three/ir-work/graphs/54cab15bdacfaa05a88fbc5502a5b322d99f148e.pkl"
+  },
+  "22623bd8c265b78b161542663ee980738441c307": {
+    "repo": "psf/requests",
+    "query_ids": [
+      "psf__requests-1142"
+    ],
+    "snapshot_files": 69,
+    "snapshot_py_files": 69,
+    "status": "ok",
+    "nodes": 539,
+    "edges": 1393,
+    "node_types": {
+      "directory": 10,
+      "file": 69,
+      "function": 370,
+      "class": 90
+    },
+    "edge_types": {
+      "contains": 541,
+      "imports": 276,
+      "invokes": 520,
+      "inherits": 56
+    },
+    "graph_build_seconds": 1.6038743240001168,
+    "graph_path": "/home/three/ir-work/graphs/22623bd8c265b78b161542663ee980738441c307.pkl"
+  },
+  "7c4e2ac83f7b4306296ff9b7b51aaf016e5ad614": {
+    "repo": "pydata/xarray",
+    "query_ids": [
+      "pydata__xarray-2905"
+    ],
+    "snapshot_files": 149,
+    "snapshot_py_files": 149,
+    "status": "ok",
+    "nodes": 5016,
+    "edges": 24682,
+    "node_types": {
+      "directory": 16,
+      "file": 148,
+      "function": 4512,
+      "class": 340
+    },
+    "edge_types": {
+      "contains": 5039,
+      "imports": 1563,
+      "invokes": 17884,
+      "inherits": 196
+    },
+    "graph_build_seconds": 36.00876564800001,
+    "graph_path": "/home/three/ir-work/graphs/7c4e2ac83f7b4306296ff9b7b51aaf016e5ad614.pkl"
+  },
+  "99589b08de8c5a2c6cc61e13a37420a868c80599": {
+    "repo": "pylint-dev/pylint",
+    "query_ids": [
+      "pylint-dev__pylint-4551"
+    ],
+    "snapshot_files": 781,
+    "snapshot_py_files": 781,
+    "status": "ok",
+    "nodes": 6445,
+    "edges": 11949,
+    "node_types": {
+      "directory": 103,
+      "file": 781,
+      "function": 4164,
+      "class": 1397
+    },
+    "edge_types": {
+      "contains": 6479,
+      "invokes": 4374,
+      "imports": 720,
+      "inherits": 376
+    },
+    "graph_build_seconds": 8.620595258999856,
+    "graph_path": "/home/three/ir-work/graphs/99589b08de8c5a2c6cc61e13a37420a868c80599.pkl"
+  },
+  "aa55975c7d3f6c9f6d7f68accc41bb7cadf0eb9a": {
+    "repo": "pytest-dev/pytest",
+    "query_ids": [
+      "pytest-dev__pytest-10051"
+    ],
+    "snapshot_files": 236,
+    "snapshot_py_files": 236,
+    "status": "ok",
+    "nodes": 5516,
+    "edges": 7887,
+    "node_types": {
+      "directory": 63,
+      "file": 236,
+      "function": 4601,
+      "class": 616
+    },
+    "edge_types": {
+      "contains": 5555,
+      "invokes": 2212,
+      "inherits": 63,
+      "imports": 57
+    },
+    "graph_build_seconds": 11.322438133000105,
+    "graph_path": "/home/three/ir-work/graphs/aa55975c7d3f6c9f6d7f68accc41bb7cadf0eb9a.pkl"
+  },
+  "b90661d6a46aa3619d3eec94d5281f5888add501": {
+    "repo": "scikit-learn/scikit-learn",
+    "query_ids": [
+      "scikit-learn__scikit-learn-10297"
+    ],
+    "snapshot_files": 660,
+    "snapshot_py_files": 660,
+    "status": "ok",
+    "nodes": 7346,
+    "edges": 59957,
+    "node_types": {
+      "directory": 92,
+      "file": 660,
+      "class": 620,
+      "function": 5974
+    },
+    "edge_types": {
+      "contains": 7368,
+      "imports": 5294,
+      "invokes": 46718,
+      "inherits": 577
+    },
+    "graph_build_seconds": 33.58165314500002,
+    "graph_path": "/home/three/ir-work/graphs/b90661d6a46aa3619d3eec94d5281f5888add501.pkl"
+  },
+  "31eba1a76dd485dc633cae48227b46879eda5df4": {
+    "repo": "sphinx-doc/sphinx",
+    "query_ids": [
+      "sphinx-doc__sphinx-10323"
+    ],
+    "snapshot_files": 514,
+    "snapshot_py_files": 514,
+    "status": "ok",
+    "nodes": 7481,
+    "edges": 32094,
+    "node_types": {
+      "directory": 173,
+      "file": 514,
+      "class": 1039,
+      "function": 5755
+    },
+    "edge_types": {
+      "contains": 7514,
+      "imports": 1950,
+      "invokes": 22081,
+      "inherits": 549
+    },
+    "graph_build_seconds": 31.53667069999983,
+    "graph_path": "/home/three/ir-work/graphs/31eba1a76dd485dc633cae48227b46879eda5df4.pkl"
+  },
+  "360290c4c401e386db60723ddb0109ed499c9f6e": {
+    "repo": "sympy/sympy",
+    "query_ids": [
+      "sympy__sympy-11618"
+    ],
+    "snapshot_files": 1044,
+    "snapshot_py_files": 1044,
+    "status": "ok",
+    "nodes": 23327,
+    "edges": 196262,
+    "node_types": {
+      "directory": 133,
+      "file": 1044,
+      "class": 1341,
+      "function": 20809
+    },
+    "edge_types": {
+      "contains": 23381,
+      "imports": 23147,
+      "invokes": 148566,
+      "inherits": 1168
+    },
+    "graph_build_seconds": 715.0157518369997,
+    "graph_path": "/home/three/ir-work/graphs/360290c4c401e386db60723ddb0109ed499c9f6e.pkl"
+  }
+}

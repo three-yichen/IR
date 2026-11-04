@@ -1,0 +1,19 @@
+{
+  "method": "locagent_graph_structural_baseline",
+  "upstream_repo": "https://github.com/gersteinlab/LocAgent",
+  "upstream_commit": "4935b557326c154bad8e8dcf3747cc8d32d1f387",
+  "graph_builder": "dependency_graph/build_graph.py (v2.3, unmodified)",
+  "node_types": ["directory", "file", "class", "function"],
+  "edge_types": ["contains", "imports", "invokes", "inherits"],
+  "snapshots": 22,
+  "nodes_total": 186738,
+  "edges_total": 748047,
+  "seed_modes": ["nid", "code"],
+  "seeds": 10,
+  "hop_variants": [0, 1, 2],
+  "directions": ["downstream", "upstream", "both"],
+  "edge_filters": [["imports", "invokes"], ["imports", "invokes", "inherits"], null],
+  "decay": 0.5,
+  "llm_agent": false,
+  "note": "llama-index BM25 replaced by a local Okapi BM25; no gpt-4o agent loop"
+}

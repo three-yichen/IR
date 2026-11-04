@@ -198,3 +198,58 @@ curl -L -o /home/three/ir-work/datasets/swebench_metadata/swebench-test.parquet 
 2. `script/run_retriever.sh` 默认 function-level 检索，batch size 128。
 3. `script/run_rerank.sh` 使用 Retriever JSON，默认 `TOP_K=100`、`WINDOW_SIZE=10`、`STEP_SIZE=5`，调用 `SweRankLLM-Small/Large`。
 4. 训练数据构造包含 issue/PR 收集、hard-negative mining、reranker 数据构造；Retriever 训练脚本不在公开仓库中。
+
+## 10. 本轮已执行的复现（2026-11-03 / 04）
+
+上一节描述的是官方流程；本节记录本轮**实际跑完**的替代协议。
+
+| 实验 | 脚本 | 结果文件 |
+|---|---|---|
+| 数据集统计 | `scripts/swerank_dataset_stats.py` | `results/swerank/dataset_stats.json` |
+| SweRank 全量编码 + 全局检索（10 条 Query） | `scripts/swerank/run_swerank_retrieval.py` | `results/swerank/swerank256_global_10.jsonl` |
+| SweRank 83 条跨仓库 Query | 同上 + `results/locagent/query_sample_96.json` | `results/swerank/swerank256_global_83.jsonl` |
+| SweRank 版本池（22 条） | 同上 + `--pool-manifest` | `results/swerank/swerank256_pool_22.jsonl` |
+| 快照重建 | `scripts/locagent/export_snapshots.py` | `/home/three/ir-work/repos/manifest.json` |
+| LocAgent 官方建图 | `scripts/locagent/build_graphs.py` | `results/locagent/locagent_graph_stats_all.json` |
+| 结构检索（多种子/hop） | `scripts/locagent/structural_retrieval.py` | `results/locagent/locagent_struct22_*.jsonl` |
+| 同池 BM25 | `scripts/eval/run_pool_bm25.py` | `results/bm25_pool_22.jsonl` |
+| BM25+结构融合 | `scripts/eval/fuse_rankings_structure.py` | `results/locagent/fuse_bm25_struct_22.jsonl` |
+| SweRank+结构融合 | 同上 | `results/locagent/fuse_dense_struct_22.jsonl` |
+| 全局 BM25（83 条） | `scripts/eval/run_fts5_global_qids.py` | `results/bm25_global_83.jsonl` |
+
+运行环境：WSL2，Intel Core Ultra 7 155H（22 线程，AVX2），15 GiB 内存，无 GPU；Python 3.12.3；独立 venv `/home/three/ir-work/venvs/swerank`。
+
+关键一次性成本：SweRank 编码 58,058 文档 13,684 s（4.24 docs/s）；LocAgent 建图 22 个快照，`sympy` 单快照 715 s，其余 0.8–149 s。
+
+配置：`configs/swerank_seq256.json`、`configs/locagent_struct.json`；日志：`results/logs/`。
+
+### 10.1 常用命令
+
+```bash
+PY=/home/three/ir-work/venvs/swerank/bin/python
+
+# 快照重建（按 Query 的 repo + base_commit）
+$PY scripts/locagent/export_snapshots.py --dataset-dir /home/three/ir-work/datasets/SWEbenchCodeRetrieval \
+  --metadata /home/three/ir-work/datasets/swebench_metadata/swebench-test.parquet \
+  --queries /home/three/ir-work/datasets/SWEbenchCodeRetrieval/queries/queries-00000-of-00001.parquet \
+  --output-dir /home/three/ir-work/repos --qids <ids...>
+
+# 官方建图
+$PY scripts/locagent/build_graphs.py --locagent-src /home/three/ir-work/src/LocAgent \
+  --repos-dir /home/three/ir-work/repos --graph-dir /home/three/ir-work/graphs \
+  --output /home/three/ir-work/results/locagent_graph_stats_all.json
+
+# 结构检索（代码种子 + 1 跳）
+$PY scripts/locagent/structural_retrieval.py --locagent-src /home/three/ir-work/src/LocAgent \
+  --dataset-dir /home/three/ir-work/datasets/SWEbenchCodeRetrieval \
+  --repos-dir /home/three/ir-work/repos --graph-dir /home/three/ir-work/graphs \
+  --output results/locagent/locagent_struct22_seedcode_hop1_both_dep.jsonl \
+  --seed-mode code --hops 1 --direction both --edge-types imports invokes --query-count 0
+
+# 排序 + 结构融合（BM25 或 dense 结果作为基排序）
+$PY scripts/eval/fuse_rankings_structure.py --locagent-src /home/three/ir-work/src/LocAgent \
+  --dataset-dir /home/three/ir-work/datasets/SWEbenchCodeRetrieval \
+  --repos-dir /home/three/ir-work/repos --graph-dir /home/three/ir-work/graphs \
+  --base-results results/swerank/swerank256_pool_22.jsonl \
+  --output results/locagent/fuse_dense_struct_22.jsonl --betas 0.0 0.05 0.1 0.25 0.5
+```

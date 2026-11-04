@@ -1,0 +1,63 @@
+{
+  "documents": 58058,
+  "distinct_paths": 11531,
+  "repos": {
+    "django/django": 14838,
+    "sympy/sympy": 14732,
+    "matplotlib/matplotlib": 6175,
+    "scikit-learn/scikit-learn": 5607,
+    "astropy/astropy": 5079,
+    "pylint-dev/pylint": 4610,
+    "sphinx-doc/sphinx": 3333,
+    "pydata/xarray": 1626,
+    "pytest-dev/pytest": 1508,
+    "psf/requests": 306,
+    "mwaskom/seaborn": 167,
+    "pallets/flask": 77
+  },
+  "distinct_paths_per_repo": {
+    "astropy/astropy": 1038,
+    "django/django": 2344,
+    "matplotlib/matplotlib": 1693,
+    "mwaskom/seaborn": 146,
+    "pallets/flask": 77,
+    "psf/requests": 139,
+    "pydata/xarray": 178,
+    "pylint-dev/pylint": 2360,
+    "pytest-dev/pytest": 264,
+    "scikit-learn/scikit-learn": 1163,
+    "sphinx-doc/sphinx": 573,
+    "sympy/sympy": 1587
+  },
+  "total_chars": 1307874415,
+  "mean_chars": 22527.0,
+  "total_whitespace_words": 127345206,
+  "mean_whitespace_words": 2193.4,
+  "longest_doc": {
+    "doc_id": "sympy/sympy:c4e836cd:sympy/integrals/rubi/rubi_tests/tests/test_trinomials.py",
+    "chars": 1508732
+  },
+  "queries": 500,
+  "queries_with_gold": 500,
+  "gold_labels_total": 621,
+  "multi_gold_queries": 70,
+  "query_repos": {
+    "django": 231,
+    "sympy": 75,
+    "sphinx-doc": 44,
+    "matplotlib": 34,
+    "scikit-learn": 32,
+    "astropy": 22,
+    "pydata": 22,
+    "pytest-dev": 19,
+    "pylint-dev": 10,
+    "psf": 8,
+    "mwaskom": 2,
+    "pallets": 1
+  },
+  "query_words": {
+    "min": 14,
+    "max": 1892,
+    "mean": 189.3
+  }
+}
