@@ -1,0 +1,121 @@
+{
+  "selection_rule": "two smallest distinct base-commit snapshots per repository with at least 5 corpus files",
+  "splits": {
+    "dev": [
+      {
+        "query_id": "astropy__astropy-14508",
+        "repo": "astropy/astropy",
+        "base_commit": "a3f4ae6cd24d5ecdf49f213d77b3513dd509a06c",
+        "commit": "a3f4ae6c",
+        "corpus_files": 20
+      },
+      {
+        "query_id": "astropy__astropy-14369",
+        "repo": "astropy/astropy",
+        "base_commit": "fa4e8d1cd279acf9b24560813c8652494ccd5922",
+        "commit": "fa4e8d1c",
+        "corpus_files": 35
+      },
+      {
+        "query_id": "django__django-15732",
+        "repo": "django/django",
+        "base_commit": "ce69e34bd646558bb44ea92cecfd98b345a0b3e0",
+        "commit": "ce69e34b",
+        "corpus_files": 7
+      },
+      {
+        "query_id": "django__django-14053",
+        "repo": "django/django",
+        "base_commit": "179ee13eb37348cd87169a198aec18fedccc8668",
+        "commit": "179ee13e",
+        "corpus_files": 15
+      },
+      {
+        "query_id": "scikit-learn__scikit-learn-13142",
+        "repo": "scikit-learn/scikit-learn",
+        "base_commit": "1c8668b0a021832386470ddf740d834e02c66f69",
+        "commit": "1c8668b0",
+        "corpus_files": 9
+      },
+      {
+        "query_id": "scikit-learn__scikit-learn-14087",
+        "repo": "scikit-learn/scikit-learn",
+        "base_commit": "a5743ed36fbd3fbc8e351bdab16561fbfca7dfa1",
+        "commit": "a5743ed3",
+        "corpus_files": 10
+      },
+      {
+        "query_id": "sphinx-doc__sphinx-10449",
+        "repo": "sphinx-doc/sphinx",
+        "base_commit": "36367765fe780f962bba861bf368a765380bbc68",
+        "commit": "36367765",
+        "corpus_files": 8
+      },
+      {
+        "query_id": "sphinx-doc__sphinx-7462",
+        "repo": "sphinx-doc/sphinx",
+        "base_commit": "b3e26a6c851133b82b50f4b68b53692076574d13",
+        "commit": "b3e26a6c",
+        "corpus_files": 9
+      }
+    ],
+    "test": [
+      {
+        "query_id": "matplotlib__matplotlib-22871",
+        "repo": "matplotlib/matplotlib",
+        "base_commit": "a7b7260bf06c20d408215d95ce20a1a01c12e5b1",
+        "commit": "a7b7260b",
+        "corpus_files": 6
+      },
+      {
+        "query_id": "matplotlib__matplotlib-24177",
+        "repo": "matplotlib/matplotlib",
+        "base_commit": "493d608e39d32a67173c23a7bbc47d6bfedcef61",
+        "commit": "493d608e",
+        "corpus_files": 7
+      },
+      {
+        "query_id": "pydata__xarray-3151",
+        "repo": "pydata/xarray",
+        "base_commit": "118f4d996e7711c9aced916e6049af9f28d5ec66",
+        "commit": "118f4d99",
+        "corpus_files": 15
+      },
+      {
+        "query_id": "pydata__xarray-4094",
+        "repo": "pydata/xarray",
+        "base_commit": "a64cf2d5476e7bbda099b34c40b7be1880dbd39a",
+        "commit": "a64cf2d5",
+        "corpus_files": 41
+      },
+      {
+        "query_id": "pytest-dev__pytest-7521",
+        "repo": "pytest-dev/pytest",
+        "base_commit": "41d211c24a6781843b174379d6d6538f5c17adb9",
+        "commit": "41d211c2",
+        "corpus_files": 11
+      },
+      {
+        "query_id": "pytest-dev__pytest-7432",
+        "repo": "pytest-dev/pytest",
+        "base_commit": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+        "commit": "e6e300e7",
+        "corpus_files": 73
+      },
+      {
+        "query_id": "sympy__sympy-15349",
+        "repo": "sympy/sympy",
+        "base_commit": "768da1c6f6ec907524b8ebbf6bf818c92b56101b",
+        "commit": "768da1c6",
+        "corpus_files": 10
+      },
+      {
+        "query_id": "sympy__sympy-13798",
+        "repo": "sympy/sympy",
+        "base_commit": "7121bdf1facdd90d05b6994b4c2e5b2865a4638a",
+        "commit": "7121bdf1",
+        "corpus_files": 38
+      }
+    ]
+  }
+}

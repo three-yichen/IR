@@ -1,0 +1,57 @@
+{
+  "development": {
+    "queries": 53,
+    "candidate_depth": 200,
+    "average_component_seconds": {
+      "bm25_s": 5.418772,
+      "dense_encode_s": 0.399283,
+      "dense_score_s": 0.169802,
+      "encoder_load_s": 0.027064,
+      "total_s": 5.98786
+    },
+    "dense_total_seconds": 0.569085,
+    "fusion_only_seconds": "included in evaluator; below timer precision in aggregate logs",
+    "selective_decisions": {
+      "fusion": 51,
+      "dense": 2
+    },
+    "average_method_seconds": {
+      "bm25": 5.418772,
+      "dense": 0.569085,
+      "rrf": 5.987857,
+      "route_v2": 5.987857,
+      "protected": 5.987857,
+      "confidence": 5.987857,
+      "selective": 5.987857
+    }
+  },
+  "new_test": {
+    "queries": 45,
+    "candidate_depth": 200,
+    "average_component_seconds": {
+      "bm25_s": 6.370973,
+      "dense_encode_s": 0.452662,
+      "dense_score_s": 0.181622,
+      "encoder_load_s": 0.035307,
+      "total_s": 7.005251
+    },
+    "dense_total_seconds": 0.634284,
+    "fusion_only_seconds": "included in evaluator; below timer precision in aggregate logs",
+    "selective_decisions": {
+      "fusion": 43,
+      "dense": 2
+    },
+    "average_method_seconds": {
+      "bm25": 6.370973,
+      "dense": 0.634284,
+      "rrf": 7.005258,
+      "route_v2": 7.005258,
+      "protected": 7.005258,
+      "confidence": 7.005258,
+      "selective": 7.005258
+    }
+  },
+  "development_peak_rss_gb": 1.407,
+  "new_test_peak_rss_gb": 1.401,
+  "dense_documents": 58058
+}

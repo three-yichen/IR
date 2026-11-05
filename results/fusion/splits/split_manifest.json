@@ -1,0 +1,44 @@
+{
+  "seed": 20261105,
+  "per_repo_cap": 16,
+  "unused_total": 365,
+  "group_assignment": {
+    "django/django": "dev",
+    "sympy/sympy": "test",
+    "sphinx-doc/sphinx": "dev",
+    "matplotlib/matplotlib": "test",
+    "scikit-learn/scikit-learn": "dev",
+    "pydata/xarray": "test",
+    "astropy/astropy": "dev",
+    "pytest-dev/pytest": "test"
+  },
+  "group_sizes": {
+    "dev": 53,
+    "test": 45
+  },
+  "repo_counts_unused": {
+    "astropy/astropy": 5,
+    "django/django": 216,
+    "matplotlib/matplotlib": 21,
+    "pydata/xarray": 8,
+    "pytest-dev/pytest": 5,
+    "scikit-learn/scikit-learn": 18,
+    "sphinx-doc/sphinx": 30,
+    "sympy/sympy": 62
+  },
+  "repo_counts_sampled": {
+    "dev": {
+      "django__django": 16,
+      "sphinx-doc__sphinx": 16,
+      "scikit-learn__scikit-learn": 16,
+      "astropy__astropy": 5
+    },
+    "test": {
+      "sympy__sympy": 16,
+      "matplotlib__matplotlib": 16,
+      "pydata__xarray": 8,
+      "pytest-dev__pytest": 5
+    }
+  },
+  "policy": "whole repositories assigned to one group; per-repo query caps sampled with the same seed"
+}

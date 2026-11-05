@@ -1,0 +1,90 @@
+{
+  "a7b7260bf06c20d408215d95ce20a1a01c12e5b1": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-22871"
+    ],
+    "snapshot_files": 6,
+    "status": "ok",
+    "seconds": 0.7,
+    "nodes": 425,
+    "edges": 1168
+  },
+  "493d608e39d32a67173c23a7bbc47d6bfedcef61": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-24177"
+    ],
+    "snapshot_files": 7,
+    "status": "ok",
+    "seconds": 2.8,
+    "nodes": 926,
+    "edges": 1241
+  },
+  "118f4d996e7711c9aced916e6049af9f28d5ec66": {
+    "repo": "pydata/xarray",
+    "query_ids": [
+      "pydata__xarray-3151"
+    ],
+    "snapshot_files": 15,
+    "status": "ok",
+    "seconds": 1.7,
+    "nodes": 1010,
+    "edges": 3185
+  },
+  "a64cf2d5476e7bbda099b34c40b7be1880dbd39a": {
+    "repo": "pydata/xarray",
+    "query_ids": [
+      "pydata__xarray-4094"
+    ],
+    "snapshot_files": 41,
+    "status": "ok",
+    "seconds": 6.0,
+    "nodes": 2864,
+    "edges": 7297
+  },
+  "e6e300e729dd33956e5448d8be9a0b1540b4e53a": {
+    "repo": "pytest-dev/pytest",
+    "query_ids": [
+      "pytest-dev__pytest-7432"
+    ],
+    "snapshot_files": 73,
+    "status": "ok",
+    "seconds": 3.2,
+    "nodes": 3526,
+    "edges": 5469
+  },
+  "41d211c24a6781843b174379d6d6538f5c17adb9": {
+    "repo": "pytest-dev/pytest",
+    "query_ids": [
+      "pytest-dev__pytest-7521"
+    ],
+    "snapshot_files": 11,
+    "status": "ok",
+    "seconds": 0.6,
+    "nodes": 666,
+    "edges": 1094
+  },
+  "7121bdf1facdd90d05b6994b4c2e5b2865a4638a": {
+    "repo": "sympy/sympy",
+    "query_ids": [
+      "sympy__sympy-13798"
+    ],
+    "snapshot_files": 38,
+    "status": "ok",
+    "seconds": 4.1,
+    "nodes": 2349,
+    "edges": 4960
+  },
+  "768da1c6f6ec907524b8ebbf6bf818c92b56101b": {
+    "repo": "sympy/sympy",
+    "query_ids": [
+      "sympy__sympy-15349"
+    ],
+    "snapshot_files": 10,
+    "status": "ok",
+    "seconds": 5.2,
+    "nodes": 1898,
+    "edges": 4179
+  }
+}

@@ -1,4 +1,4 @@
-"""Retrieval methods (A/B/C/D), evidence routing and two-tier output."""
+"""Retrieval methods, training-free evidence fusion and two-tier output."""
 
 from __future__ import annotations
 
@@ -8,13 +8,22 @@ import time
 import numpy as np
 
 from app import evidence as ev_mod
+from app.fusion import (
+    FusionConfig,
+    confidence_fusion,
+    protected_fusion,
+    selective_bm25_early_exit,
+    selective_fusion,
+)
 from app.graph import expand_files
 from app.index import DenseStore, SnapshotIndex
 from app.text import snippet, tokenize
 
 QUERY_PREFIX = "Represent this query for searching relevant code: "
 RRF_K = 60
-METHODS = ("bm25", "dense", "fuse", "adaptive")
+METHODS = ("bm25", "dense", "fuse", "adaptive", "protected", "confidence", "selective")
+EXPANSION_POLICIES = ("all", "supported", "relevant", "ranked_conditioned")
+FUSION_CONFIG = FusionConfig()
 
 
 class Encoder:
@@ -88,11 +97,14 @@ def run(
     hops: int = 1,
     candidate_depth: int = 200,
     layout: str = "two_tier",
+    expansion_policy: str = "ranked_conditioned",
 ) -> dict:
     if method not in METHODS:
         raise ValueError(f"unknown retrieval method: {method}")
     if layout not in ("two_tier", "flat"):
         raise ValueError(f"unknown layout: {layout}")
+    if expansion_policy not in EXPANSION_POLICIES:
+        raise ValueError(f"unknown expansion policy: {expansion_policy}")
     top_k = max(1, int(top_k))
     expand_budget = max(0, int(expand_budget))
 
@@ -118,13 +130,33 @@ def run(
     q_tokens = tokenize(query)
     bm25_rank: list[tuple[str, float]] = []
     dense_rank: list[tuple[str, float]] = []
+    bm25_was_loaded = getattr(index, "_bm25", None) is not None
     if w_bm25 > 0:
         depth = min(candidate_depth, len(index.files))
         bm25_rank = index.bm25.rank(q_tokens, index.files, depth)
     t_bm25 = time.perf_counter()
+    bm25_build_seconds = 0.0 if bm25_was_loaded else float(getattr(index, "bm25_build_seconds", 0.0))
+    bm25_query_seconds = max(0.0, (t_bm25 - t_evidence) - bm25_build_seconds)
+
+    fusion_result = None
+    if method == "selective":
+        fusion_result = selective_bm25_early_exit(
+            bm25_rank,
+            ev.to_dict(),
+            top_k=top_k,
+            config=FUSION_CONFIG,
+        )
+        if fusion_result is not None:
+            w_bm25, w_dense = 1.0, 0.0
 
     encoder_loaded = Encoder.is_loaded()
-    if w_dense > 0 and dense_available:
+    needs_dense = w_dense > 0 and dense_available
+    encoder_load_seconds = 0.0
+    if needs_dense:
+        if not encoder_loaded:
+            load_started = time.perf_counter()
+            Encoder.get()
+            encoder_load_seconds = time.perf_counter() - load_started
         qvec = Encoder.encode_query(query)
         dense_rank = _cosine_rows(index, qvec)[:candidate_depth]
     t_dense = time.perf_counter()
@@ -133,9 +165,66 @@ def run(
         fused = bm25_rank
     elif method == "dense":
         fused = dense_rank
+    elif method == "selective":
+        if fusion_result is None:
+            if not dense_available:
+                fused = bm25_rank
+            else:
+                fusion_result = selective_fusion(
+                    bm25_rank,
+                    dense_rank,
+                    ev.to_dict(),
+                    top_k=top_k,
+                    config=FUSION_CONFIG,
+                )
+                fused = fusion_result.ranking
+        else:
+            fused = fusion_result.ranking
     else:
-        fused = _rrf([(bm25_rank, w_bm25), (dense_rank, w_dense)])
+        if not dense_available:
+            w_bm25, w_dense = 1.0, 0.0
+            fused = bm25_rank
+            routing_payload = {
+                **routing_payload,
+                "strategy": "lexical-fallback",
+                "w_bm25": 1.0,
+                "w_dense": 0.0,
+                "reason": routing_payload.get("reason", "") + "; dense index unavailable, falling back to BM25",
+            }
+        elif method == "protected":
+            fusion_result = protected_fusion(
+                bm25_rank,
+                dense_rank,
+                top_k=top_k,
+                protect=FUSION_CONFIG.protect,
+            )
+            fused = fusion_result.ranking
+        elif method == "confidence":
+            fusion_result = confidence_fusion(
+                bm25_rank,
+                dense_rank,
+                ev.to_dict(),
+                config=FUSION_CONFIG,
+            )
+            fused = fusion_result.ranking
+        else:
+            fused = _rrf([(bm25_rank, w_bm25), (dense_rank, w_dense)])
     t_fuse = time.perf_counter()
+
+    if fusion_result is not None:
+        w_bm25 = float(fusion_result.weights["bm25"])
+        w_dense = float(fusion_result.weights["dense"])
+        routing_payload = {
+            "rule": fusion_result.decision,
+            "strategy": fusion_result.strategy,
+            "w_bm25": w_bm25,
+            "w_dense": w_dense,
+            "reason": fusion_result.reason,
+            "version": "fusion-v1",
+            "decision": fusion_result.decision,
+            "needs_dense": fusion_result.needs_dense,
+            "diagnostics": fusion_result.diagnostics,
+        }
 
     if layout == "flat":
         ranked_pairs = fused[: top_k + expand_budget]
@@ -144,8 +233,39 @@ def run(
     top = ranked_pairs
 
     expanded: list[dict] = []
-    if expand and layout == "two_tier" and expand_budget > 0:
-        expanded = expand_files(index.graph, [p for p, _ in fused[:top_k]], hops=hops, max_results=expand_budget)
+    expansion_status = "disabled"
+    graph_was_loaded = bool(getattr(index, "_graph_loaded", False))
+    expansion_attempted = expand and layout == "two_tier" and expand_budget > 0
+    if expansion_attempted:
+        graph_candidates = expand_files(
+            index.graph,
+            [p for p, _ in fused[:top_k]],
+            hops=hops,
+            max_results=max(expand_budget * 4, 20),
+        )
+        b_top = bm25_rank[0][0] if bm25_rank else None
+        d_top = dense_rank[0][0] if dense_rank else None
+        condition_met = ev.code_identifiers <= 1 or b_top is None or d_top is None or b_top != d_top
+        if expansion_policy == "ranked_conditioned" and not condition_met:
+            graph_candidates = []
+            expansion_status = "skipped: ranked head is agreed and the issue has exact code anchors"
+        elif expansion_policy in ("supported", "relevant", "ranked_conditioned"):
+            graph_candidates = [item for item in graph_candidates if item["support"] >= 2]
+            expansion_status = "expanded: minimum graph support 2"
+            if expansion_policy in ("relevant", "ranked_conditioned"):
+                query_terms = set(q_tokens)
+                kept = []
+                for item in graph_candidates:
+                    candidate_terms = set(tokenize(item["path"]) + tokenize(index.read(item["path"])))
+                    overlap = len(query_terms & candidate_terms)
+                    if overlap >= 1:
+                        item["query_overlap"] = overlap
+                        kept.append(item)
+                graph_candidates = kept
+                expansion_status += "; minimum query overlap 1"
+        else:
+            expansion_status = "expanded: unconstrained graph policy"
+        expanded = graph_candidates[:expand_budget]
     t_expand = time.perf_counter()
 
     b_rank = {path: rank for rank, (path, _score) in enumerate(bm25_rank, start=1)}
@@ -180,18 +300,25 @@ def run(
     coverage = index.coverage()
     t_coverage = time.perf_counter()
 
-    used_model_load = (not encoder_loaded) and (w_dense > 0 and dense_available)
+    dense_query_seconds = max(0.0, (t_dense - t_bm25) - encoder_load_seconds)
+    graph_load_seconds = (
+        float(getattr(index, "graph_load_seconds", 0.0))
+        if not graph_was_loaded and bool(getattr(index, "_graph_loaded", False))
+        else 0.0
+    )
+    expansion_seconds = max(0.0, (t_expand - t_fuse) - (graph_load_seconds if expansion_attempted else 0.0))
+    coverage_seconds = max(0.0, (t_coverage - t_render) - (graph_load_seconds if not expansion_attempted else 0.0))
     timing = {
         "evidence_ms": _ms(t0, t_evidence),
-        "bm25_index_ms": round(index.bm25_build_seconds * 1000, 1),
-        "bm25_ms": _ms(t_evidence, t_bm25),
-        "dense_encoder_ms": round(Encoder.load_seconds * 1000, 1) if used_model_load else 0.0,
-        "dense_ms": _ms(t_bm25, t_dense),
+        "bm25_index_ms": round(bm25_build_seconds * 1000, 1),
+        "bm25_ms": round(bm25_query_seconds * 1000, 1),
+        "dense_encoder_ms": round(encoder_load_seconds * 1000, 1),
+        "dense_ms": round(dense_query_seconds * 1000, 1),
         "fuse_ms": _ms(t_dense, t_fuse),
-        "graph_load_ms": round(index.graph_load_seconds * 1000, 1),
-        "expand_ms": _ms(t_fuse, t_expand),
+        "graph_load_ms": round(graph_load_seconds * 1000, 1),
+        "expand_ms": round(expansion_seconds * 1000, 1),
         "render_ms": _ms(t_expand, t_render),
-        "coverage_ms": _ms(t_render, t_coverage),
+        "coverage_ms": round(coverage_seconds * 1000, 1),
         "total_ms": _ms(t0, t_coverage),
     }
 
@@ -213,6 +340,15 @@ def run(
             "evidence": ev.to_dict(),
             "signals": ev_mod.signals(ev),
             "dense_available": dense_available,
+            "decision": routing_payload.get("decision", method),
+            "needs_dense": needs_dense,
+            "fusion_config": FUSION_CONFIG.to_dict() if method in ("protected", "confidence", "selective") else None,
+            "expansion": {
+                "policy": expansion_policy,
+                "status": expansion_status,
+                "budget": expand_budget,
+                "hops": hops,
+            },
         },
         "ranked": ranked_items,
         "expanded": expanded,

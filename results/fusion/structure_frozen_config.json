@@ -1,0 +1,15 @@
+{
+  "frozen_date": "2026-11-05",
+  "selection_split": "dev",
+  "selection_subset": "two smallest distinct base-commit snapshots per development repository with at least five corpus files",
+  "base_method": "confidence",
+  "policy": "ranked_conditioned",
+  "budget": 5,
+  "hops": 1,
+  "edge_types": ["imports", "invokes"],
+  "minimum_graph_support": 2,
+  "minimum_query_overlap": 1,
+  "condition": "expand when code_symbols <= 1 or the BM25 and dense Top-1 ranks disagree",
+  "development_observation": "same aggregate coverage as ranked-only on 8 development queries; 0.62 extra candidates per query versus 0.88 for unrestricted expansion",
+  "test_policy": "evaluate once after freeze; do not retune on test"
+}

@@ -1,0 +1,90 @@
+{
+  "fa4e8d1cd279acf9b24560813c8652494ccd5922": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-14369"
+    ],
+    "snapshot_files": 35,
+    "status": "ok",
+    "seconds": 3.8,
+    "nodes": 2282,
+    "edges": 4683
+  },
+  "a3f4ae6cd24d5ecdf49f213d77b3513dd509a06c": {
+    "repo": "astropy/astropy",
+    "query_ids": [
+      "astropy__astropy-14508"
+    ],
+    "snapshot_files": 20,
+    "status": "ok",
+    "seconds": 2.8,
+    "nodes": 2026,
+    "edges": 5000
+  },
+  "179ee13eb37348cd87169a198aec18fedccc8668": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-14053"
+    ],
+    "snapshot_files": 15,
+    "status": "ok",
+    "seconds": 1.4,
+    "nodes": 1304,
+    "edges": 2923
+  },
+  "ce69e34bd646558bb44ea92cecfd98b345a0b3e0": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-15732"
+    ],
+    "snapshot_files": 7,
+    "status": "ok",
+    "seconds": 0.6,
+    "nodes": 294,
+    "edges": 336
+  },
+  "1c8668b0a021832386470ddf740d834e02c66f69": {
+    "repo": "scikit-learn/scikit-learn",
+    "query_ids": [
+      "scikit-learn__scikit-learn-13142"
+    ],
+    "snapshot_files": 9,
+    "status": "ok",
+    "seconds": 0.3,
+    "nodes": 267,
+    "edges": 561
+  },
+  "a5743ed36fbd3fbc8e351bdab16561fbfca7dfa1": {
+    "repo": "scikit-learn/scikit-learn",
+    "query_ids": [
+      "scikit-learn__scikit-learn-14087"
+    ],
+    "snapshot_files": 10,
+    "status": "ok",
+    "seconds": 0.5,
+    "nodes": 401,
+    "edges": 1121
+  },
+  "36367765fe780f962bba861bf368a765380bbc68": {
+    "repo": "sphinx-doc/sphinx",
+    "query_ids": [
+      "sphinx-doc__sphinx-10449"
+    ],
+    "snapshot_files": 8,
+    "status": "ok",
+    "seconds": 0.5,
+    "nodes": 404,
+    "edges": 540
+  },
+  "b3e26a6c851133b82b50f4b68b53692076574d13": {
+    "repo": "sphinx-doc/sphinx",
+    "query_ids": [
+      "sphinx-doc__sphinx-7462"
+    ],
+    "snapshot_files": 9,
+    "status": "ok",
+    "seconds": 2.8,
+    "nodes": 1215,
+    "edges": 14836
+  }
+}

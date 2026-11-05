@@ -1,0 +1,10 @@
+{
+  "protect": 1,
+  "confidence_strength": 0.1,
+  "confidence_lexical_gain": 0.0,
+  "confidence_min_weight": 0.2,
+  "confidence_max_weight": 0.8,
+  "selective_bm25_confidence": 0.35,
+  "selective_dense_confidence": 0.4,
+  "selective_dense_margin": 0.05
+}

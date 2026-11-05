@@ -6,7 +6,7 @@ import argparse
 import json
 
 from app.index import SnapshotIndex, load_manifest
-from app.search import METHODS
+from app.search import EXPANSION_POLICIES, METHODS
 from app.search import run as run_search
 
 
@@ -28,6 +28,7 @@ def main() -> None:
     parser.add_argument("--hops", type=int, default=1)
     parser.add_argument("--no-expand", action="store_true")
     parser.add_argument("--layout", default="two_tier", choices=["two_tier", "flat"])
+    parser.add_argument("--expansion-policy", default="ranked_conditioned", choices=list(EXPANSION_POLICIES))
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -41,6 +42,7 @@ def main() -> None:
         expand_budget=args.expand_budget,
         hops=args.hops,
         layout=args.layout,
+        expansion_policy=args.expansion_policy,
     )
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))

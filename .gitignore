@@ -14,6 +14,7 @@ models/
 results/generated/
 logs/
 *.jsonl.tmp
+results/fusion/base_*.jsonl
 
 # 凭据与本地配置
 .env

@@ -1,0 +1,186 @@
+{
+  "queries": 45,
+  "conditions": {
+    "bm25": {
+      "recall_at_1": 0.0222,
+      "recall_at_5": 0.0444,
+      "recall_at_10": 0.1111,
+      "hit_at_10": 0.1111,
+      "mrr_at_10": 0.0359,
+      "ndcg_at_10": 0.0526,
+      "recall_at_100": 0.1111,
+      "cost_s": 6.371
+    },
+    "dense": {
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0222,
+      "recall_at_10": 0.1111,
+      "hit_at_10": 0.1111,
+      "mrr_at_10": 0.0177,
+      "ndcg_at_10": 0.0386,
+      "recall_at_100": 0.1111,
+      "cost_s": 0.6343
+    },
+    "rrf": {
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0889,
+      "recall_at_10": 0.1556,
+      "hit_at_10": 0.1778,
+      "mrr_at_10": 0.0419,
+      "ndcg_at_10": 0.068,
+      "recall_at_100": 0.1556,
+      "cost_s": 7.0053
+    },
+    "route_v2": {
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0667,
+      "recall_at_10": 0.1556,
+      "hit_at_10": 0.1778,
+      "mrr_at_10": 0.0335,
+      "ndcg_at_10": 0.061,
+      "recall_at_100": 0.1556,
+      "cost_s": 7.0053
+    },
+    "protected": {
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0889,
+      "recall_at_10": 0.1444,
+      "hit_at_10": 0.1556,
+      "mrr_at_10": 0.0396,
+      "ndcg_at_10": 0.0641,
+      "recall_at_100": 0.1444,
+      "cost_s": 7.0053
+    },
+    "confidence": {
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0889,
+      "recall_at_10": 0.1556,
+      "hit_at_10": 0.1778,
+      "mrr_at_10": 0.0422,
+      "ndcg_at_10": 0.0682,
+      "recall_at_100": 0.1556,
+      "cost_s": 7.0053
+    },
+    "selective": {
+      "recall_at_1": 0.0,
+      "recall_at_5": 0.0889,
+      "recall_at_10": 0.1556,
+      "hit_at_10": 0.1778,
+      "mrr_at_10": 0.0419,
+      "ndcg_at_10": 0.068,
+      "recall_at_100": 0.1556,
+      "cost_s": 7.0053
+    }
+  },
+  "candidate_union_diagnostic": {
+    "mean_candidates": 19.51,
+    "union_recall_without_ranking": 0.2,
+    "note": "Diagnostic only: the union of two Top-10 lists may contain up to 20 candidates. This is set coverage without ranking and is not a Top-10 result."
+  },
+  "per_repo": {
+    "matplotlib__matplotlib": {
+      "queries": 16,
+      "bm25": 0.0625,
+      "dense": 0.1875,
+      "rrf": 0.1562,
+      "route_v2": 0.1562,
+      "protected": 0.1562,
+      "confidence": 0.1562,
+      "selective": 0.1562
+    },
+    "pydata__xarray": {
+      "queries": 8,
+      "bm25": 0.0,
+      "dense": 0.125,
+      "rrf": 0.0625,
+      "route_v2": 0.0625,
+      "protected": 0.0,
+      "confidence": 0.0625,
+      "selective": 0.0625
+    },
+    "pytest-dev__pytest": {
+      "queries": 5,
+      "bm25": 0.2,
+      "dense": 0.2,
+      "rrf": 0.2,
+      "route_v2": 0.2,
+      "protected": 0.2,
+      "confidence": 0.2,
+      "selective": 0.2
+    },
+    "sympy__sympy": {
+      "queries": 16,
+      "bm25": 0.1875,
+      "dense": 0.0,
+      "rrf": 0.1875,
+      "route_v2": 0.1875,
+      "protected": 0.1875,
+      "confidence": 0.1875,
+      "selective": 0.1875
+    }
+  },
+  "lost_rrf": {
+    "count": 4,
+    "query_ids": [
+      "matplotlib__matplotlib-22719",
+      "matplotlib__matplotlib-24026",
+      "pydata__xarray-4075",
+      "sympy__sympy-15349"
+    ],
+    "recovered": {
+      "bm25": 1,
+      "dense": 3,
+      "rrf": 0,
+      "route_v2": 0,
+      "protected": 0,
+      "confidence": 0,
+      "selective": 0
+    }
+  },
+  "paired_vs_rrf": {
+    "route_v2|recall_at_10": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    "route_v2|mrr_at_10": {
+      "mean": -0.0083,
+      "lo": -0.025,
+      "hi": 0.0
+    },
+    "protected|recall_at_10": {
+      "mean": -0.0111,
+      "lo": -0.0333,
+      "hi": 0.0
+    },
+    "protected|mrr_at_10": {
+      "mean": -0.0022,
+      "lo": -0.0067,
+      "hi": 0.0
+    },
+    "confidence|recall_at_10": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    "confidence|mrr_at_10": {
+      "mean": 0.0004,
+      "lo": 0.0,
+      "hi": 0.0012
+    },
+    "selective|recall_at_10": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    },
+    "selective|mrr_at_10": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0
+    }
+  },
+  "decisions": {
+    "fusion": 43,
+    "dense": 2
+  }
+}

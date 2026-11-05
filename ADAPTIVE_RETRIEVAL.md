@@ -2,15 +2,17 @@
 
 本阶段交付一个可以直接运行的本地检索系统：输入某个已索引仓库快照上的自然语言 Bug 描述，返回严格的文件排序、独立的代码结构邻居、索引覆盖情况和可解释的策略与耗时。系统复用上一阶段的 BM25、SweRankEmbed-Small 嵌入和 LocAgent 代码图，不训练新模型、不调用付费 API。
 
+> 2026-11-05 更新：应用现支持七种策略，新增 `protected`、`confidence` 和 `selective` 三种 training-free 融合。算法定义、冻结参数和边界见 `FUSION_DESIGN.md`，真实对照见 `FUSION_EXPERIMENTS.md`，失败案例见 `FUSION_FAILURE_ANALYSIS.md`。
+
 ## 1. 系统组成
 
 | 组件 | 实现 | 作用 |
 |---|---|---|
 | 快照索引 | `app/index.py` | 读取 manifest、文件、BM25 与 dense 行、代码图，计算真实覆盖率 |
 | 证据分析 | `app/evidence.py` | 从 issue 文本抽取代码锚点、路径、异常、traceback、长度等信号 |
-| 路由与融合 | `app/search.py` | A/B/C/D 四种策略、加权 RRF 融合、两阶段计时 |
-| 结构扩展 | `app/graph.py` | 从 ranked 种子沿 imports/invokes 扩展相邻文件，过滤测试路径 |
-| HTTP 服务 | `app/server.py` | 搜索、四方法比较、示例 issue、策略参数与覆盖查询 |
+| 路由与融合 | `app/search.py`、`app/fusion.py` | 七种策略、保护式/置信度/选择性融合、实际执行路径计时 |
+| 结构扩展 | `app/graph.py`、`app/search.py` | 从 ranked 种子沿 imports/invokes 扩展，支持全量、支持度、相关性和 ranked 条件门控 |
+| HTTP 服务 | `app/server.py` | 搜索、七方法比较、示例 issue、策略参数与覆盖查询 |
 | 网页 | `app/static/index.html` | 选择快照、输入 issue、查看 ranked/expanded/策略/覆盖/耗时 |
 | 评测 | `scripts/eval/run_adaptive_eval.py` | 真实 Query 上的 Recall/MRR/nDCG、消融、配对 bootstrap |
 
@@ -27,12 +29,15 @@
 
 规则版本为 `route-v2`，写死在 `app/evidence.py` 中。探索阶段使用的 22 条版本池与 83 条全局池 Query 不参与最终独立测试；独立测试集在参数冻结后执行。
 
-## 3. 四种对照
+## 3. 七种对照
 
 - **A. fixed BM25**：文件内容 + 路径的 Okapi BM25。
 - **B. fixed SWERank dense**：官方 SweRankEmbed-Small，seq_len=256，余弦相似度。
 - **C. fixed fusion**：BM25 与 dense 的加权 RRF，固定 0.5/0.5，k=60。
 - **D. adaptive**：按 R1/R2/R3 规则选择权重，再执行同一套 RRF。
+- **E. protected**：保留固定 RRF 头部，同时把被挤出 Top-K 的单路 Top-1 放回尾部保留槽。
+- **F. confidence**：把两路分数的头部 gap 与 mass 转成无尺度的检索器置信度，再在 0.2 到 0.8 范围内动态调整加权 RRF。
+- **G. selective**：强代码锚点与 BM25 头部置信度同时成立时在 dense 之前早停；dense 明显占优时可走单路；否则退回固定 RRF。
 
 所有方法共享同一快照、同一候选池、同一 Top-K 和同一指标代码。全局池实验使用 58,058 个语料文档与同一 FTS5 索引；版本池使用 issue 的 base-commit 快照。两组数字不混算。
 
@@ -44,10 +49,13 @@
 - `expanded`：从 ranked 种子沿代码图找到的相邻文件；单独列出，含关系字符串、方向、hop、种子与支持数，不挤占 ranked 名额。
 - `coverage`：快照文件数、该 commit 的语料文档数、快照/语料对齐率、仓库路径覆盖、dense 覆盖、图节点/边与图覆盖率、实际告警。
 - `strategy`：请求的方法、实际权重、规则 id、选择理由、证据信号。
+- `strategy.expansion`：本次扩展策略、预算、hop 数以及扩展/跳过原因。
 - `timing`：证据分析、BM25 建索引/查询、编码器加载、dense 编码/打分、融合、图加载、扩展、渲染、覆盖计算的耗时。
 - `cost`：本次涉及文档数、候选数与图节点数。
 
 coverage 只根据索引、manifest、文件系统与图计算，不读取 Gold。
+
+冻结的默认扩展策略是 `ranked_conditioned`：ranked 头部有精确锚点且两路 Top-1 一致时可跳过扩展；否则只保留至少两个图关系支持、且与查询有一个非停用词重叠的相邻文件，最多 5 个。扩展永远不占用 ranked Top-K。网页仍可切换 `all`、`supported`、`relevant` 进行观察。
 
 ## 5. 启动
 
@@ -72,6 +80,31 @@ python -m app.cli --repo astropy/astropy --commit 6ed769d5 \
   --query "The table column transform fails" --method adaptive --top-k 10
 ```
 
+HTTP 请求保持向后兼容，新增可选字段：
+
+```json
+{
+  "repo": "astropy/astropy",
+  "commit": "a3f4ae6c",
+  "query": "Paste a bug description",
+  "method": "confidence",
+  "top_k": 10,
+  "expand": true,
+  "expand_budget": 5,
+  "hops": 1,
+  "layout": "two_tier",
+  "expansion_policy": "ranked_conditioned"
+}
+```
+
+`/api/search` 返回旧的 `ranked`、`expanded`、`coverage`、`strategy`、`timing` 字段；`/api/compare` 一次比较全部七种策略。
+
+不启动网页时，可对一个真实快照运行七方法冒烟测试：
+
+```bash
+python scripts/smoke_app.py astropy__astropy-14508
+```
+
 ## 6. 评测命令
 
 ```bash
@@ -89,6 +122,18 @@ python -u scripts/eval/run_adaptive_eval.py --scope global \
 python -u scripts/eval/run_adaptive_eval.py --scope version \
   --qids-file results/adaptive/heldout_queries.json \
   --output results/adaptive/version_heldout_41.jsonl
+
+# 新融合的开发集调参、冻结评估与逐 Query 失败回溯
+python scripts/eval/tune_fusion_dev.py \
+  --cache results/fusion/base_dev.jsonl \
+  --qrels-dir /home/three/ir-work/datasets/SWEbenchCodeRetrieval \
+  --output results/fusion/dev_tuning.json
+
+python scripts/eval/run_fusion_eval.py \
+  --cache results/fusion/base_test.jsonl \
+  --qrels-dir /home/three/ir-work/datasets/SWEbenchCodeRetrieval \
+  --config results/fusion/frozen_config.json \
+  --output results/fusion/test_eval.jsonl
 ```
 
 每条 Query 的 JSON 记录保留排名、路由证据、耗时和覆盖；汇总写入同名 `.summary.json`。
@@ -98,5 +143,6 @@ python -u scripts/eval/run_adaptive_eval.py --scope version \
 - 语料本身是筛选后的 Python 文件视图，快照文件数少于 GitHub 仓库全量文件；`coverage` 会显示快照/语料对齐率与仓库路径覆盖，不会声称拥有完整仓库。
 - 结构扩展只使用 imports/invokes 单跳边，测试路径被过滤；它更适合作为候选补充，不适合单独充当精排。
 - 本地网页每次查询按需构建快照 BM25，首次请求还包含模型加载时间；后续请求会复用缓存。
+- 新融合方法没有在独立测试集上超过固定 RRF；当前最稳的默认性能基线仍是 RRF。
 - 自动修复不在本阶段范围内。
 

@@ -189,6 +189,9 @@ FIXED_WEIGHTS = {
     "bm25": (1.0, 0.0),
     "dense": (0.0, 1.0),
     "fuse": (0.5, 0.5),
+    "protected": (0.5, 0.5),
+    "confidence": (0.5, 0.5),
+    "selective": (0.5, 0.5),
 }
 
 METHOD_LABELS = {
@@ -196,5 +199,8 @@ METHOD_LABELS = {
     "dense": "B. fixed SWERank dense",
     "fuse": "C. fixed BM25+dense fusion (RRF 0.5/0.5)",
     "adaptive": "D. adaptive evidence routing",
+    "protected": "E. protected head fusion",
+    "confidence": "F. confidence-weighted fusion",
+    "selective": "G. selective fusion",
 }
 

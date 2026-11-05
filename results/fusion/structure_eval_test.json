@@ -1,0 +1,915 @@
+{
+  "summary": {
+    "split": "test",
+    "queries": 8,
+    "base_method": "confidence",
+    "conditions": {
+      "all@5": {
+        "mean_candidates": 10.88,
+        "mean_expanded": 1.75,
+        "coverage": 0.5,
+        "hit": 0.5,
+        "expanded_precision": 0.0,
+        "gold_added": 0,
+        "mean_expand_seconds": 0.002175,
+        "mean_total_seconds": 1.073
+      },
+      "flat_top20@20": {
+        "mean_candidates": 13.62,
+        "mean_expanded": 0.0,
+        "coverage": 0.5,
+        "hit": 0.5,
+        "expanded_precision": 0.0,
+        "gold_added": 0,
+        "mean_expand_seconds": 0.0,
+        "mean_total_seconds": 1.0708
+      },
+      "none@0": {
+        "mean_candidates": 9.12,
+        "mean_expanded": 0.0,
+        "coverage": 0.5,
+        "hit": 0.5,
+        "expanded_precision": 0.0,
+        "gold_added": 0,
+        "mean_expand_seconds": 3e-06,
+        "mean_total_seconds": 1.0708
+      },
+      "ranked_conditioned@5": {
+        "mean_candidates": 10.88,
+        "mean_expanded": 1.75,
+        "coverage": 0.5,
+        "hit": 0.5,
+        "expanded_precision": 0.0,
+        "gold_added": 0,
+        "mean_expand_seconds": 0.006876,
+        "mean_total_seconds": 1.0777
+      }
+    }
+  },
+  "queries": [
+    {
+      "query_id": "matplotlib__matplotlib-22871",
+      "repo": "matplotlib/matplotlib",
+      "commit": "a7b7260b",
+      "snapshot_files": 6,
+      "relevant": [
+        "matplotlib/matplotlib:c6c7ec19:lib/matplotlib/dates.py"
+      ],
+      "base_method": "confidence",
+      "policies": [
+        {
+          "policy": "none",
+          "budget": 0,
+          "decision": "disabled",
+          "ranked_count": 6,
+          "expanded_count": 0,
+          "candidate_count": 6,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 5.1864,
+          "expand_seconds": 2e-06
+        },
+        {
+          "policy": "all",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 6,
+          "expanded_count": 0,
+          "candidate_count": 6,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 5.1864,
+          "expand_seconds": 0.000857
+        },
+        {
+          "policy": "ranked_conditioned",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 6,
+          "expanded_count": 0,
+          "candidate_count": 6,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 5.1864,
+          "expand_seconds": 0.00088
+        },
+        {
+          "policy": "flat_top20",
+          "budget": 20,
+          "decision": "single tier",
+          "ranked_count": 6,
+          "expanded_count": 0,
+          "candidate_count": 6,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 5.1864,
+          "expand_seconds": 0.0
+        }
+      ]
+    },
+    {
+      "query_id": "matplotlib__matplotlib-24177",
+      "repo": "matplotlib/matplotlib",
+      "commit": "493d608e",
+      "snapshot_files": 7,
+      "relevant": [
+        "matplotlib/matplotlib:14c96b51:lib/matplotlib/axes/_base.py"
+      ],
+      "base_method": "confidence",
+      "policies": [
+        {
+          "policy": "none",
+          "budget": 0,
+          "decision": "disabled",
+          "ranked_count": 7,
+          "expanded_count": 0,
+          "candidate_count": 7,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.4198,
+          "expand_seconds": 2e-06
+        },
+        {
+          "policy": "all",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 7,
+          "expanded_count": 0,
+          "candidate_count": 7,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.4198,
+          "expand_seconds": 0.00085
+        },
+        {
+          "policy": "ranked_conditioned",
+          "budget": 5,
+          "decision": "skipped: confident ranked head and exact anchors present",
+          "ranked_count": 7,
+          "expanded_count": 0,
+          "candidate_count": 7,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.4198,
+          "expand_seconds": 1e-06
+        },
+        {
+          "policy": "flat_top20",
+          "budget": 20,
+          "decision": "single tier",
+          "ranked_count": 7,
+          "expanded_count": 0,
+          "candidate_count": 7,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.4198,
+          "expand_seconds": 0.0
+        }
+      ]
+    },
+    {
+      "query_id": "pydata__xarray-3151",
+      "repo": "pydata/xarray",
+      "commit": "118f4d99",
+      "snapshot_files": 15,
+      "relevant": [
+        "pydata/xarray:118f4d99:xarray/core/combine.py"
+      ],
+      "base_method": "confidence",
+      "policies": [
+        {
+          "policy": "none",
+          "budget": 0,
+          "decision": "disabled",
+          "ranked_count": 10,
+          "expanded_count": 0,
+          "candidate_count": 10,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.3878,
+          "expand_seconds": 2e-06
+        },
+        {
+          "policy": "all",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 10,
+          "expanded_count": 3,
+          "candidate_count": 13,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.3878,
+          "expand_seconds": 0.002966
+        },
+        {
+          "policy": "ranked_conditioned",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 10,
+          "expanded_count": 3,
+          "candidate_count": 13,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.3878,
+          "expand_seconds": 0.009073
+        },
+        {
+          "policy": "flat_top20",
+          "budget": 20,
+          "decision": "single tier",
+          "ranked_count": 15,
+          "expanded_count": 0,
+          "candidate_count": 15,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.3878,
+          "expand_seconds": 0.0
+        }
+      ]
+    },
+    {
+      "query_id": "pydata__xarray-4094",
+      "repo": "pydata/xarray",
+      "commit": "a64cf2d5",
+      "snapshot_files": 41,
+      "relevant": [
+        "pydata/xarray:a64cf2d5:xarray/core/dataarray.py"
+      ],
+      "base_method": "confidence",
+      "policies": [
+        {
+          "policy": "none",
+          "budget": 0,
+          "decision": "disabled",
+          "ranked_count": 10,
+          "expanded_count": 0,
+          "candidate_count": 10,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.7736,
+          "expand_seconds": 7e-06
+        },
+        {
+          "policy": "all",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 10,
+          "expanded_count": 5,
+          "candidate_count": 15,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.7736,
+          "expand_seconds": 0.004126
+        },
+        {
+          "policy": "ranked_conditioned",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 10,
+          "expanded_count": 5,
+          "candidate_count": 15,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.7736,
+          "expand_seconds": 0.020479
+        },
+        {
+          "policy": "flat_top20",
+          "budget": 20,
+          "decision": "single tier",
+          "ranked_count": 20,
+          "expanded_count": 0,
+          "candidate_count": 20,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.7736,
+          "expand_seconds": 0.0
+        }
+      ]
+    },
+    {
+      "query_id": "pytest-dev__pytest-7521",
+      "repo": "pytest-dev/pytest",
+      "commit": "41d211c2",
+      "snapshot_files": 11,
+      "relevant": [
+        "pytest-dev/pytest:7f7a3647:src/_pytest/capture.py"
+      ],
+      "base_method": "confidence",
+      "policies": [
+        {
+          "policy": "none",
+          "budget": 0,
+          "decision": "disabled",
+          "ranked_count": 10,
+          "expanded_count": 0,
+          "candidate_count": 10,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.3287,
+          "expand_seconds": 5e-06
+        },
+        {
+          "policy": "all",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 10,
+          "expanded_count": 0,
+          "candidate_count": 10,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.3287,
+          "expand_seconds": 0.000826
+        },
+        {
+          "policy": "ranked_conditioned",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 10,
+          "expanded_count": 0,
+          "candidate_count": 10,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.3287,
+          "expand_seconds": 0.001347
+        },
+        {
+          "policy": "flat_top20",
+          "budget": 20,
+          "decision": "single tier",
+          "ranked_count": 11,
+          "expanded_count": 0,
+          "candidate_count": 11,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.3287,
+          "expand_seconds": 0.0
+        }
+      ]
+    },
+    {
+      "query_id": "pytest-dev__pytest-7432",
+      "repo": "pytest-dev/pytest",
+      "commit": "e6e300e7",
+      "snapshot_files": 73,
+      "relevant": [
+        "pytest-dev/pytest:e6e300e7:src/_pytest/skipping.py"
+      ],
+      "base_method": "confidence",
+      "policies": [
+        {
+          "policy": "none",
+          "budget": 0,
+          "decision": "disabled",
+          "ranked_count": 10,
+          "expanded_count": 0,
+          "candidate_count": 10,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.4941,
+          "expand_seconds": 3e-06
+        },
+        {
+          "policy": "all",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 10,
+          "expanded_count": 1,
+          "candidate_count": 11,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.4941,
+          "expand_seconds": 0.001383
+        },
+        {
+          "policy": "ranked_conditioned",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 10,
+          "expanded_count": 1,
+          "candidate_count": 11,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.4941,
+          "expand_seconds": 0.002926
+        },
+        {
+          "policy": "flat_top20",
+          "budget": 20,
+          "decision": "single tier",
+          "ranked_count": 20,
+          "expanded_count": 0,
+          "candidate_count": 20,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_10": 0.6309
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.4941,
+          "expand_seconds": 0.0
+        }
+      ]
+    },
+    {
+      "query_id": "sympy__sympy-15349",
+      "repo": "sympy/sympy",
+      "commit": "768da1c6",
+      "snapshot_files": 10,
+      "relevant": [
+        "sympy/sympy:9986b381:sympy/algebras/quaternion.py"
+      ],
+      "base_method": "confidence",
+      "policies": [
+        {
+          "policy": "none",
+          "budget": 0,
+          "decision": "disabled",
+          "ranked_count": 10,
+          "expanded_count": 0,
+          "candidate_count": 10,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.4132,
+          "expand_seconds": 4e-06
+        },
+        {
+          "policy": "all",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 10,
+          "expanded_count": 0,
+          "candidate_count": 10,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.4132,
+          "expand_seconds": 0.003644
+        },
+        {
+          "policy": "ranked_conditioned",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 10,
+          "expanded_count": 0,
+          "candidate_count": 10,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.4132,
+          "expand_seconds": 0.002965
+        },
+        {
+          "policy": "flat_top20",
+          "budget": 20,
+          "decision": "single tier",
+          "ranked_count": 10,
+          "expanded_count": 0,
+          "candidate_count": 10,
+          "ranked_metrics": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "coverage": {
+            "recall": 0.0,
+            "hit": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_10": 0.0
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.4132,
+          "expand_seconds": 0.0
+        }
+      ]
+    },
+    {
+      "query_id": "sympy__sympy-13798",
+      "repo": "sympy/sympy",
+      "commit": "7121bdf1",
+      "snapshot_files": 38,
+      "relevant": [
+        "sympy/sympy:7121bdf1:sympy/printing/latex.py"
+      ],
+      "base_method": "confidence",
+      "policies": [
+        {
+          "policy": "none",
+          "budget": 0,
+          "decision": "disabled",
+          "ranked_count": 10,
+          "expanded_count": 0,
+          "candidate_count": 10,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.5629,
+          "expand_seconds": 2e-06
+        },
+        {
+          "policy": "all",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 10,
+          "expanded_count": 5,
+          "candidate_count": 15,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.5629,
+          "expand_seconds": 0.002752
+        },
+        {
+          "policy": "ranked_conditioned",
+          "budget": 5,
+          "decision": "expanded",
+          "ranked_count": 10,
+          "expanded_count": 5,
+          "candidate_count": 15,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.5629,
+          "expand_seconds": 0.017334
+        },
+        {
+          "policy": "flat_top20",
+          "budget": 20,
+          "decision": "single tier",
+          "ranked_count": 20,
+          "expanded_count": 0,
+          "candidate_count": 20,
+          "ranked_metrics": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "coverage": {
+            "recall": 1.0,
+            "hit": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_10": 0.4307
+          },
+          "expanded_precision": 0.0,
+          "gold_added": [],
+          "base_seconds": 0.5629,
+          "expand_seconds": 0.0
+        }
+      ]
+    }
+  ]
+}

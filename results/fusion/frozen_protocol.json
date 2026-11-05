@@ -1,0 +1,22 @@
+{
+  "frozen_date": "2026-11-05",
+  "selection_dataset": "repository-grouped development split",
+  "development_queries": 53,
+  "development_repositories": [
+    "scikit-learn/scikit-learn",
+    "sphinx-doc/sphinx",
+    "astropy/astropy",
+    "django/django"
+  ],
+  "test_queries": 45,
+  "test_repositories": [
+    "sympy/sympy",
+    "matplotlib/matplotlib",
+    "pydata/xarray",
+    "pytest-dev/pytest"
+  ],
+  "old_locked_41_used_for_tuning": false,
+  "selection_rule": "Recall@10; Hit@10; MRR@10; nDCG@10; Recall@5; Recall@1; lower measured cost",
+  "test_evaluation_policy": "one evaluation after freezing; no test-label-driven changes",
+  "config_file": "results/fusion/frozen_config.json"
+}

@@ -1,10 +1,10 @@
 # 面向软件缺陷修复的自适应代码检索与验证系统
 
-本仓库当前处于“传统 IR 基线与复现准备”阶段：已在真实 SWE-bench Code Retrieval 数据上完成全语料 BM25 检索（58,058 文件、10 条 Bug Query）。不训练模型、不下载大模型、不运行 SWE-bench 自动修复评测。
+本仓库在真实 SWE-bench Code Retrieval 数据上实现了 BM25、SweRank dense、LocAgent 结构检索、固定 RRF、route-v2 自适应路由和三种 training-free 新融合。所有实验使用 CPU，不训练检索模型、不调用付费 API、不运行自动 Bug 修复。
 
 ## 本轮新增：可运行的自适应代码检索原型
 
-`app/` 现在提供一个真实的本地搜索应用：选择已索引仓库快照、粘贴 Bug 描述，查看严格文件排序、独立的结构扩展、检索策略、实际耗时和索引覆盖。后端支持 fixed BM25、fixed SweRank dense、fixed 50/50 fusion 与 evidence-routed adaptive 四种策略，并提供离线消融评测。
+`app/` 现在提供一个真实的本地搜索应用：选择已索引仓库快照、粘贴 Bug 描述，查看严格文件排序、独立的结构扩展、检索策略、实际耗时和索引覆盖。后端支持 fixed BM25、fixed SweRank dense、fixed RRF、route-v2，以及 protected、confidence、selective 三种新融合，共七种策略。
 
 启动（WSL Ubuntu，复用已有 CPU 环境与索引）：
 
@@ -12,7 +12,7 @@
 wsl.exe -- bash -lc 'cd /mnt/f/IR/IR && /home/three/ir-work/venvs/swerank/bin/python -m uvicorn app.server:app --host 127.0.0.1 --port 8010'
 ```
 
-设计与接口见 `ADAPTIVE_RETRIEVAL.md`，真实结果、消融、成本和失败案例见 `ADAPTIVE_RESULTS.md`。
+设计与接口见 `ADAPTIVE_RETRIEVAL.md` 和 `FUSION_DESIGN.md`；真实结果与消融见 `FUSION_EXPERIMENTS.md`；失败案例见 `FUSION_FAILURE_ANALYSIS.md`。
 
 ## 当前交付物
 

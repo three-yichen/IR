@@ -1,0 +1,806 @@
+{
+  "development": [
+    {
+      "query_id": "astropy__astropy-7166",
+      "repo": "astropy__astropy",
+      "pool": "global-200 cache",
+      "evidence": {
+        "chars": 162,
+        "words": 18,
+        "backticked_spans": 2,
+        "backticked_identifiers": 2,
+        "code_identifiers": 1,
+        "mentioned_paths": [],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 0,
+        "exact_anchors": 1,
+        "anchor_density": 5.556
+      },
+      "route": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=1, error_keywords=0, words=18)",
+        "version": "route-v2"
+      },
+      "relevant": [
+        "astropy/astropy:26d14786:astropy/utils/misc.py"
+      ],
+      "single_hit": {
+        "bm25": true,
+        "dense": false,
+        "gold": "astropy/astropy:26d14786:astropy/utils/misc.py"
+      },
+      "first_relevant_rank": {
+        "bm25": 4,
+        "dense": null,
+        "rrf": 16,
+        "route_v2": 16,
+        "protected": 16,
+        "confidence": 19,
+        "selective": 16
+      },
+      "selective_decision": "fusion",
+      "rrf_lost_within_200": true
+    },
+    {
+      "query_id": "scikit-learn__scikit-learn-12682",
+      "repo": "scikit-learn__scikit-learn",
+      "pool": "global-200 cache",
+      "evidence": {
+        "chars": 518,
+        "words": 76,
+        "backticked_spans": 11,
+        "backticked_identifiers": 10,
+        "code_identifiers": 7,
+        "mentioned_paths": [
+          "examples/decomposition/plot_sparse_coding.py"
+        ],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 0,
+        "exact_anchors": 7,
+        "anchor_density": 9.211
+      },
+      "route": {
+        "rule": "R1",
+        "strategy": "lexical-first",
+        "w_bm25": 0.7,
+        "w_dense": 0.3,
+        "reason": "strong code anchors (code_symbols=7, traceback=False, paths=1)",
+        "version": "route-v2"
+      },
+      "relevant": [
+        "scikit-learn/scikit-learn:d360ffa7:examples/decomposition/plot_sparse_coding.py",
+        "scikit-learn/scikit-learn:d360ffa7:sklearn/decomposition/dict_learning.py"
+      ],
+      "single_hit": {
+        "bm25": false,
+        "dense": true,
+        "gold": "scikit-learn/scikit-learn:d360ffa7:examples/decomposition/plot_sparse_coding.py"
+      },
+      "first_relevant_rank": {
+        "bm25": 15,
+        "dense": 4,
+        "rrf": 11,
+        "route_v2": 12,
+        "protected": 11,
+        "confidence": 11,
+        "selective": 11
+      },
+      "selective_decision": "fusion",
+      "rrf_lost_within_200": true
+    },
+    {
+      "query_id": "scikit-learn__scikit-learn-14087",
+      "repo": "scikit-learn__scikit-learn",
+      "pool": "global-200 cache",
+      "evidence": {
+        "chars": 2320,
+        "words": 204,
+        "backticked_spans": 2,
+        "backticked_identifiers": 0,
+        "code_identifiers": 0,
+        "mentioned_paths": [
+          "pyenv/versions/3.6.7/envs/jupyter/lib/python3.6/site-packages/sklearn/linear_model/logistic.py"
+        ],
+        "error_keywords": 4,
+        "has_traceback": true,
+        "code_fences": 3,
+        "exact_anchors": 5,
+        "anchor_density": 2.451
+      },
+      "route": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=4, words=204)",
+        "version": "route-v2"
+      },
+      "relevant": [
+        "scikit-learn/scikit-learn:a5743ed3:sklearn/linear_model/logistic.py"
+      ],
+      "single_hit": {
+        "bm25": true,
+        "dense": false,
+        "gold": "scikit-learn/scikit-learn:a5743ed3:sklearn/linear_model/logistic.py"
+      },
+      "first_relevant_rank": {
+        "bm25": 10,
+        "dense": 13,
+        "rrf": 11,
+        "route_v2": 11,
+        "protected": 11,
+        "confidence": 11,
+        "selective": 11
+      },
+      "selective_decision": "fusion",
+      "rrf_lost_within_200": true
+    },
+    {
+      "query_id": "scikit-learn__scikit-learn-15100",
+      "repo": "scikit-learn__scikit-learn",
+      "pool": "global-200 cache",
+      "evidence": {
+        "chars": 2134,
+        "words": 249,
+        "backticked_spans": 8,
+        "backticked_identifiers": 2,
+        "code_identifiers": 1,
+        "mentioned_paths": [
+          "github.com/scikit-learn/scikit-learn/blob/master/CONTRIBUTING.md"
+        ],
+        "error_keywords": 1,
+        "has_traceback": false,
+        "code_fences": 2,
+        "exact_anchors": 4,
+        "anchor_density": 1.606
+      },
+      "route": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=1, error_keywords=1, words=249)",
+        "version": "route-v2"
+      },
+      "relevant": [
+        "scikit-learn/scikit-learn:af8a6e59:sklearn/feature_extraction/text.py"
+      ],
+      "single_hit": {
+        "bm25": true,
+        "dense": false,
+        "gold": "scikit-learn/scikit-learn:af8a6e59:sklearn/feature_extraction/text.py"
+      },
+      "first_relevant_rank": {
+        "bm25": 9,
+        "dense": null,
+        "rrf": 28,
+        "route_v2": 28,
+        "protected": 28,
+        "confidence": 28,
+        "selective": null
+      },
+      "selective_decision": "dense",
+      "rrf_lost_within_200": true
+    },
+    {
+      "query_id": "sphinx-doc__sphinx-10673",
+      "repo": "sphinx-doc__sphinx",
+      "pool": "global-200 cache",
+      "evidence": {
+        "chars": 1333,
+        "words": 134,
+        "backticked_spans": 8,
+        "backticked_identifiers": 0,
+        "code_identifiers": 0,
+        "mentioned_paths": [],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 3,
+        "exact_anchors": 0,
+        "anchor_density": 0.0
+      },
+      "route": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=0, words=134)",
+        "version": "route-v2"
+      },
+      "relevant": [
+        "sphinx-doc/sphinx:f35d2a6c:sphinx/directives/other.py",
+        "sphinx-doc/sphinx:f35d2a6c:sphinx/environment/adapters/toctree.py",
+        "sphinx-doc/sphinx:f35d2a6c:sphinx/environment/collectors/toctree.py"
+      ],
+      "single_hit": {
+        "bm25": false,
+        "dense": true,
+        "gold": "sphinx-doc/sphinx:f35d2a6c:sphinx/environment/adapters/toctree.py"
+      },
+      "first_relevant_rank": {
+        "bm25": null,
+        "dense": 10,
+        "rrf": 44,
+        "route_v2": 44,
+        "protected": 44,
+        "confidence": 47,
+        "selective": 44
+      },
+      "selective_decision": "fusion",
+      "rrf_lost_within_200": true
+    },
+    {
+      "query_id": "sphinx-doc__sphinx-7462",
+      "repo": "sphinx-doc__sphinx",
+      "pool": "global-200 cache",
+      "evidence": {
+        "chars": 1169,
+        "words": 128,
+        "backticked_spans": 8,
+        "backticked_identifiers": 0,
+        "code_identifiers": 0,
+        "mentioned_paths": [
+          "docs/requirements.txt",
+          "python.py"
+        ],
+        "error_keywords": 2,
+        "has_traceback": true,
+        "code_fences": 3,
+        "exact_anchors": 7,
+        "anchor_density": 5.469
+      },
+      "route": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=2, words=128)",
+        "version": "route-v2"
+      },
+      "relevant": [
+        "sphinx-doc/sphinx:9bb204dc:sphinx/pycode/ast.py",
+        "sphinx-doc/sphinx:b3e26a6c:sphinx/domains/python.py"
+      ],
+      "single_hit": {
+        "bm25": false,
+        "dense": true,
+        "gold": "sphinx-doc/sphinx:b3e26a6c:sphinx/domains/python.py"
+      },
+      "first_relevant_rank": {
+        "bm25": null,
+        "dense": 7,
+        "rrf": 14,
+        "route_v2": 14,
+        "protected": 14,
+        "confidence": 12,
+        "selective": 14
+      },
+      "selective_decision": "fusion",
+      "rrf_lost_within_200": true
+    },
+    {
+      "query_id": "sphinx-doc__sphinx-7590",
+      "repo": "sphinx-doc__sphinx",
+      "pool": "global-200 cache",
+      "evidence": {
+        "chars": 600,
+        "words": 66,
+        "backticked_spans": 2,
+        "backticked_identifiers": 0,
+        "code_identifiers": 0,
+        "mentioned_paths": [
+          "github.com/sphinx-doc/sphinx/blob/3.x/sphinx/domains/cpp.py"
+        ],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 2,
+        "exact_anchors": 2,
+        "anchor_density": 3.03
+      },
+      "route": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=0, words=66)",
+        "version": "route-v2"
+      },
+      "relevant": [
+        "sphinx-doc/sphinx:2e506c5a:sphinx/domains/c.py",
+        "sphinx-doc/sphinx:2e506c5a:sphinx/domains/cpp.py",
+        "sphinx-doc/sphinx:2e506c5a:sphinx/util/cfamily.py"
+      ],
+      "single_hit": {
+        "bm25": true,
+        "dense": false,
+        "gold": "sphinx-doc/sphinx:2e506c5a:sphinx/domains/cpp.py"
+      },
+      "first_relevant_rank": {
+        "bm25": 3,
+        "dense": 40,
+        "rrf": 11,
+        "route_v2": 11,
+        "protected": 11,
+        "confidence": 12,
+        "selective": 11
+      },
+      "selective_decision": "fusion",
+      "rrf_lost_within_200": true
+    },
+    {
+      "query_id": "sphinx-doc__sphinx-8269",
+      "repo": "sphinx-doc__sphinx",
+      "pool": "global-200 cache",
+      "evidence": {
+        "chars": 1187,
+        "words": 146,
+        "backticked_spans": 9,
+        "backticked_identifiers": 3,
+        "code_identifiers": 1,
+        "mentioned_paths": [
+          "google.com/test.txt",
+          "source/index.rst"
+        ],
+        "error_keywords": 1,
+        "has_traceback": false,
+        "code_fences": 3,
+        "exact_anchors": 6,
+        "anchor_density": 4.11
+      },
+      "route": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=1, error_keywords=1, words=146)",
+        "version": "route-v2"
+      },
+      "relevant": [
+        "sphinx-doc/sphinx:5e6da19f:sphinx/builders/linkcheck.py"
+      ],
+      "single_hit": {
+        "bm25": false,
+        "dense": true,
+        "gold": "sphinx-doc/sphinx:5e6da19f:sphinx/builders/linkcheck.py"
+      },
+      "first_relevant_rank": {
+        "bm25": 116,
+        "dense": 3,
+        "rrf": 15,
+        "route_v2": 15,
+        "protected": 15,
+        "confidence": 15,
+        "selective": 15
+      },
+      "selective_decision": "fusion",
+      "rrf_lost_within_200": true
+    }
+  ],
+  "new_test": [
+    {
+      "query_id": "matplotlib__matplotlib-22719",
+      "repo": "matplotlib__matplotlib",
+      "pool": "global-200 cache",
+      "evidence": {
+        "chars": 10176,
+        "words": 902,
+        "backticked_spans": 8,
+        "backticked_identifiers": 3,
+        "code_identifiers": 2,
+        "mentioned_paths": [
+          "miniconda3/envs/seaborn-py39-latest/lib/python3.9/site-packages/matplotlib/_api/__init__.py",
+          "miniconda3/envs/seaborn-py39-latest/lib/python3.9/site-packages/matplotlib/_api/deprecation.py",
+          "miniconda3/envs/seaborn-py39-latest/lib/python3.9/site-packages/matplotlib/artist.py",
+          "miniconda3/envs/seaborn-py39-latest/lib/python3.9/site-packages/matplotlib/axes/_axes.py",
+          "miniconda3/envs/seaborn-py39-latest/lib/python3.9/site-packages/matplotlib/axes/_base.py"
+        ],
+        "error_keywords": 10,
+        "has_traceback": true,
+        "code_fences": 5,
+        "exact_anchors": 11,
+        "anchor_density": 1.22
+      },
+      "route": {
+        "rule": "R1",
+        "strategy": "lexical-first",
+        "w_bm25": 0.7,
+        "w_dense": 0.3,
+        "reason": "strong code anchors (code_symbols=2, traceback=True, paths=5)",
+        "version": "route-v2"
+      },
+      "relevant": [
+        "matplotlib/matplotlib:a2a1b0a1:lib/matplotlib/category.py"
+      ],
+      "single_hit": {
+        "bm25": false,
+        "dense": true,
+        "gold": "matplotlib/matplotlib:a2a1b0a1:lib/matplotlib/category.py"
+      },
+      "first_relevant_rank": {
+        "bm25": null,
+        "dense": 4,
+        "rrf": 48,
+        "route_v2": 93,
+        "protected": 48,
+        "confidence": 44,
+        "selective": 48
+      },
+      "selective_decision": "fusion",
+      "rrf_lost_within_200": true
+    },
+    {
+      "query_id": "matplotlib__matplotlib-24026",
+      "repo": "matplotlib__matplotlib",
+      "pool": "global-200 cache",
+      "evidence": {
+        "chars": 2133,
+        "words": 204,
+        "backticked_spans": 4,
+        "backticked_identifiers": 3,
+        "code_identifiers": 3,
+        "mentioned_paths": [
+          "home/hmedina/.local/lib/python3.9/site-packages/matplotlib/__init__.py",
+          "home/hmedina/.local/lib/python3.9/site-packages/matplotlib/axes/_base.py",
+          "home/hmedina/.local/lib/python3.9/site-packages/matplotlib/rcsetup.py",
+          "home/hmedina/.local/lib/python3.9/site-packages/matplotlib/stackplot.py"
+        ],
+        "error_keywords": 4,
+        "has_traceback": true,
+        "code_fences": 2,
+        "exact_anchors": 12,
+        "anchor_density": 5.882
+      },
+      "route": {
+        "rule": "R1",
+        "strategy": "lexical-first",
+        "w_bm25": 0.7,
+        "w_dense": 0.3,
+        "reason": "strong code anchors (code_symbols=3, traceback=True, paths=4)",
+        "version": "route-v2"
+      },
+      "relevant": [
+        "matplotlib/matplotlib:6786f437:lib/matplotlib/stackplot.py"
+      ],
+      "single_hit": {
+        "bm25": false,
+        "dense": true,
+        "gold": "matplotlib/matplotlib:6786f437:lib/matplotlib/stackplot.py"
+      },
+      "first_relevant_rank": {
+        "bm25": null,
+        "dense": 6,
+        "rrf": 75,
+        "route_v2": 136,
+        "protected": 75,
+        "confidence": 68,
+        "selective": 75
+      },
+      "selective_decision": "fusion",
+      "rrf_lost_within_200": true
+    },
+    {
+      "query_id": "pydata__xarray-4075",
+      "repo": "pydata__xarray",
+      "pool": "global-200 cache",
+      "evidence": {
+        "chars": 2273,
+        "words": 263,
+        "backticked_spans": 13,
+        "backticked_identifiers": 1,
+        "code_identifiers": 0,
+        "mentioned_paths": [],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 7,
+        "exact_anchors": 0,
+        "anchor_density": 0.0
+      },
+      "route": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=0, words=263)",
+        "version": "route-v2"
+      },
+      "relevant": [
+        "pydata/xarray:19b08863:xarray/core/weighted.py"
+      ],
+      "single_hit": {
+        "bm25": false,
+        "dense": true,
+        "gold": "pydata/xarray:19b08863:xarray/core/weighted.py"
+      },
+      "first_relevant_rank": {
+        "bm25": null,
+        "dense": 8,
+        "rrf": 20,
+        "route_v2": 20,
+        "protected": 20,
+        "confidence": 22,
+        "selective": 20
+      },
+      "selective_decision": "fusion",
+      "rrf_lost_within_200": true
+    },
+    {
+      "query_id": "sympy__sympy-15349",
+      "repo": "sympy__sympy",
+      "pool": "global-200 cache",
+      "evidence": {
+        "chars": 725,
+        "words": 82,
+        "backticked_spans": 2,
+        "backticked_identifiers": 1,
+        "code_identifiers": 1,
+        "mentioned_paths": [
+          "github.com/sympy/sympy/blob/ab14b02dba5a7e3e4fb1e807fc8a954f1047a1a1/sympy/algebras/quaternion.py"
+        ],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 1,
+        "exact_anchors": 3,
+        "anchor_density": 3.659
+      },
+      "route": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=1, error_keywords=0, words=82)",
+        "version": "route-v2"
+      },
+      "relevant": [
+        "sympy/sympy:9986b381:sympy/algebras/quaternion.py"
+      ],
+      "single_hit": {
+        "bm25": true,
+        "dense": false,
+        "gold": "sympy/sympy:9986b381:sympy/algebras/quaternion.py"
+      },
+      "first_relevant_rank": {
+        "bm25": 9,
+        "dense": 34,
+        "rrf": 15,
+        "route_v2": 15,
+        "protected": 15,
+        "confidence": 15,
+        "selective": 15
+      },
+      "selective_decision": "fusion",
+      "rrf_lost_within_200": true
+    }
+  ],
+  "old_locked_41": [
+    {
+      "query_id": "astropy__astropy-14539",
+      "repo": "astropy__astropy",
+      "pool": "old locked global-41 (evaluated only after freeze)",
+      "evidence": {
+        "chars": 1463,
+        "words": 183,
+        "backticked_spans": 4,
+        "backticked_identifiers": 3,
+        "code_identifiers": 3,
+        "mentioned_paths": [],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 2,
+        "exact_anchors": 3,
+        "anchor_density": 1.639
+      },
+      "route": {
+        "rule": "R1",
+        "strategy": "lexical-first",
+        "w_bm25": 0.7,
+        "w_dense": 0.3,
+        "reason": "strong code anchors (code_symbols=3, traceback=False, paths=0)",
+        "version": "route-v2"
+      },
+      "single_hit": {
+        "bm25_rank": null,
+        "dense_rank": 8,
+        "adaptive_recall10": 0.0
+      }
+    },
+    {
+      "query_id": "astropy__astropy-14598",
+      "repo": "astropy__astropy",
+      "pool": "old locked global-41 (evaluated only after freeze)",
+      "evidence": {
+        "chars": 2651,
+        "words": 308,
+        "backticked_spans": 7,
+        "backticked_identifiers": 2,
+        "code_identifiers": 0,
+        "mentioned_paths": [],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 5,
+        "exact_anchors": 0,
+        "anchor_density": 0.0
+      },
+      "route": {
+        "rule": "R2",
+        "strategy": "semantic-first",
+        "w_bm25": 0.3,
+        "w_dense": 0.7,
+        "reason": "behaviour description without code anchors (code_symbols=0, words=308)",
+        "version": "route-v2"
+      },
+      "single_hit": {
+        "bm25_rank": null,
+        "dense_rank": 7,
+        "adaptive_recall10": 1.0
+      }
+    },
+    {
+      "query_id": "astropy__astropy-8872",
+      "repo": "astropy__astropy",
+      "pool": "old locked global-41 (evaluated only after freeze)",
+      "evidence": {
+        "chars": 887,
+        "words": 111,
+        "backticked_spans": 4,
+        "backticked_identifiers": 3,
+        "code_identifiers": 2,
+        "mentioned_paths": [],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 2,
+        "exact_anchors": 2,
+        "anchor_density": 1.802
+      },
+      "route": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=2, error_keywords=0, words=111)",
+        "version": "route-v2"
+      },
+      "single_hit": {
+        "bm25_rank": null,
+        "dense_rank": 6,
+        "adaptive_recall10": 0.0
+      }
+    },
+    {
+      "query_id": "django__django-10880",
+      "repo": "django__django",
+      "pool": "old locked global-41 (evaluated only after freeze)",
+      "evidence": {
+        "chars": 278,
+        "words": 42,
+        "backticked_spans": 0,
+        "backticked_identifiers": 0,
+        "code_identifiers": 0,
+        "mentioned_paths": [],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 0,
+        "exact_anchors": 0,
+        "anchor_density": 0.0
+      },
+      "route": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=0, words=42)",
+        "version": "route-v2"
+      },
+      "single_hit": {
+        "bm25_rank": null,
+        "dense_rank": 5,
+        "adaptive_recall10": 0.0
+      }
+    },
+    {
+      "query_id": "pytest-dev__pytest-6202",
+      "repo": "pytest-dev__pytest",
+      "pool": "old locked global-41 (evaluated only after freeze)",
+      "evidence": {
+        "chars": 2157,
+        "words": 148,
+        "backticked_spans": 8,
+        "backticked_identifiers": 2,
+        "code_identifiers": 0,
+        "mentioned_paths": [
+          "bug.py",
+          "github.com/pytest-dev/pytest/blob/92d6a0500b9f528a9adcd6bbcda46ebf9b6baf03/src/_pytest/nodes.py",
+          "github.com/pytest-dev/pytest/blob/92d6a0500b9f528a9adcd6bbcda46ebf9b6baf03/src/_pytest/python.py",
+          "github.com/pytest-dev/pytest/blob/92d6a0500b9f528a9adcd6bbcda46ebf9b6baf03/src/_pytest/reports.py"
+        ],
+        "error_keywords": 1,
+        "has_traceback": false,
+        "code_fences": 1,
+        "exact_anchors": 7,
+        "anchor_density": 4.73
+      },
+      "route": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=1, words=148)",
+        "version": "route-v2"
+      },
+      "single_hit": {
+        "bm25_rank": 9,
+        "dense_rank": null,
+        "adaptive_recall10": 0.0
+      }
+    },
+    {
+      "query_id": "scikit-learn__scikit-learn-26194",
+      "repo": "scikit-learn__scikit-learn",
+      "pool": "old locked global-41 (evaluated only after freeze)",
+      "evidence": {
+        "chars": 1137,
+        "words": 140,
+        "backticked_spans": 9,
+        "backticked_identifiers": 4,
+        "code_identifiers": 3,
+        "mentioned_paths": [
+          "github.com/scikit-learn/scikit-learn/blob/e886ce4e1444c61b865e7839c9cff5464ee20ace/sklearn/metrics/_ranking.py",
+          "sklearn/metrics/tests/test_ranking.py"
+        ],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 1,
+        "exact_anchors": 7,
+        "anchor_density": 5.0
+      },
+      "route": {
+        "rule": "R1",
+        "strategy": "lexical-first",
+        "w_bm25": 0.7,
+        "w_dense": 0.3,
+        "reason": "strong code anchors (code_symbols=3, traceback=False, paths=2)",
+        "version": "route-v2"
+      },
+      "single_hit": {
+        "bm25_rank": 9,
+        "dense_rank": null,
+        "adaptive_recall10": 0.0
+      }
+    },
+    {
+      "query_id": "sympy__sympy-23413",
+      "repo": "sympy__sympy",
+      "pool": "old locked global-41 (evaluated only after freeze)",
+      "evidence": {
+        "chars": 353,
+        "words": 59,
+        "backticked_spans": 3,
+        "backticked_identifiers": 0,
+        "code_identifiers": 0,
+        "mentioned_paths": [],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 0,
+        "exact_anchors": 0,
+        "anchor_density": 0.0
+      },
+      "route": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=0, words=59)",
+        "version": "route-v2"
+      },
+      "single_hit": {
+        "bm25_rank": 3,
+        "dense_rank": null,
+        "adaptive_recall10": 0.0
+      }
+    }
+  ]
+}

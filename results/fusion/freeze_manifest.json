@@ -1,0 +1,13 @@
+{
+  "frozen_date": "2026-11-05",
+  "fusion_config": "results/fusion/frozen_config.json",
+  "fusion_config_sha256": "ddae7a707587f7949d1a6e250b257d82426fa47d8cf2e237bff5825120899246",
+  "development_queries": 53,
+  "test_queries": 45,
+  "test_evaluated_after_freeze": true,
+  "test_eval_sha256": "c049a62d39f63a2e41dc4a07ed51aad783ed693b250a4e99a84d07b895360b5e",
+  "test_summary_sha256": "f255b9ccd7ddcf5d06a7de127e22f550c16093cacd1d54f487c39b8f0421e07c",
+  "structure_config": "results/fusion/structure_frozen_config.json",
+  "structure_config_sha256": "ae99432a9dd44359d942e57b98b0e8d23df278ef94fbdbf1e8641c03a1753986",
+  "structure_test_sha256": "413c43ef8b38ea7701a15c7a6d6deeb32ad69a72227be1a47785f0dcbaf19cf5"
+}

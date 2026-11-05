@@ -93,7 +93,7 @@
 <body>
 <header>
   <h1>Evidence-Aware Code Search</h1>
-  <span class="sub">BM25 + SweRank dense + LocAgent code graph, routed by observable bug evidence</span>
+  <span class="sub">BM25 + SweRank dense + LocAgent graph, with evidence routing and training-free fusion</span>
   <span class="version" id="routeVersion">route-v2</span>
 </header>
 <main>
@@ -115,7 +115,10 @@
             <option value="adaptive">D. adaptive (routed)</option>
             <option value="bm25">A. fixed BM25</option>
             <option value="dense">B. fixed SWERank dense</option>
-            <option value="fuse">C. fixed fusion 50/50</option>
+            <option value="fuse">C. fixed RRF 50/50</option>
+            <option value="protected">E. protected-head fusion</option>
+            <option value="confidence">F. confidence fusion</option>
+            <option value="selective">G. selective fusion</option>
           </select>
         </div>
         <div>
@@ -124,7 +127,7 @@
         </div>
         <div>
           <label for="expandBudget">Expanded budget</label>
-          <input id="expandBudget" type="number" value="10" min="0" max="50" />
+          <input id="expandBudget" type="number" value="5" min="0" max="50" />
         </div>
         <div>
           <label for="hops">Graph hops</label>
@@ -133,10 +136,19 @@
             <option value="2">2 hops</option>
           </select>
         </div>
+        <div>
+          <label for="expansionPolicy">Expansion gate</label>
+          <select id="expansionPolicy">
+            <option value="ranked_conditioned">ranked-conditioned</option>
+            <option value="relevant">supported + relevant</option>
+            <option value="supported">graph support only</option>
+            <option value="all">all neighbours</option>
+          </select>
+        </div>
       </div>
       <div class="row">
         <button id="search" type="button">Search</button>
-        <button id="compare" class="secondary" type="button">Compare A-D</button>
+        <button id="compare" class="secondary" type="button">Compare all 7</button>
       </div>
       <p id="status" class="meta status"></p>
       <details>
@@ -144,6 +156,7 @@
         <p class="meta"><b>R1 lexical-first</b> 0.70 BM25 / 0.30 dense: at least 3 code-like symbols, a traceback with a symbol, or a path with 2 symbols.</p>
         <p class="meta"><b>R2 semantic-first</b> 0.30 BM25 / 0.70 dense: at least 300 words with no paths, errors or code symbols.</p>
         <p class="meta"><b>R3 hedged fusion</b> 0.50 / 0.50: the default when evidence is mixed or weak.</p>
+        <p class="meta"><b>fusion-v1</b> protects one head candidate per retriever, computes scale-free confidence from score gaps, and only exits to BM25 before dense work when exact anchors and BM25 confidence agree.</p>
       </details>
     </section>
     <section class="panel">
@@ -255,7 +268,8 @@ function payload() {
     repo: snap.repo, commit: snap.commit, query: $('query').value.trim(),
     method: $('method').value, top_k: Number($('topk').value) || 10,
     expand: true, expand_budget: Number($('expandBudget').value) || 0,
-    hops: Number($('hops').value) || 1
+    hops: Number($('hops').value) || 1,
+    expansion_policy: $('expansionPolicy').value
   };
 }
 
@@ -362,7 +376,7 @@ async function doSearch() {
 }
 
 function renderCompare(data) {
-  const order = ['bm25', 'dense', 'fuse', 'adaptive'];
+  const order = ['bm25', 'dense', 'fuse', 'adaptive', 'protected', 'confidence', 'selective'];
   const rows = order.map(function (m) {
     const r = data.results[m];
     const route = r.strategy.routing;
@@ -372,17 +386,17 @@ function renderCompare(data) {
       '<td>' + w.bm25 + ' / ' + w.dense + '</td>' +
       '<td>' + r.timing.total_ms + ' ms</td>' +
       '<td>' + top + '</td>' +
-      '<td>' + Math.round((r.overlap_with_adaptive || 0) * 100) + '%</td></tr>';
+      '<td>' + Math.round((r.overlap_with_rrf || 0) * 100) + '%</td></tr>';
   }).join('');
   $('compareBody').innerHTML =
-    '<p class="meta">Same issue, same snapshot, same Top-K. Overlap is measured against the adaptive list.</p>' +
-    '<table><tr><th>method</th><th>BM25/dense</th><th>time</th><th>Top-3</th><th>overlap</th></tr>' + rows + '</table>';
+    '<p class="meta">Same issue, snapshot and Top-K. Overlap is measured against fixed RRF.</p>' +
+    '<table><tr><th>method</th><th>weights</th><th>time</th><th>Top-3</th><th>RRF overlap</th></tr>' + rows + '</table>';
 }
 
 async function doCompare() {
   const body = payload();
   if (body.query.length < 3) { $('status').textContent = 'Enter a longer bug description.'; return; }
-  $('status').textContent = 'running four methods...';
+  $('status').textContent = 'running seven methods...';
   const res = await fetch('/api/compare', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
   });
@@ -391,7 +405,7 @@ async function doCompare() {
   render(data.results.adaptive);
   renderCompare(data);
   show('comparePanel', true);
-  $('status').textContent = 'compared four methods on one snapshot';
+  $('status').textContent = 'compared seven methods on one snapshot';
 }
 
 $('search').addEventListener('click', doSearch);

@@ -23,7 +23,7 @@ def main() -> None:
     key = next(full for full, info in manifest.items() if qid in info["query_ids"])
     index = SnapshotIndex.get(key)
     print("snapshot", index.repo, index.commit, len(index.files), "files")
-    for method in ("bm25", "dense", "fuse", "adaptive"):
+    for method in ("bm25", "dense", "fuse", "adaptive", "protected", "confidence", "selective"):
         result = run(index, queries[qid], method=method, top_k=5, expand_budget=5)
         print(f"\n== {method} ({result['strategy']['routing']['strategy']}) {result['timing']}")
         for item in result["ranked"]:

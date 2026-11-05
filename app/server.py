@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
@@ -11,11 +12,11 @@ from pydantic import BaseModel, Field
 
 from app import evidence as ev_mod
 from app.index import DATASET, GRAPHS, SnapshotIndex, load_manifest
-from app.search import METHODS
+from app.search import FUSION_CONFIG, METHODS
 from app.search import run as run_search
 
 STATIC = Path(__file__).parent / "static"
-app = FastAPI(title="Evidence-Aware Code Search", version="0.2")
+app = FastAPI(title="Evidence-Aware Code Search", version="0.3")
 QUERY_FILE = DATASET / "queries/queries-00000-of-00001.parquet"
 
 
@@ -29,6 +30,7 @@ class SearchRequest(BaseModel):
     expand_budget: int = Field(default=10, ge=0, le=50)
     hops: int = Field(default=1, ge=1, le=3)
     layout: str = "two_tier"
+    expansion_policy: Literal["all", "supported", "relevant", "ranked_conditioned"] = "ranked_conditioned"
 
 
 def _key(repo: str, commit: str) -> str:
@@ -55,13 +57,15 @@ def home() -> FileResponse:
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"status": "ok", "route_version": ev_mod.ROUTE_VERSION}
+    return {"status": "ok", "route_version": ev_mod.ROUTE_VERSION, "fusion_version": "fusion-v1"}
 
 
 @app.get("/api/params")
 def params() -> dict:
     return {
         "route_version": ev_mod.ROUTE_VERSION,
+        "fusion_version": "fusion-v1",
+        "fusion_config": FUSION_CONFIG.to_dict(),
         "methods": ev_mod.METHOD_LABELS,
         "fixed_weights": {k: {"bm25": v[0], "dense": v[1]} for k, v in ev_mod.FIXED_WEIGHTS.items()},
         "rules": [
@@ -131,6 +135,7 @@ def search(req: SearchRequest) -> dict:
             expand_budget=req.expand_budget,
             hops=req.hops,
             layout=req.layout,
+            expansion_policy=req.expansion_policy,
         )
     except KeyError:
         raise HTTPException(status_code=404, detail="snapshot not indexed") from None
@@ -149,14 +154,19 @@ def compare(req: SearchRequest) -> dict:
             expand=req.expand,
             expand_budget=req.expand_budget,
             hops=req.hops,
+            expansion_policy=req.expansion_policy,
         )
         for method in METHODS
     }
     adaptive_paths = [item["path"] for item in results["adaptive"]["ranked"]]
+    rrf_paths = [item["path"] for item in results["fuse"]["ranked"]]
     for method, result in results.items():
         paths = [item["path"] for item in result["ranked"]]
         result["overlap_with_adaptive"] = round(
             len(set(paths) & set(adaptive_paths)) / max(len(adaptive_paths), 1), 3
+        )
+        result["overlap_with_rrf"] = round(
+            len(set(paths) & set(rrf_paths)) / max(len(rrf_paths), 1), 3
         )
     return {
         "scope": {"repo": index.repo, "commit": index.commit, "files": len(index.files)},
