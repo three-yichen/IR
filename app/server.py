@@ -11,7 +11,8 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from app import evidence as ev_mod
-from app.index import DATASET, GRAPHS, SnapshotIndex, load_manifest
+from app import versions
+from app.index import DATASET, GRAPHS, SCOPES, SnapshotIndex, load_manifest, resolve_snapshot
 from app.search import FUSION_CONFIG, METHODS
 from app.search import run as run_search
 
@@ -25,6 +26,7 @@ class SearchRequest(BaseModel):
     commit: str
     query: str = Field(min_length=3)
     method: str = "adaptive"
+    scope: Literal["version", "commit"] = "version"
     top_k: int = Field(default=10, ge=1, le=50)
     expand: bool = True
     expand_budget: int = Field(default=10, ge=0, le=50)
@@ -34,11 +36,13 @@ class SearchRequest(BaseModel):
 
 
 def _key(repo: str, commit: str) -> str:
-    manifest = load_manifest()
-    for full, info in manifest.items():
-        if info["repo"] == repo and (info["commit"] == commit or full.startswith(commit)):
-            return full
-    raise HTTPException(status_code=404, detail=f"snapshot not indexed: {repo}@{commit}")
+    try:
+        key = resolve_snapshot(repo, commit)
+    except LookupError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from None
+    if key is None:
+        raise HTTPException(status_code=404, detail=f"snapshot not indexed: {repo}@{commit}")
+    return key
 
 
 @lru_cache(maxsize=1)
@@ -67,6 +71,7 @@ def params() -> dict:
         "fusion_version": "fusion-v1",
         "fusion_config": FUSION_CONFIG.to_dict(),
         "methods": ev_mod.METHOD_LABELS,
+        "scopes": list(SCOPES),
         "fixed_weights": {k: {"bm25": v[0], "dense": v[1]} for k, v in ev_mod.FIXED_WEIGHTS.items()},
         "rules": [
             {
@@ -95,12 +100,19 @@ def params() -> dict:
 def repos() -> list[dict]:
     out = []
     for full, info in load_manifest().items():
+        try:
+            view = versions.view_stats(info["repo"], info["commit"])
+        except RuntimeError as exc:  # archive not built yet
+            view = {"error": str(exc)}
         out.append(
             {
                 "repo": info["repo"],
                 "commit": info["commit"],
                 "full_commit": full,
                 "files": info["files"],
+                "version_files": view.get("resolved_paths"),
+                "version_inherited": view.get("paths_inherited_from_older_commits"),
+                "version_cached": versions.view_exists(info["repo"], info["commit"]),
                 "graph": (GRAPHS / f"{full}.pkl").exists(),
                 "sample_queries": info.get("query_ids", [])[:5],
             }
@@ -124,7 +136,10 @@ def search(req: SearchRequest) -> dict:
     key = _key(req.repo, req.commit)
     if req.method not in METHODS:
         raise HTTPException(status_code=400, detail=f"unknown method {req.method}")
-    index = SnapshotIndex.get(key)
+    try:
+        index = SnapshotIndex.get(key, scope=req.scope)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from None
     try:
         return run_search(
             index,
@@ -144,7 +159,10 @@ def search(req: SearchRequest) -> dict:
 @app.post("/api/compare")
 def compare(req: SearchRequest) -> dict:
     key = _key(req.repo, req.commit)
-    index = SnapshotIndex.get(key)
+    try:
+        index = SnapshotIndex.get(key, scope=req.scope)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from None
     results = {
         method: run_search(
             index,
@@ -169,7 +187,12 @@ def compare(req: SearchRequest) -> dict:
             len(set(paths) & set(rrf_paths)) / max(len(rrf_paths), 1), 3
         )
     return {
-        "scope": {"repo": index.repo, "commit": index.commit, "files": len(index.files)},
+        "scope": {
+            "repo": index.repo,
+            "commit": index.commit,
+            "files": len(index.files),
+            "scope": index.scope,
+        },
         "results": results,
     }
 

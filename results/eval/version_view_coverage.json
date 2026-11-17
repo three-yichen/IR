@@ -1,0 +1,792 @@
+[
+  {
+    "query_id": "astropy__astropy-13579",
+    "repo": "astropy/astropy",
+    "commit": "0df94ff7",
+    "raw_files": 25,
+    "view_files": 973,
+    "inherited": 948,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sympy__sympy-23413",
+    "repo": "sympy/sympy",
+    "commit": "10de1a18",
+    "raw_files": 93,
+    "view_files": 1562,
+    "inherited": 1469,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "pydata__xarray-3151",
+    "repo": "pydata/xarray",
+    "commit": "118f4d99",
+    "raw_files": 15,
+    "view_files": 152,
+    "inherited": 137,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "django__django-10554",
+    "repo": "django/django",
+    "commit": "14d026cc",
+    "raw_files": 984,
+    "view_files": 2134,
+    "inherited": 1150,
+    "gold_paths": 2,
+    "gold_paths_in_view": 2
+  },
+  {
+    "query_id": "pydata__xarray-3095",
+    "repo": "pydata/xarray",
+    "commit": "1757dffa",
+    "raw_files": 132,
+    "view_files": 152,
+    "inherited": 20,
+    "gold_paths": 2,
+    "gold_paths_in_view": 2
+  },
+  {
+    "query_id": "django__django-14053",
+    "repo": "django/django",
+    "commit": "179ee13e",
+    "raw_files": 15,
+    "view_files": 2262,
+    "inherited": 2247,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "astropy__astropy-13453",
+    "repo": "astropy/astropy",
+    "commit": "19cc8047",
+    "raw_files": 7,
+    "view_files": 972,
+    "inherited": 965,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "astropy__astropy-14096",
+    "repo": "astropy/astropy",
+    "commit": "1a4462d7",
+    "raw_files": 78,
+    "view_files": 982,
+    "inherited": 904,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "scikit-learn__scikit-learn-13142",
+    "repo": "scikit-learn/scikit-learn",
+    "commit": "1c8668b0",
+    "raw_files": 9,
+    "view_files": 823,
+    "inherited": 814,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "psf__requests-1142",
+    "repo": "psf/requests",
+    "commit": "22623bd8",
+    "raw_files": 69,
+    "view_files": 69,
+    "inherited": 0,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sphinx-doc__sphinx-9658",
+    "repo": "sphinx-doc/sphinx",
+    "commit": "232dbe41",
+    "raw_files": 52,
+    "view_files": 355,
+    "inherited": 303,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sympy__sympy-15809",
+    "repo": "sympy/sympy",
+    "commit": "28d913d3",
+    "raw_files": 99,
+    "view_files": 1287,
+    "inherited": 1188,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "astropy__astropy-13033",
+    "repo": "astropy/astropy",
+    "commit": "298ccb47",
+    "raw_files": 166,
+    "view_files": 963,
+    "inherited": 797,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sphinx-doc__sphinx-10323",
+    "repo": "sphinx-doc/sphinx",
+    "commit": "31eba1a7",
+    "raw_files": 514,
+    "view_files": 529,
+    "inherited": 15,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sympy__sympy-11618",
+    "repo": "sympy/sympy",
+    "commit": "360290c4",
+    "raw_files": 1044,
+    "view_files": 1044,
+    "inherited": 0,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sphinx-doc__sphinx-10449",
+    "repo": "sphinx-doc/sphinx",
+    "commit": "36367765",
+    "raw_files": 8,
+    "view_files": 531,
+    "inherited": 523,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "pydata__xarray-4966",
+    "repo": "pydata/xarray",
+    "commit": "37522e99",
+    "raw_files": 32,
+    "view_files": 164,
+    "inherited": 132,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "pytest-dev__pytest-6202",
+    "repo": "pytest-dev/pytest",
+    "commit": "3a668ea6",
+    "raw_files": 2,
+    "view_files": 195,
+    "inherited": 193,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "pytest-dev__pytest-10356",
+    "repo": "pytest-dev/pytest",
+    "commit": "3c153494",
+    "raw_files": 42,
+    "view_files": 264,
+    "inherited": 222,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sympy__sympy-22080",
+    "repo": "sympy/sympy",
+    "commit": "3f8c8c23",
+    "raw_files": 206,
+    "view_files": 1520,
+    "inherited": 1314,
+    "gold_paths": 2,
+    "gold_paths_in_view": 2
+  },
+  {
+    "query_id": "pytest-dev__pytest-7521",
+    "repo": "pytest-dev/pytest",
+    "commit": "41d211c2",
+    "raw_files": 11,
+    "view_files": 218,
+    "inherited": 207,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "pydata__xarray-7393",
+    "repo": "pydata/xarray",
+    "commit": "41fef6f1",
+    "raw_files": 114,
+    "view_files": 178,
+    "inherited": 64,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "matplotlib__matplotlib-25311",
+    "repo": "matplotlib/matplotlib",
+    "commit": "430fb1db",
+    "raw_files": 600,
+    "view_files": 1651,
+    "inherited": 1051,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "django__django-12708",
+    "repo": "django/django",
+    "commit": "447980e7",
+    "raw_files": 37,
+    "view_files": 2197,
+    "inherited": 2160,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "matplotlib__matplotlib-24177",
+    "repo": "matplotlib/matplotlib",
+    "commit": "493d608e",
+    "raw_files": 7,
+    "view_files": 1035,
+    "inherited": 1028,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "astropy__astropy-13977",
+    "repo": "astropy/astropy",
+    "commit": "5250b244",
+    "raw_files": 827,
+    "view_files": 982,
+    "inherited": 155,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "mwaskom__seaborn-3069",
+    "repo": "mwaskom/seaborn",
+    "commit": "54cab15b",
+    "raw_files": 142,
+    "view_files": 142,
+    "inherited": 0,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sphinx-doc__sphinx-9230",
+    "repo": "sphinx-doc/sphinx",
+    "commit": "567ff227",
+    "raw_files": 21,
+    "view_files": 355,
+    "inherited": 334,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "pytest-dev__pytest-5262",
+    "repo": "pytest-dev/pytest",
+    "commit": "58e6a09d",
+    "raw_files": 153,
+    "view_files": 153,
+    "inherited": 0,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "django__django-15554",
+    "repo": "django/django",
+    "commit": "59ab3fd0",
+    "raw_files": 59,
+    "view_files": 2302,
+    "inherited": 2243,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "pytest-dev__pytest-7205",
+    "repo": "pytest-dev/pytest",
+    "commit": "5e7f1ab4",
+    "raw_files": 123,
+    "view_files": 214,
+    "inherited": 91,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "matplotlib__matplotlib-25122",
+    "repo": "matplotlib/matplotlib",
+    "commit": "5ec2bd27",
+    "raw_files": 394,
+    "view_files": 1078,
+    "inherited": 684,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sphinx-doc__sphinx-9673",
+    "repo": "sphinx-doc/sphinx",
+    "commit": "5fb51fb1",
+    "raw_files": 1,
+    "view_files": 355,
+    "inherited": 354,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "matplotlib__matplotlib-20859",
+    "repo": "matplotlib/matplotlib",
+    "commit": "64619e53",
+    "raw_files": 37,
+    "view_files": 996,
+    "inherited": 959,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "astropy__astropy-13398",
+    "repo": "astropy/astropy",
+    "commit": "6500928d",
+    "raw_files": 343,
+    "view_files": 972,
+    "inherited": 629,
+    "gold_paths": 3,
+    "gold_paths_in_view": 3
+  },
+  {
+    "query_id": "pylint-dev__pylint-7277",
+    "repo": "pylint-dev/pylint",
+    "commit": "684a1d6a",
+    "raw_files": 128,
+    "view_files": 2039,
+    "inherited": 1911,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "astropy__astropy-13236",
+    "repo": "astropy/astropy",
+    "commit": "6ed769d5",
+    "raw_files": 226,
+    "view_files": 967,
+    "inherited": 741,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sympy__sympy-13798",
+    "repo": "sympy/sympy",
+    "commit": "7121bdf1",
+    "raw_files": 38,
+    "view_files": 1145,
+    "inherited": 1107,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sympy__sympy-15349",
+    "repo": "sympy/sympy",
+    "commit": "768da1c6",
+    "raw_files": 10,
+    "view_files": 1280,
+    "inherited": 1270,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "pydata__xarray-2905",
+    "repo": "pydata/xarray",
+    "commit": "7c4e2ac8",
+    "raw_files": 149,
+    "view_files": 149,
+    "inherited": 0,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "django__django-11095",
+    "repo": "django/django",
+    "commit": "7d49ad76",
+    "raw_files": 2,
+    "view_files": 2134,
+    "inherited": 2132,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "astropy__astropy-14598",
+    "repo": "astropy/astropy",
+    "commit": "80c3854a",
+    "raw_files": 37,
+    "view_files": 994,
+    "inherited": 957,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sphinx-doc__sphinx-9711",
+    "repo": "sphinx-doc/sphinx",
+    "commit": "81a4fd97",
+    "raw_files": 3,
+    "view_files": 355,
+    "inherited": 352,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "django__django-10880",
+    "repo": "django/django",
+    "commit": "838e432e",
+    "raw_files": 330,
+    "view_files": 2134,
+    "inherited": 1804,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sympy__sympy-19346",
+    "repo": "sympy/sympy",
+    "commit": "94fb7206",
+    "raw_files": 403,
+    "view_files": 1388,
+    "inherited": 985,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "pylint-dev__pylint-4551",
+    "repo": "pylint-dev/pylint",
+    "commit": "99589b08",
+    "raw_files": 781,
+    "view_files": 781,
+    "inherited": 0,
+    "gold_paths": 4,
+    "gold_paths_in_view": 4
+  },
+  {
+    "query_id": "scikit-learn__scikit-learn-13135",
+    "repo": "scikit-learn/scikit-learn",
+    "commit": "a061ada4",
+    "raw_files": 3,
+    "view_files": 823,
+    "inherited": 820,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "matplotlib__matplotlib-13989",
+    "repo": "matplotlib/matplotlib",
+    "commit": "a3e2897b",
+    "raw_files": 852,
+    "view_files": 852,
+    "inherited": 0,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "astropy__astropy-14508",
+    "repo": "astropy/astropy",
+    "commit": "a3f4ae6c",
+    "raw_files": 20,
+    "view_files": 994,
+    "inherited": 974,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "pydata__xarray-4629",
+    "repo": "pydata/xarray",
+    "commit": "a41edc7b",
+    "raw_files": 55,
+    "view_files": 152,
+    "inherited": 97,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "scikit-learn__scikit-learn-14087",
+    "repo": "scikit-learn/scikit-learn",
+    "commit": "a5743ed3",
+    "raw_files": 10,
+    "view_files": 823,
+    "inherited": 813,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "astropy__astropy-14182",
+    "repo": "astropy/astropy",
+    "commit": "a5917978",
+    "raw_files": 45,
+    "view_files": 982,
+    "inherited": 937,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "pydata__xarray-4094",
+    "repo": "pydata/xarray",
+    "commit": "a64cf2d5",
+    "raw_files": 41,
+    "view_files": 152,
+    "inherited": 111,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "matplotlib__matplotlib-22871",
+    "repo": "matplotlib/matplotlib",
+    "commit": "a7b7260b",
+    "raw_files": 6,
+    "view_files": 1012,
+    "inherited": 1006,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "astropy__astropy-8707",
+    "repo": "astropy/astropy",
+    "commit": "a85a0747",
+    "raw_files": 574,
+    "view_files": 725,
+    "inherited": 151,
+    "gold_paths": 2,
+    "gold_paths_in_view": 2
+  },
+  {
+    "query_id": "pytest-dev__pytest-10051",
+    "repo": "pytest-dev/pytest",
+    "commit": "aa55975c",
+    "raw_files": 236,
+    "view_files": 264,
+    "inherited": 28,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "astropy__astropy-14995",
+    "repo": "astropy/astropy",
+    "commit": "b16c7d12",
+    "raw_files": 240,
+    "view_files": 1038,
+    "inherited": 798,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "scikit-learn__scikit-learn-13779",
+    "repo": "scikit-learn/scikit-learn",
+    "commit": "b34751b7",
+    "raw_files": 114,
+    "view_files": 823,
+    "inherited": 709,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sphinx-doc__sphinx-7462",
+    "repo": "sphinx-doc/sphinx",
+    "commit": "b3e26a6c",
+    "raw_files": 9,
+    "view_files": 328,
+    "inherited": 319,
+    "gold_paths": 2,
+    "gold_paths_in_view": 2
+  },
+  {
+    "query_id": "astropy__astropy-8872",
+    "repo": "astropy/astropy",
+    "commit": "b750a0e6",
+    "raw_files": 79,
+    "view_files": 731,
+    "inherited": 652,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "matplotlib__matplotlib-20488",
+    "repo": "matplotlib/matplotlib",
+    "commit": "b7ce415c",
+    "raw_files": 799,
+    "view_files": 994,
+    "inherited": 195,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sympy__sympy-16766",
+    "repo": "sympy/sympy",
+    "commit": "b8fe457a",
+    "raw_files": 121,
+    "view_files": 1289,
+    "inherited": 1168,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "scikit-learn__scikit-learn-10297",
+    "repo": "scikit-learn/scikit-learn",
+    "commit": "b90661d6",
+    "raw_files": 660,
+    "view_files": 664,
+    "inherited": 4,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "scikit-learn__scikit-learn-12585",
+    "repo": "scikit-learn/scikit-learn",
+    "commit": "bfc4a566",
+    "raw_files": 431,
+    "view_files": 770,
+    "inherited": 339,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "astropy__astropy-14539",
+    "repo": "astropy/astropy",
+    "commit": "c0a24c1d",
+    "raw_files": 4,
+    "view_files": 994,
+    "inherited": 990,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "astropy__astropy-14309",
+    "repo": "astropy/astropy",
+    "commit": "cdb66059",
+    "raw_files": 311,
+    "view_files": 993,
+    "inherited": 682,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "django__django-15732",
+    "repo": "django/django",
+    "commit": "ce69e34b",
+    "raw_files": 7,
+    "view_files": 2307,
+    "inherited": 2300,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "astropy__astropy-12907",
+    "repo": "astropy/astropy",
+    "commit": "d16bfe05",
+    "raw_files": 873,
+    "view_files": 945,
+    "inherited": 72,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "pytest-dev__pytest-7432",
+    "repo": "pytest-dev/pytest",
+    "commit": "e6e300e7",
+    "raw_files": 73,
+    "view_files": 218,
+    "inherited": 145,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "django__django-10914",
+    "repo": "django/django",
+    "commit": "e7fd69d0",
+    "raw_files": 94,
+    "view_files": 2134,
+    "inherited": 2040,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "pytest-dev__pytest-6197",
+    "repo": "pytest-dev/pytest",
+    "commit": "e856638b",
+    "raw_files": 56,
+    "view_files": 195,
+    "inherited": 139,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "scikit-learn__scikit-learn-26194",
+    "repo": "scikit-learn/scikit-learn",
+    "commit": "e886ce4e",
+    "raw_files": 228,
+    "view_files": 1152,
+    "inherited": 924,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "pydata__xarray-3677",
+    "repo": "pydata/xarray",
+    "commit": "ef6e6a7b",
+    "raw_files": 102,
+    "view_files": 152,
+    "inherited": 50,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "sphinx-doc__sphinx-9698",
+    "repo": "sphinx-doc/sphinx",
+    "commit": "f050a777",
+    "raw_files": 20,
+    "view_files": 355,
+    "inherited": 335,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "matplotlib__matplotlib-26208",
+    "repo": "matplotlib/matplotlib",
+    "commit": "f0f13394",
+    "raw_files": 25,
+    "view_files": 1078,
+    "inherited": 1053,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "matplotlib__matplotlib-25287",
+    "repo": "matplotlib/matplotlib",
+    "commit": "f8ffce6d",
+    "raw_files": 504,
+    "view_files": 1078,
+    "inherited": 574,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  },
+  {
+    "query_id": "scikit-learn__scikit-learn-25102",
+    "repo": "scikit-learn/scikit-learn",
+    "commit": "f9a1cf07",
+    "raw_files": 846,
+    "view_files": 1144,
+    "inherited": 298,
+    "gold_paths": 2,
+    "gold_paths_in_view": 2
+  },
+  {
+    "query_id": "astropy__astropy-14369",
+    "repo": "astropy/astropy",
+    "commit": "fa4e8d1c",
+    "raw_files": 35,
+    "view_files": 994,
+    "inherited": 959,
+    "gold_paths": 2,
+    "gold_paths_in_view": 2
+  },
+  {
+    "query_id": "django__django-13794",
+    "repo": "django/django",
+    "commit": "fe886eee",
+    "raw_files": 3,
+    "view_files": 2244,
+    "inherited": 2241,
+    "gold_paths": 1,
+    "gold_paths_in_view": 1
+  }
+]

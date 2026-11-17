@@ -2,6 +2,29 @@
 
 本仓库在真实 SWE-bench Code Retrieval 数据上实现了 BM25、SweRank dense、LocAgent 结构检索、固定 RRF、route-v2 自适应路由和三种 training-free 新融合。所有实验使用 CPU，不训练检索模型、不调用付费 API、不运行自动 Bug 修复。
 
+## 第一阶段：版本感知的多策略检索
+
+检索默认在 **version 作用域**下运行：先重建 base commit 时刻的完整仓库视图（对每个路径取不晚于 base commit 的最新归档版本），再在视图内做 BM25、dense、结构扩展与融合。这样结果里不会出现同一路径的其他版本，也不会因为内容哈希去重而漏掉继承文件。开关见前端 “Version scope”、CLI `--scope`、API `scope` 字段；`commit` 保留旧的原始快照语义，用于复现历史实验。
+
+- 审计：[reports/stage1_audit.md](reports/stage1_audit.md)
+- 统一评测：[reports/stage1_evaluation.md](reports/stage1_evaluation.md)
+- 进度与下一轮入口：[reports/stage1_progress.md](reports/stage1_progress.md)
+
+首次使用前需生成文档归档（一次性，约 3 秒；也可由 `IR_WORK` 指向其他数据根目录）：
+
+```bash
+/home/three/ir-work/venvs/swerank/bin/python scripts/build_doc_archive.py
+```
+
+统一评测（复用已有 dense 向量与图，不重新编码）：
+
+```bash
+/home/three/ir-work/venvs/swerank/bin/python scripts/eval/evaluate_app_methods.py \
+  --qids results/adaptive/qids_version_22.json \
+  --output results/eval/app_methods_22.jsonl \
+  --summary results/eval/app_methods_22.summary.json
+```
+
 ## 本轮新增：可运行的自适应代码检索原型
 
 `app/` 现在提供一个真实的本地搜索应用：选择已索引仓库快照、粘贴 Bug 描述，查看严格文件排序、独立的结构扩展、检索策略、实际耗时和索引覆盖。后端支持 fixed BM25、fixed SweRank dense、fixed RRF、route-v2，以及 protected、confidence、selective 三种新融合，共七种策略。

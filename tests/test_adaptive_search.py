@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import unittest
+from unittest import mock
 
 import networkx as nx
 import numpy as np
 
 from app import evidence
 from app.graph import expand_files
-from app.search import run
+from app.search import METHODS, run
 from app.text import BM25, snippet, tokenize
 
 
@@ -81,6 +82,7 @@ class FakeIndex:
     commit = "abc12345"
     full_commit = "abc12345" + "0" * 32
     files = ["docs.py", "parser.py", "writer.py"]
+    scope = "version"
     bm25_build_seconds = 0.01
     graph = None
     graph_load_seconds = 0.0
@@ -93,7 +95,7 @@ class FakeIndex:
         return self._bm25
 
     def dense_rows(self):
-        return np.asarray([], dtype=np.int64), []
+        return np.asarray([0, 1, 2], dtype=np.int64), [0, 1, 2]
 
     def read(self, path):
         return {
@@ -115,6 +117,56 @@ class SearchPayloadTests(unittest.TestCase):
         self.assertTrue(result["ranked"][0]["snippet"])
         self.assertEqual(result["strategy"]["routing"]["rule"], "fixed")
         self.assertIn("total_ms", result["timing"])
+        self.assertEqual(result["scope"]["scope"], "version")
+
+    def test_every_method_returns_the_same_payload_contract(self):
+        class FakeStore:
+            available = True
+            matrix = np.asarray(
+                [[0.0, 0.0, 1.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]], dtype=np.float32
+            )
+
+            @classmethod
+            def get(cls):
+                return cls()
+
+        class FakeEncoder:
+            @classmethod
+            def is_loaded(cls):
+                return True
+
+            @classmethod
+            def encode_query(cls, text):
+                return np.asarray([1.0, 0.0, 0.0], dtype=np.float32)
+
+        required = {
+            "query",
+            "method",
+            "method_label",
+            "layout",
+            "scope",
+            "strategy",
+            "ranked",
+            "expanded",
+            "coverage",
+            "timing",
+            "cost",
+        }
+        with mock.patch("app.search.DenseStore", FakeStore), mock.patch(
+            "app.search.Encoder", FakeEncoder
+        ):
+            for method in METHODS:
+                with self.subTest(method=method):
+                    result = run(FakeIndex(), "parse column", method=method, top_k=2, expand=False)
+                    self.assertLessEqual(required, set(result))
+                    self.assertEqual(result["method"], method)
+                    self.assertEqual(len(result["ranked"]), 2)
+                    self.assertEqual(result["ranked"][0]["path"], "parser.py")
+                    for item in result["ranked"]:
+                        self.assertIn("snippet", item)
+                        self.assertIn("evidence", item)
+                    self.assertIn("w_bm25", result["strategy"]["routing"])
+                    self.assertIn("w_dense", result["strategy"]["routing"])
 
 
 if __name__ == "__main__":

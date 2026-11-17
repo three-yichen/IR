@@ -146,3 +146,16 @@ python scripts/eval/run_fusion_eval.py \
 - 新融合方法没有在独立测试集上超过固定 RRF；当前最稳的默认性能基线仍是 RRF。
 - 自动修复不在本阶段范围内。
 
+## 8. 版本作用域（2026-11-17 新增）
+
+语料按内容哈希去重，导出的 base-commit 快照只含有该 commit 下存储的文件（均值 203 个），继承文件全部缺席，dense 也因查不到对应行而垫底。现在检索默认在 **version 作用域**运行：
+
+- `app/versions.py` 对每个路径取“不晚于 base commit 的最新归档版本”，用公开 SWE-bench 元数据的 instance 创建时间作提交序代理；
+- 解析结果物化到 `views/<repo>/<commit>/`，并写入 `view.json`（解析路径数、继承数、只在 base 之后归档的路径数、构建耗时）；
+- `SnapshotIndex` 用视图里的路径与 doc_id 建表，BM25、dense、图扩展都在同一份视图上运行；
+- 79 个已索引快照的路径级 Gold 覆盖率从 77.3% 提升到 100%，平均可见文件从 203 增至 918。
+
+作用域通过三处开关切换：前端 “Version scope”、CLI `--scope version|commit`、API 请求体 `scope`。`commit` 保留原始快照语义，用于复现历史实验；`SnapshotIndex.get` 的默认值仍是 `commit`，HTTP 与 CLI 默认 `version`。
+
+审计与评测结果见 `reports/stage1_audit.md`、`reports/stage1_evaluation.md`，进度见 `reports/stage1_progress.md`。
+

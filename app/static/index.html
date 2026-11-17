@@ -126,6 +126,13 @@
           <input id="topk" type="number" value="10" min="1" max="50" />
         </div>
         <div>
+          <label for="scope">Version scope</label>
+          <select id="scope">
+            <option value="version">version: base-commit tree</option>
+            <option value="commit">commit: raw snapshot</option>
+          </select>
+        </div>
+        <div>
           <label for="expandBudget">Expanded budget</label>
           <input id="expandBudget" type="number" value="5" min="0" max="50" />
         </div>
@@ -237,7 +244,9 @@ async function loadRepos() {
   snapshots.forEach(function (s, i) {
     const opt = document.createElement('option');
     opt.value = String(i);
-    opt.textContent = s.repo + ' @ ' + s.commit + '  (' + s.files + ' files' + (s.graph ? ', graph' : ', no graph') + ')';
+    const total = s.version_files == null ? s.files : s.version_files;
+    const inherited = s.version_inherited ? ', ' + s.version_inherited + ' inherited' : '';
+    opt.textContent = s.repo + ' @ ' + s.commit + '  (' + total + ' files' + inherited + (s.graph ? ', graph' : ', no graph') + ')';
     sel.appendChild(opt);
   });
   const pref = snapshots.findIndex(function (s) { return s.repo === 'astropy/astropy' && s.commit === '6ed769d5'; });
@@ -267,6 +276,7 @@ function payload() {
   return {
     repo: snap.repo, commit: snap.commit, query: $('query').value.trim(),
     method: $('method').value, top_k: Number($('topk').value) || 10,
+    scope: $('scope').value,
     expand: true, expand_budget: Number($('expandBudget').value) || 0,
     hops: Number($('hops').value) || 1,
     expansion_policy: $('expansionPolicy').value
@@ -333,11 +343,15 @@ function renderExpanded(result) {
 function renderCoverage(result) {
   const c = result.coverage;
   const cost = result.cost;
+  const view = c.view;
   function metric(k, v) { return '<div class="metric"><div class="v">' + esc(v) + '</div><div class="k">' + esc(k) + '</div></div>'; }
   const warnings = (c.warnings || []).map(function (w) { return '<p class="warn">' + esc(w) + '</p>'; }).join('');
   $('coverage').innerHTML =
     '<div class="coverage-grid">' +
       metric('snapshot files', c.snapshot_files) +
+      (view ? metric('paths in version view', view.resolved_paths + ' / ' + view.corpus_paths) : '') +
+      (view ? metric('inherited versions', view.paths_inherited_from_older_commits) : '') +
+      (view ? metric('paths only after base', view.paths_only_archived_after_base) : '') +
       metric('corpus docs at commit', c.corpus_docs_for_commit) +
       metric('snapshot / corpus', Math.round(c.snapshot_corpus_alignment * 100) + '%') +
       metric('repo path union covered', Math.round(c.repo_path_coverage * 100) + '% of ' + c.repo_distinct_paths) +
@@ -360,7 +374,7 @@ function render(result) {
   renderRanked(result);
   renderExpanded(result);
   renderCoverage(result);
-  $('status').textContent = result.scope.repo + ' @ ' + result.scope.commit + ' | ' + result.timing.total_ms + ' ms total';
+  $('status').textContent = result.scope.repo + ' @ ' + result.scope.commit + ' | ' + (result.scope.scope || 'commit') + ' scope | ' + result.timing.total_ms + ' ms total';
 }
 
 async function doSearch() {

@@ -1,9 +1,15 @@
-"""Indexes backing the search app: corpus snapshot, BM25, dense vectors, code graph."""
+"""Indexes backing the search app: corpus snapshot, BM25, dense vectors, code graph.
+
+Two scopes are supported. 'commit' is the raw exported snapshot: the files the
+corpus stores under the base commit itself, which is what the historical
+reproduction scripts use. 'version' rebuilds the whole tree visible at the base
+commit through app.versions, adding files inherited from earlier commits; the API
+uses it by default so that results never mix versions of the same path.
+"""
 
 from __future__ import annotations
 
 import json
-import os
 import pickle
 import threading
 import time
@@ -12,13 +18,15 @@ from pathlib import Path
 
 import numpy as np
 
+from app import paths, versions
 from app.text import BM25, tokenize
 
-WORK = Path(os.environ.get("IR_WORK", "/home/three/ir-work"))
-DATASET = WORK / "datasets/SWEbenchCodeRetrieval"
-REPOS = WORK / "repos"
-GRAPHS = WORK / "graphs"
-EMB_CACHE = WORK / "cache/swerank"
+WORK = paths.WORK
+DATASET = paths.DATASET
+REPOS = paths.REPOS
+GRAPHS = paths.GRAPHS
+EMB_CACHE = paths.EMB_CACHE
+SCOPES = ("version", "commit")
 
 
 def manifest_path() -> Path:
@@ -30,6 +38,28 @@ def load_manifest() -> dict[str, dict]:
     if not path.exists():
         raise RuntimeError(f"missing snapshot manifest: {path}")
     return json.loads(path.read_text())
+
+
+def resolve_snapshot(repo: str, commit: str) -> str | None:
+    """Manifest key for a repo and commit, accepting an unabbreviated commit prefix."""
+    manifest = load_manifest()
+    exact = [
+        full
+        for full, info in manifest.items()
+        if info["repo"] == repo and info["commit"] == commit
+    ]
+    if len(exact) == 1:
+        return exact[0]
+    prefix = [
+        full
+        for full, info in manifest.items()
+        if info["repo"] == repo and full.startswith(commit)
+    ]
+    if len(prefix) == 1:
+        return prefix[0]
+    if len(prefix) > 1:
+        raise LookupError(f"ambiguous commit prefix {commit} for {repo}: {len(prefix)} snapshots")
+    return None
 
 
 class DenseStore:
@@ -95,16 +125,30 @@ class RepoPaths:
 class SnapshotIndex:
     """One repository snapshot: files, BM25, dense rows and (optional) code graph."""
 
-    _cache: dict[str, "SnapshotIndex"] = {}
+    _cache: dict[tuple[str, str], "SnapshotIndex"] = {}
     _lock = threading.Lock()
 
-    def __init__(self, key: str, info: dict) -> None:
+    def __init__(self, key: str, info: dict, scope: str = "commit") -> None:
+        if scope not in SCOPES:
+            raise ValueError(f"unknown scope: {scope}")
         self.key = key
         self.info = info
+        self.scope = scope
         self.repo = info["repo"]
         self.commit = info["commit"]
         self.full_commit = info["full_commit"]
-        self.root = Path(info["root"])
+        self.view: dict | None = None
+        if scope == "version":
+            plan = versions.resolution(self.repo, self.commit)
+            if plan.documents:
+                self.view = versions.ensure_view(self.repo, self.commit)
+                self.root = Path(self.view["root"])
+            else:
+                self.view = {"fallback_reason": "commit order unavailable: no path could be resolved"}
+                self.scope = "commit"
+                self.root = Path(info["root"])
+        else:
+            self.root = Path(info["root"])
         self.files: list[str] = []
         self.doc_ids: list[str] = []
         self._bm25: BM25 | None = None
@@ -115,6 +159,12 @@ class SnapshotIndex:
         self._build_doc_table()
 
     def _build_doc_table(self) -> None:
+        if self.scope == "version" and self.view is not None:
+            plan = versions.resolution(self.repo, self.commit)
+            files = [path for path in plan.paths if (self.root / path).is_file()]
+            self.files = files
+            self.doc_ids = [plan.documents[path] for path in files]
+            return
         files = sorted(
             str(p.relative_to(self.root)).replace("\\", "/")
             for p in self.root.rglob("*")
@@ -124,15 +174,16 @@ class SnapshotIndex:
         self.doc_ids = [f"{self.repo}:{self.commit}:{f}" for f in files]
 
     @classmethod
-    def get(cls, key: str) -> "SnapshotIndex":
+    def get(cls, key: str, scope: str = "commit") -> "SnapshotIndex":
         with cls._lock:
-            if key not in cls._cache:
+            cache_key = (key, scope)
+            if cache_key not in cls._cache:
                 manifest = load_manifest()
                 info = manifest.get(key)
                 if info is None:
                     raise KeyError(key)
-                cls._cache[key] = SnapshotIndex(key, info)
-        return cls._cache[key]
+                cls._cache[cache_key] = SnapshotIndex(key, info, scope=scope)
+        return cls._cache[cache_key]
 
     @property
     def bm25(self) -> BM25:
@@ -188,11 +239,24 @@ class SnapshotIndex:
                 f"this snapshot covers {repo_union_coverage:.1%} of the {len(repo_union)} paths "
                 "observed for this repository across the corpus; the corpus view itself may be partial"
             )
-        if corpus_docs and len(self.files) != corpus_docs:
+        if self.scope == "commit" and corpus_docs and len(self.files) != corpus_docs:
             warnings.append(
                 f"exported snapshot has {len(self.files)} files but the corpus holds {corpus_docs} "
                 "documents for this commit; some files are missing from the local snapshot"
             )
+        if self.scope == "version" and self.view:
+            view_paths = int(self.view.get("corpus_paths", 0))
+            if view_paths and len(self.files) < 0.5 * view_paths:
+                warnings.append(
+                    f"version view resolves {len(self.files)}/{view_paths} paths for this repository; "
+                    "the commit order proxy may be incomplete"
+                )
+            if not self.view.get("commit_order_available", True):
+                warnings.append(
+                    "instance metadata missing: commit order unknown, version view cannot resolve paths"
+                )
+        if self.view and self.view.get("fallback_reason"):
+            warnings.append(f"version view unavailable ({self.view['fallback_reason']}); using the raw snapshot")
         if len(dense_keep) != len(self.files):
             warnings.append(
                 f"dense embeddings cover {len(dense_keep)}/{len(self.files)} snapshot files; "
@@ -207,7 +271,7 @@ class SnapshotIndex:
             )
         if not DenseStore.get().available:
             warnings.append("dense embeddings missing: semantic retrieval disabled")
-        if corpus_alignment and corpus_alignment < 1.0:
+        if self.scope == "commit" and corpus_alignment and corpus_alignment < 1.0:
             warnings.append(
                 f"snapshot/corpus alignment is {corpus_alignment:.1%}; results may miss indexed files"
             )
@@ -215,6 +279,23 @@ class SnapshotIndex:
         return {
             "repo": self.repo,
             "commit": self.commit,
+            "scope": self.scope,
+            "view": None
+            if self.view is None
+            else {
+                key: self.view.get(key)
+                for key in (
+                    "corpus_documents",
+                    "corpus_paths",
+                    "resolved_paths",
+                    "paths_at_base_commit",
+                    "paths_inherited_from_older_commits",
+                    "paths_only_archived_after_base",
+                    "base_rank",
+                    "cached",
+                    "build_seconds",
+                )
+            },
             "snapshot_files": len(self.files),
             "corpus_docs_for_commit": corpus_docs,
             "snapshot_corpus_alignment": round(corpus_alignment, 3),

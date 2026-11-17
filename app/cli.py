@@ -5,16 +5,19 @@ from __future__ import annotations
 import argparse
 import json
 
-from app.index import SnapshotIndex, load_manifest
+from app.index import SCOPES, SnapshotIndex, resolve_snapshot
 from app.search import EXPANSION_POLICIES, METHODS
 from app.search import run as run_search
 
 
 def resolve(repo: str, commit: str) -> str:
-    for full, info in load_manifest().items():
-        if info["repo"] == repo and (info["commit"] == commit or full.startswith(commit)):
-            return full
-    raise SystemExit(f"snapshot not indexed: {repo}@{commit}")
+    try:
+        key = resolve_snapshot(repo, commit)
+    except LookupError as exc:
+        raise SystemExit(str(exc)) from None
+    if key is None:
+        raise SystemExit(f"snapshot not indexed: {repo}@{commit}")
+    return key
 
 
 def main() -> None:
@@ -23,6 +26,12 @@ def main() -> None:
     parser.add_argument("--commit", required=True)
     parser.add_argument("--query", required=True)
     parser.add_argument("--method", default="adaptive", choices=list(METHODS))
+    parser.add_argument(
+        "--scope",
+        default="version",
+        choices=list(SCOPES),
+        help="version rebuilds the base-commit tree; commit reads the raw exported snapshot",
+    )
     parser.add_argument("--top-k", type=int, default=10)
     parser.add_argument("--expand-budget", type=int, default=10)
     parser.add_argument("--hops", type=int, default=1)
@@ -32,7 +41,7 @@ def main() -> None:
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
-    index = SnapshotIndex.get(resolve(args.repo, args.commit))
+    index = SnapshotIndex.get(resolve(args.repo, args.commit), scope=args.scope)
     result = run_search(
         index,
         args.query,

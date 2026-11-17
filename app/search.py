@@ -332,6 +332,7 @@ def run(
             "commit": index.commit,
             "full_commit": index.full_commit,
             "files": len(index.files),
+            "scope": getattr(index, "scope", "commit"),
         },
         "strategy": {
             "requested": method,
