@@ -12,6 +12,7 @@ GRAPHS = WORK / "graphs"
 EMB_CACHE = WORK / "cache/swerank"
 ARCHIVE = WORK / "cache/doc_archive.sqlite"
 VIEWS = WORK / "views"
+GITMIRROR = WORK / "gitmirror"
 INSTANCE_METADATA = WORK / "datasets/swebench_metadata/swebench-test.parquet"
 
 

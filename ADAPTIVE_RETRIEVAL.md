@@ -159,3 +159,5 @@ python scripts/eval/run_fusion_eval.py \
 
 审计与评测结果见 `reports/stage1_audit.md`、`reports/stage1_evaluation.md`，进度见 `reports/stage1_progress.md`。
 
+2026-11-18 更新：视图现在以真实 Git tree 为准。base commit 若在本地部分镜像中，路径取自 `git ls-tree`，文件内容按 Git blob 哈希与归档匹配，直接来自 Git 的补齐文件会标为无向量。79 个快照、67,385 个文件逐一核对全部一致；旧的提交序推断视图有 9.48% 的路径不在目标 commit、8.07% 的文件内容错误。核对细节与检索影响见 `reports/stage1_version_integrity.md`，逐快照结果见 `results/eval/version_integrity.csv`。
+

@@ -1,33 +1,39 @@
 """Reconstruct the repository tree visible at a base commit.
 
-The corpus deduplicates files by content hash. A document id therefore carries the
-commit where that content was stored, not every commit where the file is visible.
-Exporting a snapshot by filtering on the commit prefix returns only the files that
-changed at that commit (873 of 1,038 astropy paths, 7 of them for one instance).
+Two sources are supported, in priority order:
 
-Resolving a base commit means picking, for every path, the newest archived version
-that is not newer than the base commit. Commit order comes from the earliest
-creation time of the public SWE-bench instances that reference each commit, the same
-proxy used by the version-aware controls in PROTOCOL_CONTROLS.md. Issue text, gold
-paths and patches are never read here.
+1. git - if the commit is present in the local partial mirror, its tree is the
+   ground truth. Paths come from git ls-tree, and every path is matched to archived
+   content by Git blob hash, so a file is only used when its bytes are identical to
+   the commit's bytes. Branch mixing, deleted files and renames cannot leak in.
+2. archive - otherwise the old inference is kept: for each path take the newest
+   archived version whose commit proxy rank is not newer than the base commit. This
+   is an approximation and is labelled as such in every payload; it is never counted
+   as verified content.
 
-The resolved tree is materialised once into a view directory so that the indexer
-and the structural expander can read ordinary files, and so repeated runs are cheap.
+The corpus is content-hash deduplicated and stores each file once under the commit
+where that content was first stored, which is why the archive alone cannot answer
+"what did this commit contain".
+
+Resolved trees are materialised into a view directory so the indexer and the
+structural expander can read ordinary files, and so repeated runs are cheap.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
+import shutil
 import sqlite3
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
-from app import paths
+from app import gitobjects, paths
 
-SCHEMA = 1
+SCHEMA = 2
 
 
 def _connect() -> sqlite3.Connection:
@@ -41,7 +47,10 @@ def _connect() -> sqlite3.Connection:
 
 
 class CommitOrder:
-    """Per-repository commit order derived from instance creation times."""
+    """Per-repository commit order derived from instance creation times.
+
+    Only used by the archive fallback; it is not a Git ancestry proof.
+    """
 
     _instance: "CommitOrder | None" = None
     _lock = threading.Lock()
@@ -90,27 +99,102 @@ class CommitOrder:
 class ViewPlan:
     repo: str
     base_commit: str
-    base_rank: int | None
-    documents: dict[str, str]
-    stats: dict
+    source: str
+    documents: dict[str, str] = field(default_factory=dict)
+    blobs: dict[str, str] = field(default_factory=dict)
+    base_rank: int | None = None
+    stats: dict = field(default_factory=dict)
 
     @property
     def paths(self) -> list[str]:
-        return sorted(self.documents)
+        return sorted(set(self.documents) | set(self.blobs))
+
+    @property
+    def verified(self) -> bool:
+        return self.source == "git"
 
     def to_dict(self) -> dict:
         return {
             "repo": self.repo,
             "base_commit": self.base_commit,
+            "source": self.source,
             "base_rank": self.base_rank,
             **self.stats,
         }
 
 
+@lru_cache(maxsize=64)
+def corpus_paths(repo: str) -> tuple[str, ...]:
+    connection = _connect()
+    try:
+        rows = connection.execute(
+            "SELECT DISTINCT path FROM docs WHERE repo = ?", (repo,)
+        ).fetchall()
+    finally:
+        connection.close()
+    return tuple(sorted(str(row[0]) for row in rows))
+
+
+@lru_cache(maxsize=64)
+def content_index(repo: str) -> dict[str, str]:
+    """Git blob sha -> archived document id, for every doc of one repository."""
+    connection = _connect()
+    index: dict[str, str] = {}
+    try:
+        cursor = connection.execute("SELECT doc_id, text FROM docs WHERE repo = ?", (repo,))
+        for doc_id, text in cursor:
+            data = (text or "").encode("utf-8", errors="replace")
+            header = b"blob %d\0" % len(data)
+            index[hashlib.sha1(header + data).hexdigest()] = str(doc_id)
+    finally:
+        connection.close()
+    return index
+
+
+def resolve_git(repo: str, full_commit: str) -> ViewPlan | None:
+    """Exact plan from the commit tree, or None when the commit is not available."""
+    tree = gitobjects.ls_tree(repo, full_commit)
+    if tree is None:
+        return None
+    universe = set(corpus_paths(repo))
+    hashes = content_index(repo)
+    documents: dict[str, str] = {}
+    blobs: dict[str, str] = {}
+    for path, (_mode, sha) in tree.items():
+        if path not in universe:
+            continue
+        doc_id = hashes.get(sha)
+        if doc_id is None:
+            blobs[path] = sha
+        else:
+            documents[path] = doc_id
+    stats = {
+        "git_files": len(tree),
+        "corpus_paths": len(universe),
+        "paths_in_commit": len(documents) + len(blobs),
+        "content_matched_documents": len(documents),
+        "content_missing_from_archive": len(blobs),
+        "corpus_paths_absent_from_commit": len(universe - set(tree)),
+        "commit_order_available": True,
+    }
+    return ViewPlan(
+        repo=repo,
+        base_commit=full_commit[:8],
+        source="git",
+        documents=documents,
+        blobs=blobs,
+        base_rank=None,
+        stats=stats,
+    )
+
+
 def resolve_rows(
     rows: list[tuple[str, str]], repo_rank: dict[str, int], base_commit: str
 ) -> tuple[dict[str, str], dict]:
-    """Pure resolution of (doc_id, path) rows into one document per path."""
+    """Pure resolution of (doc_id, path) rows into one document per path.
+
+    Archive fallback only: commit order is a proxy and membership is not proven.
+    """
     base = base_commit[:8]
     base_rank = repo_rank.get(base)
     usable: dict[str, tuple[int, str]] = {}
@@ -146,10 +230,15 @@ def resolve_rows(
 
 
 @lru_cache(maxsize=256)
-def resolution(repo: str, base_commit: str) -> ViewPlan:
-    """Map every path visible at base_commit to the archived version to read."""
+def resolution(repo: str, base_commit: str, full_commit: str | None = None) -> ViewPlan:
+    """Choose the best available plan: exact Git tree, else archive inference."""
+    revisions = [full_commit] if full_commit else []
+    revisions.append(base_commit)
+    for revision in revisions:
+        plan = resolve_git(repo, revision)
+        if plan is not None:
+            return plan
     order = CommitOrder.get()
-    base = base_commit[:8]
     repo_rank = order.order.get(repo, {})
     connection = _connect()
     try:
@@ -158,14 +247,15 @@ def resolution(repo: str, base_commit: str) -> ViewPlan:
         ).fetchall()
     finally:
         connection.close()
-    documents, stats = resolve_rows(rows, repo_rank, base)
+    documents, stats = resolve_rows(rows, repo_rank, base_commit)
     stats["corpus_documents"] = len(rows)
     stats["commit_order_available"] = order.available
     return ViewPlan(
         repo=repo,
-        base_commit=base,
-        base_rank=stats["base_rank"],
+        base_commit=base_commit[:8],
+        source="archive",
         documents=documents,
+        base_rank=stats["base_rank"],
         stats=stats,
     )
 
@@ -174,6 +264,8 @@ _materialise_lock = threading.Lock()
 
 
 def _read_texts(doc_ids: list[str]) -> dict[str, str]:
+    if not doc_ids:
+        return {}
     connection = _connect()
     out: dict[str, str] = {}
     try:
@@ -189,19 +281,25 @@ def _read_texts(doc_ids: list[str]) -> dict[str, str]:
     return out
 
 
-def ensure_view(repo: str, base_commit: str) -> dict:
+def _view_root(repo: str, base_commit: str) -> Path:
+    return paths.VIEWS / paths.repo_slug(repo) / base_commit[:8]
+
+
+def ensure_view(repo: str, base_commit: str, full_commit: str | None = None) -> dict:
     """Materialise the resolved tree and return its root plus resolution stats."""
-    plan = resolution(repo, base_commit)
-    target = paths.VIEWS / paths.repo_slug(repo) / plan.base_commit
+    plan = resolution(repo, base_commit, full_commit)
+    target = _view_root(repo, base_commit)
     meta_path = target / "view.json"
     with _materialise_lock:
         if meta_path.exists():
             meta = json.loads(meta_path.read_text())
-            if meta.get("schema") == SCHEMA:
+            if meta.get("schema") == SCHEMA and meta.get("source") == plan.source:
                 meta["root"] = str(target)
                 meta["cached"] = True
                 return meta
         started = time.perf_counter()
+        if target.exists():
+            shutil.rmtree(target)
         target.mkdir(parents=True, exist_ok=True)
         texts = _read_texts(sorted(plan.documents.values()))
         written = 0
@@ -213,12 +311,24 @@ def ensure_view(repo: str, base_commit: str) -> dict:
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_text(text, encoding="utf-8", errors="replace")
             written += 1
+        fetched = 0
+        for path, sha in plan.blobs.items():
+            data = gitobjects.blob(repo, sha)
+            if data is None:
+                continue
+            destination = target / path
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(data)
+            fetched += 1
         meta = {
             "schema": SCHEMA,
             "repo": repo,
             "base_commit": plan.base_commit,
-            "base_rank": plan.base_rank,
-            "files": written,
+            "source": plan.source,
+            "verified": plan.verified,
+            "files": written + fetched,
+            "archive_documents": written,
+            "git_blobs_fetched": fetched,
             "root": str(target),
             "cached": False,
             "build_seconds": round(time.perf_counter() - started, 2),
@@ -229,11 +339,10 @@ def ensure_view(repo: str, base_commit: str) -> dict:
 
 
 def view_exists(repo: str, base_commit: str) -> bool:
-    plan = resolution(repo, base_commit)
-    return (paths.VIEWS / paths.repo_slug(repo) / plan.base_commit / "view.json").exists()
+    return (_view_root(repo, base_commit) / "view.json").exists()
 
 
-def view_stats(repo: str, base_commit: str) -> dict:
+def view_stats(repo: str, base_commit: str, full_commit: str | None = None) -> dict:
     """Resolution stats without materialising the files."""
-    plan = resolution(repo, base_commit)
-    return {"paths": plan.stats["resolved_paths"], **plan.stats}
+    plan = resolution(repo, base_commit, full_commit)
+    return {"paths": len(plan.paths), "source": plan.source, **plan.stats}

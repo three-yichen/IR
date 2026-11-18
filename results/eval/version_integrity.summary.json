@@ -1,0 +1,15 @@
+{
+  "snapshots_total": 79,
+  "snapshots_verified": 79,
+  "snapshots_unverified": 0,
+  "files_compared": 67385,
+  "content_matched": 67385,
+  "content_mismatch": 0,
+  "missing_files": 0,
+  "extra_files": 0,
+  "content_consistency": 1.0,
+  "mean_completeness": 1.0,
+  "gold_paths": 91,
+  "gold_paths_in_view": 91,
+  "seconds": 28.7
+}

@@ -93,3 +93,50 @@
 | CLI 冒烟 | --method bm25 + --scope version（967 文件）与 --scope commit（226 文件）均正常 |
 | 评测 | 22 条探索集（308 次检索）与 79 个快照（1,106 次检索）全部完成并落盘 |
 | 子进程 | uvicorn 已关闭；评测与归档构建均正常退出；无遗留后台任务 |
+
+## 8. 2026-11-18 更新：Git 版本一致性验证与修复
+
+本轮只做一件事：确认 version 视图是否等于真实 base commit，并修复。详细报告见 reports/stage1_version_integrity.md，逐快照结果见 results/eval/version_integrity.csv。
+
+| 项目 | 结果 |
+|---|---|
+| 验证的 Commit | 79 / 79（11 个仓库），全部从 GitHub 按 SHA 浅拉取到本地 bare 部分克隆 |
+| 逐文件比对 | 67,385 个文件，内容一致 67,385，不一致 0，缺失 0，额外 0 |
+| 旧实现错误量 | 9.48% 路径不在目标 Commit；8.07% 文件内容错误；1,735 个应索引文件缺失 |
+| Gold 路径覆盖率 | 仍为 1.000（91/91）；覆盖率不再等同于“内容正确”，两个指标分开报告 |
+| 测试 | 53 项全部通过（新增 7 项 Git 版本测试：真实内容、同路径不同版本、跨分支、删除/重命名、缺归档、未知 Commit、七策略共用视图） |
+| 检索影响（22 条） | R@10 基本持平（dense 0.606→0.621、selective 0.686→0.731，其余不变）；融合类 MRR 下降约 1.7pp |
+
+代码变更：
+
+- app/gitobjects.py（新增）、app/versions.py（Git tree 优先、blob 哈希匹配、来源标注、SCHEMA 2）、app/index.py（无向量文件处理与覆盖告警）、app/server.py 与前端（显示视图来源与验证状态）。
+- scripts/gitify_mirrors.py、scripts/verify_version_views.py、scripts/analysis/legacy_view_audit.py。
+- tests/test_git_versions.py。
+
+可复用缓存：
+
+- /home/three/ir-work/gitmirror/*.git：11 个 bare 部分克隆，含 79 个 base commit 的 tree，可离线使用。
+- /home/three/ir-work/views/：全部重建为 Git 校验视图，view.json 含 source=git、verified=true、内容匹配与缺失计数。
+
+未完成 / 下一轮：
+
+1. 语料中其余 repo+commit 快照（约 400 个）未取树验证；如需，扩展 scripts/gitify_mirrors.py 的输入即可。
+2. 79 快照的新视图评测已完成：R@10 为 BM25 0.612、dense 0.603、RRF 0.779、adaptive 0.748、protected 0.814、confidence 0.779、selective 0.754（旧视图同口径 0.606/0.587/0.754/0.748/0.814/0.754/0.729），Gold 覆盖率仍为 1.000。
+3. Protected 融合的独立测试可以在已验证视图上开始；建议先固定 splits/test_queries.json，再补跑 45 条测试集快照。
+4. 浅克隆不支持祖先关系查询；若后续需要 merge-base 级别判断，需改为完整克隆或 depth 更大的拉取。
+
+恢复命令：
+
+    /home/three/ir-work/venvs/swerank/bin/python -m unittest discover -s tests -v
+    /home/three/ir-work/venvs/swerank/bin/python scripts/verify_version_views.py --rebuild --output results/eval/version_integrity.csv --summary results/eval/version_integrity.summary.json
+    /home/three/ir-work/venvs/swerank/bin/python scripts/eval/evaluate_app_methods.py --all-snapshots --scopes version --output results/eval/app_methods_79_git.jsonl --summary results/eval/app_methods_79_git.summary.json
+
+运行记录：
+
+| 项目 | 记录 |
+|---|---|
+| 实际耗时 | 约 40 分钟（09:20–10:00，Asia/Shanghai） |
+| 测试 | 53 项全部通过 |
+| 评测 | 22 条与 79 个快照各重跑一次（version 作用域，7 方法） |
+| 接口/CLI | CLI 两种作用域正常；版本视图 885 文件、3 个 Git 补齐文件告警正确 |
+| 子进程 | 拉取、重建、评测进程均已退出，无遗留后台任务 |

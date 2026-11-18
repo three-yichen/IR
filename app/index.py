@@ -138,10 +138,12 @@ class SnapshotIndex:
         self.commit = info["commit"]
         self.full_commit = info["full_commit"]
         self.view: dict | None = None
+        self.plan = None
         if scope == "version":
-            plan = versions.resolution(self.repo, self.commit)
-            if plan.documents:
-                self.view = versions.ensure_view(self.repo, self.commit)
+            plan = versions.resolution(self.repo, self.commit, self.full_commit)
+            if plan.paths:
+                self.plan = plan
+                self.view = versions.ensure_view(self.repo, self.commit, self.full_commit)
                 self.root = Path(self.view["root"])
             else:
                 self.view = {"fallback_reason": "commit order unavailable: no path could be resolved"}
@@ -150,7 +152,7 @@ class SnapshotIndex:
         else:
             self.root = Path(info["root"])
         self.files: list[str] = []
-        self.doc_ids: list[str] = []
+        self.doc_ids: list[str | None] = []
         self._bm25: BM25 | None = None
         self.bm25_build_seconds = 0.0
         self._graph = None
@@ -159,11 +161,11 @@ class SnapshotIndex:
         self._build_doc_table()
 
     def _build_doc_table(self) -> None:
-        if self.scope == "version" and self.view is not None:
-            plan = versions.resolution(self.repo, self.commit)
+        if self.scope == "version" and self.plan is not None:
+            plan = self.plan
             files = [path for path in plan.paths if (self.root / path).is_file()]
             self.files = files
-            self.doc_ids = [plan.documents[path] for path in files]
+            self.doc_ids = [plan.documents.get(path) for path in files]
             return
         files = sorted(
             str(p.relative_to(self.root)).replace("\\", "/")
@@ -246,14 +248,20 @@ class SnapshotIndex:
             )
         if self.scope == "version" and self.view:
             view_paths = int(self.view.get("corpus_paths", 0))
-            if view_paths and len(self.files) < 0.5 * view_paths:
+            if self.view.get("source") != "git" and view_paths and len(self.files) < 0.5 * view_paths:
                 warnings.append(
                     f"version view resolves {len(self.files)}/{view_paths} paths for this repository; "
                     "the commit order proxy may be incomplete"
                 )
-            if not self.view.get("commit_order_available", True):
+            if self.view.get("source") != "git":
                 warnings.append(
-                    "instance metadata missing: commit order unknown, version view cannot resolve paths"
+                    "version view is inferred from the archive because the commit tree is unavailable; "
+                    "file contents are not verified against Git"
+                )
+            if self.view.get("content_missing_from_archive"):
+                warnings.append(
+                    f"{self.view['content_missing_from_archive']} files in this commit were missing from the "
+                    "archive and were read from Git; they have no dense embedding"
                 )
         if self.view and self.view.get("fallback_reason"):
             warnings.append(f"version view unavailable ({self.view['fallback_reason']}); using the raw snapshot")
@@ -285,6 +293,13 @@ class SnapshotIndex:
             else {
                 key: self.view.get(key)
                 for key in (
+                    "source",
+                    "verified",
+                    "git_files",
+                    "paths_in_commit",
+                    "content_matched_documents",
+                    "content_missing_from_archive",
+                    "corpus_paths_absent_from_commit",
                     "corpus_documents",
                     "corpus_paths",
                     "resolved_paths",

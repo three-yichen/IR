@@ -56,17 +56,25 @@ class ResolveRowsTests(unittest.TestCase):
 
 @unittest.skipUnless(paths.ARCHIVE.exists(), "document archive not built")
 class VersionViewIntegrationTests(unittest.TestCase):
-    def test_astropy_view_inherits_files_from_earlier_commits(self):
-        meta = versions.ensure_view("astropy/astropy", "d16bfe05")
-        self.assertGreater(meta["files"], meta["paths_at_base_commit"])
-        self.assertEqual(meta["files"], meta["resolved_paths"])
-        self.assertGreater(meta["paths_inherited_from_older_commits"], 0)
+    FULL = "d16bfe05a744909de4b27f5875fe0d4ed41ce607"
+
+    def test_astropy_view_uses_the_git_tree_when_available(self):
+        plan = versions.resolution("astropy/astropy", "d16bfe05", self.FULL)
+        if plan.source != "git":
+            self.skipTest("astropy mirror not fetched; archive fallback in use")
+        self.assertTrue(plan.verified)
+        self.assertEqual(len(plan.paths), plan.stats["paths_in_commit"])
+        self.assertEqual(
+            plan.stats["paths_in_commit"],
+            plan.stats["content_matched_documents"] + plan.stats["content_missing_from_archive"],
+        )
+        self.assertLess(plan.stats["paths_in_commit"], plan.stats["git_files"])
 
     def test_resolution_is_deterministic_across_calls(self):
-        first = versions.resolution("astropy/astropy", "d16bfe05")
-        second = versions.resolution("astropy/astropy", "d16bfe05")
+        first = versions.resolution("astropy/astropy", "d16bfe05", self.FULL)
+        second = versions.resolution("astropy/astropy", "d16bfe05", self.FULL)
         self.assertIs(first, second)
-        self.assertEqual(sorted(first.documents), first.paths)
+        self.assertEqual(first.paths, sorted(first.paths))
 
 
 if __name__ == "__main__":

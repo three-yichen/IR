@@ -101,7 +101,7 @@ def repos() -> list[dict]:
     out = []
     for full, info in load_manifest().items():
         try:
-            view = versions.view_stats(info["repo"], info["commit"])
+            view = versions.view_stats(info["repo"], info["commit"], info["full_commit"])
         except RuntimeError as exc:  # archive not built yet
             view = {"error": str(exc)}
         out.append(
@@ -111,6 +111,8 @@ def repos() -> list[dict]:
                 "full_commit": full,
                 "files": info["files"],
                 "version_files": view.get("resolved_paths"),
+                "version_paths": view.get("paths"),
+                "version_source": view.get("source"),
                 "version_inherited": view.get("paths_inherited_from_older_commits"),
                 "version_cached": versions.view_exists(info["repo"], info["commit"]),
                 "graph": (GRAPHS / f"{full}.pkl").exists(),

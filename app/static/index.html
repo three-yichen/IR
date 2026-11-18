@@ -244,9 +244,10 @@ async function loadRepos() {
   snapshots.forEach(function (s, i) {
     const opt = document.createElement('option');
     opt.value = String(i);
-    const total = s.version_files == null ? s.files : s.version_files;
+    const total = s.version_paths == null ? s.files : s.version_paths;
     const inherited = s.version_inherited ? ', ' + s.version_inherited + ' inherited' : '';
-    opt.textContent = s.repo + ' @ ' + s.commit + '  (' + total + ' files' + inherited + (s.graph ? ', graph' : ', no graph') + ')';
+    const source = s.version_source || 'unknown';
+    opt.textContent = s.repo + ' @ ' + s.commit + '  (' + total + ' files' + inherited + ', ' + source + (s.graph ? ', graph' : ', no graph') + ')';
     sel.appendChild(opt);
   });
   const pref = snapshots.findIndex(function (s) { return s.repo === 'astropy/astropy' && s.commit === '6ed769d5'; });
@@ -349,9 +350,10 @@ function renderCoverage(result) {
   $('coverage').innerHTML =
     '<div class="coverage-grid">' +
       metric('snapshot files', c.snapshot_files) +
-      (view ? metric('paths in version view', view.resolved_paths + ' / ' + view.corpus_paths) : '') +
-      (view ? metric('inherited versions', view.paths_inherited_from_older_commits) : '') +
-      (view ? metric('paths only after base', view.paths_only_archived_after_base) : '') +
+      (view ? metric('view source', view.source + (view.verified ? ' (verified)' : ' (inferred)')) : '') +
+      (view ? metric('paths in commit', view.paths_in_commit) : '') +
+      (view ? metric('content matched', view.content_matched_documents) : '') +
+      (view ? metric('missing from archive', view.content_missing_from_archive) : '') +
       metric('corpus docs at commit', c.corpus_docs_for_commit) +
       metric('snapshot / corpus', Math.round(c.snapshot_corpus_alignment * 100) + '%') +
       metric('repo path union covered', Math.round(c.repo_path_coverage * 100) + '% of ' + c.repo_distinct_paths) +

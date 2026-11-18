@@ -1,0 +1,84 @@
+{
+  "queries": 22,
+  "top_k": 10,
+  "expand_budget": 10,
+  "conditions": {
+    "version/bm25": {
+      "recall_at_1": 0.3182,
+      "recall_at_5": 0.6515,
+      "recall_at_10": 0.697,
+      "mrr_at_10": 0.4277,
+      "ndcg_at_10": 0.4919,
+      "gold_paths_in_scope": 1.0,
+      "two_tier_coverage": 0.7689,
+      "median_seconds": 1.631,
+      "queries": 22
+    },
+    "version/dense": {
+      "recall_at_1": 0.2841,
+      "recall_at_5": 0.5492,
+      "recall_at_10": 0.6212,
+      "mrr_at_10": 0.4444,
+      "ndcg_at_10": 0.4798,
+      "gold_paths_in_scope": 1.0,
+      "two_tier_coverage": 0.7576,
+      "median_seconds": 0.453,
+      "queries": 22
+    },
+    "version/fuse": {
+      "recall_at_1": 0.3636,
+      "recall_at_5": 0.6742,
+      "recall_at_10": 0.7765,
+      "mrr_at_10": 0.528,
+      "ndcg_at_10": 0.587,
+      "gold_paths_in_scope": 1.0,
+      "two_tier_coverage": 0.7879,
+      "median_seconds": 0.508,
+      "queries": 22
+    },
+    "version/adaptive": {
+      "recall_at_1": 0.3182,
+      "recall_at_5": 0.6742,
+      "recall_at_10": 0.7765,
+      "mrr_at_10": 0.5028,
+      "ndcg_at_10": 0.5677,
+      "gold_paths_in_scope": 1.0,
+      "two_tier_coverage": 0.7879,
+      "median_seconds": 0.503,
+      "queries": 22
+    },
+    "version/protected": {
+      "recall_at_1": 0.3636,
+      "recall_at_5": 0.6742,
+      "recall_at_10": 0.9015,
+      "mrr_at_10": 0.5422,
+      "ndcg_at_10": 0.6218,
+      "gold_paths_in_scope": 1.0,
+      "two_tier_coverage": 0.9242,
+      "median_seconds": 0.494,
+      "queries": 22
+    },
+    "version/confidence": {
+      "recall_at_1": 0.3636,
+      "recall_at_5": 0.6742,
+      "recall_at_10": 0.7765,
+      "mrr_at_10": 0.527,
+      "ndcg_at_10": 0.5859,
+      "gold_paths_in_scope": 1.0,
+      "two_tier_coverage": 0.7879,
+      "median_seconds": 0.512,
+      "queries": 22
+    },
+    "version/selective": {
+      "recall_at_1": 0.3636,
+      "recall_at_5": 0.6742,
+      "recall_at_10": 0.7311,
+      "mrr_at_10": 0.5205,
+      "ndcg_at_10": 0.5708,
+      "gold_paths_in_scope": 1.0,
+      "two_tier_coverage": 0.7879,
+      "median_seconds": 0.468,
+      "queries": 22
+    }
+  }
+}

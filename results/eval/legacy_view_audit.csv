@@ -1,0 +1,80 @@
+repo,commit,legacy_files,commit_paths,legacy_extra_paths,legacy_wrong_content,legacy_correct_content,legacy_missing_paths,legacy_extra_examples
+astropy/astropy,0df94ff7,973,888,85,32,856,0,ah_bootstrap.py astropy/_erfa/__init__.py astropy/_erfa/erfa_generator.py
+astropy/astropy,19cc8047,972,887,85,29,858,0,ah_bootstrap.py astropy/_erfa/__init__.py astropy/_erfa/erfa_generator.py
+astropy/astropy,1a4462d7,982,895,87,28,867,0,ah_bootstrap.py astropy/_erfa/__init__.py astropy/_erfa/erfa_generator.py
+astropy/astropy,298ccb47,963,881,82,24,857,0,ah_bootstrap.py astropy/_erfa/erfa_generator.py astropy/_erfa/setup_package.py
+astropy/astropy,5250b244,982,895,87,28,867,0,ah_bootstrap.py astropy/_erfa/__init__.py astropy/_erfa/erfa_generator.py
+astropy/astropy,6500928d,972,887,85,25,862,0,ah_bootstrap.py astropy/_erfa/__init__.py astropy/_erfa/erfa_generator.py
+astropy/astropy,6ed769d5,967,885,82,24,861,0,ah_bootstrap.py astropy/_erfa/erfa_generator.py astropy/_erfa/setup_package.py
+astropy/astropy,80c3854a,994,904,90,90,814,0,ah_bootstrap.py astropy/_erfa/__init__.py astropy/_erfa/erfa_generator.py
+astropy/astropy,a3f4ae6c,994,904,90,102,802,0,ah_bootstrap.py astropy/_erfa/__init__.py astropy/_erfa/erfa_generator.py
+astropy/astropy,a5917978,982,895,87,95,800,0,ah_bootstrap.py astropy/_erfa/__init__.py astropy/_erfa/erfa_generator.py
+astropy/astropy,a85a0747,725,747,37,35,653,59,astropy/config/setup_package.py astropy/coordinates/setup_package.py astropy/extern/setup_package.py
+astropy/astropy,b16c7d12,1038,861,177,41,820,0,astropy/coordinates/representation.py astropy/io/misc/asdf/extension.py astropy/io/misc/asdf/tags/coordinates/tests/test_angle.py
+astropy/astropy,b750a0e6,731,753,37,39,655,59,astropy/config/setup_package.py astropy/coordinates/setup_package.py astropy/extern/setup_package.py
+astropy/astropy,c0a24c1d,994,904,90,102,802,0,ah_bootstrap.py astropy/_erfa/__init__.py astropy/_erfa/erfa_generator.py
+astropy/astropy,cdb66059,993,904,89,67,837,0,ah_bootstrap.py astropy/_erfa/__init__.py astropy/_erfa/erfa_generator.py
+astropy/astropy,d16bfe05,945,875,70,22,853,0,ah_bootstrap.py astropy/_erfa/erfa_generator.py astropy/_erfa/setup_package.py
+astropy/astropy,fa4e8d1c,994,904,90,168,736,0,ah_bootstrap.py astropy/_erfa/__init__.py astropy/_erfa/erfa_generator.py
+django/django,14d026cc,2134,2040,95,36,2003,1,django/contrib/admin/templatetags/admin_static.py django/contrib/staticfiles/templatetags/staticfiles.py django/db/backends/postgresql_psycopg2/__init__.py
+django/django,179ee13e,2262,2130,133,551,1578,1,django/contrib/admin/bin/compress.py tests/auth_tests/test_remote_user_deprecation.py tests/expressions/test_deprecation.py
+django/django,447980e7,2197,2091,107,305,1785,1,tests/auth_tests/test_remote_user_deprecation.py tests/settings_tests/test_file_charset.py tests/test_utils/test_deprecated_features.py
+django/django,59ab3fd0,2302,2172,130,49,2123,0,django/contrib/admin/bin/compress.py django/db/migrations/operations/utils.py tests/auth_tests/test_remote_user_deprecation.py
+django/django,7d49ad76,2134,2036,99,260,1775,1,tests/admin_views/test_history_view.py tests/check_framework/urls/bad_error_handlers_invalid_path.py tests/model_fields/test_filepathfield.py
+django/django,838e432e,2134,2024,111,154,1869,1,django/utils/topological_sort.py tests/admin_scripts/configured_dynamic_settings_manage.py tests/admin_views/test_history_view.py
+django/django,ce69e34b,2307,2177,130,69,2108,0,django/contrib/admin/bin/compress.py django/db/migrations/operations/utils.py tests/auth_tests/test_remote_user_deprecation.py
+django/django,e7fd69d0,2134,2025,110,183,1841,1,django/utils/topological_sort.py tests/admin_scripts/configured_dynamic_settings_manage.py tests/admin_views/test_history_view.py
+django/django,fe886eee,2244,2138,107,184,1953,1,django/contrib/admin/bin/compress.py tests/auth_tests/test_remote_user_deprecation.py tests/postgres_tests/test_json.py
+matplotlib/matplotlib,430fb1db,1651,890,761,579,311,0,examples/animation/animation_demo.py examples/animation/dynamic_image.py examples/animation/multiple_axes.py
+matplotlib/matplotlib,493d608e,1035,888,147,70,818,0,examples/pyplots/fig_axes_labels_simple.py examples/pyplots/fig_axes_customize_simple.py examples/pyplots/auto_subplots_adjust.py
+matplotlib/matplotlib,5ec2bd27,1078,897,181,50,847,0,examples/pyplots/fig_axes_labels_simple.py examples/pyplots/pyplot_mathtext.py examples/specialty_plots/leftventricle_bulleye.py
+matplotlib/matplotlib,64619e53,996,884,112,25,859,0,examples/animation/double_pendulum_sgskip.py examples/axes_grid1/simple_axes_divider2.py examples/axes_grid1/simple_rgb.py
+matplotlib/matplotlib,a3e2897b,852,852,0,9,843,0,
+matplotlib/matplotlib,a7b7260b,1012,903,109,81,822,0,examples/ticks_and_spines/auto_ticks.py examples/ticks_and_spines/date_precision_and_epochs.py examples/ticks_and_spines/spines_bounds.py
+matplotlib/matplotlib,b7ce415c,994,885,109,23,862,0,examples/animation/double_pendulum_sgskip.py examples/axes_grid1/simple_axes_divider2.py examples/axes_grid1/simple_rgb.py
+matplotlib/matplotlib,f0f13394,1078,893,761,184,133,576,examples/animation/animation_demo.py examples/animation/dynamic_image.py examples/animation/multiple_axes.py
+matplotlib/matplotlib,f8ffce6d,1078,890,188,46,844,0,examples/pyplots/fig_axes_labels_simple.py examples/pyplots/pyplot_mathtext.py examples/specialty_plots/leftventricle_bulleye.py
+mwaskom/seaborn,54cab15b,142,142,0,0,142,0,
+psf/requests,22623bd8,69,69,0,6,63,0,
+pydata/xarray,118f4d99,152,132,20,1,131,0,.github/workflows/parse_logs.py asv_bench/benchmarks/pandas.py asv_bench/benchmarks/repr.py
+pydata/xarray,1757dffa,152,132,20,1,131,0,.github/workflows/parse_logs.py asv_bench/benchmarks/pandas.py asv_bench/benchmarks/repr.py
+pydata/xarray,37522e99,164,150,14,115,35,0,xarray/_version.py doc/examples/_code/weather_data_setup.py versioneer.py
+pydata/xarray,41fef6f1,178,168,10,13,155,0,xarray/_version.py doc/examples/_code/weather_data_setup.py versioneer.py
+pydata/xarray,7c4e2ac8,149,149,0,0,149,0,
+pydata/xarray,a41edc7b,152,146,6,76,70,0,xarray/_version.py doc/examples/_code/weather_data_setup.py versioneer.py
+pydata/xarray,a64cf2d5,152,141,11,37,104,0,xarray/_version.py doc/examples/_code/weather_data_setup.py versioneer.py
+pydata/xarray,ef6e6a7b,152,141,11,27,114,0,.github/workflows/parse_logs.py asv_bench/benchmarks/pandas.py asv_bench/benchmarks/repr.py
+pylint-dev/pylint,684a1d6a,2039,1853,186,227,1626,0,pylint/checkers/base.py pylint/checkers/classes.py pylint/checkers/python3.py
+pylint-dev/pylint,99589b08,781,788,0,7,774,7,
+pytest-dev/pytest,3a668ea6,195,195,2,124,69,2,src/_pytest/_code/_py2traceback.py testing/example_scripts/deprecated/test_fixture_named_request.py
+pytest-dev/pytest,3c153494,264,235,29,4,231,0,src/_pytest/mark/evaluate.py src/_pytest/resultlog.py scripts/release-on-comment.py
+pytest-dev/pytest,41d211c2,218,207,19,65,134,8,src/_pytest/mark/evaluate.py doc/en/_themes/flask_theme_support.py doc/en/example/costlysetup/conftest.py
+pytest-dev/pytest,58e6a09d,153,190,0,2,151,37,
+pytest-dev/pytest,5e7f1ab4,214,202,16,72,126,4,doc/en/example/costlysetup/conftest.py doc/en/example/costlysetup/sub_a/__init__.py doc/en/example/costlysetup/sub_a/test_quick.py
+pytest-dev/pytest,aa55975c,264,236,28,4,232,0,src/_pytest/mark/evaluate.py src/_pytest/resultlog.py scripts/release-on-comment.py
+pytest-dev/pytest,e6e300e7,218,206,19,64,135,7,src/_pytest/mark/evaluate.py doc/en/_themes/flask_theme_support.py doc/en/example/costlysetup/conftest.py
+pytest-dev/pytest,e856638b,195,195,2,124,69,2,src/_pytest/_code/_py2traceback.py testing/example_scripts/deprecated/test_fixture_named_request.py
+scikit-learn/scikit-learn,1c8668b0,823,714,109,120,594,0,sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py sklearn/ensemble/voting.py sklearn/impute/_base.py
+scikit-learn/scikit-learn,a061ada4,823,714,109,120,594,0,sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py sklearn/ensemble/voting.py sklearn/impute/_base.py
+scikit-learn/scikit-learn,a5743ed3,823,696,127,232,464,0,sklearn/impute.py sklearn/ensemble/voting_classifier.py sklearn/preprocessing/imputation.py
+scikit-learn/scikit-learn,b34751b7,823,698,125,119,579,0,sklearn/ensemble/voting_classifier.py sklearn/impute/_base.py examples/compose/column_transformer_mixed_types.py
+scikit-learn/scikit-learn,b90661d6,664,660,4,16,644,0,sklearn/compose/_column_transformer.py sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py sklearn/ensemble/voting.py
+scikit-learn/scikit-learn,bfc4a566,770,711,59,8,703,0,sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py sklearn/ensemble/voting.py sklearn/impute/_base.py
+scikit-learn/scikit-learn,e886ce4e,1152,855,297,36,819,0,examples/plot_johnson_lindenstrauss_bound.py sklearn/cluster/dbscan_.py sklearn/cluster/hierarchical.py
+scikit-learn/scikit-learn,f9a1cf07,1144,853,291,0,853,0,examples/plot_johnson_lindenstrauss_bound.py sklearn/cluster/dbscan_.py sklearn/cluster/hierarchical.py
+sphinx-doc/sphinx,232dbe41,355,511,12,54,289,168,tests/roots/test-linkcheck-localserver-two-links/conf.py tests/test_autodoc.py sphinx/builders/applehelp.py
+sphinx-doc/sphinx,31eba1a7,529,514,15,29,485,0,tests/roots/test-linkcheck-localserver-two-links/conf.py tests/test_autodoc.py sphinx/search/jssplitter.py
+sphinx-doc/sphinx,36367765,531,514,17,29,485,0,tests/roots/test-linkcheck-localserver-two-links/conf.py tests/test_autodoc.py sphinx/ext/autodoc/deprecated.py
+sphinx-doc/sphinx,567ff227,355,507,12,51,292,164,tests/roots/test-linkcheck-localserver-two-links/conf.py tests/test_autodoc.py sphinx/builders/applehelp.py
+sphinx-doc/sphinx,5fb51fb1,355,511,12,57,286,168,tests/roots/test-linkcheck-localserver-two-links/conf.py tests/test_autodoc.py sphinx/builders/applehelp.py
+sphinx-doc/sphinx,81a4fd97,355,511,12,55,288,168,tests/roots/test-linkcheck-localserver-two-links/conf.py tests/test_autodoc.py sphinx/builders/applehelp.py
+sphinx-doc/sphinx,b3e26a6c,328,458,0,1,327,130,
+sphinx-doc/sphinx,f050a777,355,511,12,55,288,168,tests/roots/test-linkcheck-localserver-two-links/conf.py tests/test_autodoc.py sphinx/builders/applehelp.py
+sympy/sympy,10de1a18,1562,1463,99,7,1456,0,sympy/integrals/rubi/rubi.py sympy/polys/numberfields.py sympy/polys/tests/test_numberfields.py
+sympy/sympy,28d913d3,1287,1233,54,0,1233,0,sympy/core/tests/test_eval_power.py sympy/parsing/sympy_tokenize.py sympy/core/tests/test_wester.py
+sympy/sympy,360290c4,1044,1044,0,1,1043,0,
+sympy/sympy,3f8c8c23,1520,1443,78,29,1413,1,sympy/integrals/rubi/rubi.py sympy/core/tests/test_eval_power.py sympy/parsing/sympy_tokenize.py
+sympy/sympy,7121bdf1,1145,1121,24,1,1120,0,sympy/core/tests/test_wester.py sympy/geometry/line3d.py sympy/matrices/expressions/tests/test_matrix_exprs.py
+sympy/sympy,768da1c6,1280,1226,54,0,1226,0,sympy/core/tests/test_eval_power.py sympy/parsing/sympy_tokenize.py sympy/core/tests/test_wester.py
+sympy/sympy,94fb7206,1388,1321,67,53,1268,0,sympy/integrals/rubi/rubi.py sympy/core/tests/test_eval_power.py sympy/parsing/sympy_tokenize.py
+sympy/sympy,b8fe457a,1289,1235,54,1,1234,0,sympy/core/tests/test_eval_power.py sympy/parsing/sympy_tokenize.py sympy/core/tests/test_wester.py
