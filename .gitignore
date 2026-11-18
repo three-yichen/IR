@@ -27,3 +27,15 @@ credentials*
 # 本地临时脚本（scratch，不进版本库）
 tmp_*
 .scratch/
+
+# Stage-2 repair experiments: retain auditable summaries, patches and test logs,
+# but never version the hidden SWE-bench test patch or large per-run event stream.
+results/feedback/**/test_patch.diff
+results/feedback/**/codex_events.jsonl
+results/repair/**/test_patch.diff
+results/repair/**/codex_events.jsonl
+results/repair/**/repo/
+results/repair/**/eval_*/
+results/repair/*aborted*/
+results/repair/pilot_commit_scope_*/
+results/repair/pilot_commit_scope_run_manifest.json

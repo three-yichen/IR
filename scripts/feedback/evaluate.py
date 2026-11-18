@@ -1,0 +1,189 @@
+"""Run a task's real test suite in an isolated Docker container.
+
+The tree under test is copied out of the agent's workspace, the SWE-bench test patch
+is applied to that copy only, and the container runs with no network, capped CPU /
+memory / PIDs and a writable tmpfs. Test patches never enter the repair workspace.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from scripts.feedback.common import GOLD, RUNS, read_json, windows_path, write_json  # noqa: E402
+
+IMAGES = {"django/django": "fb-django310", "sympy/sympy": "fb-sympy39", "sphinx-doc/sphinx": "fb-sphinx39"}
+RUN_ARGS = ["--rm", "--network", "none", "--cpus", "2", "--memory", "3g", "--pids-limit", "256",
+            "--tmpfs", "/tmp:rw,size=512m"]
+ROBOCOPY = "/mnt/c/Windows/system32/robocopy.exe"
+CMD = "/mnt/c/Windows/system32/cmd.exe"
+
+
+def remove_tree(path: Path) -> None:
+    if not path.exists():
+        return
+    subprocess.run([CMD, "/c", "rmdir", "/s", "/q", windows_path(path)], capture_output=True)
+
+
+def copy_tree(src: Path, dst: Path) -> None:
+    remove_tree(dst)
+    dst.mkdir(parents=True, exist_ok=True)
+    subprocess.run([ROBOCOPY, windows_path(src), windows_path(dst), "/E", "/XD", ".git", "__pycache__",
+                    "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/R:1", "/W:1"], capture_output=True)
+
+
+def django_modules(f2p: list[str]) -> list[str]:
+    modules = []
+    for item in f2p:
+        m = re.search(r"\(([^()]+)\)$", item)
+        if not m:
+            continue
+        module = m.group(1).rsplit(".", 1)[0]
+        if module not in modules:
+            modules.append(module)
+    return modules
+
+
+def test_files(gold: dict) -> list[str]:
+    return sorted({ln.split(" ", 1)[1][2:] for ln in gold["test_patch"].splitlines() if ln.startswith("--- a/")})
+
+
+def command(gold: dict) -> tuple[list[str], str]:
+    repo = gold["repo"]
+    if repo == "django/django":
+        mods = django_modules(gold["fail_to_pass"])
+        return ["python", "tests/runtests.py", "--settings=test_sqlite", *mods, "--parallel", "1", "-v", "2"], " ".join(mods)
+    if repo == "sympy/sympy":
+        files = [f for f in test_files(gold) if f.startswith("sympy/") and "/tests/" in f]
+        return ["python", "-m", "pytest", *files, "-v", "-p", "no:cacheprovider", "--tb=long"], " ".join(files)
+    if repo == "sphinx-doc/sphinx":
+        files = [f for f in test_files(gold) if f.startswith("tests/")]
+        return ["python", "-m", "pytest", *files, "-v", "-p", "no:cacheprovider", "--tb=long"], " ".join(files)
+    raise SystemExit(f"no runner configured for {repo}")
+
+
+def parse(python_cmd: list[str], stdout: str, gold: dict) -> dict:
+    status: dict[str, str] = {}
+    if gold["repo"] == "django/django":
+        pat = re.compile(r"^(\w+) \((\S+)\) \.\.\. (ok|FAIL|ERROR|skipped.*)$")
+        pat_block = re.compile(r"^(\w+) \((\S+)\) (failed|error):$")
+        for line in stdout.splitlines():
+            m = pat.match(line.strip())
+            if m:
+                status[f"{m.group(1)} ({m.group(2)})"] = "passed" if m.group(3) == "ok" else (
+                    "skipped" if m.group(3).startswith("skipped") else m.group(3).lower())
+                continue
+            m = pat_block.match(line.strip())
+            if m:
+                status[f"{m.group(1)} ({m.group(2)})"] = "failed" if m.group(3) == "failed" else "error"
+    else:
+        for line in stdout.splitlines():
+            m = re.match(r"^(\S+::\S+) (PASSED|FAILED|ERROR|SKIPPED)", line.strip())
+            if m:
+                status[m.group(1)] = m.group(2).lower()
+    def lookup(item: str) -> str:
+        if item in status:
+            return status[item]
+        m = re.match(r"^(\w+) \((.+)\)$", item)
+        if m and m.group(2).endswith("." + m.group(1)):
+            shortened = f"{m.group(1)} ({m.group(2)[: -len(m.group(1)) - 1]})"
+            if shortened in status:
+                return status[shortened]
+        matches = [v for k, v in status.items() if k.endswith("::" + item) or k.split("::")[-1] == item]
+        if matches:
+            return matches[0]
+        return "not-run"
+    f2p = {item: lookup(item) for item in gold["fail_to_pass"]}
+    p2p = {item: lookup(item) for item in gold["pass_to_pass"]}
+    ran_p2p = {k: v for k, v in p2p.items() if v != "not-run"}
+    return {
+        "fail_to_pass": f2p,
+        "pass_to_pass_ran": ran_p2p,
+        "p2p_regressions": sorted(k for k, v in ran_p2p.items() if v not in ("passed", "skipped")),
+        "resolved_f2p": all(v == "passed" for v in f2p.values()),
+        "resolved": all(v == "passed" for v in f2p.values()) and not any(
+            v not in ("passed", "skipped") for v in ran_p2p.values()),
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--qid", required=True)
+    ap.add_argument("--tree", required=True, help="patched working tree to evaluate")
+    ap.add_argument("--label", required=True)
+    ap.add_argument("--out", required=True, help="output directory")
+    ap.add_argument("--timeout", type=int, default=1800)
+    args = ap.parse_args()
+
+    gold = read_json(GOLD / f"{args.qid}.json")
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    eval_dir = RUNS / args.qid / f"eval_{args.label}"
+    copy_tree(Path(args.tree), eval_dir)
+    # SWE-bench semantics: the official test patch is applied on top of the pristine
+    # test files, so edits the agent made to test files never reach evaluation.
+    base_tree = RUNS / args.qid / "repo"
+    for rel in test_files(gold):
+        src = base_tree / rel
+        dst = eval_dir / rel
+        if src.exists():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+        elif dst.exists():
+            dst.unlink()
+    patch_file = out / "test_patch.diff"
+    patch_file.write_text(gold["test_patch"])
+    applied = subprocess.run(["patch", "-p1", "--batch", "--forward", "-i", str(patch_file), "-d", str(eval_dir)],
+                             capture_output=True, text=True)
+    if applied.returncode != 0:
+        write_json(out / "result.json", {"qid": args.qid, "label": args.label, "status": "test-patch-failed",
+                                         "stderr": applied.stderr})
+        print("TEST PATCH FAILED:", applied.stderr[:1000])
+        raise SystemExit(3)
+
+    cmd, modules = command(gold)
+    started = time.time()
+    container = re.sub(r"[^a-z0-9_.-]", "-", f"ir-repair-{args.qid}-{args.label}".lower())[:60]
+    timed_out = False
+    try:
+        proc = subprocess.run(
+            ["docker", "run", "--name", container, *RUN_ARGS, "-e", "PYTHONPATH=/repo",
+             "-v", f"{eval_dir}:/repo", "-w", "/repo", IMAGES[gold["repo"]], *cmd],
+            capture_output=True, text=True, timeout=args.timeout,
+        )
+        stdout, stderr = proc.stdout, proc.stderr
+        exit_code = proc.returncode
+    except subprocess.TimeoutExpired as exc:
+        timed_out = True
+        subprocess.run(["docker", "rm", "-f", container], capture_output=True)
+        stdout = (exc.stdout.decode(errors="replace") if isinstance(exc.stdout, bytes) else exc.stdout) or ""
+        stderr = (exc.stderr.decode(errors="replace") if isinstance(exc.stderr, bytes) else exc.stderr) or ""
+        exit_code = None
+    elapsed = time.time() - started
+    log = stdout + ("\n--- stderr ---\n" + stderr if stderr.strip() else "")
+    (out / f"tests_{args.label}.log").write_text(log)
+    parsed = parse(cmd, log, gold)
+    result = {"qid": args.qid, "label": args.label, "repo": gold["repo"], "modules": modules,
+              "command": cmd, "exit_code": exit_code, "seconds": round(elapsed, 2),
+              "timed_out": timed_out, **parsed,
+              "f2p_passed": sum(1 for v in parsed["fail_to_pass"].values() if v == "passed"),
+              "f2p_total": len(parsed["fail_to_pass"]),
+              "p2p_ran": len(parsed["pass_to_pass_ran"]),
+              "log_path": str(out / f"tests_{args.label}.log")}
+    write_json(out / "result.json", result)
+    print(json.dumps({k: result[k] for k in ("label", "exit_code", "seconds", "resolved", "resolved_f2p",
+                                             "f2p_passed", "f2p_total", "p2p_ran")}, indent=1))
+    print("f2p:", json.dumps(parsed["fail_to_pass"], indent=1)[:1200])
+
+
+if __name__ == "__main__":
+    main()
+

@@ -1,0 +1,54 @@
+diff --git a/django/utils/autoreload.py b/django/utils/autoreload.py
+index b6af5f5..c90999e 100644
+--- a/django/utils/autoreload.py
++++ b/django/utils/autoreload.py
+@@ -223,8 +223,15 @@ def get_child_arguments():
+     # __spec__ is set when the server was started with the `-m` option,
+     # see https://docs.python.org/3/reference/import.html#main-spec
+     # __spec__ may not exist, e.g. when running in a Conda env.
+-    if getattr(__main__, '__spec__', None) is not None and __main__.__spec__.parent:
+-        args += ['-m', __main__.__spec__.parent]
++    if getattr(__main__, '__spec__', None) is not None:
++        spec = __main__.__spec__
++        if (spec.name == '__main__' or spec.name.endswith('.__main__')) and spec.parent:
++            # Running a package, e.g. `python -m mypackage`.
++            args += ['-m', spec.parent]
++        else:
++            # Running a module, e.g. `python -m mymodule` or
++            # `python -m mypackage.mymodule`.
++            args += ['-m', spec.name]
+         args += sys.argv[1:]
+     elif not py_script.exists():
+         # sys.argv[0] may not exist for several reasons on Windows.
+diff --git a/tests/utils_tests/test_autoreload.py b/tests/utils_tests/test_autoreload.py
+index 7b91686..bac5142 100644
+--- a/tests/utils_tests/test_autoreload.py
++++ b/tests/utils_tests/test_autoreload.py
+@@ -24,6 +24,7 @@ from django.utils import autoreload
+ from django.utils.autoreload import WatchmanUnavailable
+ 
+ from .test_module import __main__ as test_main
++from .test_module.child_module import grandchild_module
+ from .utils import on_macos_with_hfs
+ 
+ 
+@@ -182,6 +183,19 @@ class TestChildArguments(SimpleTestCase):
+             [sys.executable, '-m', 'utils_tests.test_module', 'runserver'],
+         )
+ 
++    @mock.patch.dict(sys.modules, {'__main__': grandchild_module})
++    @mock.patch('sys.argv', ['', 'runserver'])
++    @mock.patch('sys.warnoptions', [])
++    def test_run_as_non_django_dotted_module(self):
++        self.assertEqual(
++            autoreload.get_child_arguments(),
++            [
++                sys.executable, '-m',
++                'utils_tests.test_module.child_module.grandchild_module',
++                'runserver',
++            ],
++        )
++
+     @mock.patch('sys.argv', [__file__, 'runserver'])
+     @mock.patch('sys.warnoptions', ['error'])
+     def test_warnoptions(self):

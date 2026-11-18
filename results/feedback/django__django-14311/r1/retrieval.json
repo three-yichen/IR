@@ -1,0 +1,310 @@
+{
+  "qid": "django__django-14311",
+  "label": "r1",
+  "method": "adaptive",
+  "policy": "ranked_conditioned",
+  "top_k": 10,
+  "expand_budget": 10,
+  "hops": 1,
+  "depth": 200,
+  "query": "Allow autoreloading of `python -m custom_module runserver`\nDescription\n\t \n\t\t(last modified by Mariusz Felisiak)\n\t \nThe original fix [1] only attempted to deal with -m foo.bar where bar is a package and __main__.py exists under foo/bar.\nWhen a dotted name for a module (for example, foo.bar.baz where baz.py resides under foo/bar) is specified like -m foo.bar.baz, the resulting arguments end up being -m foo.bar, which is uncalled for.\n[1] ​https://github.com/django/django/commit/ec6d2531c59466924b645f314ac33f54470d7ac3 \nFixed detection when started non-django modules with \"python -m\" in autoreloader.\n",
+  "query_chars": 605,
+  "seconds": 7.58,
+  "scope": {
+    "repo": "django/django",
+    "commit": "5a8e8f80",
+    "full_commit": "5a8e8f80bb82a867eab7e4d9d099f21d0a976d22",
+    "files": 64
+  },
+  "strategy": {
+    "requested": "adaptive",
+    "effective_weights": {
+      "bm25": 0.5,
+      "dense": 0.5
+    },
+    "routing": {
+      "rule": "R3",
+      "strategy": "hedged-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=0, words=79)",
+      "version": "route-v2"
+    },
+    "evidence": {
+      "chars": 605,
+      "words": 79,
+      "backticked_spans": 1,
+      "backticked_identifiers": 0,
+      "code_identifiers": 0,
+      "mentioned_paths": [
+        "__main__.py",
+        "baz.py"
+      ],
+      "error_keywords": 0,
+      "has_traceback": false,
+      "code_fences": 0,
+      "exact_anchors": 4,
+      "anchor_density": 5.063
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": false,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 2,
+        "detail": "__main__.py, baz.py"
+      },
+      {
+        "name": "code symbols",
+        "value": 0,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 0,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 79,
+        "detail": "4 exact anchors"
+      }
+    ],
+    "dense_available": true,
+    "decision": "adaptive",
+    "needs_dense": true,
+    "fusion_config": null,
+    "expansion": {
+      "policy": "ranked_conditioned",
+      "status": "expanded: minimum graph support 2; minimum query overlap 1",
+      "budget": 10,
+      "hops": 1
+    }
+  },
+  "timing": {
+    "evidence_ms": 5.0,
+    "bm25_index_ms": 268.6,
+    "bm25_ms": 2.7,
+    "dense_encoder_ms": 6637.2,
+    "dense_ms": 290.6,
+    "fuse_ms": 0.0,
+    "graph_load_ms": 334.7,
+    "expand_ms": 5.0,
+    "render_ms": 35.9,
+    "coverage_ms": 4.6,
+    "total_ms": 7584.3
+  },
+  "cost": {
+    "bm25_documents": 64,
+    "dense_documents": 64,
+    "ranked_candidates": 10,
+    "expanded_candidates": 2,
+    "graph_nodes_scanned": 5451
+  },
+  "coverage": {
+    "repo": "django/django",
+    "commit": "5a8e8f80",
+    "snapshot_files": 64,
+    "corpus_docs_for_commit": 64,
+    "snapshot_corpus_alignment": 1.0,
+    "repo_distinct_paths": 173,
+    "repo_path_coverage": 0.37,
+    "dense_embedded_docs": 64,
+    "dense_path_coverage": 1.0,
+    "global_dense_docs": 877,
+    "graph_available": true,
+    "graph_path_coverage": 1.0,
+    "graph_nodes": 5451,
+    "graph_edges": 11652,
+    "warnings": [
+      "this snapshot covers 37.0% of the 173 paths observed for this repository across the corpus; the corpus view itself may be partial"
+    ]
+  },
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "django/utils/autoreload.py",
+      "score": 0.016261,
+      "evidence": {
+        "bm25_rank": 2,
+        "bm25_score": 35.8471,
+        "dense_rank": 1,
+        "dense_score": 0.4877,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n@functools.lru_cache(maxsize=1)\ndef iter_modules_and_files(modules, extra_files):\n    \"\"\"Iterate through all modules needed to be watched.\"\"\"\n    sys_file_paths = []\n    for module in modules:\n        # During debugging (with PyDev) the 'typing.io' and 'typing.re' objects\n        # are added to sys.modules, however they are types not modules and so\n        # cause issues here.\n        if not isinstance(module, ModuleType):\n            continue\n        if module.__name__ == '__main__':\n            # __main__ (usually manage.py) doesn't always have a __spec__ set.\n            # Handle this by falling back to using __file__, resolved below.\n            # See https://docs.python.org/reference/import.html#main-spec\n            # __file__ may not exists, e.g. when running ipdb debugger.\n            if hasattr(module, '__file__'):\n                sys_file_paths.append(module.__file__)\n            continue\n        if getattr(module, '__spec__', None) is None:\n            continue\n        spec = module.__spec__",
+      "snippet_start_line": 118
+    },
+    {
+      "rank": 2,
+      "path": "docs/conf.py",
+      "score": 0.015443,
+      "evidence": {
+        "bm25_rank": 1,
+        "bm25_score": 39.1547,
+        "dense_rank": 9,
+        "dense_score": 0.2488,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n# Linkcheck settings.\nlinkcheck_ignore = [\n    # Special-use addresses and domain names. (RFC 6761/6890)\n    r'^https?://(?:127\\.0\\.0\\.1|\\[::1\\])(?::\\d+)?/',\n    r'^https?://(?:[^/\\.]+\\.)*example\\.(?:com|net|org)(?::\\d+)?/',\n    r'^https?://(?:[^/\\.]+\\.)*(?:example|invalid|localhost|test)(?::\\d+)?/',\n    # Pages that are inaccessible because they require authentication.\n    r'^https://github\\.com/[^/]+/[^/]+/fork',\n    r'^https://code\\.djangoproject\\.com/github/login',\n    r'^https://code\\.djangoproject\\.com/newticket',\n    r'^https://(?:code|www)\\.djangoproject\\.com/admin/',\n    r'^https://www\\.djangoproject\\.com/community/add/blogs/',\n    r'^https://www\\.google\\.com/webmasters/tools/ping',\n    r'^https://search\\.google\\.com/search-console/welcome',\n    # Fragments used to dynamically switch content or populate fields.\n    r'^https://github\\.com/[^#]+#L\\d+-L\\d+$',\n    r'^https://help\\.apple\\.com/itc/podcasts_connect/#/itc',\n    # Anchors on certain pages with missing a[name] attributes.\n    r'^https://tools\\.ietf\\.org/html/rfc1123\\.html#section-',\n]\n",
+      "snippet_start_line": 52
+    },
+    {
+      "rank": 3,
+      "path": "tests/utils_tests/test_autoreload.py",
+      "score": 0.015417,
+      "evidence": {
+        "bm25_rank": 8,
+        "bm25_score": 26.8371,
+        "dense_rank": 2,
+        "dense_score": 0.3853,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n    def test_weakref_in_sys_module(self):\n        \"\"\"iter_all_python_module_file() ignores weakref modules.\"\"\"\n        time_proxy = weakref.proxy(time)\n        sys.modules['time_proxy'] = time_proxy\n        self.addCleanup(lambda: sys.modules.pop('time_proxy', None))\n        list(autoreload.iter_all_python_module_files())  # No crash.\n\n    def test_module_without_spec(self):\n        module = types.ModuleType('test_module')\n        del module.__spec__\n        self.assertEqual(autoreload.iter_modules_and_files((module,), frozenset()), frozenset())\n\n    def test_main_module_is_resolved(self):\n        main_module = sys.modules['__main__']\n        self.assertFileFound(Path(main_module.__file__))\n\n    def test_main_module_without_file_is_not_resolved(self):\n        fake_main = types.ModuleType('__main__')\n        self.assertEqual(autoreload.iter_modules_and_files((fake_main,), frozenset()), frozenset())\n\n    def test_path_with_embedded_null_bytes(self):",
+      "snippet_start_line": 133
+    },
+    {
+      "rank": 4,
+      "path": "django/test/runner.py",
+      "score": 0.015165,
+      "evidence": {
+        "bm25_rank": 4,
+        "bm25_score": 33.6875,
+        "dense_rank": 8,
+        "dense_score": 0.25,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "    def load_tests_for_label(self, label, discover_kwargs):\n        label_as_path = os.path.abspath(label)\n        tests = None\n\n        # If a module, or \"module.ClassName[.method_name]\", just run those.\n        if not os.path.exists(label_as_path):\n            tests = self.test_loader.loadTestsFromName(label)\n            if tests.countTestCases():\n                return tests\n        # Try discovery if \"label\" is a package or directory.\n        is_importable, is_package = try_importing(label)\n        if is_importable:\n            if not is_package:\n                return tests\n        elif not os.path.isdir(label_as_path):\n            if os.path.exists(label_as_path):\n                assert tests is None\n                raise RuntimeError(\n                    f'One of the test labels is a path to a file: {label!r}, '\n                    f'which is not supported. Use a dotted module name '\n                    f'instead.'\n                )",
+      "snippet_start_line": 588
+    },
+    {
+      "rank": 5,
+      "path": "tests/test_runner/test_discover_runner.py",
+      "score": 0.014955,
+      "evidence": {
+        "bm25_rank": 10,
+        "bm25_score": 24.7641,
+        "dense_rank": 4,
+        "dense_score": 0.2708,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        self.assertEqual(runner.build_suite(['test_runner_apps.tagged.tests']).countTestCases(), 0)\n        runner = DiscoverRunner(exclude_tags=['slow'], verbosity=0)\n        self.assertEqual(runner.build_suite(['test_runner_apps.tagged.tests']).countTestCases(), 0)\n\n    def test_tag_inheritance(self):\n        def count_tests(**kwargs):\n            kwargs.setdefault('verbosity', 0)\n            suite = DiscoverRunner(**kwargs).build_suite(['test_runner_apps.tagged.tests_inheritance'])\n            return suite.countTestCases()\n\n        self.assertEqual(count_tests(tags=['foo']), 4)\n        self.assertEqual(count_tests(tags=['bar']), 2)\n        self.assertEqual(count_tests(tags=['baz']), 2)\n        self.assertEqual(count_tests(tags=['foo'], exclude_tags=['bar']), 2)\n        self.assertEqual(count_tests(tags=['foo'], exclude_tags=['bar', 'baz']), 1)\n        self.assertEqual(count_tests(exclude_tags=['foo']), 0)\n\n    def test_tag_fail_to_load(self):\n        with self.assertRaises(SyntaxError):\n            import_module('test_runner_apps.tagged.tests_syntax_error')\n        runner = DiscoverRunner(tags=['syntax_error'], verbosity=0)\n        # A label that doesn't exist or cannot be loaded due to syntax errors",
+      "snippet_start_line": 260
+    },
+    {
+      "rank": 6,
+      "path": "django/conf/global_settings.py",
+      "score": 0.014449,
+      "evidence": {
+        "bm25_rank": 5,
+        "bm25_score": 29.2521,
+        "dense_rank": 14,
+        "dense_score": 0.2179,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "# (i.e. \"/tmp\" on *nix systems).\nFILE_UPLOAD_TEMP_DIR = None\n\n# The numeric mode to set newly-uploaded files to. The value should be a mode\n# you'd pass directly to os.chmod; see https://docs.python.org/library/os.html#files-and-directories.\nFILE_UPLOAD_PERMISSIONS = 0o644\n\n# The numeric mode to assign to newly-created directories, when uploading files.\n# The value should be a mode as you'd pass to os.chmod;\n# see https://docs.python.org/library/os.html#files-and-directories.\nFILE_UPLOAD_DIRECTORY_PERMISSIONS = None\n\n# Python module path where user will place custom format definition.\n# The directory where this setting is pointing should contain subdirectories\n# named as the locales, containing a formats.py file\n# (i.e. \"myproject.locale\" for myproject/locale/en/formats.py etc. use)\nFORMAT_MODULE_PATH = None\n\n# Default formatting for date objects. See all available format strings here:\n# https://docs.djangoproject.com/en/dev/ref/templates/builtins/#date\nDATE_FORMAT = 'N j, Y'\n",
+      "snippet_start_line": 308
+    },
+    {
+      "rank": 7,
+      "path": "tests/runtests.py",
+      "score": 0.014347,
+      "evidence": {
+        "bm25_rank": 18,
+        "bm25_score": 20.153,
+        "dense_rank": 3,
+        "dense_score": 0.2789,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "    found_start = not (start_at or start_after)\n    installed_app_names = set(get_installed())\n    for modpath, module_name in test_modules:\n        if modpath:\n            module_label = modpath + '.' + module_name\n        else:\n            module_label = module_name\n        if not found_start:\n            if start_at and _module_match_label(module_label, start_at):\n                found_start = True\n            elif start_after and _module_match_label(module_label, start_after):\n                found_start = True\n                continue\n            else:\n                continue\n        # if the module (or an ancestor) was named on the command line, or\n        # no modules were named (i.e., run all), import\n        # this module and add it to INSTALLED_APPS.\n        module_found_in_labels = not test_labels or any(\n            _module_match_label(module_label, label) for label in test_labels_set\n        )\n",
+      "snippet_start_line": 214
+    },
+    {
+      "rank": 8,
+      "path": "django/db/migrations/autodetector.py",
+      "score": 0.013942,
+      "evidence": {
+        "bm25_rank": 20,
+        "bm25_score": 19.0274,
+        "dense_rank": 5,
+        "dense_score": 0.2612,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        if swappable_setting is not None:\n            dep_app_label = \"__setting__\"\n            dep_object_name = swappable_setting\n        else:\n            dep_app_label, dep_object_name = resolve_relation(\n                remote_field_model, app_label, model_name,\n            )\n        dependencies = [(dep_app_label, dep_object_name, None, True)]\n        if getattr(field.remote_field, 'through', None):\n            through_app_label, through_object_name = resolve_relation(\n                remote_field_model, app_label, model_name,\n            )\n            dependencies.append((through_app_label, through_object_name, None, True))\n        return dependencies\n\n    def _generate_altered_foo_together(self, operation):\n        option_name = operation.option_name\n        for app_label, model_name in sorted(self.kept_model_keys):\n            old_model_name = self.renamed_models.get((app_label, model_name), model_name)\n            old_model_state = self.from_state.models[app_label, old_model_name]\n            new_model_state = self.to_state.models[app_label, model_name]\n",
+      "snippet_start_line": 1090
+    },
+    {
+      "rank": 9,
+      "path": "tests/i18n/test_extraction.py",
+      "score": 0.013825,
+      "evidence": {
+        "bm25_rank": 9,
+        "bm25_score": 26.7278,
+        "dense_rank": 16,
+        "dense_score": 0.2053,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "    def test_multiple_locales_excluded(self):\n        management.call_command('makemessages', exclude=['it', 'fr'], verbosity=0)\n        self.assertRecentlyModified(self.PO_FILE % 'en')\n        self.assertNotRecentlyModified(self.PO_FILE % 'fr')\n        self.assertNotRecentlyModified(self.PO_FILE % 'it')\n\n    def test_one_locale_excluded_with_locale(self):\n        management.call_command('makemessages', locale=['en', 'fr'], exclude=['fr'], verbosity=0)\n        self.assertRecentlyModified(self.PO_FILE % 'en')\n        self.assertNotRecentlyModified(self.PO_FILE % 'fr')\n        self.assertNotRecentlyModified(self.PO_FILE % 'it')\n\n    def test_multiple_locales_excluded_with_locale(self):\n        management.call_command('makemessages', locale=['en', 'fr', 'it'], exclude=['fr', 'it'], verbosity=0)\n        self.assertRecentlyModified(self.PO_FILE % 'en')\n        self.assertNotRecentlyModified(self.PO_FILE % 'fr')\n        self.assertNotRecentlyModified(self.PO_FILE % 'it')\n\n\nclass CustomLayoutExtractionTests(ExtractorTests):\n\n    work_subdir = 'project_dir'",
+      "snippet_start_line": 737
+    },
+    {
+      "rank": 10,
+      "path": "tests/migrations/test_commands.py",
+      "score": 0.013684,
+      "evidence": {
+        "bm25_rank": 3,
+        "bm25_score": 34.8001,
+        "dense_rank": 27,
+        "dense_score": 0.1766,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "                call_command(\"squashmigrations\", \"migrations\", \"0003\", \"0002\", interactive=False, verbosity=0)\n\n    def test_squashed_name_with_start_migration_name(self):\n        \"\"\"--squashed-name specifies the new migration's name.\"\"\"\n        squashed_name = 'squashed_name'\n        with self.temporary_migration_module(module='migrations.test_migrations') as migration_dir:\n            call_command(\n                'squashmigrations', 'migrations', '0001', '0002',\n                squashed_name=squashed_name, interactive=False, verbosity=0,\n            )\n            squashed_migration_file = os.path.join(migration_dir, '0001_%s.py' % squashed_name)\n            self.assertTrue(os.path.exists(squashed_migration_file))\n\n    def test_squashed_name_without_start_migration_name(self):\n        \"\"\"--squashed-name also works if a start migration is omitted.\"\"\"\n        squashed_name = 'squashed_name'\n        with self.temporary_migration_module(module=\"migrations.test_migrations\") as migration_dir:\n            call_command(\n                'squashmigrations', 'migrations', '0001',\n                squashed_name=squashed_name, interactive=False, verbosity=0,\n            )\n            squashed_migration_file = os.path.join(migration_dir, '0001_%s.py' % squashed_name)",
+      "snippet_start_line": 1792
+    }
+  ],
+  "ranked_paths": [
+    "django/utils/autoreload.py",
+    "docs/conf.py",
+    "tests/utils_tests/test_autoreload.py",
+    "django/test/runner.py",
+    "tests/test_runner/test_discover_runner.py",
+    "django/conf/global_settings.py",
+    "tests/runtests.py",
+    "django/db/migrations/autodetector.py",
+    "tests/i18n/test_extraction.py",
+    "tests/migrations/test_commands.py"
+  ],
+  "expanded": [
+    {
+      "path": "django/db/migrations/utils.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/db/migrations/autodetector.py -[invokes]-> django/db/migrations/utils.py",
+      "seed": "django/db/migrations/autodetector.py",
+      "score": 5.0,
+      "support": 4,
+      "query_overlap": 3
+    },
+    {
+      "path": "django/db/migrations/operations/models.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/db/migrations/autodetector.py -[invokes]-> django/db/migrations/operations/models.py",
+      "seed": "django/db/migrations/autodetector.py",
+      "score": 2.0,
+      "support": 2,
+      "query_overlap": 8
+    }
+  ],
+  "expanded_paths": [
+    "django/db/migrations/utils.py",
+    "django/db/migrations/operations/models.py"
+  ],
+  "feedback_seeds": [],
+  "seeded_expansion": [],
+  "seeded_paths": [],
+  "snapshot_files": 64
+}

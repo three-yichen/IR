@@ -1,0 +1,293 @@
+{
+  "seed": 20261110,
+  "rules": "Select the experiment's Bug tasks with a rule fixed before any retrieval is run.\n\nRules (checked from issue metadata and the corpus only, never from retrieval results):\n  R1  query is unused for algorithm development (results/fusion/audit_queries.json used == false)\n  R2  base commit has an exported corpus snapshot (SWEbenchCodeRetrieval corpus)\n  R3  every gold-patch file is present in the snapshot (Recall@10 has a defined denominator)\n  R4  FAIL_TO_PASS tests exist and the gold patch touches <= 4 files\n  R5  repository + version run on the experiment's Python:\n        django -> CPython 3.10 (official from Django 3.2.9), require version >= 3.2\n        sympy  -> CPython 3.9, require version >= 1.9\n        sphinx -> CPython 3.9, require version >= 4.0\n  R6  snapshot has >= 10 files (non-degenerate retrieval corpus)\n  R7  stratified random draw with seed 20261110; multi-file bugs oversampled because\n      multi-file coverage is the case of interest (stated before running anything):\n        django: 1 single + 2 multi, sympy: 2 single, sphinx: 1 single  (6 tasks)\n",
+  "quota": {
+    "django/django|multi=False": 1,
+    "django/django|multi=True": 2,
+    "sympy/sympy|multi=False": 2,
+    "sympy/sympy|multi=True": 0,
+    "sphinx-doc/sphinx|multi=False": 1,
+    "sphinx-doc/sphinx|multi=True": 0
+  },
+  "python": {
+    "django/django": "3.10",
+    "sympy/sympy": "3.9",
+    "sphinx-doc/sphinx": "3.9"
+  },
+  "strata_log": [
+    {
+      "stratum": "django/django|multi=False",
+      "quota": 1,
+      "pool_size": 24,
+      "py": "3.10",
+      "picked": [
+        "django__django-14311"
+      ]
+    },
+    {
+      "stratum": "django/django|multi=True",
+      "quota": 2,
+      "pool_size": 2,
+      "py": "3.10",
+      "picked": [
+        "django__django-16315",
+        "django__django-16560"
+      ]
+    },
+    {
+      "stratum": "sphinx-doc/sphinx|multi=False",
+      "quota": 1,
+      "pool_size": 5,
+      "py": "3.9",
+      "picked": [
+        "sphinx-doc__sphinx-9229"
+      ]
+    },
+    {
+      "stratum": "sphinx-doc/sphinx|multi=True",
+      "quota": 0,
+      "pool_size": 0,
+      "py": "3.9",
+      "picked": []
+    },
+    {
+      "stratum": "sympy/sympy|multi=False",
+      "quota": 2,
+      "pool_size": 4,
+      "py": "3.9",
+      "picked": [
+        "sympy__sympy-24213",
+        "sympy__sympy-23262"
+      ]
+    },
+    {
+      "stratum": "sympy/sympy|multi=True",
+      "quota": 0,
+      "pool_size": 0,
+      "py": "3.9",
+      "picked": []
+    }
+  ],
+  "selected": [
+    {
+      "qid": "django__django-14311",
+      "repo": "django/django",
+      "version": "4.0",
+      "files": [
+        "django/utils/autoreload.py"
+      ],
+      "gold_in_snapshot": [
+        true
+      ],
+      "snapshot_files": 64,
+      "test_files": [
+        "tests/utils_tests/test_autoreload.py"
+      ],
+      "nf2p": 1,
+      "np2p": 59,
+      "f2p_sample": [
+        "test_run_as_non_django_module_non_package (utils_tests.test_autoreload.TestChildArguments)"
+      ],
+      "base": "5a8e8f80bb82a867eab7e4d9d099f21d0a976d22",
+      "created": "2021-04-25T02:54:34Z"
+    },
+    {
+      "qid": "django__django-16315",
+      "repo": "django/django",
+      "version": "4.2",
+      "files": [
+        "django/db/models/query.py",
+        "django/db/models/sql/compiler.py"
+      ],
+      "gold_in_snapshot": [
+        true,
+        true
+      ],
+      "snapshot_files": 65,
+      "test_files": [
+        "tests/bulk_create/models.py",
+        "tests/bulk_create/tests.py"
+      ],
+      "nf2p": 1,
+      "np2p": 42,
+      "f2p_sample": [
+        "test_update_conflicts_unique_fields_update_fields_db_column (bulk_create.tests.BulkCreateTests)"
+      ],
+      "base": "7d5329852f19c6ae78c6f6f3d3e41835377bf295",
+      "created": "2022-11-22T09:44:54Z"
+    },
+    {
+      "qid": "django__django-16560",
+      "repo": "django/django",
+      "version": "5.0",
+      "files": [
+        "django/contrib/postgres/constraints.py",
+        "django/db/models/constraints.py"
+      ],
+      "gold_in_snapshot": [
+        true,
+        true
+      ],
+      "snapshot_files": 74,
+      "test_files": [
+        "tests/constraints/tests.py",
+        "tests/postgres_tests/test_constraints.py"
+      ],
+      "nf2p": 8,
+      "np2p": 66,
+      "f2p_sample": [
+        "test_custom_violation_code_message (constraints.tests.BaseConstraintTests.test_custom_violation_code_message)",
+        "test_deconstruction (constraints.tests.BaseConstraintTests.test_deconstruction)",
+        "test_eq (constraints.tests.CheckConstraintTests.test_eq)"
+      ],
+      "base": "51c9bb7cd16081133af4f0ab6d06572660309730",
+      "created": "2023-02-16T10:45:56Z"
+    },
+    {
+      "qid": "sphinx-doc__sphinx-9229",
+      "repo": "sphinx-doc/sphinx",
+      "version": "4.1",
+      "files": [
+        "sphinx/ext/autodoc/__init__.py"
+      ],
+      "gold_in_snapshot": [
+        true
+      ],
+      "snapshot_files": 185,
+      "test_files": [
+        "tests/roots/test-ext-autodoc/target/classes.py",
+        "tests/test_ext_autodoc_autoclass.py"
+      ],
+      "nf2p": 1,
+      "np2p": 13,
+      "f2p_sample": [
+        "tests/test_ext_autodoc_autoclass.py::test_class_alias_having_doccomment"
+      ],
+      "base": "876fa81e0a038cda466925b85ccf6c5452e0f685",
+      "created": "2021-05-15T07:21:49Z"
+    },
+    {
+      "qid": "sympy__sympy-23262",
+      "repo": "sympy/sympy",
+      "version": "1.11",
+      "files": [
+        "sympy/utilities/lambdify.py"
+      ],
+      "gold_in_snapshot": [
+        true
+      ],
+      "snapshot_files": 401,
+      "test_files": [
+        "sympy/utilities/tests/test_lambdify.py"
+      ],
+      "nf2p": 1,
+      "np2p": 61,
+      "f2p_sample": [
+        "test_issue_14941"
+      ],
+      "base": "fdc707f73a65a429935c01532cd3970d3355eab6",
+      "created": "2022-03-21T07:17:35Z"
+    },
+    {
+      "qid": "sympy__sympy-24213",
+      "repo": "sympy/sympy",
+      "version": "1.12",
+      "files": [
+        "sympy/physics/units/unitsystem.py"
+      ],
+      "gold_in_snapshot": [
+        true
+      ],
+      "snapshot_files": 88,
+      "test_files": [
+        "sympy/physics/units/tests/test_quantities.py"
+      ],
+      "nf2p": 1,
+      "np2p": 31,
+      "f2p_sample": [
+        "test_issue_24211"
+      ],
+      "base": "e8c22f6eac7314be8d92590bfff92ced79ee03e2",
+      "created": "2022-11-03T14:00:09Z"
+    }
+  ],
+  "candidate_count": 237,
+  "valid_count": 35,
+  "tasks": [
+    {
+      "qid": "django__django-14311",
+      "repo": "django/django",
+      "version": "4.0",
+      "base_commit": "5a8e8f80bb82a867eab7e4d9d099f21d0a976d22",
+      "gold_files": [
+        "django/utils/autoreload.py"
+      ],
+      "n_fail_to_pass": 1,
+      "n_pass_to_pass": 59,
+      "issue_chars": 605
+    },
+    {
+      "qid": "django__django-16315",
+      "repo": "django/django",
+      "version": "4.2",
+      "base_commit": "7d5329852f19c6ae78c6f6f3d3e41835377bf295",
+      "gold_files": [
+        "django/db/models/query.py",
+        "django/db/models/sql/compiler.py"
+      ],
+      "n_fail_to_pass": 1,
+      "n_pass_to_pass": 42,
+      "issue_chars": 1298
+    },
+    {
+      "qid": "django__django-16560",
+      "repo": "django/django",
+      "version": "5.0",
+      "base_commit": "51c9bb7cd16081133af4f0ab6d06572660309730",
+      "gold_files": [
+        "django/contrib/postgres/constraints.py",
+        "django/db/models/constraints.py"
+      ],
+      "n_fail_to_pass": 8,
+      "n_pass_to_pass": 66,
+      "issue_chars": 840
+    },
+    {
+      "qid": "sphinx-doc__sphinx-9229",
+      "repo": "sphinx-doc/sphinx",
+      "version": "4.1",
+      "base_commit": "876fa81e0a038cda466925b85ccf6c5452e0f685",
+      "gold_files": [
+        "sphinx/ext/autodoc/__init__.py"
+      ],
+      "n_fail_to_pass": 1,
+      "n_pass_to_pass": 13,
+      "issue_chars": 3824
+    },
+    {
+      "qid": "sympy__sympy-23262",
+      "repo": "sympy/sympy",
+      "version": "1.11",
+      "base_commit": "fdc707f73a65a429935c01532cd3970d3355eab6",
+      "gold_files": [
+        "sympy/utilities/lambdify.py"
+      ],
+      "n_fail_to_pass": 1,
+      "n_pass_to_pass": 61,
+      "issue_chars": 1033
+    },
+    {
+      "qid": "sympy__sympy-24213",
+      "repo": "sympy/sympy",
+      "version": "1.12",
+      "base_commit": "e8c22f6eac7314be8d92590bfff92ced79ee03e2",
+      "gold_files": [
+        "sympy/physics/units/unitsystem.py"
+      ],
+      "n_fail_to_pass": 1,
+      "n_pass_to_pass": 31,
+      "issue_chars": 1023
+    }
+  ],
+  "selection_script": "scripts/feedback/select_tasks.py"
+}

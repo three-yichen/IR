@@ -1,0 +1,1123 @@
+[
+  {
+    "qid": "django__django-14311",
+    "repo": "django/django",
+    "version": "4.0",
+    "gold_files": 1,
+    "multi_file": false,
+    "r1": {
+      "retrieval": {
+        "recall_at_10": 1.0,
+        "gold_hits": 1,
+        "gold_total": 1,
+        "hit_ranks": {
+          "django/utils/autoreload.py": 1
+        },
+        "hunk_coverage": 0.0,
+        "hunks_covered": 0,
+        "hunks_total": 1,
+        "per_hunk": [
+          {
+            "file": "django/utils/autoreload.py",
+            "lines": [
+              223,
+              230
+            ],
+            "covered": false,
+            "rank": 1
+          }
+        ],
+        "files_ranked": 10,
+        "expanded_count": 2,
+        "seconds": 7.58
+      },
+      "tests": {
+        "qid": "django__django-14311",
+        "label": "r1",
+        "repo": "django/django",
+        "modules": "utils_tests.test_autoreload",
+        "command": [
+          "python",
+          "tests/runtests.py",
+          "--settings=test_sqlite",
+          "utils_tests.test_autoreload",
+          "--parallel",
+          "1",
+          "-v",
+          "2"
+        ],
+        "exit_code": 0,
+        "seconds": 48.06,
+        "timed_out": false,
+        "fail_to_pass": {
+          "test_run_as_non_django_module_non_package (utils_tests.test_autoreload.TestChildArguments)": "passed"
+        },
+        "pass_to_pass_ran": {
+          "test_is_django_module (utils_tests.test_autoreload.TestUtilities)": "passed",
+          "test_is_django_path (utils_tests.test_autoreload.TestUtilities)": "passed",
+          "test_common_roots (utils_tests.test_autoreload.TestCommonRoots)": "passed",
+          "test_no_exception (utils_tests.test_autoreload.TestRaiseLastException)": "passed",
+          "test_raises_custom_exception (utils_tests.test_autoreload.TestRaiseLastException)": "passed",
+          "test_raises_exception (utils_tests.test_autoreload.TestRaiseLastException)": "passed",
+          "test_raises_exception_with_context (utils_tests.test_autoreload.TestRaiseLastException)": "passed",
+          "test_watchman_available (utils_tests.test_autoreload.GetReloaderTests)": "passed",
+          "test_watchman_unavailable (utils_tests.test_autoreload.GetReloaderTests)": "passed",
+          "test_manage_py (utils_tests.test_autoreload.RestartWithReloaderTests)": "passed",
+          "test_python_m_django (utils_tests.test_autoreload.RestartWithReloaderTests)": "passed",
+          "test_calls_start_django (utils_tests.test_autoreload.RunWithReloaderTests)": "passed",
+          "test_calls_sys_exit (utils_tests.test_autoreload.RunWithReloaderTests)": "passed",
+          "test_swallows_keyboard_interrupt (utils_tests.test_autoreload.RunWithReloaderTests)": "passed",
+          "test_mutates_error_files (utils_tests.test_autoreload.TestCheckErrors)": "passed",
+          "test_sys_paths_absolute (utils_tests.test_autoreload.TestSysPathDirectories)": "passed",
+          "test_sys_paths_directories (utils_tests.test_autoreload.TestSysPathDirectories)": "passed",
+          "test_sys_paths_non_existing (utils_tests.test_autoreload.TestSysPathDirectories)": "passed",
+          "test_sys_paths_with_directories (utils_tests.test_autoreload.TestSysPathDirectories)": "passed",
+          "test_entrypoint_fallback (utils_tests.test_autoreload.TestChildArguments)": "passed",
+          "test_exe_fallback (utils_tests.test_autoreload.TestChildArguments)": "passed",
+          "test_module_no_spec (utils_tests.test_autoreload.TestChildArguments)": "passed",
+          "test_raises_runtimeerror (utils_tests.test_autoreload.TestChildArguments)": "passed",
+          "test_run_as_module (utils_tests.test_autoreload.TestChildArguments)": "passed",
+          "test_run_as_non_django_module (utils_tests.test_autoreload.TestChildArguments)": "passed",
+          "test_warnoptions (utils_tests.test_autoreload.TestChildArguments)": "passed",
+          "test_run_loop_catches_stopiteration (utils_tests.test_autoreload.BaseReloaderTests)": "passed",
+          "test_run_loop_stop_and_return (utils_tests.test_autoreload.BaseReloaderTests)": "passed",
+          "test_wait_for_apps_ready_checks_for_exception (utils_tests.test_autoreload.BaseReloaderTests)": "passed",
+          "test_wait_for_apps_ready_without_exception (utils_tests.test_autoreload.BaseReloaderTests)": "passed",
+          "test_watch_dir_with_unresolvable_path (utils_tests.test_autoreload.BaseReloaderTests)": "passed",
+          "test_watch_files_with_recursive_glob (utils_tests.test_autoreload.BaseReloaderTests)": "passed",
+          "test_watch_with_glob (utils_tests.test_autoreload.BaseReloaderTests)": "passed",
+          "test_glob (utils_tests.test_autoreload.StatReloaderTests)": "passed",
+          "test_glob_recursive (utils_tests.test_autoreload.StatReloaderTests)": "passed",
+          "test_multiple_globs (utils_tests.test_autoreload.StatReloaderTests)": "passed",
+          "test_multiple_recursive_globs (utils_tests.test_autoreload.StatReloaderTests)": "passed",
+          "test_nested_glob_recursive (utils_tests.test_autoreload.StatReloaderTests)": "passed",
+          "test_overlapping_glob_recursive (utils_tests.test_autoreload.StatReloaderTests)": "passed",
+          "test_overlapping_globs (utils_tests.test_autoreload.StatReloaderTests)": "passed",
+          "test_snapshot_files_ignores_missing_files (utils_tests.test_autoreload.StatReloaderTests)": "passed",
+          "test_snapshot_files_updates (utils_tests.test_autoreload.StatReloaderTests)": "passed",
+          "test_snapshot_files_with_duplicates (utils_tests.test_autoreload.StatReloaderTests)": "passed",
+          "test_tick_does_not_trigger_twice (utils_tests.test_autoreload.StatReloaderTests)": "passed",
+          "test_check_errors_called (utils_tests.test_autoreload.StartDjangoTests)": "passed",
+          "test_echo_on_called (utils_tests.test_autoreload.StartDjangoTests)": "passed",
+          "test_starts_thread_with_args (utils_tests.test_autoreload.StartDjangoTests)": "passed",
+          "test_watchman_becomes_unavailable (utils_tests.test_autoreload.StartDjangoTests)": "passed",
+          "test_main_module_is_resolved (utils_tests.test_autoreload.TestIterModulesAndFiles)": "passed",
+          "test_main_module_without_file_is_not_resolved (utils_tests.test_autoreload.TestIterModulesAndFiles)": "passed",
+          "test_module_without_spec (utils_tests.test_autoreload.TestIterModulesAndFiles)": "passed",
+          "test_path_with_embedded_null_bytes (utils_tests.test_autoreload.TestIterModulesAndFiles)": "passed",
+          "test_paths_are_pathlib_instances (utils_tests.test_autoreload.TestIterModulesAndFiles)": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": true,
+        "resolved": true,
+        "f2p_passed": 1,
+        "f2p_total": 1,
+        "p2p_ran": 53,
+        "log_path": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-14311/r1/tests_r1.log"
+      },
+      "repair": {
+        "qid": "django__django-14311",
+        "label": "r1",
+        "seconds": 263.59,
+        "timed_out": false,
+        "exit_code": 0,
+        "usage": {
+          "input_tokens": 428236,
+          "cached_input_tokens": 375040,
+          "output_tokens": 6877,
+          "reasoning_output_tokens": 0,
+          "turns": 1,
+          "tool_calls": 18
+        },
+        "changed_files": [
+          "django/utils/autoreload.py",
+          "tests/utils_tests/test_autoreload.py"
+        ],
+        "patch_bytes": 2359,
+        "patch_lines": 54,
+        "prompt_chars": 12407,
+        "context_files": [
+          "django/utils/autoreload.py",
+          "docs/conf.py",
+          "tests/utils_tests/test_autoreload.py",
+          "django/test/runner.py",
+          "tests/test_runner/test_discover_runner.py",
+          "django/conf/global_settings.py",
+          "tests/runtests.py",
+          "django/db/migrations/autodetector.py",
+          "tests/i18n/test_extraction.py",
+          "tests/migrations/test_commands.py"
+        ],
+        "feedback_applied": false,
+        "model": "codex-cli default (gpt-6-sol)",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-14311/r1/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-14311/r1/patch.diff"
+      }
+    }
+  },
+  {
+    "qid": "django__django-16315",
+    "repo": "django/django",
+    "version": "4.2",
+    "gold_files": 2,
+    "multi_file": true,
+    "r1": {
+      "retrieval": {
+        "recall_at_10": 1.0,
+        "gold_hits": 2,
+        "gold_total": 2,
+        "hit_ranks": {
+          "django/db/models/query.py": 2,
+          "django/db/models/sql/compiler.py": 4
+        },
+        "hunk_coverage": 0.5,
+        "hunks_covered": 2,
+        "hunks_total": 4,
+        "per_hunk": [
+          {
+            "file": "django/db/models/query.py",
+            "lines": [
+              720,
+              726
+            ],
+            "covered": true,
+            "rank": 2
+          },
+          {
+            "file": "django/db/models/query.py",
+            "lines": [
+              732,
+              740
+            ],
+            "covered": true,
+            "rank": 2
+          },
+          {
+            "file": "django/db/models/query.py",
+            "lines": [
+              786,
+              793
+            ],
+            "covered": false,
+            "rank": 2
+          },
+          {
+            "file": "django/db/models/sql/compiler.py",
+            "lines": [
+              1725,
+              1732
+            ],
+            "covered": false,
+            "rank": 4
+          }
+        ],
+        "files_ranked": 10,
+        "expanded_count": 5,
+        "seconds": 5.54
+      },
+      "tests": {
+        "qid": "django__django-16315",
+        "label": "r1",
+        "repo": "django/django",
+        "modules": "bulk_create.tests",
+        "command": [
+          "python",
+          "tests/runtests.py",
+          "--settings=test_sqlite",
+          "bulk_create.tests",
+          "--parallel",
+          "1",
+          "-v",
+          "2"
+        ],
+        "exit_code": 0,
+        "seconds": 21.37,
+        "timed_out": false,
+        "fail_to_pass": {
+          "test_update_conflicts_unique_fields_update_fields_db_column (bulk_create.tests.BulkCreateTests)": "passed"
+        },
+        "pass_to_pass_ran": {
+          "test_batch_same_vals (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_bulk_insert_expressions (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_bulk_insert_nullable_fields (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_efficiency (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_empty_model (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_explicit_batch_size (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_explicit_batch_size_efficiency (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_explicit_batch_size_respects_max_batch_size (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_ignore_conflicts_ignore (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_ignore_update_conflicts_exclusive (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_invalid_batch_size_exception (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_large_batch (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_large_batch_efficiency (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_large_single_field_batch (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_long_and_short_text (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_multi_table_inheritance_unsupported (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_non_auto_increment_pk (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_non_auto_increment_pk_efficiency (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_nullable_fk_after_parent (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_nullable_fk_after_parent_bulk_create (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_proxy_inheritance_supported (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_set_pk_and_insert_single_item (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_set_pk_and_query_efficiency (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_set_state (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_set_state_with_pk_specified (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_simple (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_unsaved_parent (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_invalid_unique_fields (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_invalid_update_fields (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_no_update_fields (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_nonexistent_update_fields (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_pk_in_update_fields (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_two_fields_unique_fields_both (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_two_fields_unique_fields_first (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_two_fields_unique_fields_second (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_unique_fields (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_unique_fields_pk (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_unique_fields_required (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_unique_two_fields_unique_fields_both (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_unique_two_fields_unique_fields_one (bulk_create.tests.BulkCreateTests)": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": true,
+        "resolved": true,
+        "f2p_passed": 1,
+        "f2p_total": 1,
+        "p2p_ran": 40,
+        "log_path": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-16315/r1/tests_r1.log"
+      },
+      "repair": {
+        "qid": "django__django-16315",
+        "label": "r1",
+        "seconds": 605.62,
+        "timed_out": false,
+        "exit_code": 0,
+        "usage": {
+          "input_tokens": 807880,
+          "cached_input_tokens": 780672,
+          "output_tokens": 18851,
+          "reasoning_output_tokens": 0,
+          "turns": 1,
+          "tool_calls": 46
+        },
+        "changed_files": [
+          "django/db/models/query.py"
+        ],
+        "patch_bytes": 711,
+        "patch_lines": 16,
+        "prompt_chars": 12571,
+        "context_files": [
+          "tests/bulk_create/tests.py",
+          "django/db/models/query.py",
+          "django/db/models/sql/query.py",
+          "django/db/models/sql/compiler.py",
+          "django/db/backends/base/operations.py",
+          "tests/migrations/test_operations.py",
+          "django/db/backends/sqlite3/schema.py",
+          "tests/queries/test_qs_combinators.py",
+          "django/db/backends/postgresql/operations.py",
+          "tests/generic_relations_regress/tests.py"
+        ],
+        "feedback_applied": false,
+        "model": "codex-cli default (gpt-6-sol)",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-16315/r1/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-16315/r1/patch.diff"
+      }
+    }
+  },
+  {
+    "qid": "django__django-16560",
+    "repo": "django/django",
+    "version": "5.0",
+    "gold_files": 2,
+    "multi_file": true,
+    "r1": {
+      "retrieval": {
+        "recall_at_10": 1.0,
+        "gold_hits": 2,
+        "gold_total": 2,
+        "hit_ranks": {
+          "django/contrib/postgres/constraints.py": 6,
+          "django/db/models/constraints.py": 3
+        },
+        "hunk_coverage": 0.2222222222222222,
+        "hunks_covered": 4,
+        "hunks_total": 18,
+        "per_hunk": [
+          {
+            "file": "django/contrib/postgres/constraints.py",
+            "lines": [
+              32,
+              37
+            ],
+            "covered": false,
+            "rank": 6
+          },
+          {
+            "file": "django/contrib/postgres/constraints.py",
+            "lines": [
+              60,
+              66
+            ],
+            "covered": false,
+            "rank": 6
+          },
+          {
+            "file": "django/contrib/postgres/constraints.py",
+            "lines": [
+              149,
+              160
+            ],
+            "covered": true,
+            "rank": 6
+          },
+          {
+            "file": "django/contrib/postgres/constraints.py",
+            "lines": [
+              162,
+              167
+            ],
+            "covered": true,
+            "rank": 6
+          },
+          {
+            "file": "django/contrib/postgres/constraints.py",
+            "lines": [
+              204,
+              212
+            ],
+            "covered": false,
+            "rank": 6
+          },
+          {
+            "file": "django/db/models/constraints.py",
+            "lines": [
+              18,
+              28
+            ],
+            "covered": true,
+            "rank": 3
+          },
+          {
+            "file": "django/db/models/constraints.py",
+            "lines": [
+              30,
+              35
+            ],
+            "covered": true,
+            "rank": 3
+          },
+          {
+            "file": "django/db/models/constraints.py",
+            "lines": [
+              74,
+              79
+            ],
+            "covered": false,
+            "rank": 3
+          },
+          {
+            "file": "django/db/models/constraints.py",
+            "lines": [
+              82,
+              94
+            ],
+            "covered": false,
+            "rank": 3
+          },
+          {
+            "file": "django/db/models/constraints.py",
+            "lines": [
+              112,
+              126
+            ],
+            "covered": false,
+            "rank": 3
+          },
+          {
+            "file": "django/db/models/constraints.py",
+            "lines": [
+              134,
+              139
+            ],
+            "covered": false,
+            "rank": 3
+          },
+          {
+            "file": "django/db/models/constraints.py",
+            "lines": [
+              163,
+              168
+            ],
+            "covered": false,
+            "rank": 3
+          },
+          {
+            "file": "django/db/models/constraints.py",
+            "lines": [
+              213,
+              219
+            ],
+            "covered": false,
+            "rank": 3
+          },
+          {
+            "file": "django/db/models/constraints.py",
+            "lines": [
+              293,
+              299
+            ],
+            "covered": false,
+            "rank": 3
+          },
+          {
+            "file": "django/db/models/constraints.py",
+            "lines": [
+              302,
+              307
+            ],
+            "covered": false,
+            "rank": 3
+          },
+          {
+            "file": "django/db/models/constraints.py",
+            "lines": [
+              320,
+              325
+            ],
+            "covered": false,
+            "rank": 3
+          },
+          {
+            "file": "django/db/models/constraints.py",
+            "lines": [
+              385,
+              398
+            ],
+            "covered": false,
+            "rank": 3
+          },
+          {
+            "file": "django/db/models/constraints.py",
+            "lines": [
+              400,
+              405
+            ],
+            "covered": false,
+            "rank": 3
+          }
+        ],
+        "files_ranked": 10,
+        "expanded_count": 2,
+        "seconds": 5.43
+      },
+      "tests": {
+        "qid": "django__django-16560",
+        "label": "r1",
+        "repo": "django/django",
+        "modules": "constraints.tests.BaseConstraintTests constraints.tests.CheckConstraintTests constraints.tests.UniqueConstraintTests",
+        "command": [
+          "python",
+          "tests/runtests.py",
+          "--settings=test_sqlite",
+          "constraints.tests.BaseConstraintTests",
+          "constraints.tests.CheckConstraintTests",
+          "constraints.tests.UniqueConstraintTests",
+          "--parallel",
+          "1",
+          "-v",
+          "2"
+        ],
+        "exit_code": 0,
+        "seconds": 22.09,
+        "timed_out": false,
+        "fail_to_pass": {
+          "test_custom_violation_code_message (constraints.tests.BaseConstraintTests.test_custom_violation_code_message)": "passed",
+          "test_deconstruction (constraints.tests.BaseConstraintTests.test_deconstruction)": "passed",
+          "test_eq (constraints.tests.CheckConstraintTests.test_eq)": "passed",
+          "test_repr_with_violation_error_code (constraints.tests.CheckConstraintTests.test_repr_with_violation_error_code)": "passed",
+          "test_validate_custom_error (constraints.tests.CheckConstraintTests.test_validate_custom_error)": "passed",
+          "test_eq (constraints.tests.UniqueConstraintTests.test_eq)": "passed",
+          "test_repr_with_violation_error_code (constraints.tests.UniqueConstraintTests.test_repr_with_violation_error_code)": "passed",
+          "test_validate_conditon_custom_error (constraints.tests.UniqueConstraintTests.test_validate_conditon_custom_error)": "passed"
+        },
+        "pass_to_pass_ran": {
+          "test_constraint_sql (constraints.tests.BaseConstraintTests.test_constraint_sql)": "passed",
+          "test_contains_expressions (constraints.tests.BaseConstraintTests.test_contains_expressions)": "passed",
+          "test_create_sql (constraints.tests.BaseConstraintTests.test_create_sql)": "passed",
+          "test_custom_violation_error_message (constraints.tests.BaseConstraintTests.test_custom_violation_error_message)": "passed",
+          "test_custom_violation_error_message_clone (constraints.tests.BaseConstraintTests.test_custom_violation_error_message_clone)": "passed",
+          "test_default_violation_error_message (constraints.tests.BaseConstraintTests.test_default_violation_error_message)": "passed",
+          "test_deprecation (constraints.tests.BaseConstraintTests.test_deprecation)": "passed",
+          "test_name_required (constraints.tests.BaseConstraintTests.test_name_required)": "passed",
+          "test_positional_arguments (constraints.tests.BaseConstraintTests.test_positional_arguments)": "passed",
+          "test_remove_sql (constraints.tests.BaseConstraintTests.test_remove_sql)": "passed",
+          "test_validate (constraints.tests.BaseConstraintTests.test_validate)": "passed",
+          "test_abstract_name (constraints.tests.CheckConstraintTests.test_abstract_name)": "passed",
+          "test_database_constraint (constraints.tests.CheckConstraintTests.test_database_constraint)": "passed",
+          "test_database_constraint_unicode (constraints.tests.CheckConstraintTests.test_database_constraint_unicode)": "passed",
+          "test_deconstruction (constraints.tests.CheckConstraintTests.test_deconstruction)": "passed",
+          "test_invalid_check_types (constraints.tests.CheckConstraintTests.test_invalid_check_types)": "passed",
+          "test_name (constraints.tests.CheckConstraintTests.test_name)": "passed",
+          "test_repr (constraints.tests.CheckConstraintTests.test_repr)": "passed",
+          "test_repr_with_violation_error_message (constraints.tests.CheckConstraintTests.test_repr_with_violation_error_message)": "passed",
+          "test_validate (constraints.tests.CheckConstraintTests.test_validate)": "passed",
+          "test_validate_boolean_expressions (constraints.tests.CheckConstraintTests.test_validate_boolean_expressions)": "passed",
+          "test_validate_nullable_field_with_none (constraints.tests.CheckConstraintTests.test_validate_nullable_field_with_none)": "passed",
+          "test_validate_rawsql_expressions_noop (constraints.tests.CheckConstraintTests.test_validate_rawsql_expressions_noop)": "passed",
+          "test_condition_must_be_q (constraints.tests.UniqueConstraintTests.test_condition_must_be_q)": "passed",
+          "test_database_constraint (constraints.tests.UniqueConstraintTests.test_database_constraint)": "passed",
+          "test_database_constraint_with_condition (constraints.tests.UniqueConstraintTests.test_database_constraint_with_condition)": "passed",
+          "test_deconstruction (constraints.tests.UniqueConstraintTests.test_deconstruction)": "passed",
+          "test_deconstruction_with_condition (constraints.tests.UniqueConstraintTests.test_deconstruction_with_condition)": "passed",
+          "test_deconstruction_with_deferrable (constraints.tests.UniqueConstraintTests.test_deconstruction_with_deferrable)": "passed",
+          "test_deconstruction_with_expressions (constraints.tests.UniqueConstraintTests.test_deconstruction_with_expressions)": "passed",
+          "test_deconstruction_with_include (constraints.tests.UniqueConstraintTests.test_deconstruction_with_include)": "passed",
+          "test_deconstruction_with_opclasses (constraints.tests.UniqueConstraintTests.test_deconstruction_with_opclasses)": "passed",
+          "test_deferrable_with_condition (constraints.tests.UniqueConstraintTests.test_deferrable_with_condition)": "passed",
+          "test_deferrable_with_expressions (constraints.tests.UniqueConstraintTests.test_deferrable_with_expressions)": "passed",
+          "test_deferrable_with_include (constraints.tests.UniqueConstraintTests.test_deferrable_with_include)": "passed",
+          "test_deferrable_with_opclasses (constraints.tests.UniqueConstraintTests.test_deferrable_with_opclasses)": "passed",
+          "test_eq_with_condition (constraints.tests.UniqueConstraintTests.test_eq_with_condition)": "passed",
+          "test_eq_with_deferrable (constraints.tests.UniqueConstraintTests.test_eq_with_deferrable)": "passed",
+          "test_eq_with_expressions (constraints.tests.UniqueConstraintTests.test_eq_with_expressions)": "passed",
+          "test_eq_with_include (constraints.tests.UniqueConstraintTests.test_eq_with_include)": "passed",
+          "test_eq_with_opclasses (constraints.tests.UniqueConstraintTests.test_eq_with_opclasses)": "passed",
+          "test_expressions_and_fields_mutually_exclusive (constraints.tests.UniqueConstraintTests.test_expressions_and_fields_mutually_exclusive)": "passed",
+          "test_expressions_with_opclasses (constraints.tests.UniqueConstraintTests.test_expressions_with_opclasses)": "passed",
+          "test_invalid_defer_argument (constraints.tests.UniqueConstraintTests.test_invalid_defer_argument)": "passed",
+          "test_invalid_include_argument (constraints.tests.UniqueConstraintTests.test_invalid_include_argument)": "passed",
+          "test_invalid_opclasses_argument (constraints.tests.UniqueConstraintTests.test_invalid_opclasses_argument)": "passed",
+          "test_model_validation (constraints.tests.UniqueConstraintTests.test_model_validation)": "passed",
+          "test_model_validation_constraint_no_code_error (constraints.tests.UniqueConstraintTests.test_model_validation_constraint_no_code_error)": "passed",
+          "test_name (constraints.tests.UniqueConstraintTests.test_name)": "passed",
+          "test_opclasses_and_fields_same_length (constraints.tests.UniqueConstraintTests.test_opclasses_and_fields_same_length)": "passed",
+          "test_repr (constraints.tests.UniqueConstraintTests.test_repr)": "passed",
+          "test_repr_with_condition (constraints.tests.UniqueConstraintTests.test_repr_with_condition)": "passed",
+          "test_repr_with_deferrable (constraints.tests.UniqueConstraintTests.test_repr_with_deferrable)": "passed",
+          "test_repr_with_expressions (constraints.tests.UniqueConstraintTests.test_repr_with_expressions)": "passed",
+          "test_repr_with_include (constraints.tests.UniqueConstraintTests.test_repr_with_include)": "passed",
+          "test_repr_with_opclasses (constraints.tests.UniqueConstraintTests.test_repr_with_opclasses)": "passed",
+          "test_repr_with_violation_error_message (constraints.tests.UniqueConstraintTests.test_repr_with_violation_error_message)": "passed",
+          "test_requires_field_or_expression (constraints.tests.UniqueConstraintTests.test_requires_field_or_expression)": "passed",
+          "test_requires_name (constraints.tests.UniqueConstraintTests.test_requires_name)": "passed",
+          "test_validate (constraints.tests.UniqueConstraintTests.test_validate)": "passed",
+          "test_validate_condition (constraints.tests.UniqueConstraintTests.test_validate_condition)": "passed",
+          "test_validate_expression (constraints.tests.UniqueConstraintTests.test_validate_expression)": "passed",
+          "test_validate_expression_condition (constraints.tests.UniqueConstraintTests.test_validate_expression_condition)": "passed",
+          "test_validate_expression_str (constraints.tests.UniqueConstraintTests.test_validate_expression_str)": "passed",
+          "test_validate_ordered_expression (constraints.tests.UniqueConstraintTests.test_validate_ordered_expression)": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": true,
+        "resolved": true,
+        "f2p_passed": 8,
+        "f2p_total": 8,
+        "p2p_ran": 65,
+        "log_path": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-16560/r1/tests_r1.log"
+      },
+      "repair": {
+        "qid": "django__django-16560",
+        "label": "r1",
+        "seconds": 499.4,
+        "timed_out": false,
+        "exit_code": 0,
+        "usage": {
+          "input_tokens": 879353,
+          "cached_input_tokens": 845568,
+          "output_tokens": 11491,
+          "reasoning_output_tokens": 0,
+          "turns": 1,
+          "tool_calls": 30
+        },
+        "changed_files": [
+          "django/contrib/postgres/constraints.py",
+          "django/db/models/constraints.py",
+          "docs/ref/contrib/postgres/constraints.txt",
+          "docs/ref/models/constraints.txt",
+          "docs/releases/5.0.txt"
+        ],
+        "patch_bytes": 14651,
+        "patch_lines": 344,
+        "prompt_chars": 11443,
+        "context_files": [
+          "django/db/models/base.py",
+          "django/forms/models.py",
+          "django/db/models/constraints.py",
+          "tests/constraints/tests.py",
+          "tests/forms_tests/tests/test_formsets.py",
+          "django/contrib/postgres/constraints.py",
+          "django/contrib/admin/options.py",
+          "django/forms/formsets.py",
+          "django/db/models/query.py",
+          "django/contrib/postgres/fields/array.py"
+        ],
+        "feedback_applied": false,
+        "model": "codex-cli default (gpt-6-sol)",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-16560/r1/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-16560/r1/patch.diff"
+      }
+    }
+  },
+  {
+    "qid": "sphinx-doc__sphinx-9229",
+    "repo": "sphinx-doc/sphinx",
+    "version": "4.1",
+    "gold_files": 1,
+    "multi_file": false,
+    "r1": {
+      "retrieval": {
+        "recall_at_10": 1.0,
+        "gold_hits": 1,
+        "gold_total": 1,
+        "hit_ranks": {
+          "sphinx/ext/autodoc/__init__.py": 7
+        },
+        "hunk_coverage": 0.0,
+        "hunks_covered": 0,
+        "hunks_total": 2,
+        "per_hunk": [
+          {
+            "file": "sphinx/ext/autodoc/__init__.py",
+            "lines": [
+              1676,
+              1682
+            ],
+            "covered": false,
+            "rank": 7
+          },
+          {
+            "file": "sphinx/ext/autodoc/__init__.py",
+            "lines": [
+              1721,
+              1729
+            ],
+            "covered": false,
+            "rank": 7
+          }
+        ],
+        "files_ranked": 10,
+        "expanded_count": 10,
+        "seconds": 6.05
+      },
+      "tests": {
+        "qid": "sphinx-doc__sphinx-9229",
+        "label": "r1",
+        "repo": "sphinx-doc/sphinx",
+        "modules": "tests/roots/test-ext-autodoc/target/classes.py tests/test_ext_autodoc_autoclass.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/roots/test-ext-autodoc/target/classes.py",
+          "tests/test_ext_autodoc_autoclass.py",
+          "-v",
+          "-p",
+          "no:cacheprovider",
+          "--tb=long"
+        ],
+        "exit_code": 1,
+        "seconds": 15.99,
+        "timed_out": false,
+        "fail_to_pass": {
+          "tests/test_ext_autodoc_autoclass.py::test_class_alias_having_doccomment": "failed"
+        },
+        "pass_to_pass_ran": {
+          "tests/test_ext_autodoc_autoclass.py::test_classes": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_instance_variable": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_inherited_instance_variable": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_uninitialized_attributes": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_undocumented_uninitialized_attributes": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_decorators": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_properties": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_slots_attribute": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_show_inheritance_for_subclass_of_generic_type": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_class_doc_from_class": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_class_doc_from_init": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_class_doc_from_both": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_class_alias": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": false,
+        "resolved": false,
+        "f2p_passed": 0,
+        "f2p_total": 1,
+        "p2p_ran": 13,
+        "log_path": "/mnt/f/IR/IR/.scratch/fb_runs/sphinx-doc__sphinx-9229/r1/tests_r1.log"
+      },
+      "repair": {
+        "qid": "sphinx-doc__sphinx-9229",
+        "label": "r1",
+        "seconds": 613.78,
+        "timed_out": true,
+        "exit_code": -9,
+        "usage": {
+          "input_tokens": 0,
+          "cached_input_tokens": 0,
+          "output_tokens": 0,
+          "reasoning_output_tokens": 0,
+          "turns": 0,
+          "tool_calls": 29
+        },
+        "changed_files": [
+          ".scratch_repro/html/.buildinfo",
+          ".scratch_repro/html/.doctrees/environment.pickle",
+          ".scratch_repro/html/.doctrees/index.doctree",
+          ".scratch_repro/html/_sources/index.rst.txt",
+          ".scratch_repro/html/_static/alabaster.css",
+          ".scratch_repro/html/_static/basic.css",
+          ".scratch_repro/html/_static/custom.css",
+          ".scratch_repro/html/_static/doctools.js",
+          ".scratch_repro/html/_static/documentation_options.js",
+          ".scratch_repro/html/_static/file.png",
+          ".scratch_repro/html/_static/jquery-3.5.1.js",
+          ".scratch_repro/html/_static/jquery.js",
+          ".scratch_repro/html/_static/language_data.js",
+          ".scratch_repro/html/_static/minus.png",
+          ".scratch_repro/html/_static/plus.png",
+          ".scratch_repro/html/_static/pygments.css",
+          ".scratch_repro/html/_static/searchtools.js",
+          ".scratch_repro/html/_static/underscore-1.12.0.js",
+          ".scratch_repro/html/_static/underscore.js",
+          ".scratch_repro/html/genindex.html",
+          ".scratch_repro/html/index.html",
+          ".scratch_repro/html/objects.inv",
+          ".scratch_repro/html/py-modindex.html",
+          ".scratch_repro/html/search.html",
+          ".scratch_repro/html/searchindex.js",
+          ".scratch_repro/out/.doctrees/environment.pickle",
+          ".scratch_repro/out/.doctrees/index.doctree",
+          ".scratch_repro/out/index.txt",
+          ".scratch_repro/src/conf.py",
+          ".scratch_repro/src/file.py",
+          ".scratch_repro/src/index.rst"
+        ],
+        "patch_bytes": 578214,
+        "patch_lines": 16565,
+        "prompt_chars": 14805,
+        "context_files": [
+          "sphinx/ext/apidoc.py",
+          "sphinx/application.py",
+          "sphinx/config.py",
+          "sphinx/builders/html/__init__.py",
+          "sphinx/builders/_epub_base.py",
+          "sphinx/cmd/quickstart.py",
+          "sphinx/ext/autodoc/__init__.py",
+          "doc/conf.py",
+          "tests/test_intl.py",
+          "sphinx/directives/__init__.py"
+        ],
+        "feedback_applied": false,
+        "model": "codex-cli default (gpt-6-sol)",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/IR/.scratch/fb_runs/sphinx-doc__sphinx-9229/r1/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/fb_runs/sphinx-doc__sphinx-9229/r1/patch.diff"
+      }
+    }
+  },
+  {
+    "qid": "sympy__sympy-23262",
+    "repo": "sympy/sympy",
+    "version": "1.11",
+    "gold_files": 1,
+    "multi_file": false,
+    "r1": {
+      "retrieval": {
+        "recall_at_10": 1.0,
+        "gold_hits": 1,
+        "gold_total": 1,
+        "hit_ranks": {
+          "sympy/utilities/lambdify.py": 1
+        },
+        "hunk_coverage": 0.0,
+        "hunks_covered": 0,
+        "hunks_total": 1,
+        "per_hunk": [
+          {
+            "file": "sympy/utilities/lambdify.py",
+            "lines": [
+              956,
+              964
+            ],
+            "covered": false,
+            "rank": 1
+          }
+        ],
+        "files_ranked": 10,
+        "expanded_count": 10,
+        "seconds": 6.72
+      },
+      "tests": {
+        "qid": "sympy__sympy-23262",
+        "label": "r1",
+        "repo": "sympy/sympy",
+        "modules": "sympy/utilities/tests/test_lambdify.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "sympy/utilities/tests/test_lambdify.py",
+          "-v",
+          "-p",
+          "no:cacheprovider",
+          "--tb=long"
+        ],
+        "exit_code": 1,
+        "seconds": 29.29,
+        "timed_out": false,
+        "fail_to_pass": {
+          "test_issue_14941": "passed"
+        },
+        "pass_to_pass_ran": {
+          "test_no_args": "passed",
+          "test_single_arg": "passed",
+          "test_list_args": "passed",
+          "test_nested_args": "passed",
+          "test_str_args": "passed",
+          "test_own_namespace_1": "passed",
+          "test_own_namespace_2": "passed",
+          "test_own_module": "passed",
+          "test_bad_args": "passed",
+          "test_atoms": "passed",
+          "test_sympy_lambda": "passed",
+          "test_math_lambda": "passed",
+          "test_mpmath_lambda": "passed",
+          "test_number_precision": "passed",
+          "test_mpmath_precision": "passed",
+          "test_math_transl": "passed",
+          "test_mpmath_transl": "passed",
+          "test_empty_modules": "passed",
+          "test_exponentiation": "passed",
+          "test_sqrt": "passed",
+          "test_trig": "passed",
+          "test_integral": "failed",
+          "test_double_integral": "failed",
+          "test_vector_simple": "passed",
+          "test_vector_discontinuous": "passed",
+          "test_trig_symbolic": "passed",
+          "test_trig_float": "passed",
+          "test_docs": "passed",
+          "test_math": "passed",
+          "test_sin": "passed",
+          "test_matrix": "passed",
+          "test_issue9474": "passed",
+          "test_sym_single_arg": "passed",
+          "test_sym_list_args": "passed",
+          "test_sym_integral": "passed",
+          "test_namespace_order": "passed",
+          "test_imps": "passed",
+          "test_imps_errors": "passed",
+          "test_imps_wrong_args": "passed",
+          "test_lambdify_imps": "passed",
+          "test_dummification": "passed",
+          "test_curly_matrix_symbol": "passed",
+          "test_python_keywords": "passed",
+          "test_lambdify_docstring": "passed",
+          "test_special_printers": "passed",
+          "test_true_false": "passed",
+          "test_issue_2790": "passed",
+          "test_issue_12092": "passed",
+          "test_issue_14911": "passed",
+          "test_ITE": "passed",
+          "test_Min_Max": "passed",
+          "test_issue_12173": "passed",
+          "test_sinc_mpmath": "passed",
+          "test_lambdify_dummy_arg": "passed",
+          "test_lambdify_mixed_symbol_dummy_args": "passed",
+          "test_lambdify_inspect": "passed",
+          "test_lambdify_Derivative_arg_issue_16468": "passed",
+          "test_imag_real": "passed",
+          "test_single_e": "passed",
+          "test_beta_math": "passed",
+          "test_lambdify_cse": "passed"
+        },
+        "p2p_regressions": [
+          "test_double_integral",
+          "test_integral"
+        ],
+        "resolved_f2p": true,
+        "resolved": false,
+        "f2p_passed": 1,
+        "f2p_total": 1,
+        "p2p_ran": 61,
+        "log_path": "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-23262/r1/tests_r1.log"
+      },
+      "repair": {
+        "qid": "sympy__sympy-23262",
+        "label": "r1",
+        "seconds": 300.16,
+        "timed_out": false,
+        "exit_code": 0,
+        "usage": {
+          "input_tokens": 521719,
+          "cached_input_tokens": 500864,
+          "output_tokens": 5249,
+          "reasoning_output_tokens": 0,
+          "turns": 1,
+          "tool_calls": 24
+        },
+        "changed_files": [
+          "sympy/utilities/lambdify.py"
+        ],
+        "patch_bytes": 786,
+        "patch_lines": 17,
+        "prompt_chars": 11496,
+        "context_files": [
+          "sympy/utilities/lambdify.py",
+          "sympy/utilities/tests/test_lambdify.py",
+          "sympy/plotting/experimental_lambdify.py",
+          "sympy/printing/theanocode.py",
+          "sympy/core/sympify.py",
+          "sympy/printing/lambdarepr.py",
+          "sympy/printing/latex.py",
+          "sympy/printing/tests/test_pycode.py",
+          "sympy/utilities/iterables.py",
+          "sympy/core/basic.py"
+        ],
+        "feedback_applied": false,
+        "model": "codex-cli default (gpt-6-sol)",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-23262/r1/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-23262/r1/patch.diff"
+      }
+    }
+  },
+  {
+    "qid": "sympy__sympy-24213",
+    "repo": "sympy/sympy",
+    "version": "1.12",
+    "gold_files": 1,
+    "multi_file": false,
+    "r1": {
+      "retrieval": {
+        "recall_at_10": 1.0,
+        "gold_hits": 1,
+        "gold_total": 1,
+        "hit_ranks": {
+          "sympy/physics/units/unitsystem.py": 1
+        },
+        "hunk_coverage": 0.0,
+        "hunks_covered": 0,
+        "hunks_total": 1,
+        "per_hunk": [
+          {
+            "file": "sympy/physics/units/unitsystem.py",
+            "lines": [
+              175,
+              181
+            ],
+            "covered": false,
+            "rank": 1
+          }
+        ],
+        "files_ranked": 10,
+        "expanded_count": 10,
+        "seconds": 5.69
+      },
+      "tests": {
+        "qid": "sympy__sympy-24213",
+        "label": "r1",
+        "repo": "sympy/sympy",
+        "modules": "sympy/physics/units/tests/test_quantities.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "sympy/physics/units/tests/test_quantities.py",
+          "-v",
+          "-p",
+          "no:cacheprovider",
+          "--tb=long"
+        ],
+        "exit_code": 0,
+        "seconds": 28.23,
+        "timed_out": false,
+        "fail_to_pass": {
+          "test_issue_24211": "passed"
+        },
+        "pass_to_pass_ran": {
+          "test_str_repr": "passed",
+          "test_eq": "passed",
+          "test_convert_to": "passed",
+          "test_Quantity_definition": "passed",
+          "test_abbrev": "passed",
+          "test_print": "passed",
+          "test_Quantity_eq": "passed",
+          "test_add_sub": "passed",
+          "test_quantity_abs": "passed",
+          "test_check_unit_consistency": "passed",
+          "test_mul_div": "passed",
+          "test_units": "passed",
+          "test_issue_quart": "passed",
+          "test_issue_5565": "passed",
+          "test_find_unit": "passed",
+          "test_Quantity_derivative": "passed",
+          "test_quantity_postprocessing": "passed",
+          "test_factor_and_dimension": "passed",
+          "test_dimensional_expr_of_derivative": "passed",
+          "test_get_dimensional_expr_with_function": "passed",
+          "test_binary_information": "passed",
+          "test_conversion_with_2_nonstandard_dimensions": "passed",
+          "test_eval_subs": "passed",
+          "test_issue_14932": "passed",
+          "test_issue_14547": "passed",
+          "test_deprecated_quantity_methods": "passed",
+          "test_issue_22164": "passed",
+          "test_issue_22819": "passed",
+          "test_issue_20288": "passed",
+          "test_issue_24062": "passed",
+          "test_prefixed_property": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": true,
+        "resolved": true,
+        "f2p_passed": 1,
+        "f2p_total": 1,
+        "p2p_ran": 31,
+        "log_path": "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-24213/r1/tests_r1.log"
+      },
+      "repair": {
+        "qid": "sympy__sympy-24213",
+        "label": "r1",
+        "seconds": 372.61,
+        "timed_out": false,
+        "exit_code": 0,
+        "usage": {
+          "input_tokens": 701700,
+          "cached_input_tokens": 676096,
+          "output_tokens": 6477,
+          "reasoning_output_tokens": 0,
+          "turns": 1,
+          "tool_calls": 25
+        },
+        "changed_files": [
+          "sympy/physics/units/tests/test_quantities.py",
+          "sympy/physics/units/unitsystem.py"
+        ],
+        "patch_bytes": 2166,
+        "patch_lines": 52,
+        "prompt_chars": 11503,
+        "context_files": [
+          "sympy/physics/units/unitsystem.py",
+          "sympy/physics/units/tests/test_quantities.py",
+          "sympy/solvers/solvers.py",
+          "sympy/simplify/simplify.py",
+          "sympy/physics/vector/frame.py",
+          "sympy/solvers/diophantine/diophantine.py",
+          "sympy/core/numbers.py",
+          "sympy/parsing/sympy_parser.py",
+          "sympy/simplify/fu.py",
+          "sympy/logic/boolalg.py"
+        ],
+        "feedback_applied": false,
+        "model": "codex-cli default (gpt-6-sol)",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-24213/r1/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-24213/r1/patch.diff"
+      }
+    }
+  }
+]

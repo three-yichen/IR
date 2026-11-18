@@ -1,0 +1,340 @@
+{
+  "qid": "django__django-16315",
+  "label": "r1",
+  "method": "adaptive",
+  "policy": "ranked_conditioned",
+  "top_k": 10,
+  "expand_budget": 10,
+  "hops": 1,
+  "depth": 200,
+  "query": "QuerySet.bulk_create() crashes on mixed case columns in unique_fields/update_fields.\nDescription\n\t\nNot sure exactly how to phrase this, but when I I'm calling bulk_update on the manager for a class with db_column set on fields the SQL is invalid. Ellipses indicate other fields excluded for clarity.\nclass ActivityBlackListed(models.Model):\n\t\"\"\"\n\tOriginally sourced from Activity_BlackListed in /home/josh/PNDS_Interim_MIS-Data.accdb (13 records)\n\t\"\"\"\n\tclass Meta:\n\t\tdb_table = \"Activity_BlackListed\"\n\tblacklistid = models.IntegerField(primary_key=True, db_column=\"BlacklistID\")\n\tsectorid = models.IntegerField(null=True, blank=True, db_column=\"SectorID\")\n\t...\nqs.bulk_create(instances, update_conflicts=True, update_fields=[\"sectorid\", ...], unique_fields=[\"blacklistid\"])\nThe \"INSERT\" code does take into account the db_columns\nINSERT INTO \"Activity_BlackListed\" (\"BlacklistID\",...) VALUES (%s, ...),\nThe code which is generated for \"ON CONFLICT\" uses the field name and not the db_column which leads to a syntax error\n'ON CONFLICT(\"blacklistid\") DO UPDATE SET \"sectorid\" = EXCLUDED.\"sectorid\", ...\nPostgreSQL returns ERROR: column \"blacklistid\" does not exist at character 1508\nWhat should be generated is I think:\n'ON CONFLICT(\"BlacklistID\") DO UPDATE SET \"SectorID\" = EXCLUDED.\"SectorID\", ...\n",
+  "query_chars": 1298,
+  "seconds": 5.54,
+  "scope": {
+    "repo": "django/django",
+    "commit": "7d532985",
+    "full_commit": "7d5329852f19c6ae78c6f6f3d3e41835377bf295",
+    "files": 65
+  },
+  "strategy": {
+    "requested": "adaptive",
+    "effective_weights": {
+      "bm25": 0.5,
+      "dense": 0.5
+    },
+    "routing": {
+      "rule": "R3",
+      "strategy": "hedged-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=0, words=150)",
+      "version": "route-v2"
+    },
+    "evidence": {
+      "chars": 1298,
+      "words": 150,
+      "backticked_spans": 0,
+      "backticked_identifiers": 0,
+      "code_identifiers": 0,
+      "mentioned_paths": [],
+      "error_keywords": 0,
+      "has_traceback": false,
+      "code_fences": 0,
+      "exact_anchors": 0,
+      "anchor_density": 0.0
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": false,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 0,
+        "detail": ""
+      },
+      {
+        "name": "code symbols",
+        "value": 0,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 0,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 150,
+        "detail": "0 exact anchors"
+      }
+    ],
+    "dense_available": true,
+    "decision": "adaptive",
+    "needs_dense": true,
+    "fusion_config": null,
+    "expansion": {
+      "policy": "ranked_conditioned",
+      "status": "expanded: minimum graph support 2; minimum query overlap 1",
+      "budget": 10,
+      "hops": 1
+    }
+  },
+  "timing": {
+    "evidence_ms": 2.0,
+    "bm25_index_ms": 204.0,
+    "bm25_ms": 2.9,
+    "dense_encoder_ms": 4709.9,
+    "dense_ms": 274.8,
+    "fuse_ms": 0.0,
+    "graph_load_ms": 262.2,
+    "expand_ms": 14.6,
+    "render_ms": 66.0,
+    "coverage_ms": 4.0,
+    "total_ms": 5540.5
+  },
+  "cost": {
+    "bm25_documents": 65,
+    "dense_documents": 65,
+    "ranked_candidates": 10,
+    "expanded_candidates": 5,
+    "graph_nodes_scanned": 4028
+  },
+  "coverage": {
+    "repo": "django/django",
+    "commit": "7d532985",
+    "snapshot_files": 65,
+    "corpus_docs_for_commit": 65,
+    "snapshot_corpus_alignment": 1.0,
+    "repo_distinct_paths": 173,
+    "repo_path_coverage": 0.376,
+    "dense_embedded_docs": 65,
+    "dense_path_coverage": 1.0,
+    "global_dense_docs": 877,
+    "graph_available": true,
+    "graph_path_coverage": 1.0,
+    "graph_nodes": 4028,
+    "graph_edges": 9057,
+    "warnings": [
+      "this snapshot covers 37.6% of the 173 paths observed for this repository across the corpus; the corpus view itself may be partial"
+    ]
+  },
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "tests/bulk_create/tests.py",
+      "score": 0.016261,
+      "evidence": {
+        "bm25_rank": 2,
+        "bm25_score": 63.1438,
+        "dense_rank": 1,
+        "dense_score": 0.4323,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "    @skipUnlessDBFeature(\n        \"supports_update_conflicts\", \"supports_update_conflicts_with_target\"\n    )\n    def test_update_conflicts_unique_two_fields_unique_fields_both(self):\n        self._test_update_conflicts_unique_two_fields([\"iso_two_letter\", \"name\"])\n\n    @skipUnlessDBFeature(\n        \"supports_update_conflicts\", \"supports_update_conflicts_with_target\"\n    )\n    def test_update_conflicts_unique_two_fields_unique_fields_one(self):\n        with self.assertRaises((OperationalError, ProgrammingError)):\n            self._test_update_conflicts_unique_two_fields([\"iso_two_letter\"])\n\n    @skipUnlessDBFeature(\"supports_update_conflicts\")\n    @skipIfDBFeature(\"supports_update_conflicts_with_target\")\n    def test_update_conflicts_unique_two_fields_unique_no_unique_fields(self):\n        self._test_update_conflicts_unique_two_fields([])\n\n    def _test_update_conflicts(self, unique_fields):\n        UpsertConflict.objects.bulk_create(\n            [\n                UpsertConflict(number=1, rank=1, name=\"John\"),",
+      "snippet_start_line": 699
+    },
+    {
+      "rank": 2,
+      "path": "django/db/models/query.py",
+      "score": 0.015772,
+      "evidence": {
+        "bm25_rank": 1,
+        "bm25_score": 81.9287,
+        "dense_rank": 6,
+        "dense_score": 0.2732,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "                )\n            # Updating primary keys and non-concrete fields is forbidden.\n            update_fields = [self.model._meta.get_field(name) for name in update_fields]\n            if any(not f.concrete or f.many_to_many for f in update_fields):\n                raise ValueError(\n                    \"bulk_create() can only be used with concrete fields in \"\n                    \"update_fields.\"\n                )\n            if any(f.primary_key for f in update_fields):\n                raise ValueError(\n                    \"bulk_create() cannot be used with primary keys in \"\n                    \"update_fields.\"\n                )\n            if unique_fields:\n                unique_fields = [\n                    self.model._meta.get_field(name) for name in unique_fields\n                ]\n                if any(not f.concrete or f.many_to_many for f in unique_fields):\n                    raise ValueError(\n                        \"bulk_create() can only be used with concrete fields \"\n                        \"in unique_fields.\"\n                    )",
+      "snippet_start_line": 721
+    },
+    {
+      "rank": 3,
+      "path": "django/db/models/sql/query.py",
+      "score": 0.015512,
+      "evidence": {
+        "bm25_rank": 6,
+        "bm25_score": 55.3742,
+        "dense_rank": 3,
+        "dense_score": 0.3426,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        Expand the GROUP BY clause required by the query.\n\n        This will usually be the set of all non-aggregate fields in the\n        return data. If the database backend supports grouping by the\n        primary key, and the query would be equivalent, the optimization\n        will be made automatically.\n        \"\"\"\n        if allow_aliases:\n            # Column names from JOINs to check collisions with aliases.\n            column_names = set()\n            seen_models = set()\n            for join in list(self.alias_map.values())[1:]:  # Skip base table.\n                model = join.join_field.related_model\n                if model not in seen_models:\n                    column_names.update(\n                        {field.column for field in model._meta.local_concrete_fields}\n                    )\n                    seen_models.add(model)\n            if self.values_select:\n                # If grouping by aliases is allowed assign selected values\n                # aliases by moving them to annotations.\n                group_by_annotations = {}",
+      "snippet_start_line": 2214
+    },
+    {
+      "rank": 4,
+      "path": "django/db/models/sql/compiler.py",
+      "score": 0.015399,
+      "evidence": {
+        "bm25_rank": 3,
+        "bm25_score": 58.9636,
+        "dense_rank": 7,
+        "dense_score": 0.2732,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from itertools import chain\n\nfrom django.core.exceptions import EmptyResultSet, FieldError, FullResultSet\nfrom django.db import DatabaseError, NotSupportedError\nfrom django.db.models.constants import LOOKUP_SEP\nfrom django.db.models.expressions import F, OrderBy, RawSQL, Ref, Value\nfrom django.db.models.functions import Cast, Random\nfrom django.db.models.lookups import Lookup\nfrom django.db.models.query_utils import select_related_descend\nfrom django.db.models.sql.constants import (\n    CURSOR,\n    GET_ITERATOR_CHUNK_SIZE,\n    MULTI,\n    NO_RESULTS,\n    ORDER_DIR,\n    SINGLE,\n)\nfrom django.db.models.sql.query import Query, get_order_dir\nfrom django.db.models.sql.where import AND\nfrom django.db.transaction import TransactionManagementError\nfrom django.utils.functional import cached_property\nfrom django.utils.hashable import make_hashable",
+      "snippet_start_line": 5
+    },
+    {
+      "rank": 5,
+      "path": "django/db/backends/base/operations.py",
+      "score": 0.015165,
+      "evidence": {
+        "bm25_rank": 8,
+        "bm25_score": 51.295,
+        "dense_rank": 4,
+        "dense_score": 0.2915,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "class BaseDatabaseOperations:\n    \"\"\"\n    Encapsulate backend-specific differences, such as the way a backend\n    performs ordering or calculates the ID of a recently-inserted row.\n    \"\"\"\n\n    compiler_module = \"django.db.models.sql.compiler\"\n\n    # Integer field safe ranges by `internal_type` as documented\n    # in docs/ref/models/fields.txt.\n    integer_field_ranges = {\n        \"SmallIntegerField\": (-32768, 32767),\n        \"IntegerField\": (-2147483648, 2147483647),\n        \"BigIntegerField\": (-9223372036854775808, 9223372036854775807),\n        \"PositiveBigIntegerField\": (0, 9223372036854775807),\n        \"PositiveSmallIntegerField\": (0, 32767),\n        \"PositiveIntegerField\": (0, 2147483647),\n        \"SmallAutoField\": (-32768, 32767),\n        \"AutoField\": (-2147483648, 2147483647),\n        \"BigAutoField\": (-9223372036854775808, 9223372036854775807),\n    }\n    set_operators = {",
+      "snippet_start_line": 15
+    },
+    {
+      "rank": 6,
+      "path": "tests/migrations/test_operations.py",
+      "score": 0.015045,
+      "evidence": {
+        "bm25_rank": 5,
+        "bm25_score": 56.9304,
+        "dense_rank": 8,
+        "dense_score": 0.2719,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        # Create the operation\n        database_operations = [\n            migrations.CreateModel(\n                \"ILovePonies\",\n                [(\"id\", models.AutoField(primary_key=True))],\n                options={\"db_table\": \"iloveponies\"},\n            ),\n            migrations.CreateModel(\n                \"ILoveMorePonies\",\n                # We use IntegerField and not AutoField because\n                # the model is going to be deleted immediately\n                # and with an AutoField this fails on Oracle\n                [(\"id\", models.IntegerField(primary_key=True))],\n                options={\"db_table\": \"ilovemoreponies\"},\n            ),\n            migrations.DeleteModel(\"ILoveMorePonies\"),\n            migrations.CreateModel(\n                \"ILoveEvenMorePonies\",\n                [(\"id\", models.AutoField(primary_key=True))],\n                options={\"db_table\": \"iloveevenmoreponies\"},\n            ),\n        ]",
+      "snippet_start_line": 5232
+    },
+    {
+      "rank": 7,
+      "path": "django/db/backends/sqlite3/schema.py",
+      "score": 0.014939,
+      "evidence": {
+        "bm25_rank": 9,
+        "bm25_score": 48.5462,
+        "dense_rank": 5,
+        "dense_score": 0.2738,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        restore_pk_field = None\n        alter_fields = alter_fields or []\n        if getattr(create_field, \"primary_key\", False) or any(\n            getattr(new_field, \"primary_key\", False) for _, new_field in alter_fields\n        ):\n            for name, field in list(body.items()):\n                if field.primary_key and not any(\n                    # Do not remove the old primary key when an altered field\n                    # that introduces a primary key is the same field.\n                    name == new_field.name\n                    for _, new_field in alter_fields\n                ):\n                    field.primary_key = False\n                    restore_pk_field = field\n                    if field.auto_created:\n                        del body[name]\n                        del mapping[field.column]\n        # Add in any created fields\n        if create_field:\n            body[create_field.name] = create_field\n            # Choose a default and insert it into the copy map\n            if not create_field.many_to_many and create_field.concrete:",
+      "snippet_start_line": 215
+    },
+    {
+      "rank": 8,
+      "path": "tests/queries/test_qs_combinators.py",
+      "score": 0.014394,
+      "evidence": {
+        "bm25_rank": 19,
+        "bm25_score": 31.0641,
+        "dense_rank": 2,
+        "dense_score": 0.345,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        ReservedName.objects.bulk_create(\n            [\n                ReservedName(name=\"rn1\", order=7),\n                ReservedName(name=\"rn2\", order=5),\n                ReservedName(name=\"rn0\", order=6),\n                ReservedName(name=\"rn9\", order=-1),\n            ]\n        )\n        qs1 = ReservedName.objects.filter(order__gte=6)\n        qs2 = ReservedName.objects.filter(order__lte=5)\n        union_qs = qs1.union(qs2)\n        for qs, expected_result in (\n            # Order by a single column.\n            (union_qs.order_by(\"-pk\").values_list(\"order\", flat=True), [-1, 6, 5, 7]),\n            (union_qs.order_by(\"pk\").values_list(\"order\", flat=True), [7, 5, 6, -1]),\n            (union_qs.values_list(\"order\", flat=True).order_by(\"-pk\"), [-1, 6, 5, 7]),\n            (union_qs.values_list(\"order\", flat=True).order_by(\"pk\"), [7, 5, 6, -1]),\n            # Order by multiple columns.\n            (\n                union_qs.order_by(\"-name\", \"pk\").values_list(\"order\", flat=True),\n                [-1, 5, 7, 6],\n            ),",
+      "snippet_start_line": 253
+    },
+    {
+      "rank": 9,
+      "path": "django/db/backends/postgresql/operations.py",
+      "score": 0.013415,
+      "evidence": {
+        "bm25_rank": 7,
+        "bm25_score": 55.2805,
+        "dense_rank": 24,
+        "dense_score": 0.1989,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "            # value if there are records, or 1 if there are none. Set the\n            # `is_called` property (the third argument to `setval`) to true if\n            # there are records (as the max pk value is already in use),\n            # otherwise set it to false. Use pg_get_serial_sequence to get the\n            # underlying sequence name from the table name and column name.\n\n            for f in model._meta.local_fields:\n                if isinstance(f, models.AutoField):\n                    output.append(\n                        \"%s setval(pg_get_serial_sequence('%s','%s'), \"\n                        \"coalesce(max(%s), 1), max(%s) %s null) %s %s;\"\n                        % (\n                            style.SQL_KEYWORD(\"SELECT\"),\n                            style.SQL_TABLE(qn(model._meta.db_table)),\n                            style.SQL_FIELD(f.column),\n                            style.SQL_FIELD(qn(f.column)),\n                            style.SQL_FIELD(qn(f.column)),\n                            style.SQL_KEYWORD(\"IS NOT\"),\n                            style.SQL_KEYWORD(\"FROM\"),\n                            style.SQL_TABLE(qn(model._meta.db_table)),\n                        )\n                    )",
+      "snippet_start_line": 230
+    },
+    {
+      "rank": 10,
+      "path": "tests/generic_relations_regress/tests.py",
+      "score": 0.01325,
+      "evidence": {
+        "bm25_rank": 17,
+        "bm25_score": 34.571,
+        "dense_rank": 14,
+        "dense_score": 0.2367,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n\nclass GenericRelationTests(TestCase):\n    def test_inherited_models_content_type(self):\n        \"\"\"\n        GenericRelations on inherited classes use the correct content type.\n        \"\"\"\n        p = Place.objects.create(name=\"South Park\")\n        r = Restaurant.objects.create(name=\"Chubby's\")\n        l1 = Link.objects.create(content_object=p)\n        l2 = Link.objects.create(content_object=r)\n        self.assertEqual(list(p.links.all()), [l1])\n        self.assertEqual(list(r.links.all()), [l2])\n\n    def test_reverse_relation_pk(self):\n        \"\"\"\n        The correct column name is used for the primary key on the\n        originating model of a query.  See #12664.\n        \"\"\"\n        p = Person.objects.create(account=23, name=\"Chef\")\n        Address.objects.create(\n            street=\"123 Anywhere Place\",",
+      "snippet_start_line": 33
+    }
+  ],
+  "ranked_paths": [
+    "tests/bulk_create/tests.py",
+    "django/db/models/query.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/sql/compiler.py",
+    "django/db/backends/base/operations.py",
+    "tests/migrations/test_operations.py",
+    "django/db/backends/sqlite3/schema.py",
+    "tests/queries/test_qs_combinators.py",
+    "django/db/backends/postgresql/operations.py",
+    "tests/generic_relations_regress/tests.py"
+  ],
+  "expanded": [
+    {
+      "path": "django/db/models/expressions.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/db/models/sql/compiler.py -[invokes]-> django/db/models/expressions.py",
+      "seed": "django/db/models/sql/compiler.py",
+      "score": 176.0,
+      "support": 4,
+      "query_overlap": 33
+    },
+    {
+      "path": "django/db/models/sql/where.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/db/models/sql/compiler.py -[invokes]-> django/db/models/sql/where.py",
+      "seed": "django/db/models/sql/compiler.py",
+      "score": 99.0,
+      "support": 4,
+      "query_overlap": 15
+    },
+    {
+      "path": "django/db/models/lookups.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/db/models/sql/compiler.py -[invokes]-> django/db/models/lookups.py",
+      "seed": "django/db/models/sql/compiler.py",
+      "score": 42.0,
+      "support": 4,
+      "query_overlap": 18
+    },
+    {
+      "path": "django/db/models/query_utils.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/db/models/sql/compiler.py -[invokes]-> django/db/models/query_utils.py",
+      "seed": "django/db/models/sql/compiler.py",
+      "score": 13.0,
+      "support": 4,
+      "query_overlap": 25
+    },
+    {
+      "path": "django/db/backends/utils.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/db/backends/postgresql/operations.py -[invokes]-> django/db/backends/utils.py",
+      "seed": "django/db/backends/postgresql/operations.py",
+      "score": 5.0,
+      "support": 4,
+      "query_overlap": 14
+    }
+  ],
+  "expanded_paths": [
+    "django/db/models/expressions.py",
+    "django/db/models/sql/where.py",
+    "django/db/models/lookups.py",
+    "django/db/models/query_utils.py",
+    "django/db/backends/utils.py"
+  ],
+  "feedback_seeds": [],
+  "seeded_expansion": [],
+  "seeded_paths": [],
+  "snapshot_files": 65
+}

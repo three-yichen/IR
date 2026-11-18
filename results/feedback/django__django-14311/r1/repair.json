@@ -1,0 +1,39 @@
+{
+  "qid": "django__django-14311",
+  "label": "r1",
+  "seconds": 263.59,
+  "timed_out": false,
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 428236,
+    "cached_input_tokens": 375040,
+    "output_tokens": 6877,
+    "reasoning_output_tokens": 0,
+    "turns": 1,
+    "tool_calls": 18
+  },
+  "changed_files": [
+    "django/utils/autoreload.py",
+    "tests/utils_tests/test_autoreload.py"
+  ],
+  "patch_bytes": 2359,
+  "patch_lines": 54,
+  "prompt_chars": 12407,
+  "context_files": [
+    "django/utils/autoreload.py",
+    "docs/conf.py",
+    "tests/utils_tests/test_autoreload.py",
+    "django/test/runner.py",
+    "tests/test_runner/test_discover_runner.py",
+    "django/conf/global_settings.py",
+    "tests/runtests.py",
+    "django/db/migrations/autodetector.py",
+    "tests/i18n/test_extraction.py",
+    "tests/migrations/test_commands.py"
+  ],
+  "feedback_applied": false,
+  "model": "codex-cli default (gpt-6-sol)",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-14311/r1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-14311/r1/patch.diff"
+}

@@ -1,0 +1,223 @@
+"""Run one Codex repair attempt inside an isolated work tree.
+
+Input to the agent: the issue text plus the retrieved candidate files (and, for the
+feedback arm, real test-failure feedback). Gold patches, gold file lists and
+FAIL_TO_PASS names are never placed in the prompt or the workspace. Network is
+disabled for the codex process and the run is bounded by a wall-clock budget.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from scripts.feedback.common import CODEX, read_json, windows_path, write_json  # noqa: E402
+
+MAX_CONTEXT_FILES = 10
+EXPERIMENT_MODEL = os.environ.get("REPAIR_CODEX_MODEL", "gpt-6-sol")
+
+CMD = "/mnt/c/Windows/system32/cmd.exe"
+ROBOCOPY = "/mnt/c/Windows/system32/robocopy.exe"
+GIT = "/mnt/d/Git/cmd/git.exe"
+
+
+def remove_tree(path: Path) -> None:
+    if not path.exists():
+        return
+    subprocess.run([CMD, "/c", "rmdir", "/s", "/q", windows_path(path)], capture_output=True)
+
+
+def copy_tree(src: Path, dst: Path) -> None:
+    remove_tree(dst)
+    dst.mkdir(parents=True, exist_ok=True)
+    subprocess.run([ROBOCOPY, windows_path(src), windows_path(dst), "/E", "/XD", "__pycache__",
+                    "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/R:1", "/W:1"], capture_output=True)
+
+
+def render_context(retrieval: dict | None) -> str:
+    if retrieval is None:
+        return ""
+    lines = []
+    for item in retrieval["ranked"][:MAX_CONTEXT_FILES]:
+        snippet = item.get("snippet") or ""
+        lines.append("### %d. %s  (score %s)" % (item["rank"], item["path"], item["score"]))
+        if snippet:
+            lines.append("~~~python")
+            lines.append(snippet)
+            lines.append("~~~")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def prompt(issue: str, context: str, feedback: str | None, evidence_mode: str = "ir") -> str:
+    parts = [
+        "You are fixing a real bug in the Python repository at the current working directory.",
+        "",
+        "## Issue report",
+        issue.strip(),
+        "",
+    ]
+    if evidence_mode == "ir":
+        parts += [
+            "## Retrieved candidate files (ranked, excerpt only; read the full files yourself)",
+            context.strip() if context.strip() else "(no candidates)",
+            "",
+        ]
+    else:
+        parts += [
+            "## Code search",
+            "No external IR candidates are supplied. Use your normal repository search and read tools.",
+            "",
+        ]
+    if feedback:
+        parts += ["## Result of your previous attempt (real test run)", feedback.strip(), ""]
+    parts += [
+        "## Task",
+        "Edit the repository source so the reported bug is fixed. Work only inside this directory.",
+        "You may read any file in the repository. Do not use the network, do not look for an upstream fix,",
+        "and do not run the project test suite (its dependencies are not installed here).",
+        "Keep the change minimal and do not reformat unrelated code. When you are done, stop.",
+    ]
+    return "\n".join(parts)
+
+
+def codex_usage(events_path: Path) -> dict:
+    usage = {"input_tokens": None, "cached_input_tokens": None, "output_tokens": None,
+             "reasoning_output_tokens": None, "turns": 0, "tool_calls": 0}
+    for line in events_path.read_text(errors="replace").splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if ev.get("type") == "turn.completed":
+            u = ev.get("usage", {})
+            usage["turns"] += 1
+            for key in ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens"):
+                if key in u and u[key] is not None:
+                    usage[key] = int(usage[key] or 0) + int(u[key])
+        item = ev.get("item") or {}
+        if ev.get("type") == "item.completed" and item.get("type") in (
+                "command_execution", "file_change", "mcp_tool_call", "web_search"):
+            usage["tool_calls"] += 1
+    return usage
+
+
+def changed_paths_from_events(events_path: Path, workspace: Path) -> list[str]:
+    """Extract modified paths from Codex's structured file-change events."""
+    root = workspace.resolve()
+    paths: list[str] = []
+    for line in events_path.read_text(errors="replace").splitlines():
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        item = event.get("item") or {}
+        if event.get("type") != "item.completed" or item.get("type") != "file_change":
+            continue
+        for change in item.get("changes") or []:
+            raw = str(change.get("path") or "")
+            if len(raw) >= 3 and raw[1] == ":":
+                raw = f"/mnt/{raw[0].lower()}/{raw[3:].replace(chr(92), '/')}"
+            candidate = Path(raw)
+            try:
+                relative = candidate.resolve().relative_to(root).as_posix()
+            except (OSError, ValueError):
+                continue
+            if any(part.startswith(".scratch") for part in relative.split("/")):
+                continue
+            if "pytest" in candidate.name.lower() and candidate.suffix == ".txt":
+                continue
+            if relative not in paths:
+                paths.append(relative)
+    return paths
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--qid", required=True)
+    ap.add_argument("--source-tree", required=True, help="base tree to copy for this attempt")
+    ap.add_argument("--apply-patch", default=None, help="patch from the previous attempt to apply first")
+    ap.add_argument("--issue-file", required=True)
+    ap.add_argument("--retrieval", default=None, help="retrieval JSON; omit for native-Codex arm")
+    ap.add_argument("--feedback-file", default=None)
+    ap.add_argument("--label", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--timeout", type=int, default=600)
+    args = ap.parse_args()
+
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    workspace = out / "repo"
+    copy_tree(Path(args.source_tree), workspace)
+    if args.apply_patch:
+        applied = subprocess.run(["patch", "-p1", "--batch", "--forward", "-i", args.apply_patch,
+                                  "-d", str(workspace)], capture_output=True, text=True)
+        if applied.returncode != 0:
+            print("failed to apply previous patch:", applied.stderr)
+            raise SystemExit(4)
+
+    retrieval = read_json(Path(args.retrieval)) if args.retrieval else None
+    issue = Path(args.issue_file).read_text()
+    feedback = Path(args.feedback_file).read_text() if args.feedback_file else None
+    text = prompt(issue, render_context(retrieval), feedback, evidence_mode="ir" if retrieval else "native")
+    (out / "prompt.md").write_text(text)
+
+    events = out / "codex_events.jsonl"
+    started = time.time()
+    cmd = [CODEX, "exec", "--json", "-C", windows_path(workspace), "--skip-git-repo-check",
+           "--model", EXPERIMENT_MODEL,
+           "-s", "workspace-write", "-c", "sandbox_workspace_write.network_access=false",
+           "-c", 'model_reasoning_effort="medium"', "-"]
+    timed_out = False
+    with events.open("w", encoding="utf-8") as fh:
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=fh, stderr=subprocess.STDOUT, text=True)
+        try:
+            proc.communicate(text, timeout=args.timeout)
+        except subprocess.TimeoutExpired:
+            subprocess.run(["/mnt/c/Windows/system32/taskkill.exe", "/PID", str(proc.pid), "/T", "/F"],
+                           capture_output=True)
+            if proc.poll() is None:
+                proc.kill()
+            proc.communicate()
+            timed_out = True
+    elapsed = time.time() - started
+
+    event_paths = changed_paths_from_events(events, workspace)
+    # Restrict Git inspection to the files Codex reported changing. A full-tree diff
+    # over the Windows-mounted checkout adds minutes of unrelated I/O.
+    diff = subprocess.run([GIT, "diff", "HEAD", "--", *event_paths], cwd=workspace,
+                          capture_output=True, text=True).stdout if event_paths else ""
+    patch_path = out / "patch.diff"
+    patch_path.write_text(diff)
+    changed = (subprocess.run([GIT, "diff", "--name-only", "HEAD", "--", *event_paths], cwd=workspace,
+                              capture_output=True, text=True).stdout.split() if event_paths else [])
+    untracked = [path for path in event_paths if path not in set(changed) and (workspace / path).exists()]
+    usage = codex_usage(events)
+    record = {"qid": args.qid, "label": args.label, "seconds": round(elapsed, 2), "timed_out": timed_out,
+              "exit_code": proc.returncode, "usage": usage, "changed_files": changed,
+              "patch_bytes": len(diff), "patch_lines": diff.count("\n"), "prompt_chars": len(text),
+              "evidence_mode": "ir" if retrieval else "native",
+              "context_files": ([item["path"] for item in retrieval["ranked"][:MAX_CONTEXT_FILES]]
+                                if retrieval else []),
+              "untracked_files_not_in_patch": untracked,
+              "feedback_applied": bool(feedback), "model": EXPERIMENT_MODEL,
+              "model_requested": EXPERIMENT_MODEL,
+              "reasoning_effort": "medium", "workspace": str(workspace), "patch_path": str(patch_path)}
+    write_json(out / "repair.json", record)
+    print(json.dumps(record, indent=1)[:1500])
+
+
+if __name__ == "__main__":
+    main()
+

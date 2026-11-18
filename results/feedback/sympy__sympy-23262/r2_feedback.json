@@ -1,0 +1,17 @@
+{
+  "signals": {
+    "repo": "",
+    "failing_tests": [
+      "FAILED (sympy/utilities/tests/test_lambdify.py::test_integral)",
+      "FAILED (sympy/utilities/tests/test_lambdify.py::test_double_integral)"
+    ],
+    "exception_types": [],
+    "messages": [],
+    "traceback_frames": [],
+    "traceback_files": [],
+    "has_feedback": true
+  },
+  "feedback_text": "The automated test suite was run against your patch and did not pass.\nFailing tests:\n- FAILED (sympy/utilities/tests/test_lambdify.py::test_integral)\n- FAILED (sympy/utilities/tests/test_lambdify.py::test_double_integral)\n\nFiles your previous attempt changed: sympy/utilities/lambdify.py",
+  "query_b": "Python code printer not respecting tuple with one element\nHi,\n\nThanks for the recent updates in SymPy! I'm trying to update my code to use SymPy 1.10 but ran into an issue with the Python code printer. MWE:\n\n\n```python\nimport inspect\nfrom sympy import lambdify\n\ninspect.getsource(lambdify([], tuple([1])))\n```\nSymPy 1.9 and under outputs:\n```\n'def _lambdifygenerated():\\n    return (1,)\\n'\n```\n\nBut SymPy 1.10 gives\n\n```\n'def _lambdifygenerated():\\n    return (1)\\n'\n```\nNote the missing comma after `1` that causes an integer to be returned instead of a tuple. \n\nFor tuples with two or more elements, the generated code is correct:\n```python\ninspect.getsource(lambdify([], tuple([1, 2])))\n```\nIn SymPy  1.10 and under, outputs:\n\n```\n'def _lambdifygenerated():\\n    return (1, 2)\\n'\n```\nThis result is expected.\n\nNot sure if this is a regression. As this breaks my program which assumes the return type to always be a tuple, could you suggest a workaround from the code generation side? Thank you.\nFailure feedback from the failing test run:\nError signals: FAILED (sympy/utilities/tests/test_lambdify.py::test_integral), FAILED (sympy/utilities/tests/test_lambdify.py::test_double_integral)\nAlready modified (fix was insufficient): sympy/utilities/lambdify.py",
+  "identifiers": []
+}

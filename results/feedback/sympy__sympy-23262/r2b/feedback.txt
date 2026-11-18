@@ -1,0 +1,6 @@
+The automated test suite was run against your patch and did not pass.
+Failing tests:
+- FAILED (sympy/utilities/tests/test_lambdify.py::test_integral)
+- FAILED (sympy/utilities/tests/test_lambdify.py::test_double_integral)
+
+Files your previous attempt changed: sympy/utilities/lambdify.py

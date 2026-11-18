@@ -1,0 +1,6 @@
+qid,arm,source_scope,pass_at_1,final_resolved,attempts,wall_seconds,retrieval_calls,codex_calls,input_tokens,output_tokens,note
+django__django-14311,A-native,commit-scope,false,true,2,564.44,0,2,,,pilot only; Codex attempts timed out after producing patches
+django__django-14311,B-rrf-once,commit-scope,false,true,2,520.17,1,2,254554,7813,pilot only; one attempt lacked token totals so aggregate is incomplete
+django__django-14311,C-fixed-second,commit-scope,true,true,1,276.52,1,1,,,pilot only; Codex timed out after producing a passing patch
+django__django-14311,D-selective,commit-scope,true,true,1,251.17,1,1,482410,5898,pilot only; Codex timed out after producing a passing patch
+

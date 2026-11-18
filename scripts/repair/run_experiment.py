@@ -1,0 +1,347 @@
+"""Run fair A/B/C/D Codex repair experiments with isolated work trees."""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from scripts.feedback.common import WORK, read_json, write_json  # noqa: E402
+from scripts.feedback.feedback import build_query_b, extract, feedback_text  # noqa: E402
+from scripts.repair.attribution import classify  # noqa: E402
+from scripts.repair.control import RETRIEVE, decide_fixed, decide_selective  # noqa: E402
+
+PY = sys.executable
+ARMS = ("A-native", "B-rrf-once", "C-fixed-second", "D-selective")
+MAX_ATTEMPTS = 2
+MAX_SUPPLEMENTAL = 1
+
+
+def command(args: list[str], *, cwd: Path = ROOT, timeout: int = 900) -> dict:
+    started = time.time()
+    try:
+        proc = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+        return {
+            "command": args,
+            "exit_code": proc.returncode,
+            "seconds": round(time.time() - started, 2),
+            "stdout_tail": proc.stdout[-3000:],
+            "stderr_tail": proc.stderr[-3000:],
+            "timed_out": False,
+        }
+    except subprocess.TimeoutExpired as exc:
+        return {
+            "command": args,
+            "exit_code": None,
+            "seconds": round(time.time() - started, 2),
+            "stdout_tail": str(exc.stdout or "")[-3000:],
+            "stderr_tail": str(exc.stderr or "")[-3000:],
+            "timed_out": True,
+        }
+
+
+def git_value(source: Path, expression: str) -> str | None:
+    try:
+        proc = subprocess.run(["git", "-C", str(source), "rev-parse", expression],
+                              capture_output=True, text=True, timeout=60, check=True)
+        return proc.stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def source_identity(source: Path) -> dict:
+    return {
+        "path": str(source),
+        "git_head": git_value(source, "HEAD"),
+        "git_tree": git_value(source, "HEAD^{tree}"),
+    }
+
+
+def invoke_retrieval(task: dict, query_file: Path, label: str, out: Path) -> dict:
+    args = [PY, "-m", "scripts.feedback.run_retrieval", "--qid", task["qid"],
+            "--query-file", str(query_file), "--method", "fuse", "--top-k", "10",
+            "--expand-budget", "10", "--hops", "1", "--depth", "200", "--scope", "version",
+            "--policy", "ranked_conditioned", "--label", label, "--out", str(out)]
+    result = command(args, timeout=180)
+    if result["exit_code"] != 0 or not out.exists():
+        raise RuntimeError(f"RRF retrieval failed for {task['qid']} {label}: {result}")
+    return result
+
+
+def invoke_repair(task: dict, source: Path, issue: Path, attempt_dir: Path, label: str,
+                  retrieval: Path | None, feedback: Path | None,
+                  previous_patch: Path | None, timeout: int) -> dict:
+    args = [PY, "-m", "scripts.feedback.repair", "--qid", task["qid"],
+            "--source-tree", str(source), "--issue-file", str(issue),
+            "--label", label, "--out", str(attempt_dir), "--timeout", str(timeout)]
+    if retrieval is not None:
+        args += ["--retrieval", str(retrieval)]
+    if feedback is not None:
+        args += ["--feedback-file", str(feedback)]
+    if previous_patch is not None:
+        args += ["--apply-patch", str(previous_patch)]
+    result = command(args, timeout=timeout + 180)
+    if not (attempt_dir / "repair.json").exists():
+        write_json(attempt_dir / "runner_error.json", result)
+    return result
+
+
+def invoke_eval(task: dict, attempt_dir: Path, label: str, timeout: int) -> dict:
+    args = [PY, "-m", "scripts.feedback.evaluate", "--qid", task["qid"],
+            "--tree", str(attempt_dir / "repo"), "--label", label,
+            "--out", str(attempt_dir), "--timeout", str(timeout)]
+    result = command(args, timeout=timeout + 120)
+    if not (attempt_dir / "result.json").exists():
+        write_json(attempt_dir / "eval_error.json", result)
+    return result
+
+
+def merge_retrievals(first: dict, second: dict) -> dict:
+    merged = json.loads(json.dumps(first))
+    existing = {item["path"] for item in merged.get("ranked", [])}
+    added = []
+    for item in second.get("ranked", []):
+        path = item["path"]
+        if path in existing:
+            continue
+        existing.add(path)
+        copy = dict(item)
+        copy["source_round"] = second.get("label", "supplemental")
+        added.append(path)
+        merged["ranked"].append(copy)
+    for rank, item in enumerate(merged["ranked"], start=1):
+        item["rank"] = rank
+    merged["ranked"] = merged["ranked"][:20]
+    merged["ranked_paths"] = [item["path"] for item in merged["ranked"]]
+    merged["expanded"] = list(merged.get("expanded", [])) + list(second.get("expanded", []))
+    merged["expanded_paths"] = list(dict.fromkeys(merged.get("expanded_paths", []) +
+                                                  second.get("expanded_paths", [])))
+    merged["added_supplemental_paths"] = added
+    return merged
+
+
+def read_result(attempt_dir: Path, default_label: str) -> dict:
+    result_path = attempt_dir / "result.json"
+    if not result_path.exists():
+        return {"label": default_label, "status": "environment-error",
+                "resolved": False, "timed_out": False, "exit_code": None}
+    result = read_json(result_path)
+    result.setdefault("resolved", False)
+    return result
+
+
+def classify_attempt(task: dict, attempt_dir: Path, retrieval_path: Path | None) -> dict:
+    repair = read_json(attempt_dir / "repair.json") if (attempt_dir / "repair.json").exists() else {}
+    logs = list(attempt_dir.glob("tests_*.log"))
+    log_text = logs[0].read_text(errors="replace") if logs else ""
+    evidence = []
+    if retrieval_path and retrieval_path.exists():
+        evidence = read_json(retrieval_path).get("ranked_paths", [])
+    failure = extract(log_text, task["repo"])
+    attribution = classify(
+        failure,
+        changed_files=repair.get("changed_files", []),
+        evidence_files=evidence,
+        patch_bytes=int(repair.get("patch_bytes") or 0),
+    )
+    return {"signals": failure, "attribution": attribution.to_dict()}
+
+
+def artifact(attempt_dir: Path, outputs: Path) -> dict:
+    copies = {}
+    for name in ("prompt.md", "patch.diff", "repair.json", "result.json"):
+        src = attempt_dir / name
+        if src.exists():
+            dst = outputs / name
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+            copies[name] = str(dst)
+    logs = list(attempt_dir.glob("tests_*.log"))
+    if logs:
+        dst = outputs / logs[0].name
+        shutil.copy2(logs[0], dst)
+        copies[logs[0].name] = str(dst)
+    return copies
+
+
+def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: Path,
+            codex_timeout: int, test_timeout: int) -> dict:
+    qid = task["qid"]
+    arm_dir = runs / qid / arm
+    out_dir = results / "artifacts" / qid / arm
+    arm_dir.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    source = Path(task["source_tree"])
+    issue = WORK / "issues" / task["issue"]
+    initial = None
+    if arm != "A-native":
+        initial = arm_dir / "retrieval_initial.json"
+        shutil.copy2(shared_retrieval, initial)
+
+    decision_log = []
+    attempts = []
+    current_retrieval = initial
+    previous_patch = None
+    overview = {"qid": qid, "repo": task["repo"], "base_commit": task["base_commit"],
+                "arm": arm, "max_attempts": MAX_ATTEMPTS, "codex_timeout": codex_timeout,
+                "test_timeout": test_timeout, "source_identity": source_identity(source),
+                "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+    run_started = time.time()
+
+    for attempt_no in range(1, MAX_ATTEMPTS + 1):
+        attempt_dir = arm_dir / f"attempt-{attempt_no}"
+        attempt_dir.mkdir(parents=True, exist_ok=True)
+        if current_retrieval is not None and not (attempt_dir / "retrieval.json").exists():
+            shutil.copy2(current_retrieval, attempt_dir / "retrieval.json")
+        label = f"{arm}-a{attempt_no}".replace("/", "-")
+        repair_process = invoke_repair(task, source, issue, attempt_dir, label,
+                                       current_retrieval, None if attempt_no == 1 else feedback_path,
+                                       None if attempt_no == 1 else previous_patch, codex_timeout)
+        eval_process = invoke_eval(task, attempt_dir, label, test_timeout)
+        result = read_result(attempt_dir, label)
+        repair = read_json(attempt_dir / "repair.json") if (attempt_dir / "repair.json").exists() else {}
+        attempt = {
+            "attempt": attempt_no,
+            "label": label,
+            "repair_process": repair_process,
+            "eval_process": eval_process,
+            "repair": repair,
+            "result": result,
+        }
+        attempts.append(attempt)
+        if result.get("resolved"):
+            decision_log.append({"attempt": attempt_no, "decision": "COMPLETE",
+                                 "reason": "all configured tests passed"})
+            break
+        if attempt_no >= MAX_ATTEMPTS:
+            decision_log.append({"attempt": attempt_no, "decision": "STOP",
+                                 "reason": "maximum repair attempts reached"})
+            break
+
+        classification = classify_attempt(task, attempt_dir, current_retrieval)
+        attempt["attribution"] = classification
+        if arm == "C-fixed-second":
+            decision = decide_fixed(attempt_no, 0, MAX_ATTEMPTS, MAX_SUPPLEMENTAL)
+        elif arm == "D-selective":
+            decision = decide_selective(classification["attribution"], attempt_no, 0,
+                                        MAX_ATTEMPTS, MAX_SUPPLEMENTAL)
+        elif arm == "A-native":
+            decision = {"action": "REVISE_PATCH", "should_retrieve": False,
+                        "reason": "native Codex retry without injected IR evidence"}
+        else:
+            decision = {"action": "REVISE_PATCH", "should_retrieve": False,
+                        "reason": "one-RRF arm never injects another external retrieval"}
+        decision_log.append({"attempt": attempt_no, **decision, "attribution": classification["attribution"]})
+        if decision["action"] in ("STOP", "DIAGNOSE_ENVIRONMENT"):
+            break
+
+        failure = classification["signals"]
+        changed = repair.get("changed_files", [])
+        evidence_paths = []
+        if current_retrieval is not None:
+            evidence_paths = read_json(current_retrieval).get("ranked_paths", [])
+        feedback_path = attempt_dir / "feedback.txt"
+        feedback_path.write_text(feedback_text(failure, changed, evidence_paths))
+
+        if decision["should_retrieve"]:
+            query_path = attempt_dir / "query_supplemental.md"
+            query_path.write_text(build_query_b(issue.read_text(), failure, changed))
+            supplemental_path = attempt_dir / "retrieval_supplemental.json"
+            retrieval_process = invoke_retrieval(task, query_path, f"{arm}-a2", supplemental_path)
+            first = read_json(current_retrieval) if current_retrieval else {"ranked": [], "ranked_paths": []}
+            merged = merge_retrievals(first, read_json(supplemental_path))
+            current_retrieval = attempt_dir / "retrieval_merged.json"
+            write_json(current_retrieval, merged)
+            decision_log[-1]["retrieval_process"] = retrieval_process
+            decision_log[-1]["added_paths"] = merged.get("added_supplemental_paths", [])
+        previous_patch = attempt_dir / "patch.diff"
+        if not previous_patch.exists() or not previous_patch.read_text(errors="replace").strip():
+            previous_patch = None
+
+    overview.update({
+        "seconds": round(time.time() - run_started, 2),
+        "attempts": attempts,
+        "decision_log": decision_log,
+        "pass_at_1": bool(attempts and attempts[0]["result"].get("resolved")),
+        "resolved": bool(attempts and attempts[-1]["result"].get("resolved")),
+        "codex_calls": len(attempts),
+        "retrieval_calls": 0 if arm == "A-native" else (1 + sum(
+            1 for item in decision_log if item.get("decision", item.get("action")) == RETRIEVE)),
+        "usage": [item.get("repair", {}).get("usage") for item in attempts],
+    })
+    overview["artifacts"] = {f"attempt-{item['attempt']}": artifact(
+        arm_dir / f"attempt-{item['attempt']}", out_dir / f"attempt-{item['attempt']}"
+    ) for item in attempts}
+    write_json(out_dir / "run.json", overview)
+    return overview
+
+
+def run_task(task: dict, runs: Path, results: Path, codex_timeout: int, test_timeout: int) -> list[dict]:
+    qid = task["qid"]
+    source = Path(task["source_tree"])
+    issue = WORK / "issues" / task["issue"]
+    if not source.exists() or not issue.exists():
+        raise RuntimeError(f"missing reusable source/issue for {qid}: {source}, {issue}")
+    shared_dir = runs / qid / "shared"
+    shared_dir.mkdir(parents=True, exist_ok=True)
+    shared = shared_dir / "retrieval_initial.json"
+    retrieval_process = invoke_retrieval(task, issue, "shared-rrf-initial", shared)
+    write_json(shared_dir / "retrieval_process.json", retrieval_process)
+    return [run_arm(task, arm, shared, runs, results, codex_timeout, test_timeout) for arm in ARMS]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tasks", default="scripts/repair/tasks_pilot.json")
+    ap.add_argument("--qids", nargs="*")
+    ap.add_argument("--runs-dir", default=str(ROOT / ".scratch/stage2_runs"))
+    ap.add_argument("--results-dir", default=str(ROOT / "results/repair"))
+    ap.add_argument("--codex-timeout", type=int, default=300)
+    ap.add_argument("--test-timeout", type=int, default=900)
+    ap.add_argument("--workers", type=int, default=1)
+    args = ap.parse_args()
+    tasks = read_json(ROOT / args.tasks)
+    if args.qids:
+        tasks = [task for task in tasks if task["qid"] in set(args.qids)]
+    if not tasks:
+        raise SystemExit("no tasks selected")
+    runs, results = Path(args.runs_dir), Path(args.results_dir)
+    runs.mkdir(parents=True, exist_ok=True)
+    results.mkdir(parents=True, exist_ok=True)
+    started = time.time()
+    all_rows = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        future_map = {pool.submit(run_task, task, runs, results, args.codex_timeout,
+                                  args.test_timeout): task for task in tasks}
+        for future in concurrent.futures.as_completed(future_map):
+            task = future_map[future]
+            try:
+                rows = future.result()
+                all_rows.extend(rows)
+                write_json(results / "runs" / f"{task['qid']}.json", rows)
+                print(f"{task['qid']}: " + ", ".join(
+                    f"{row['arm']}={'PASS' if row['resolved'] else 'FAIL'}" for row in rows), flush=True)
+            except Exception as exc:  # preserve a structured incomplete task
+                write_json(results / "runs" / f"{task['qid']}.error.json", {
+                    "qid": task["qid"], "error": repr(exc), "seconds": round(time.time() - started, 2)
+                })
+                print(f"{task['qid']}: ERROR {exc}", flush=True)
+    write_json(results / "run_manifest.json", {
+        "tasks": len(tasks), "arms": list(ARMS), "codex_timeout": args.codex_timeout,
+        "test_timeout": args.test_timeout, "started_at": started,
+        "seconds": round(time.time() - started, 2), "rows": len(all_rows),
+    })
+
+
+if __name__ == "__main__":
+    main()
+

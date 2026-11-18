@@ -1,0 +1,40 @@
+{
+  "qid": "sympy__sympy-23262",
+  "label": "r2b",
+  "seconds": 611.32,
+  "timed_out": true,
+  "exit_code": -9,
+  "usage": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_output_tokens": 0,
+    "turns": 0,
+    "tool_calls": 19
+  },
+  "changed_files": [
+    "pytest_all.txt",
+    "pytest_out.txt",
+    "sympy/utilities/lambdify.py"
+  ],
+  "patch_bytes": 964,
+  "patch_lines": 23,
+  "prompt_chars": 11625,
+  "context_files": [
+    "sympy/utilities/lambdify.py",
+    "sympy/utilities/tests/test_lambdify.py",
+    "sympy/plotting/experimental_lambdify.py",
+    "sympy/core/sympify.py",
+    "sympy/printing/tests/test_pycode.py",
+    "sympy/printing/theanocode.py",
+    "sympy/printing/pretty/pretty.py",
+    "sympy/printing/latex.py",
+    "sympy/parsing/sympy_parser.py",
+    "sympy/utilities/iterables.py"
+  ],
+  "feedback_applied": true,
+  "model": "codex-cli default (gpt-6-sol)",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-23262/r2b/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-23262/r2b/patch.diff"
+}

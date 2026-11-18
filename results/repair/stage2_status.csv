@@ -1,0 +1,9 @@
+stage,status,valid_for_primary_analysis,reason
+git-baseline,complete,true,tag stage1-baseline points to af22a59
+six-task-version-integrity,complete,true,all six repair commits verified against GitHub tree; all 9935 indexable files matched
+failure-attribution-and-policy,complete,true,deterministic modules implemented and covered by unit tests
+four-arm-runner,implemented,false,evaluation was paused before a complete verified-scope matrix
+pilot-four-arm-closed-loop,completed-with-invalid-scope,false,used legacy commit scope before the scope defect was corrected
+official-four-arm-experiment,paused,false,user requested pause; no official method comparison is reported
+stage2-reports,complete,true,reports distinguish completed work from unverified or incomplete experiments
+

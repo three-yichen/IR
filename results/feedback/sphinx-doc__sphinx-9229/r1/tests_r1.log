@@ -1,0 +1,87 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /usr/local/bin/python
+libraries: Sphinx-4.1.0, docutils-0.17.1
+base tempdir: /tmp/pytest-of-root/pytest-0
+rootdir: /repo
+configfile: setup.cfg
+collecting ... collected 14 items
+
+tests/test_ext_autodoc_autoclass.py::test_classes PASSED                 [  7%]
+tests/test_ext_autodoc_autoclass.py::test_instance_variable PASSED       [ 14%]
+tests/test_ext_autodoc_autoclass.py::test_inherited_instance_variable PASSED [ 21%]
+tests/test_ext_autodoc_autoclass.py::test_uninitialized_attributes PASSED [ 28%]
+tests/test_ext_autodoc_autoclass.py::test_undocumented_uninitialized_attributes PASSED [ 35%]
+tests/test_ext_autodoc_autoclass.py::test_decorators PASSED              [ 42%]
+tests/test_ext_autodoc_autoclass.py::test_properties PASSED              [ 50%]
+tests/test_ext_autodoc_autoclass.py::test_slots_attribute PASSED         [ 57%]
+tests/test_ext_autodoc_autoclass.py::test_show_inheritance_for_subclass_of_generic_type PASSED [ 64%]
+tests/test_ext_autodoc_autoclass.py::test_class_doc_from_class PASSED    [ 71%]
+tests/test_ext_autodoc_autoclass.py::test_class_doc_from_init PASSED     [ 78%]
+tests/test_ext_autodoc_autoclass.py::test_class_doc_from_both PASSED     [ 85%]
+tests/test_ext_autodoc_autoclass.py::test_class_alias PASSED             [ 92%]
+tests/test_ext_autodoc_autoclass.py::test_class_alias_having_doccomment FAILED [100%]
+
+=================================== FAILURES ===================================
+______________________ test_class_alias_having_doccomment ______________________
+
+app = <SphinxTestApp buildername='html'>
+
+    def test_class_alias_having_doccomment(app):
+        actual = do_autodoc(app, 'class', 'target.classes.OtherAlias')
+>       assert list(actual) == [
+            '',
+            '.. py:attribute:: OtherAlias',
+            '   :module: target.classes',
+            '',
+            '   docstring',
+            '',
+        ]
+E       AssertionError: assert ['', '.. py:a...ing', '', ...] == ['', '.. py:a...ocstring', '']
+E         Left contains one more item: '   alias of :class:`target.classes.Bar`'
+E         Full diff:
+E           [
+E            '',
+E            '.. py:attribute:: OtherAlias',
+E            '   :module: target.classes',
+E            '',...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests/test_ext_autodoc_autoclass.py:334: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v4.1.0[39;49;00m
+
+# warning: 
+
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:44
+  /repo/sphinx/util/docutils.py:44: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/highlighting.py:67
+  /repo/sphinx/highlighting.py:67: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if tuple(LooseVersion(pygmentsversion).version) <= (2, 7, 4):
+
+sphinx/registry.py:24
+  /repo/sphinx/registry.py:24: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+  /usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_ext_autodoc_autoclass.py::test_class_alias_having_doccomment
+================== 1 failed, 13 passed, 9 warnings in 10.07s ===================

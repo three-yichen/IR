@@ -1,0 +1,42 @@
+{
+  "qid": "django__django-16560",
+  "label": "r1",
+  "seconds": 499.4,
+  "timed_out": false,
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 879353,
+    "cached_input_tokens": 845568,
+    "output_tokens": 11491,
+    "reasoning_output_tokens": 0,
+    "turns": 1,
+    "tool_calls": 30
+  },
+  "changed_files": [
+    "django/contrib/postgres/constraints.py",
+    "django/db/models/constraints.py",
+    "docs/ref/contrib/postgres/constraints.txt",
+    "docs/ref/models/constraints.txt",
+    "docs/releases/5.0.txt"
+  ],
+  "patch_bytes": 14651,
+  "patch_lines": 344,
+  "prompt_chars": 11443,
+  "context_files": [
+    "django/db/models/base.py",
+    "django/forms/models.py",
+    "django/db/models/constraints.py",
+    "tests/constraints/tests.py",
+    "tests/forms_tests/tests/test_formsets.py",
+    "django/contrib/postgres/constraints.py",
+    "django/contrib/admin/options.py",
+    "django/forms/formsets.py",
+    "django/db/models/query.py",
+    "django/contrib/postgres/fields/array.py"
+  ],
+  "feedback_applied": false,
+  "model": "codex-cli default (gpt-6-sol)",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-16560/r1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-16560/r1/patch.diff"
+}

@@ -1,0 +1,38 @@
+{
+  "qid": "django__django-16315",
+  "label": "r1",
+  "seconds": 605.62,
+  "timed_out": false,
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 807880,
+    "cached_input_tokens": 780672,
+    "output_tokens": 18851,
+    "reasoning_output_tokens": 0,
+    "turns": 1,
+    "tool_calls": 46
+  },
+  "changed_files": [
+    "django/db/models/query.py"
+  ],
+  "patch_bytes": 711,
+  "patch_lines": 16,
+  "prompt_chars": 12571,
+  "context_files": [
+    "tests/bulk_create/tests.py",
+    "django/db/models/query.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/sql/compiler.py",
+    "django/db/backends/base/operations.py",
+    "tests/migrations/test_operations.py",
+    "django/db/backends/sqlite3/schema.py",
+    "tests/queries/test_qs_combinators.py",
+    "django/db/backends/postgresql/operations.py",
+    "tests/generic_relations_regress/tests.py"
+  ],
+  "feedback_applied": false,
+  "model": "codex-cli default (gpt-6-sol)",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-16315/r1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-16315/r1/patch.diff"
+}

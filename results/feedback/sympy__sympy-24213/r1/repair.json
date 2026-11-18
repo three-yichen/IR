@@ -1,0 +1,39 @@
+{
+  "qid": "sympy__sympy-24213",
+  "label": "r1",
+  "seconds": 372.61,
+  "timed_out": false,
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 701700,
+    "cached_input_tokens": 676096,
+    "output_tokens": 6477,
+    "reasoning_output_tokens": 0,
+    "turns": 1,
+    "tool_calls": 25
+  },
+  "changed_files": [
+    "sympy/physics/units/tests/test_quantities.py",
+    "sympy/physics/units/unitsystem.py"
+  ],
+  "patch_bytes": 2166,
+  "patch_lines": 52,
+  "prompt_chars": 11503,
+  "context_files": [
+    "sympy/physics/units/unitsystem.py",
+    "sympy/physics/units/tests/test_quantities.py",
+    "sympy/solvers/solvers.py",
+    "sympy/simplify/simplify.py",
+    "sympy/physics/vector/frame.py",
+    "sympy/solvers/diophantine/diophantine.py",
+    "sympy/core/numbers.py",
+    "sympy/parsing/sympy_parser.py",
+    "sympy/simplify/fu.py",
+    "sympy/logic/boolalg.py"
+  ],
+  "feedback_applied": false,
+  "model": "codex-cli default (gpt-6-sol)",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-24213/r1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-24213/r1/patch.diff"
+}

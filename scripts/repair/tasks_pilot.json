@@ -1,0 +1,24 @@
+[
+  {
+    "qid": "django__django-14311",
+    "repo": "django/django",
+    "base_commit": "5a8e8f80bb82a867eab7e4d9d099f21d0a976d22",
+    "issue": "django__django-14311.md",
+    "source_tree": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-14311/repo"
+  },
+  {
+    "qid": "sphinx-doc__sphinx-9229",
+    "repo": "sphinx-doc/sphinx",
+    "base_commit": "876fa81e0a038cda466925b85ccf6c5452e0f685",
+    "issue": "sphinx-doc__sphinx-9229.md",
+    "source_tree": "/mnt/f/IR/IR/.scratch/fb_runs/sphinx-doc__sphinx-9229/repo"
+  },
+  {
+    "qid": "sympy__sympy-23262",
+    "repo": "sympy/sympy",
+    "base_commit": "fdc707f73a65a429935c01532cd3970d3355eab6",
+    "issue": "sympy__sympy-23262.md",
+    "source_tree": "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-23262/repo"
+  }
+]
+

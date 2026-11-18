@@ -1,6 +1,6 @@
 # 面向软件缺陷修复的自适应代码检索与验证系统
 
-本仓库在真实 SWE-bench Code Retrieval 数据上实现了 BM25、SweRank dense、LocAgent 结构检索、固定 RRF、route-v2 自适应路由和三种 training-free 新融合。所有实验使用 CPU，不训练检索模型、不调用付费 API、不运行自动 Bug 修复。
+本仓库在真实 SWE-bench Code Retrieval 数据上实现了 BM25、SweRank dense、LocAgent 结构检索、固定 RRF、route-v2 自适应路由和三种 training-free 新融合。检索实验使用 CPU，不训练检索模型；第二阶段另提供受预算约束的 Codex 修复与失败反馈实验闭环。
 
 ## 第一阶段：版本感知的多策略检索
 
@@ -9,6 +9,19 @@
 - 审计：[reports/stage1_audit.md](reports/stage1_audit.md)
 - 统一评测：[reports/stage1_evaluation.md](reports/stage1_evaluation.md)
 - 进度与下一轮入口：[reports/stage1_progress.md](reports/stage1_progress.md)
+- 第二阶段暂停快照：[reports/stage2_final.md](reports/stage2_final.md)、[reports/stage2_progress.md](reports/stage2_progress.md)
+
+## 第二阶段：修复闭环（暂停于正式对照实验）
+
+`scripts/repair/` 提供固定 RRF 上下文、隔离 Codex 修复、Docker 测试、失败归因、选择性补充检索与 A/B/C/D 统一运行器。正式 Version Scope 已验证 6 个 Stage 2 Commit 的全部 9,935 个可索引文件；正式四组实验尚未完成，详见第二阶段报告。
+
+```bash
+/home/three/ir-work/venvs/swerank/bin/python -m scripts.repair.run_experiment \
+  --tasks scripts/repair/tasks_all.json --workers 3 \
+  --codex-timeout 300 --test-timeout 900
+```
+
+运行前应核对 `results/eval/stage2_task_git_integrity.csv`，运行后使用 `scripts.repair.summarize` 汇总。Gold 与测试补丁只用于离线评测。
 
 首次使用前需生成文档归档（一次性，约 3 秒；也可由 `IR_WORK` 指向其他数据根目录）：
 
