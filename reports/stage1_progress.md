@@ -140,3 +140,54 @@
 | 评测 | 22 条与 79 个快照各重跑一次（version 作用域，7 方法） |
 | 接口/CLI | CLI 两种作用域正常；版本视图 885 文件、3 个 Git 补齐文件告警正确 |
 | 子进程 | 拉取、重建、评测进程均已退出，无遗留后台任务 |
+
+## 9. 2026-11-18 更新：独立测试集与第一阶段收尾
+
+本轮完成了冻结 45 条测试集在 Git 验证版本视图上的独立评测，并完成工程收尾。
+
+| 项目 | 结果 |
+|---|---|
+| 测试集完整性 | 45 条，去重 45，与开发集/探索集重叠 0，全部有元数据与 Gold |
+| 新增版本视图 | 37 个 Commit；加上此前 79 个共 116 个 Commit / 98,850 文件，内容一致率 1.0，完整率 1.0 |
+| 独立评测 | 7 种方法 × 45 条，同一候选池；固定 RRF R@10 0.842，Protected 0.820 |
+| Protected 结论 | 未优于 RRF：−2.22pp R@10（CI [−6.67pp, 0]），44 条同分、1 条下降、0 条提升；默认保持 RRF |
+| 结构扩展 | 31 / 45 个测试快照有代码图；两段式覆盖较 R@10 提升 1.1pp（融合方法） |
+| 测试与接口 | 53 项单测通过；CLI、/api/search、/api/compare、/api/repos、前端冒烟通过 |
+
+关键产物：
+
+- reports/stage1_final.md、reports/stage1_independent_eval.md
+- results/eval/stage1_independent_methods.csv、stage1_independent_per_query.csv、stage1_independent_records.jsonl
+- results/eval/test_split_audit.json、test_graph_build.json、version_integrity.csv（116 行）
+
+已知限制：
+
+1. 14 个较大的 sympy 快照在 90 秒构图时限内未完成，结构扩展在这些 Query 上不可用。
+2. 11 个 Git 补齐文件没有 dense 向量（向量覆盖率 99.97%）。
+3. 语料非 Python 文件不进入索引；浅克隆不能做祖先关系查询。
+4. 独立测试仅 4 个仓库，Protected 差异来自 1 条 Query，不能称为显著。
+
+运行记录：
+
+| 项目 | 记录 |
+|---|---|
+| 实际耗时 | 约 70 分钟（12:32–13:42，Asia/Shanghai） |
+| 评测 | 45 条 Query × 7 方法，两次（补图前后）；排名指标一致 |
+| 构图 | 45 个测试快照：20 新建成功、11 复用、14 超过 90 秒时限 |
+| 测试 | 53 项全部通过；API/CLI 冒烟通过 |
+| 子进程 | 拉取、构图、评测与 uvicorn 均已退出，无遗留后台任务 |
+
+下一阶段入口：
+
+- 默认检索基线：固定 RRF（Top-10，扩展预算 10）。
+- 如需补全结构扩展，可对剩余 14 个 sympy 快照增加构图时限或改用预算内构图，
+  脚本为 scripts/build_test_graphs.py，输出 results/eval/test_graph_build.json。
+- 第二阶段 Codex 修复闭环、反馈检索与 VS Code 插件尚未开发。
+
+复现命令：
+
+    /home/three/ir-work/venvs/swerank/bin/python scripts/prepare_snapshots.py --qids results/fusion/splits/test_queries.json
+    /home/three/ir-work/venvs/swerank/bin/python scripts/gitify_mirrors.py --repos matplotlib/matplotlib,pydata/xarray,pytest-dev/pytest,sympy/sympy --output /home/three/ir-work/gitmirror/fetch_report_test.json
+    /home/three/ir-work/venvs/swerank/bin/python scripts/verify_version_views.py --rebuild --output results/eval/version_integrity.csv --summary results/eval/version_integrity.summary.json
+    /home/three/ir-work/venvs/swerank/bin/python scripts/eval/evaluate_app_methods.py --qids results/fusion/splits/test_queries.json --scopes version --output results/eval/stage1_independent_records.jsonl --summary results/eval/stage1_independent_records.summary.json
+    /home/three/ir-work/venvs/swerank/bin/python scripts/analysis/independent_eval_report.py results/eval/stage1_independent_records.jsonl --methods-csv results/eval/stage1_independent_methods.csv --per-query-csv results/eval/stage1_independent_per_query.csv --summary results/eval/stage1_independent_summary.json

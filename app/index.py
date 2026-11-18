@@ -236,6 +236,11 @@ class SnapshotIndex:
         graph_path_coverage = len(present & graph_paths) / len(present) if present else 0.0
 
         warnings: list[str] = []
+        if self.scope == "commit" and not self.files:
+            warnings.append(
+                "raw exported snapshot has no files for this commit; use scope=version "
+                "to query the Git-verified base-commit tree"
+            )
         if repo_union and repo_union_coverage < 0.5:
             warnings.append(
                 f"this snapshot covers {repo_union_coverage:.1%} of the {len(repo_union)} paths "

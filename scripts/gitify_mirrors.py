@@ -26,8 +26,12 @@ sys.path.insert(0, str(PROJECT))
 from app import paths  # noqa: E402
 
 
-def run_git(mirror: Path, *args: str, timeout: int = 600) -> subprocess.CompletedProcess:
+def run_git(
+    mirror: Path, *args: str, timeout: int = 600, lazy: bool = False
+) -> subprocess.CompletedProcess:
     env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+    if not lazy:
+        env["GIT_NO_LAZY_FETCH"] = "1"
     return subprocess.run(
         ["git", "-C", str(mirror), *args],
         capture_output=True,
@@ -65,6 +69,7 @@ def fetch(repo: str, commits: list[str], chunk: int = 8) -> dict:
             "--filter=blob:none",
             "origin",
             *batch,
+            lazy=True,
         )
         if attempt.returncode != 0:
             for commit in batch:
@@ -75,6 +80,7 @@ def fetch(repo: str, commits: list[str], chunk: int = 8) -> dict:
                     "--filter=blob:none",
                     "origin",
                     commit,
+                    lazy=True,
                 )
                 if single.returncode == 0:
                     result["fetched"] += 1

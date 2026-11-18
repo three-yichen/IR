@@ -110,6 +110,8 @@ def main() -> None:
                 gold_paths = sorted({doc.split(":", 2)[2] for doc in gold})
                 index = SnapshotIndex.get(key, scope=scope)
                 present = set(index.files) & set(gold_paths)
+                dense_files = len(index.dense_rows()[1])
+                view = getattr(index, "view", None) or {}
                 for method in methods:
                     started = time.perf_counter()
                     result = run_search(
@@ -124,6 +126,10 @@ def main() -> None:
                     ranked = [item["path"] for item in result["ranked"]]
                     expanded = [item["path"] for item in result["expanded"]]
                     metrics = evaluate_ranked(ranked, gold_paths, (1, 5, 10))
+                    first_gold = next(
+                        (rank for rank, path in enumerate(ranked, start=1) if path in set(gold_paths)),
+                        None,
+                    )
                     two_tier = set(ranked) | set(expanded)
                     record = {
                         "query_id": qid,
@@ -134,9 +140,14 @@ def main() -> None:
                         "method_label": result["method_label"],
                         "strategy": result["strategy"]["routing"]["strategy"],
                         "files_in_scope": len(index.files),
+                        "dense_files": dense_files,
+                        "view_source": view.get("source"),
+                        "view_verified": bool(view.get("verified")),
                         "gold_paths": len(gold_paths),
                         "gold_paths_in_scope": len(present),
                         "gold_in_two_tier": len(two_tier & set(gold_paths)),
+                        "all_gold_in_topk": len(set(ranked) & set(gold_paths)) == len(gold_paths),
+                        "first_gold_rank": first_gold,
                         "metrics": {k: round(float(v), 4) for k, v in metrics.items()},
                         "ranked_top": ranked,
                         "expanded": expanded,
@@ -164,6 +175,12 @@ def main() -> None:
             )
             block["two_tier_coverage"] = mean(
                 [r["gold_in_two_tier"] / max(r["gold_paths"], 1) for r in subset]
+            )
+            block["all_gold_acc_at_k"] = mean(
+                [1.0 if r["all_gold_in_topk"] else 0.0 for r in subset]
+            )
+            block["dense_coverage"] = mean(
+                [r["dense_files"] / max(r["files_in_scope"], 1) for r in subset]
             )
             block["median_seconds"] = round(statistics.median([r["seconds"] for r in subset]), 3)
             block["queries"] = len(subset)

@@ -1,0 +1,98 @@
+{
+  "queries": 45,
+  "top_k": 10,
+  "expand_budget": 10,
+  "conditions": {
+    "version/bm25": {
+      "recall_at_1": 0.1778,
+      "recall_at_5": 0.3566,
+      "recall_at_10": 0.5233,
+      "mrr_at_10": 0.3019,
+      "ndcg_at_10": 0.3411,
+      "gold_paths_in_scope": 1.0,
+      "two_tier_coverage": 0.5899,
+      "all_gold_acc_at_k": 0.4889,
+      "dense_coverage": 0.9997,
+      "median_seconds": 1.257,
+      "queries": 45
+    },
+    "version/dense": {
+      "recall_at_1": 0.0667,
+      "recall_at_5": 0.4556,
+      "recall_at_10": 0.6111,
+      "mrr_at_10": 0.2472,
+      "ndcg_at_10": 0.3362,
+      "gold_paths_in_scope": 1.0,
+      "two_tier_coverage": 0.6889,
+      "all_gold_acc_at_k": 0.6,
+      "dense_coverage": 0.9997,
+      "median_seconds": 0.375,
+      "queries": 45
+    },
+    "version/fuse": {
+      "recall_at_1": 0.2778,
+      "recall_at_5": 0.7011,
+      "recall_at_10": 0.8418,
+      "mrr_at_10": 0.4684,
+      "ndcg_at_10": 0.5542,
+      "gold_paths_in_scope": 1.0,
+      "two_tier_coverage": 0.8529,
+      "all_gold_acc_at_k": 0.8222,
+      "dense_coverage": 0.9997,
+      "median_seconds": 0.435,
+      "queries": 45
+    },
+    "version/adaptive": {
+      "recall_at_1": 0.2667,
+      "recall_at_5": 0.6233,
+      "recall_at_10": 0.8418,
+      "mrr_at_10": 0.4616,
+      "ndcg_at_10": 0.5423,
+      "gold_paths_in_scope": 1.0,
+      "two_tier_coverage": 0.8529,
+      "all_gold_acc_at_k": 0.8222,
+      "dense_coverage": 0.9997,
+      "median_seconds": 0.432,
+      "queries": 45
+    },
+    "version/protected": {
+      "recall_at_1": 0.2778,
+      "recall_at_5": 0.7011,
+      "recall_at_10": 0.8196,
+      "mrr_at_10": 0.4662,
+      "ndcg_at_10": 0.5478,
+      "gold_paths_in_scope": 1.0,
+      "two_tier_coverage": 0.8529,
+      "all_gold_acc_at_k": 0.8,
+      "dense_coverage": 0.9997,
+      "median_seconds": 0.407,
+      "queries": 45
+    },
+    "version/confidence": {
+      "recall_at_1": 0.2778,
+      "recall_at_5": 0.7011,
+      "recall_at_10": 0.8418,
+      "mrr_at_10": 0.4738,
+      "ndcg_at_10": 0.5586,
+      "gold_paths_in_scope": 1.0,
+      "two_tier_coverage": 0.8529,
+      "all_gold_acc_at_k": 0.8222,
+      "dense_coverage": 0.9997,
+      "median_seconds": 0.42,
+      "queries": 45
+    },
+    "version/selective": {
+      "recall_at_1": 0.2556,
+      "recall_at_5": 0.7011,
+      "recall_at_10": 0.8418,
+      "mrr_at_10": 0.4488,
+      "ndcg_at_10": 0.541,
+      "gold_paths_in_scope": 1.0,
+      "two_tier_coverage": 0.8529,
+      "all_gold_acc_at_k": 0.8222,
+      "dense_coverage": 0.9997,
+      "median_seconds": 0.414,
+      "queries": 45
+    }
+  }
+}

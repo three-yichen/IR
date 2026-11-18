@@ -1,0 +1,587 @@
+{
+  "118f4d996e7711c9aced916e6049af9f28d5ec66": {
+    "repo": "pydata/xarray",
+    "status": "cached",
+    "graph_path": "/home/three/ir-work/graphs/118f4d996e7711c9aced916e6049af9f28d5ec66.pkl"
+  },
+  "14c96b510ebeba40f573e512299b1976f35b620e": {
+    "repo": "matplotlib/matplotlib",
+    "status": "cached",
+    "graph_path": "/home/three/ir-work/graphs/14c96b510ebeba40f573e512299b1976f35b620e.pkl"
+  },
+  "19ad5889353c7f5f2b65cc2acd346b7a9e95dfcd": {
+    "repo": "pytest-dev/pytest",
+    "status": "cached",
+    "graph_path": "/home/three/ir-work/graphs/19ad5889353c7f5f2b65cc2acd346b7a9e95dfcd.pkl"
+  },
+  "19b088636eb7d3f65ab7a1046ac672e0689371d8": {
+    "repo": "pydata/xarray",
+    "status": "cached",
+    "graph_path": "/home/three/ir-work/graphs/19b088636eb7d3f65ab7a1046ac672e0689371d8.pkl"
+  },
+  "25fbcce5b1a4c7e3956e6062930f4a44ce95a632": {
+    "repo": "sympy/sympy",
+    "status": "timeout>90s",
+    "seconds": 90.0
+  },
+  "2aee6ccd7c7e1f8d282c1e7579f4ee546b838542": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-26342"
+    ],
+    "status": "ok",
+    "nodes": 11184,
+    "edges": 22372,
+    "node_types": {
+      "directory": 68,
+      "file": 893,
+      "function": 9134,
+      "class": 1089
+    },
+    "edge_types": {
+      "contains": 11262,
+      "invokes": 10177,
+      "inherits": 489,
+      "imports": 444
+    },
+    "seconds": 15.4,
+    "graph_path": "/home/three/ir-work/graphs/2aee6ccd7c7e1f8d282c1e7579f4ee546b838542.pkl"
+  },
+  "33a0599711d26dc2b79f851c6daed4947df7c167": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-23476"
+    ],
+    "status": "ok",
+    "nodes": 10907,
+    "edges": 21759,
+    "node_types": {
+      "directory": 65,
+      "file": 887,
+      "function": 8850,
+      "class": 1105
+    },
+    "edge_types": {
+      "contains": 10985,
+      "invokes": 9836,
+      "inherits": 497,
+      "imports": 441
+    },
+    "seconds": 14.6,
+    "graph_path": "/home/three/ir-work/graphs/33a0599711d26dc2b79f851c6daed4947df7c167.pkl"
+  },
+  "3aa75c8d00a4a2d4acf10d80f76b937cadb666b7": {
+    "repo": "pydata/xarray",
+    "query_ids": [
+      "pydata__xarray-7229"
+    ],
+    "status": "ok",
+    "nodes": 6326,
+    "edges": 34690,
+    "node_types": {
+      "directory": 17,
+      "file": 165,
+      "function": 5702,
+      "class": 442
+    },
+    "edge_types": {
+      "contains": 6466,
+      "imports": 2111,
+      "invokes": 25872,
+      "inherits": 241
+    },
+    "seconds": 17.9,
+    "graph_path": "/home/three/ir-work/graphs/3aa75c8d00a4a2d4acf10d80f76b937cadb666b7.pkl"
+  },
+  "3dd06a46750d174f821df5377996f493f1af4ebb": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-26466"
+    ],
+    "status": "ok",
+    "nodes": 11202,
+    "edges": 22417,
+    "node_types": {
+      "directory": 68,
+      "file": 892,
+      "function": 9155,
+      "class": 1087
+    },
+    "edge_types": {
+      "contains": 11284,
+      "invokes": 10200,
+      "inherits": 489,
+      "imports": 444
+    },
+    "seconds": 16.1,
+    "graph_path": "/home/three/ir-work/graphs/3dd06a46750d174f821df5377996f493f1af4ebb.pkl"
+  },
+  "41d211c24a6781843b174379d6d6538f5c17adb9": {
+    "repo": "pytest-dev/pytest",
+    "status": "cached",
+    "graph_path": "/home/three/ir-work/graphs/41d211c24a6781843b174379d6d6538f5c17adb9.pkl"
+  },
+  "45c0a114e2b7b27b83c9618bc05b36afac82183c": {
+    "repo": "pydata/xarray",
+    "query_ids": [
+      "pydata__xarray-6992"
+    ],
+    "status": "ok",
+    "nodes": 6163,
+    "edges": 33009,
+    "node_types": {
+      "directory": 16,
+      "file": 161,
+      "function": 5559,
+      "class": 427
+    },
+    "edge_types": {
+      "contains": 6228,
+      "imports": 2030,
+      "invokes": 24514,
+      "inherits": 237
+    },
+    "seconds": 16.6,
+    "graph_path": "/home/three/ir-work/graphs/45c0a114e2b7b27b83c9618bc05b36afac82183c.pkl"
+  },
+  "479939f8c65c8c2908bbedc959549a257a7c0b0b": {
+    "repo": "sympy/sympy",
+    "status": "timeout>90s",
+    "seconds": 90.0
+  },
+  "493d608e39d32a67173c23a7bbc47d6bfedcef61": {
+    "repo": "matplotlib/matplotlib",
+    "status": "cached",
+    "graph_path": "/home/three/ir-work/graphs/493d608e39d32a67173c23a7bbc47d6bfedcef61.pkl"
+  },
+  "58e78209c8577b9890e957b624466e5beed7eb08": {
+    "repo": "sympy/sympy",
+    "status": "timeout>90s",
+    "seconds": 90.0
+  },
+  "5ca694b38d861c0e24cd8743753427dda839b90b": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-26113"
+    ],
+    "status": "ok",
+    "nodes": 11112,
+    "edges": 22097,
+    "node_types": {
+      "directory": 68,
+      "file": 893,
+      "function": 9066,
+      "class": 1085
+    },
+    "edge_types": {
+      "contains": 11190,
+      "invokes": 9975,
+      "inherits": 486,
+      "imports": 446
+    },
+    "seconds": 15.7,
+    "graph_path": "/home/three/ir-work/graphs/5ca694b38d861c0e24cd8743753427dda839b90b.pkl"
+  },
+  "6091437be9776139d3672cde28a19cbe6c09dcd5": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-24870"
+    ],
+    "status": "ok",
+    "nodes": 11082,
+    "edges": 21944,
+    "node_types": {
+      "directory": 69,
+      "file": 905,
+      "function": 9001,
+      "class": 1107
+    },
+    "edge_types": {
+      "contains": 11161,
+      "invokes": 9837,
+      "inherits": 498,
+      "imports": 448
+    },
+    "seconds": 15.6,
+    "graph_path": "/home/three/ir-work/graphs/6091437be9776139d3672cde28a19cbe6c09dcd5.pkl"
+  },
+  "6810dee426943c1a2fe85b5002dd0d4cf2246a05": {
+    "repo": "sympy/sympy",
+    "status": "timeout>90s",
+    "seconds": 90.0
+  },
+  "6e7dc8bac831cd8cf7a53b08efa366bd84f0c0fe": {
+    "repo": "pytest-dev/pytest",
+    "query_ids": [
+      "pytest-dev__pytest-8399"
+    ],
+    "status": "ok",
+    "nodes": 5331,
+    "edges": 7752,
+    "node_types": {
+      "directory": 61,
+      "file": 227,
+      "function": 4446,
+      "class": 597
+    },
+    "edge_types": {
+      "contains": 5371,
+      "invokes": 2268,
+      "inherits": 62,
+      "imports": 51
+    },
+    "seconds": 4.5,
+    "graph_path": "/home/three/ir-work/graphs/6e7dc8bac831cd8cf7a53b08efa366bd84f0c0fe.pkl"
+  },
+  "70381f282f2d9d039da860e391fe51649df2779d": {
+    "repo": "sympy/sympy",
+    "status": "timeout>90s",
+    "seconds": 90.0
+  },
+  "7121bdf1facdd90d05b6994b4c2e5b2865a4638a": {
+    "repo": "sympy/sympy",
+    "status": "cached",
+    "graph_path": "/home/three/ir-work/graphs/7121bdf1facdd90d05b6994b4c2e5b2865a4638a.pkl"
+  },
+  "768da1c6f6ec907524b8ebbf6bf818c92b56101b": {
+    "repo": "sympy/sympy",
+    "status": "cached",
+    "graph_path": "/home/three/ir-work/graphs/768da1c6f6ec907524b8ebbf6bf818c92b56101b.pkl"
+  },
+  "809c53c077485ca48a206cee78340389cb83b7f1": {
+    "repo": "sympy/sympy",
+    "status": "timeout>90s",
+    "seconds": 90.0
+  },
+  "8cc34cb412ba89ebca12fc84f76a9e452628f1bc": {
+    "repo": "pydata/xarray",
+    "query_ids": [
+      "pydata__xarray-3993"
+    ],
+    "status": "ok",
+    "nodes": 4981,
+    "edges": 24505,
+    "node_types": {
+      "directory": 16,
+      "file": 147,
+      "function": 4482,
+      "class": 336
+    },
+    "edge_types": {
+      "contains": 5004,
+      "imports": 1553,
+      "invokes": 17755,
+      "inherits": 193
+    },
+    "seconds": 12.9,
+    "graph_path": "/home/three/ir-work/graphs/8cc34cb412ba89ebca12fc84f76a9e452628f1bc.pkl"
+  },
+  "9d22ab09d52d279b125d8770967569de070913b2": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-24627"
+    ],
+    "status": "ok",
+    "nodes": 10996,
+    "edges": 21745,
+    "node_types": {
+      "directory": 68,
+      "file": 902,
+      "function": 8924,
+      "class": 1102
+    },
+    "edge_types": {
+      "contains": 11075,
+      "invokes": 9723,
+      "inherits": 495,
+      "imports": 452
+    },
+    "seconds": 15.4,
+    "graph_path": "/home/three/ir-work/graphs/9d22ab09d52d279b125d8770967569de070913b2.pkl"
+  },
+  "9ef28fba5b4d6d0168237c9c005a550e6dc27d81": {
+    "repo": "sympy/sympy",
+    "status": "timeout>90s",
+    "seconds": 90.0
+  },
+  "a2a1b0a11b993fe5f8fab64b6161e99243a6393c": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-22719"
+    ],
+    "status": "ok",
+    "nodes": 10812,
+    "edges": 21665,
+    "node_types": {
+      "directory": 67,
+      "file": 903,
+      "function": 8740,
+      "class": 1102
+    },
+    "edge_types": {
+      "contains": 10889,
+      "invokes": 9802,
+      "inherits": 528,
+      "imports": 446
+    },
+    "seconds": 14.9,
+    "graph_path": "/home/three/ir-work/graphs/a2a1b0a11b993fe5f8fab64b6161e99243a6393c.pkl"
+  },
+  "a3011dfd1aaa2487cce8aa7369475533133ef777": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-24970"
+    ],
+    "status": "ok",
+    "nodes": 11072,
+    "edges": 21915,
+    "node_types": {
+      "directory": 67,
+      "file": 899,
+      "function": 9004,
+      "class": 1102
+    },
+    "edge_types": {
+      "contains": 11151,
+      "invokes": 9819,
+      "inherits": 498,
+      "imports": 447
+    },
+    "seconds": 15.8,
+    "graph_path": "/home/three/ir-work/graphs/a3011dfd1aaa2487cce8aa7369475533133ef777.pkl"
+  },
+  "a3475b3f9ac662cd425157dd3bdb93ad7111c090": {
+    "repo": "sympy/sympy",
+    "status": "timeout>90s",
+    "seconds": 90.0
+  },
+  "a5e6a101869e027e7930e694f8b1cfb082603453": {
+    "repo": "sympy/sympy",
+    "status": "timeout>90s",
+    "seconds": 90.0
+  },
+  "a64cf2d5476e7bbda099b34c40b7be1880dbd39a": {
+    "repo": "pydata/xarray",
+    "status": "cached",
+    "graph_path": "/home/three/ir-work/graphs/a64cf2d5476e7bbda099b34c40b7be1880dbd39a.pkl"
+  },
+  "a7b7260bf06c20d408215d95ce20a1a01c12e5b1": {
+    "repo": "matplotlib/matplotlib",
+    "status": "cached",
+    "graph_path": "/home/three/ir-work/graphs/a7b7260bf06c20d408215d95ce20a1a01c12e5b1.pkl"
+  },
+  "a9ba9d5d3fe9d5ac15fbdb06127f97d381148dd0": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-24637"
+    ],
+    "status": "ok",
+    "nodes": 11034,
+    "edges": 21838,
+    "node_types": {
+      "directory": 69,
+      "file": 904,
+      "function": 8955,
+      "class": 1106
+    },
+    "edge_types": {
+      "contains": 11113,
+      "invokes": 9780,
+      "inherits": 498,
+      "imports": 447
+    },
+    "seconds": 15.4,
+    "graph_path": "/home/three/ir-work/graphs/a9ba9d5d3fe9d5ac15fbdb06127f97d381148dd0.pkl"
+  },
+  "aa9780761ad8c3c0f68beeef3a0ce5caac9e100b": {
+    "repo": "sympy/sympy",
+    "status": "timeout>90s",
+    "seconds": 90.0
+  },
+  "af39f1edffcd828f05cfdd04f2e59506bb4a27bc": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-24149"
+    ],
+    "status": "ok",
+    "nodes": 11000,
+    "edges": 21828,
+    "node_types": {
+      "directory": 65,
+      "file": 888,
+      "function": 8936,
+      "class": 1111
+    },
+    "edge_types": {
+      "contains": 11077,
+      "invokes": 9804,
+      "inherits": 499,
+      "imports": 448
+    },
+    "seconds": 15.7,
+    "graph_path": "/home/three/ir-work/graphs/af39f1edffcd828f05cfdd04f2e59506bb4a27bc.pkl"
+  },
+  "c4e40d991c28be51de9ac560ce895ac7f9b14924": {
+    "repo": "pydata/xarray",
+    "query_ids": [
+      "pydata__xarray-6938"
+    ],
+    "status": "ok",
+    "nodes": 6143,
+    "edges": 32902,
+    "node_types": {
+      "directory": 16,
+      "file": 162,
+      "function": 5539,
+      "class": 426
+    },
+    "edge_types": {
+      "contains": 6209,
+      "imports": 2027,
+      "invokes": 24429,
+      "inherits": 237
+    },
+    "seconds": 16.8,
+    "graph_path": "/home/three/ir-work/graphs/c4e40d991c28be51de9ac560ce895ac7f9b14924.pkl"
+  },
+  "c6753448b5c34f95e250105d76709fe4d349ca1f": {
+    "repo": "sympy/sympy",
+    "status": "timeout>90s",
+    "seconds": 90.0
+  },
+  "cc183652bf6e1273e985e1c4b3cba79c896c1193": {
+    "repo": "pydata/xarray",
+    "query_ids": [
+      "pydata__xarray-6721"
+    ],
+    "status": "ok",
+    "nodes": 6080,
+    "edges": 32384,
+    "node_types": {
+      "directory": 16,
+      "file": 158,
+      "function": 5489,
+      "class": 417
+    },
+    "edge_types": {
+      "contains": 6145,
+      "imports": 1948,
+      "invokes": 24050,
+      "inherits": 241
+    },
+    "seconds": 17.3,
+    "graph_path": "/home/three/ir-work/graphs/cc183652bf6e1273e985e1c4b3cba79c896c1193.pkl"
+  },
+  "d1320814eda6549996190618a21eaf212cfd4d1e": {
+    "repo": "sympy/sympy",
+    "status": "timeout>90s",
+    "seconds": 90.0
+  },
+  "d65c9ca20ddf81ef91199e6d819f9d3506ef477c": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-14623"
+    ],
+    "status": "ok",
+    "nodes": 10166,
+    "edges": 20892,
+    "node_types": {
+      "directory": 62,
+      "file": 856,
+      "function": 8145,
+      "class": 1103
+    },
+    "edge_types": {
+      "contains": 10232,
+      "imports": 388,
+      "invokes": 9731,
+      "inherits": 541
+    },
+    "seconds": 13.3,
+    "graph_path": "/home/three/ir-work/graphs/d65c9ca20ddf81ef91199e6d819f9d3506ef477c.pkl"
+  },
+  "da9a2b584eb7a6c7e924b2621ed0ddaeca0a7bea": {
+    "repo": "pytest-dev/pytest",
+    "query_ids": [
+      "pytest-dev__pytest-10081"
+    ],
+    "status": "ok",
+    "nodes": 5516,
+    "edges": 7887,
+    "node_types": {
+      "directory": 63,
+      "file": 236,
+      "function": 4601,
+      "class": 616
+    },
+    "edge_types": {
+      "contains": 5555,
+      "invokes": 2212,
+      "inherits": 63,
+      "imports": 57
+    },
+    "seconds": 4.7,
+    "graph_path": "/home/three/ir-work/graphs/da9a2b584eb7a6c7e924b2621ed0ddaeca0a7bea.pkl"
+  },
+  "de446c6d85f633271dfec1452f6f28ea783e293f": {
+    "repo": "sympy/sympy",
+    "status": "timeout>90s",
+    "seconds": 90.0
+  },
+  "e6e300e729dd33956e5448d8be9a0b1540b4e53a": {
+    "repo": "pytest-dev/pytest",
+    "status": "cached",
+    "graph_path": "/home/three/ir-work/graphs/e6e300e729dd33956e5448d8be9a0b1540b4e53a.pkl"
+  },
+  "f06c2c3abdaf4b90285ce5ca7fedbb8ace715911": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-23412"
+    ],
+    "status": "ok",
+    "nodes": 10901,
+    "edges": 21730,
+    "node_types": {
+      "directory": 65,
+      "file": 887,
+      "function": 8843,
+      "class": 1106
+    },
+    "edge_types": {
+      "contains": 10979,
+      "invokes": 9814,
+      "inherits": 498,
+      "imports": 439
+    },
+    "seconds": 15.0,
+    "graph_path": "/home/three/ir-work/graphs/f06c2c3abdaf4b90285ce5ca7fedbb8ace715911.pkl"
+  },
+  "f5e965947af2410ded92cfad987aaf45262ea434": {
+    "repo": "sympy/sympy",
+    "status": "timeout>90s",
+    "seconds": 90.0
+  },
+  "fa68f46289adf4a8a4bc7ba97ded8258ec9d079c": {
+    "repo": "matplotlib/matplotlib",
+    "query_ids": [
+      "matplotlib__matplotlib-26291"
+    ],
+    "status": "ok",
+    "nodes": 11157,
+    "edges": 22336,
+    "node_types": {
+      "directory": 68,
+      "file": 893,
+      "function": 9108,
+      "class": 1088
+    },
+    "edge_types": {
+      "contains": 11235,
+      "invokes": 10166,
+      "inherits": 489,
+      "imports": 446
+    },
+    "seconds": 16.2,
+    "graph_path": "/home/three/ir-work/graphs/fa68f46289adf4a8a4bc7ba97ded8258ec9d079c.pkl"
+  }
+}

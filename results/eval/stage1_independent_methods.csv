@@ -1,0 +1,8 @@
+method,method_label,queries,recall_at_1,recall_at_5,recall_at_10,mrr_at_10,ndcg_at_10,all_gold_acc_at_10,gold_path_coverage,dense_coverage,two_tier_coverage,median_seconds,mean_seconds,delta_recall10_vs_rrf,delta_recall10_lo,delta_recall10_hi,delta_mrr_vs_rrf,delta_mrr_lo,delta_mrr_hi
+bm25,A. fixed BM25,45,0.1778,0.3566,0.5233,0.3019,0.3411,0.4889,1.0,0.9997,0.5899,1.257,1.7,-0.3185,-0.4667,-0.1741,-0.1665,-0.264,-0.0719
+dense,B. fixed SWERank dense,45,0.0667,0.4556,0.6111,0.2472,0.3362,0.6,1.0,0.9997,0.6889,0.375,0.554,-0.2307,-0.3566,-0.1122,-0.2212,-0.3351,-0.1027
+fuse,C. fixed BM25+dense fusion (RRF 0.5/0.5),45,0.2778,0.7011,0.8418,0.4684,0.5542,0.8222,1.0,0.9997,0.8529,0.435,0.452,0.0,0.0,0.0,0.0,0.0,0.0
+adaptive,D. adaptive evidence routing,45,0.2667,0.6233,0.8418,0.4616,0.5423,0.8222,1.0,0.9997,0.8529,0.432,0.447,0.0,0.0,0.0,-0.0068,-0.0395,0.0275
+protected,E. protected head fusion,45,0.2778,0.7011,0.8196,0.4662,0.5478,0.8,1.0,0.9997,0.8529,0.407,0.437,-0.0222,-0.0667,0.0,-0.0022,-0.0067,0.0
+confidence,F. confidence-weighted fusion,45,0.2778,0.7011,0.8418,0.4738,0.5586,0.8222,1.0,0.9997,0.8529,0.42,0.447,0.0,0.0,0.0,0.0053,0.0,0.0148
+selective,G. selective fusion,45,0.2556,0.7011,0.8418,0.4488,0.541,0.8222,1.0,0.9997,0.8529,0.414,0.421,0.0,0.0,0.0,-0.0196,-0.0548,0.0
