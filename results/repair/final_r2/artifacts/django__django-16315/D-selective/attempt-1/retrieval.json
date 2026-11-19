@@ -1,0 +1,306 @@
+{
+  "qid": "django__django-16315",
+  "label": "shared-rrf-initial",
+  "method": "fuse",
+  "policy": "ranked_conditioned",
+  "requested_scope": "version",
+  "top_k": 10,
+  "expand_budget": 10,
+  "hops": 1,
+  "depth": 200,
+  "query": "QuerySet.bulk_create() crashes on mixed case columns in unique_fields/update_fields.\nDescription\n\t\nNot sure exactly how to phrase this, but when I I'm calling bulk_update on the manager for a class with db_column set on fields the SQL is invalid. Ellipses indicate other fields excluded for clarity.\nclass ActivityBlackListed(models.Model):\n\t\"\"\"\n\tOriginally sourced from Activity_BlackListed in /home/josh/PNDS_Interim_MIS-Data.accdb (13 records)\n\t\"\"\"\n\tclass Meta:\n\t\tdb_table = \"Activity_BlackListed\"\n\tblacklistid = models.IntegerField(primary_key=True, db_column=\"BlacklistID\")\n\tsectorid = models.IntegerField(null=True, blank=True, db_column=\"SectorID\")\n\t...\nqs.bulk_create(instances, update_conflicts=True, update_fields=[\"sectorid\", ...], unique_fields=[\"blacklistid\"])\nThe \"INSERT\" code does take into account the db_columns\nINSERT INTO \"Activity_BlackListed\" (\"BlacklistID\",...) VALUES (%s, ...),\nThe code which is generated for \"ON CONFLICT\" uses the field name and not the db_column which leads to a syntax error\n'ON CONFLICT(\"blacklistid\") DO UPDATE SET \"sectorid\" = EXCLUDED.\"sectorid\", ...\nPostgreSQL returns ERROR: column \"blacklistid\" does not exist at character 1508\nWhat should be generated is I think:\n'ON CONFLICT(\"BlacklistID\") DO UPDATE SET \"SectorID\" = EXCLUDED.\"SectorID\", ...\n",
+  "query_chars": 1298,
+  "seconds": 14.24,
+  "scope": {
+    "repo": "django/django",
+    "commit": "7d532985",
+    "full_commit": "7d5329852f19c6ae78c6f6f3d3e41835377bf295",
+    "files": 2183,
+    "scope": "version"
+  },
+  "strategy": {
+    "requested": "fuse",
+    "effective_weights": {
+      "bm25": 0.5,
+      "dense": 0.5
+    },
+    "routing": {
+      "rule": "fixed",
+      "strategy": "fixed-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "fixed strategy without query-dependent routing",
+      "version": "route-v2"
+    },
+    "evidence": {
+      "chars": 1298,
+      "words": 150,
+      "backticked_spans": 0,
+      "backticked_identifiers": 0,
+      "code_identifiers": 0,
+      "mentioned_paths": [],
+      "error_keywords": 0,
+      "has_traceback": false,
+      "code_fences": 0,
+      "exact_anchors": 0,
+      "anchor_density": 0.0
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": false,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 0,
+        "detail": ""
+      },
+      {
+        "name": "code symbols",
+        "value": 0,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 0,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 150,
+        "detail": "0 exact anchors"
+      }
+    ],
+    "dense_available": true,
+    "decision": "fuse",
+    "needs_dense": true,
+    "fusion_config": null,
+    "expansion": {
+      "policy": "ranked_conditioned",
+      "status": "expanded: minimum graph support 2; minimum query overlap 1",
+      "budget": 10,
+      "hops": 1
+    }
+  },
+  "timing": {
+    "evidence_ms": 41.0,
+    "bm25_index_ms": 1986.1,
+    "bm25_ms": 34.7,
+    "dense_encoder_ms": 11232.4,
+    "dense_ms": 833.5,
+    "fuse_ms": 3.9,
+    "graph_load_ms": 17.0,
+    "expand_ms": 0.1,
+    "render_ms": 63.7,
+    "coverage_ms": 26.4,
+    "total_ms": 14238.8
+  },
+  "cost": {
+    "bm25_documents": 2183,
+    "dense_documents": 2170,
+    "ranked_candidates": 10,
+    "expanded_candidates": 0,
+    "graph_nodes_scanned": 0
+  },
+  "coverage": {
+    "repo": "django/django",
+    "commit": "7d532985",
+    "scope": "version",
+    "view": {
+      "source": "git",
+      "verified": true,
+      "git_files": 6651,
+      "paths_in_commit": 2183,
+      "content_matched_documents": 2170,
+      "content_missing_from_archive": 13,
+      "corpus_paths_absent_from_commit": 161,
+      "corpus_documents": null,
+      "corpus_paths": 2344,
+      "resolved_paths": null,
+      "paths_at_base_commit": null,
+      "paths_inherited_from_older_commits": null,
+      "paths_only_archived_after_base": null,
+      "base_rank": null,
+      "cached": false,
+      "build_seconds": 0.29
+    },
+    "snapshot_files": 2183,
+    "corpus_docs_for_commit": 65,
+    "snapshot_corpus_alignment": 33.585,
+    "repo_distinct_paths": 2344,
+    "repo_path_coverage": 0.931,
+    "dense_embedded_docs": 2170,
+    "dense_path_coverage": 0.994,
+    "global_dense_docs": 58058,
+    "graph_available": false,
+    "graph_path_coverage": 0.0,
+    "graph_nodes": 0,
+    "graph_edges": 0,
+    "warnings": [
+      "13 files in this commit were missing from the archive and were read from Git; they have no dense embedding",
+      "dense embeddings cover 2170/2183 snapshot files; unembedded files are ranked after embedded files",
+      "no code graph for this snapshot: structural expansion disabled"
+    ]
+  },
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "tests/bulk_create/tests.py",
+      "score": 0.016261,
+      "evidence": {
+        "bm25_rank": 2,
+        "bm25_score": 95.0637,
+        "dense_rank": 1,
+        "dense_score": 0.4323,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "    @skipUnlessDBFeature(\n        \"supports_update_conflicts\", \"supports_update_conflicts_with_target\"\n    )\n    def test_update_conflicts_unique_two_fields_unique_fields_both(self):\n        self._test_update_conflicts_unique_two_fields([\"iso_two_letter\", \"name\"])\n\n    @skipUnlessDBFeature(\n        \"supports_update_conflicts\", \"supports_update_conflicts_with_target\"\n    )\n    def test_update_conflicts_unique_two_fields_unique_fields_one(self):\n        with self.assertRaises((OperationalError, ProgrammingError)):\n            self._test_update_conflicts_unique_two_fields([\"iso_two_letter\"])\n\n    @skipUnlessDBFeature(\"supports_update_conflicts\")\n    @skipIfDBFeature(\"supports_update_conflicts_with_target\")\n    def test_update_conflicts_unique_two_fields_unique_no_unique_fields(self):\n        self._test_update_conflicts_unique_two_fields([])\n\n    def _test_update_conflicts(self, unique_fields):\n        UpsertConflict.objects.bulk_create(\n            [\n                UpsertConflict(number=1, rank=1, name=\"John\"),",
+      "snippet_start_line": 699
+    },
+    {
+      "rank": 2,
+      "path": "django/db/backends/base/features.py",
+      "score": 0.013889,
+      "evidence": {
+        "bm25_rank": 3,
+        "bm25_score": 89.2967,
+        "dense_rank": 24,
+        "dense_score": 0.3073,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n    can_use_chunked_reads = True\n    can_return_columns_from_insert = False\n    can_return_rows_from_bulk_insert = False\n    has_bulk_insert = True\n    uses_savepoints = True\n    can_release_savepoints = False\n\n    # If True, don't use integer foreign keys referring to, e.g., positive\n    # integer primary keys.\n    related_fields_match_type = False\n    allow_sliced_subqueries_with_in = True\n    has_select_for_update = False\n    has_select_for_update_nowait = False\n    has_select_for_update_skip_locked = False\n    has_select_for_update_of = False\n    has_select_for_no_key_update = False\n    # Does the database's SELECT FOR UPDATE OF syntax require a column rather\n    # than a table?\n    select_for_update_of_column = False\n\n    # Does the default test database allow multiple connections?",
+      "snippet_start_line": 29
+    },
+    {
+      "rank": 3,
+      "path": "django/db/models/sql/query.py",
+      "score": 0.013305,
+      "evidence": {
+        "bm25_rank": 24,
+        "bm25_score": 70.632,
+        "dense_rank": 8,
+        "dense_score": 0.3426,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        Expand the GROUP BY clause required by the query.\n\n        This will usually be the set of all non-aggregate fields in the\n        return data. If the database backend supports grouping by the\n        primary key, and the query would be equivalent, the optimization\n        will be made automatically.\n        \"\"\"\n        if allow_aliases:\n            # Column names from JOINs to check collisions with aliases.\n            column_names = set()\n            seen_models = set()\n            for join in list(self.alias_map.values())[1:]:  # Skip base table.\n                model = join.join_field.related_model\n                if model not in seen_models:\n                    column_names.update(\n                        {field.column for field in model._meta.local_concrete_fields}\n                    )\n                    seen_models.add(model)\n            if self.values_select:\n                # If grouping by aliases is allowed assign selected values\n                # aliases by moving them to annotations.\n                group_by_annotations = {}",
+      "snippet_start_line": 2214
+    },
+    {
+      "rank": 4,
+      "path": "django/db/backends/sqlite3/operations.py",
+      "score": 0.012917,
+      "evidence": {
+        "bm25_rank": 20,
+        "bm25_score": 72.903,
+        "dense_rank": 15,
+        "dense_score": 0.3226,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "            \"%s.%s\"\n            % (\n                self.quote_name(field.model._meta.db_table),\n                self.quote_name(field.column),\n            )\n            for field in fields\n        ]\n        return \"RETURNING %s\" % \", \".join(columns), ()\n\n    def on_conflict_suffix_sql(self, fields, on_conflict, update_fields, unique_fields):\n        if (\n            on_conflict == OnConflict.UPDATE\n            and self.connection.features.supports_update_conflicts_with_target\n        ):\n            return \"ON CONFLICT(%s) DO UPDATE SET %s\" % (\n                \", \".join(map(self.quote_name, unique_fields)),\n                \", \".join(\n                    [\n                        f\"{field} = EXCLUDED.{field}\"\n                        for field in map(self.quote_name, update_fields)\n                    ]\n                ),",
+      "snippet_start_line": 406
+    },
+    {
+      "rank": 5,
+      "path": "tests/queries/test_bulk_update.py",
+      "score": 0.012737,
+      "evidence": {
+        "bm25_rank": 47,
+        "bm25_score": 62.0401,
+        "dense_rank": 2,
+        "dense_score": 0.3769,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n    def test_only_concrete_fields_allowed(self):\n        obj = Valid.objects.create(valid=\"test\")\n        detail = Detail.objects.create(data=\"test\")\n        paragraph = Paragraph.objects.create(text=\"test\")\n        Member.objects.create(name=\"test\", details=detail)\n        msg = \"bulk_update() can only be used with concrete fields.\"\n        with self.assertRaisesMessage(ValueError, msg):\n            Detail.objects.bulk_update([detail], fields=[\"member\"])\n        with self.assertRaisesMessage(ValueError, msg):\n            Paragraph.objects.bulk_update([paragraph], fields=[\"page\"])\n        with self.assertRaisesMessage(ValueError, msg):\n            Valid.objects.bulk_update([obj], fields=[\"parent\"])\n\n    def test_custom_db_columns(self):\n        model = CustomDbColumn.objects.create(custom_column=1)\n        model.custom_column = 2\n        CustomDbColumn.objects.bulk_update([model], fields=[\"custom_column\"])\n        model.refresh_from_db()\n        self.assertEqual(model.custom_column, 2)\n\n    def test_custom_pk(self):",
+      "snippet_start_line": 167
+    },
+    {
+      "rank": 6,
+      "path": "django/db/backends/oracle/operations.py",
+      "score": 0.012414,
+      "evidence": {
+        "bm25_rank": 15,
+        "bm25_score": 74.1839,
+        "dense_rank": 27,
+        "dense_score": 0.3017,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "                \"no_autofield_sequence_name\": no_autofield_sequence_name,\n                \"table\": table,\n                \"column\": column,\n                \"table_name\": strip_quotes(table),\n                \"column_name\": strip_quotes(column),\n            }\n            sql.append(query)\n        return sql\n\n    def sequence_reset_sql(self, style, model_list):\n        output = []\n        query = self._sequence_reset_sql\n        for model in model_list:\n            for f in model._meta.local_fields:\n                if isinstance(f, AutoField):\n                    no_autofield_sequence_name = self._get_no_autofield_sequence_name(\n                        model._meta.db_table\n                    )\n                    table = self.quote_name(model._meta.db_table)\n                    column = self.quote_name(f.column)\n                    output.append(\n                        query",
+      "snippet_start_line": 529
+    },
+    {
+      "rank": 7,
+      "path": "django/db/models/query.py",
+      "score": 0.012398,
+      "evidence": {
+        "bm25_rank": 1,
+        "bm25_score": 110.857,
+        "dense_rank": 59,
+        "dense_score": 0.2732,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "                )\n            # Updating primary keys and non-concrete fields is forbidden.\n            update_fields = [self.model._meta.get_field(name) for name in update_fields]\n            if any(not f.concrete or f.many_to_many for f in update_fields):\n                raise ValueError(\n                    \"bulk_create() can only be used with concrete fields in \"\n                    \"update_fields.\"\n                )\n            if any(f.primary_key for f in update_fields):\n                raise ValueError(\n                    \"bulk_create() cannot be used with primary keys in \"\n                    \"update_fields.\"\n                )\n            if unique_fields:\n                unique_fields = [\n                    self.model._meta.get_field(name) for name in unique_fields\n                ]\n                if any(not f.concrete or f.many_to_many for f in unique_fields):\n                    raise ValueError(\n                        \"bulk_create() can only be used with concrete fields \"\n                        \"in unique_fields.\"\n                    )",
+      "snippet_start_line": 721
+    },
+    {
+      "rank": 8,
+      "path": "django/db/backends/sqlite3/features.py",
+      "score": 0.011947,
+      "evidence": {
+        "bm25_rank": 19,
+        "bm25_score": 73.3526,
+        "dense_rank": 29,
+        "dense_score": 0.298,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        \"expressions.tests.FTimeDeltaTests.test_mixed_comparisons1\",\n    }\n    create_test_table_with_composite_primary_key = \"\"\"\n        CREATE TABLE test_table_composite_pk (\n            column_1 INTEGER NOT NULL,\n            column_2 INTEGER NOT NULL,\n            PRIMARY KEY(column_1, column_2)\n        )\n    \"\"\"\n\n    @cached_property\n    def django_test_skips(self):\n        skips = {\n            \"SQLite stores values rounded to 15 significant digits.\": {\n                \"model_fields.test_decimalfield.DecimalFieldTests.\"\n                \"test_fetch_from_db_without_float_rounding\",\n            },\n            \"SQLite naively remakes the table on field alteration.\": {\n                \"schema.tests.SchemaTests.test_unique_no_unnecessary_fk_drops\",\n                \"schema.tests.SchemaTests.test_unique_and_reverse_m2m\",\n                \"schema.tests.SchemaTests.\"\n                \"test_alter_field_default_doesnt_perform_queries\",",
+      "snippet_start_line": 57
+    },
+    {
+      "rank": 9,
+      "path": "tests/bulk_create/models.py",
+      "score": 0.011945,
+      "evidence": {
+        "bm25_rank": 61,
+        "bm25_score": 59.5015,
+        "dense_rank": 4,
+        "dense_score": 0.3764,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n\nclass BigAutoFieldModel(models.Model):\n    id = models.BigAutoField(primary_key=True)\n\n\nclass NullableFields(models.Model):\n    # Fields in db.backends.oracle.BulkInsertMapper\n    big_int_filed = models.BigIntegerField(null=True, default=1)\n    binary_field = models.BinaryField(null=True, default=b\"data\")\n    date_field = models.DateField(null=True, default=timezone.now)\n    datetime_field = models.DateTimeField(null=True, default=timezone.now)\n    decimal_field = models.DecimalField(\n        null=True, max_digits=2, decimal_places=1, default=Decimal(\"1.1\")\n    )\n    duration_field = models.DurationField(null=True, default=datetime.timedelta(1))\n    float_field = models.FloatField(null=True, default=3.2)\n    integer_field = models.IntegerField(null=True, default=2)\n    null_boolean_field = models.BooleanField(null=True, default=False)\n    positive_big_integer_field = models.PositiveBigIntegerField(\n        null=True, default=2**63 - 1\n    )",
+      "snippet_start_line": 84
+    },
+    {
+      "rank": 10,
+      "path": "django/db/backends/base/operations.py",
+      "score": 0.011842,
+      "evidence": {
+        "bm25_rank": 16,
+        "bm25_score": 73.998,
+        "dense_rank": 35,
+        "dense_score": 0.2915,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "class BaseDatabaseOperations:\n    \"\"\"\n    Encapsulate backend-specific differences, such as the way a backend\n    performs ordering or calculates the ID of a recently-inserted row.\n    \"\"\"\n\n    compiler_module = \"django.db.models.sql.compiler\"\n\n    # Integer field safe ranges by `internal_type` as documented\n    # in docs/ref/models/fields.txt.\n    integer_field_ranges = {\n        \"SmallIntegerField\": (-32768, 32767),\n        \"IntegerField\": (-2147483648, 2147483647),\n        \"BigIntegerField\": (-9223372036854775808, 9223372036854775807),\n        \"PositiveBigIntegerField\": (0, 9223372036854775807),\n        \"PositiveSmallIntegerField\": (0, 32767),\n        \"PositiveIntegerField\": (0, 2147483647),\n        \"SmallAutoField\": (-32768, 32767),\n        \"AutoField\": (-2147483648, 2147483647),\n        \"BigAutoField\": (-9223372036854775808, 9223372036854775807),\n    }\n    set_operators = {",
+      "snippet_start_line": 15
+    }
+  ],
+  "ranked_paths": [
+    "tests/bulk_create/tests.py",
+    "django/db/backends/base/features.py",
+    "django/db/models/sql/query.py",
+    "django/db/backends/sqlite3/operations.py",
+    "tests/queries/test_bulk_update.py",
+    "django/db/backends/oracle/operations.py",
+    "django/db/models/query.py",
+    "django/db/backends/sqlite3/features.py",
+    "tests/bulk_create/models.py",
+    "django/db/backends/base/operations.py"
+  ],
+  "expanded": [],
+  "expanded_paths": [],
+  "feedback_seeds": [],
+  "seeded_expansion": [],
+  "seeded_paths": [],
+  "snapshot_files": 2183
+}

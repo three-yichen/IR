@@ -50,10 +50,23 @@ def retrieval_metrics(retrieval: dict, gold: dict) -> dict:
     }
 
 
-def summarize(run_dir: Path, out_dir: Path) -> tuple[list[dict], list[dict]]:
+def summarize(run_dir: Path, out_dir: Path, work_dir: Path | None = None) -> tuple[list[dict], list[dict]]:
     per_bug: list[dict] = []
     retrieval_rows: list[dict] = []
-    for path in sorted((run_dir / "runs").glob("*.json")):
+    # run_dir holds <results>/runs/<qid>.json; the per-arm retrieval records live in
+    # the work tree directory (e.g. .scratch/stage2_r2/<qid>/<arm>/...).
+    work = Path(work_dir) if work_dir else run_dir
+    tasks_file = ROOT / "scripts/repair/tasks_all.json"
+    base_trees = {task["qid"]: task.get("base_tree")
+                  for task in (read_json(tasks_file) if tasks_file.exists() else [])}
+    # run_experiment writes one <qid>.json per task into <results-dir>/runs/.
+    # Accept either <dir>/runs/*.json or a directory that already is the runs dir.
+    runs_root = run_dir / "runs"
+    if not any(runs_root.glob("*.json")) and any(run_dir.glob("*.json")):
+        runs_root = run_dir
+    if not any(runs_root.glob("*.json")):
+        print(f"warning: no run records under {runs_root}", file=sys.stderr)
+    for path in sorted(runs_root.glob("*.json")):
         if path.name.endswith(".error.json"):
             continue
         arms = read_json(path)
@@ -70,10 +83,18 @@ def summarize(run_dir: Path, out_dir: Path) -> tuple[list[dict], list[dict]]:
             eval_seconds = sum(float((item.get("result") or {}).get("seconds") or 0) for item in attempts)
             attributions = [item.get("attribution", {}).get("attribution", {}) for item in attempts
                             if item.get("attribution")]
+            verify = arm.get("retrieval_verification") or {}
+            added = []
+            for entry in arm.get("decision_log") or []:
+                added.extend(entry.get("added_paths") or [])
             per_bug.append({
                 "qid": qid, "repo": arm["repo"], "base_commit": arm["base_commit"], "arm": arm["arm"],
                 "source_git_head": arm.get("source_identity", {}).get("git_head"),
                 "source_git_tree": arm.get("source_identity", {}).get("git_tree"),
+                "source_tree_matches_commit": bool(
+                    (arm.get("base_tree") or base_trees.get(qid))
+                    and arm.get("source_identity", {}).get("git_tree")
+                    == (arm.get("base_tree") or base_trees.get(qid))),
                 "attempts": len(attempts), "pass_at_1": bool(first.get("resolved")),
                 "final_resolved": bool(final.get("resolved")),
                 "f2p_passed": final.get("f2p_passed"), "f2p_total": final.get("f2p_total"),
@@ -82,27 +103,41 @@ def summarize(run_dir: Path, out_dir: Path) -> tuple[list[dict], list[dict]]:
                 "repair_seconds": round(repair_seconds, 2), "eval_seconds": round(eval_seconds, 2),
                 "wall_seconds": arm.get("seconds"), "input_tokens": input_sum, "output_tokens": output_sum,
                 "token_status": "reported" if input_sum is not None else "missing",
+                "codex_timeouts": arm.get("timeout_count"),
+                "eval_timeouts": arm.get("eval_timeout_count"),
+                "budget_exhausted": arm.get("budget_exhausted"),
+                "retrieval_scope": verify.get("scope"),
+                "retrieval_view_source": verify.get("view_source"),
+                "retrieval_view_verified": verify.get("view_verified"),
+                "retrieval_seconds": verify.get("retrieval_seconds"),
+                "supplemental_added_paths": len(added),
                 "first_attribution": attributions[0].get("category") if attributions else None,
                 "first_confidence": attributions[0].get("confidence") if attributions else None,
             })
-            initial = Path("")
-            for candidate in (run_dir / qid / arm["arm"] / "retrieval_initial.json",
-                              run_dir / qid / "shared" / "retrieval_initial.json"):
+            initial = None
+            for candidate in (work / qid / arm["arm"] / "retrieval_initial.json",
+                              work / qid / "shared" / "retrieval_initial.json"):
                 if candidate.exists():
                     initial = candidate
                     break
-            if initial.exists():
+            if initial is not None:
                 retrieval = read_json(initial)
                 retrieval_rows.append({"qid": qid, "arm": arm["arm"], "round": "initial",
                                        **retrieval_metrics(retrieval, gold),
-                                       "seconds": retrieval.get("seconds")})
+                                       "seconds": retrieval.get("seconds"),
+                                       "scope": (retrieval.get("scope") or {}).get("scope"),
+                                       "view_source": ((retrieval.get("coverage") or {}).get("view") or {}).get("source"),
+                                       "view_verified": ((retrieval.get("coverage") or {}).get("view") or {}).get("verified")})
             for item in attempts:
-                supplemental = run_dir / qid / arm["arm"] / f"attempt-{item['attempt']}" / "retrieval_supplemental.json"
+                supplemental = work / qid / arm["arm"] / f"attempt-{item['attempt']}" / "retrieval_supplemental.json"
                 if supplemental.exists():
                     retrieval = read_json(supplemental)
                     metric = retrieval_metrics(retrieval, gold)
                     metric.update({"qid": qid, "arm": arm["arm"], "round": "supplemental",
-                                   "seconds": retrieval.get("seconds")})
+                                   "seconds": retrieval.get("seconds"),
+                                   "scope": (retrieval.get("scope") or {}).get("scope"),
+                                   "view_source": ((retrieval.get("coverage") or {}).get("view") or {}).get("source"),
+                                   "view_verified": ((retrieval.get("coverage") or {}).get("view") or {}).get("verified")})
                     retrieval_rows.append(metric)
 
     grouped: dict[str, list[dict]] = defaultdict(list)
@@ -117,7 +152,12 @@ def summarize(run_dir: Path, out_dir: Path) -> tuple[list[dict], list[dict]]:
             "valid_patches": sum(int(r.get("p2p_regressions") or 0) == 0 and bool(r["final_resolved"]) for r in rows),
             "mean_wall_seconds": round(statistics.mean(float(r["wall_seconds"] or 0) for r in rows), 2),
             "codex_calls": sum(int(r["codex_calls"] or 0) for r in rows),
+            "codex_timeouts": sum(int(r.get("codex_timeouts") or 0) for r in rows),
             "retrieval_calls": sum(int(r["retrieval_calls"] or 0) for r in rows),
+            "mean_repair_seconds": round(statistics.mean(float(r["repair_seconds"] or 0) for r in rows), 2),
+            "mean_retrieval_seconds": round(statistics.mean(
+                float(r.get("retrieval_seconds") or 0) for r in rows), 2) if any(
+                r.get("retrieval_seconds") for r in rows) else None,
             "input_tokens": sum(int(r["input_tokens"]) for r in token_rows) if len(token_rows) == len(rows) else None,
             "output_tokens": sum(int(r["output_tokens"]) for r in token_rows) if len(token_rows) == len(rows) else None,
             "token_status": "reported" if len(token_rows) == len(rows) else "missing",
@@ -136,9 +176,12 @@ def summarize(run_dir: Path, out_dir: Path) -> tuple[list[dict], list[dict]]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", default=str(ROOT / ".scratch/stage2_runs"))
+    ap.add_argument("--work-dir", default=None,
+                    help="work tree directory holding <qid>/<arm>/retrieval*.json")
     ap.add_argument("--out", default=str(ROOT / "results/repair"))
     args = ap.parse_args()
-    per_bug, summary = summarize(Path(args.runs), Path(args.out))
+    per_bug, summary = summarize(Path(args.runs), Path(args.out),
+                                 Path(args.work_dir) if args.work_dir else None)
     print(json.dumps({"summary": summary, "per_bug": per_bug}, indent=2))
 
 

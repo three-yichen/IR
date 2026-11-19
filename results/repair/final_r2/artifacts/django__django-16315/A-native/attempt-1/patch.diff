@@ -1,0 +1,95 @@
+diff --git a/.check_bulk.py b/.check_bulk.py
+new file mode 100644
+index 0000000..3afcce9
+--- /dev/null
++++ b/.check_bulk.py
+@@ -0,0 +1,71 @@
++
++import os, sys
++sys.path.insert(0, r"F:\IR\IR\.scratch\stage2_r2\django__django-16315\A-native\attempt-1\repo")
++import django
++from django.conf import settings
++
++settings.configure(
++    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
++    INSTALLED_APPS=[],
++    USE_TZ=True,
++)
++django.setup()
++
++from django.db import connection, models
++
++
++class ActivityBlackListed(models.Model):
++    blacklistid = models.IntegerField(primary_key=True, db_column="BlacklistID")
++    sectorid = models.IntegerField(null=True, blank=True, db_column="SectorID")
++    name = models.CharField(max_length=20, db_column="Name", unique=True)
++
++    class Meta:
++        app_label = "bulkapp"
++        db_table = "Activity_BlackListed"
++
++
++class Plain(models.Model):
++    number = models.IntegerField(unique=True)
++    rank = models.IntegerField()
++
++    class Meta:
++        app_label = "bulkapp"
++
++
++with connection.schema_editor() as editor:
++    editor.create_model(ActivityBlackListed)
++    editor.create_model(Plain)
++
++print("sqlite version:", connection.Database.sqlite_version)
++print("supports_update_conflicts_with_target:",
++      connection.features.supports_update_conflicts_with_target)
++
++objs = [ActivityBlackListed(blacklistid=1, sectorid=10, name="a")]
++ActivityBlackListed.objects.bulk_create(objs)
++objs = [ActivityBlackListed(blacklistid=1, sectorid=20, name="a")]
++with connection.execute_wrapper(lambda execute, sql, params, many, context: print("SQL:", sql) or execute(sql, params, many, context)):
++    ActivityBlackListed.objects.bulk_create(
++        objs, update_conflicts=True, update_fields=["sectorid"], unique_fields=["blacklistid"]
++    )
++print("row:", ActivityBlackListed.objects.values_list("blacklistid", "sectorid").get())
++
++# unique_fields using "pk" alias, and an FK-less plain model as a control.
++objs = [ActivityBlackListed(blacklistid=1, sectorid=30, name="a")]
++ActivityBlackListed.objects.bulk_create(
++    objs, update_conflicts=True, update_fields=["sectorid"], unique_fields=["pk"]
++)
++print("row after pk alias:", ActivityBlackListed.objects.values_list("sectorid").get())
++
++Plain.objects.bulk_create([Plain(number=1, rank=1)])
++with connection.execute_wrapper(lambda execute, sql, params, many, context: print("SQL:", sql) or execute(sql, params, many, context)):
++    Plain.objects.bulk_create(
++        [Plain(number=1, rank=2)], update_conflicts=True, update_fields=["rank"], unique_fields=["number"]
++    )
++print("plain row:", Plain.objects.values_list("number", "rank").get())
++
++# ignore_conflicts still works.
++ActivityBlackListed.objects.bulk_create(
++    [ActivityBlackListed(blacklistid=1, sectorid=99, name="a")], ignore_conflicts=True
++)
++print("row after ignore:", ActivityBlackListed.objects.values_list("sectorid").get())
++
+diff --git a/django/db/models/query.py b/django/db/models/query.py
+index be8580f..af3ee09 100644
+--- a/django/db/models/query.py
++++ b/django/db/models/query.py
+@@ -794,6 +794,13 @@ class QuerySet(AltersData):
+             update_fields,
+             unique_fields,
+         )
++        if on_conflict == OnConflict.UPDATE:
++            # Backends build the ON CONFLICT clause out of column names, so
++            # resolve field names to their db_column equivalents.
++            update_fields = [opts.get_field(name).column for name in update_fields]
++            unique_fields = [
++                opts.get_field(name).column for name in unique_fields or []
++            ]
+         self._for_write = True
+         fields = opts.concrete_fields
+         objs = list(objs)

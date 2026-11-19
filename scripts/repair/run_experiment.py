@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import hashlib
 import json
 import os
 import shutil
@@ -24,6 +25,39 @@ PY = sys.executable
 ARMS = ("A-native", "B-rrf-once", "C-fixed-second", "D-selective")
 MAX_ATTEMPTS = 2
 MAX_SUPPLEMENTAL = 1
+
+
+def _git(args: list[str]) -> str:
+    proc = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+    return proc.stdout
+
+
+def code_provenance(config: dict) -> dict:
+    """Freeze the code and configuration that produced a run.
+
+    The work tree carries uncommitted stage-2 code, so the commit SHA alone does not
+    identify the experiment. Hash the diff (tracked + untracked text) as well, and
+    hash the configuration so a re-run can be proven identical or not.
+    """
+    head = _git(["rev-parse", "HEAD"]).strip()
+    diff = _git(["diff", "HEAD"])
+    digest = hashlib.sha256(diff.encode("utf-8", "surrogateescape"))
+    untracked = [line for line in _git(["ls-files", "--others", "--exclude-standard"]).splitlines()
+                 if line.strip()]
+    for rel in sorted(untracked):
+        path = ROOT / rel
+        if not path.is_file():
+            continue
+        digest.update(rel.encode("utf-8", "surrogateescape"))
+        digest.update(path.read_bytes())
+    config_bytes = json.dumps(config, sort_keys=True, default=str).encode("utf-8")
+    return {
+        "code_git_sha": head,
+        "code_diff_sha256": digest.hexdigest(),
+        "code_untracked_files": len(untracked),
+        "config": config,
+        "config_sha256": hashlib.sha256(config_bytes).hexdigest(),
+    }
 
 
 def command(args: list[str], *, cwd: Path = ROOT, timeout: int = 900) -> dict:
@@ -95,9 +129,9 @@ def invoke_repair(task: dict, source: Path, issue: Path, attempt_dir: Path, labe
     return result
 
 
-def invoke_eval(task: dict, attempt_dir: Path, label: str, timeout: int) -> dict:
+def invoke_eval(task: dict, attempt_dir: Path, label: str, timeout: int, base_tree: Path) -> dict:
     args = [PY, "-m", "scripts.feedback.evaluate", "--qid", task["qid"],
-            "--tree", str(attempt_dir / "repo"), "--label", label,
+            "--tree", str(attempt_dir / "repo"), "--base-tree", str(base_tree), "--label", label,
             "--out", str(attempt_dir), "--timeout", str(timeout)]
     result = command(args, timeout=timeout + 120)
     if not (attempt_dir / "result.json").exists():
@@ -158,13 +192,18 @@ def classify_attempt(task: dict, attempt_dir: Path, retrieval_path: Path | None)
 
 def artifact(attempt_dir: Path, outputs: Path) -> dict:
     copies = {}
-    for name in ("prompt.md", "patch.diff", "repair.json", "result.json"):
+    for name in ("prompt.md", "patch.diff", "repair.json", "result.json", "codex_events.jsonl",
+                 "git_status.txt", "query_supplemental.md", "retrieval.json",
+                 "retrieval_supplemental.json", "retrieval_merged.json", "feedback.txt"):
         src = attempt_dir / name
         if src.exists():
             dst = outputs / name
             dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
-            copies[name] = str(dst)
+            try:
+                shutil.copy2(src, dst)
+                copies[name] = str(dst)
+            except OSError:
+                continue
     logs = list(attempt_dir.glob("tests_*.log"))
     if logs:
         dst = outputs / logs[0].name
@@ -173,8 +212,28 @@ def artifact(attempt_dir: Path, outputs: Path) -> dict:
     return copies
 
 
+def scope_verification(retrieval_path: Path | None) -> dict:
+    if retrieval_path is None or not retrieval_path.exists():
+        return {"applied": False}
+    record = read_json(retrieval_path)
+    coverage = record.get("coverage") or {}
+    view = coverage.get("view") or {}
+    return {
+        "applied": True,
+        "requested_scope": record.get("requested_scope"),
+        "scope": (record.get("scope") or {}).get("scope"),
+        "snapshot_files": (record.get("scope") or {}).get("files"),
+        "view_source": view.get("source"),
+        "view_verified": view.get("verified"),
+        "retrieval_seconds": record.get("seconds"),
+        "ranked_paths": len(record.get("ranked_paths") or []),
+        "query_chars": record.get("query_chars"),
+    }
+
+
 def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: Path,
-            codex_timeout: int, test_timeout: int) -> dict:
+            codex_timeout: int, test_timeout: int, arm_budget: float = 2400.0,
+            max_attempts: int = MAX_ATTEMPTS, provenance: dict | None = None) -> dict:
     qid = task["qid"]
     arm_dir = runs / qid / arm
     out_dir = results / "artifacts" / qid / arm
@@ -192,12 +251,22 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
     current_retrieval = initial
     previous_patch = None
     overview = {"qid": qid, "repo": task["repo"], "base_commit": task["base_commit"],
-                "arm": arm, "max_attempts": MAX_ATTEMPTS, "codex_timeout": codex_timeout,
+                "base_tree": task.get("base_tree"),
+                "arm": arm, "max_attempts": max_attempts, "codex_timeout": codex_timeout,
+                "arm_budget_seconds": arm_budget,
                 "test_timeout": test_timeout, "source_identity": source_identity(source),
-                "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+                "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                "provenance": provenance or {}}
     run_started = time.time()
 
-    for attempt_no in range(1, MAX_ATTEMPTS + 1):
+    budget_exhausted = False
+    for attempt_no in range(1, max_attempts + 1):
+        spent = time.time() - run_started
+        if attempt_no > 1 and spent >= arm_budget:
+            budget_exhausted = True
+            decision_log.append({"attempt": attempt_no - 1, "action": "STOP", "should_retrieve": False,
+                                 "reason": f"arm wall budget exhausted after {spent:.0f}s"})
+            break
         attempt_dir = arm_dir / f"attempt-{attempt_no}"
         attempt_dir.mkdir(parents=True, exist_ok=True)
         if current_retrieval is not None and not (attempt_dir / "retrieval.json").exists():
@@ -206,7 +275,7 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
         repair_process = invoke_repair(task, source, issue, attempt_dir, label,
                                        current_retrieval, None if attempt_no == 1 else feedback_path,
                                        None if attempt_no == 1 else previous_patch, codex_timeout)
-        eval_process = invoke_eval(task, attempt_dir, label, test_timeout)
+        eval_process = invoke_eval(task, attempt_dir, label, test_timeout, source)
         result = read_result(attempt_dir, label)
         repair = read_json(attempt_dir / "repair.json") if (attempt_dir / "repair.json").exists() else {}
         attempt = {
@@ -222,7 +291,7 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
             decision_log.append({"attempt": attempt_no, "decision": "COMPLETE",
                                  "reason": "all configured tests passed"})
             break
-        if attempt_no >= MAX_ATTEMPTS:
+        if attempt_no >= max_attempts:
             decision_log.append({"attempt": attempt_no, "decision": "STOP",
                                  "reason": "maximum repair attempts reached"})
             break
@@ -230,10 +299,10 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
         classification = classify_attempt(task, attempt_dir, current_retrieval)
         attempt["attribution"] = classification
         if arm == "C-fixed-second":
-            decision = decide_fixed(attempt_no, 0, MAX_ATTEMPTS, MAX_SUPPLEMENTAL)
+            decision = decide_fixed(attempt_no, 0, max_attempts, MAX_SUPPLEMENTAL)
         elif arm == "D-selective":
             decision = decide_selective(classification["attribution"], attempt_no, 0,
-                                        MAX_ATTEMPTS, MAX_SUPPLEMENTAL)
+                                        max_attempts, MAX_SUPPLEMENTAL)
         elif arm == "A-native":
             decision = {"action": "REVISE_PATCH", "should_retrieve": False,
                         "reason": "native Codex retry without injected IR evidence"}
@@ -271,11 +340,19 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
         "seconds": round(time.time() - run_started, 2),
         "attempts": attempts,
         "decision_log": decision_log,
+        "budget_exhausted": budget_exhausted,
         "pass_at_1": bool(attempts and attempts[0]["result"].get("resolved")),
         "resolved": bool(attempts and attempts[-1]["result"].get("resolved")),
         "codex_calls": len(attempts),
+        "timeout_count": sum(1 for item in attempts if item.get("repair", {}).get("timed_out")),
+        "eval_timeout_count": sum(1 for item in attempts if item.get("result", {}).get("timed_out")),
         "retrieval_calls": 0 if arm == "A-native" else (1 + sum(
             1 for item in decision_log if item.get("decision", item.get("action")) == RETRIEVE)),
+        "retrieval_verification": scope_verification(initial),
+        "supplemental_retrieval_verification": [scope_verification(
+            arm_dir / f"attempt-{item['attempt']}" / "retrieval_supplemental.json")
+            for item in attempts
+            if (arm_dir / f"attempt-{item['attempt']}" / "retrieval_supplemental.json").exists()],
         "usage": [item.get("repair", {}).get("usage") for item in attempts],
     })
     overview["artifacts"] = {f"attempt-{item['attempt']}": artifact(
@@ -285,7 +362,9 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
     return overview
 
 
-def run_task(task: dict, runs: Path, results: Path, codex_timeout: int, test_timeout: int) -> list[dict]:
+def run_task(task: dict, runs: Path, results: Path, codex_timeout: int, test_timeout: int,
+             arm_budget: float = 2400.0, max_attempts: int = MAX_ATTEMPTS,
+             provenance: dict | None = None) -> list[dict]:
     qid = task["qid"]
     source = Path(task["source_tree"])
     issue = WORK / "issues" / task["issue"]
@@ -296,7 +375,14 @@ def run_task(task: dict, runs: Path, results: Path, codex_timeout: int, test_tim
     shared = shared_dir / "retrieval_initial.json"
     retrieval_process = invoke_retrieval(task, issue, "shared-rrf-initial", shared)
     write_json(shared_dir / "retrieval_process.json", retrieval_process)
-    return [run_arm(task, arm, shared, runs, results, codex_timeout, test_timeout) for arm in ARMS]
+    write_json(shared_dir / "retrieval_verification.json", scope_verification(shared))
+    rows: list[dict] = []
+    # Write after every arm so an interrupted batch still leaves readable rows.
+    for arm in ARMS:
+        rows.append(run_arm(task, arm, shared, runs, results, codex_timeout, test_timeout,
+                            arm_budget, max_attempts, provenance))
+        write_json(results / "runs" / f"{qid}.json", rows)
+    return rows
 
 
 def main() -> None:
@@ -305,8 +391,11 @@ def main() -> None:
     ap.add_argument("--qids", nargs="*")
     ap.add_argument("--runs-dir", default=str(ROOT / ".scratch/stage2_runs"))
     ap.add_argument("--results-dir", default=str(ROOT / "results/repair"))
-    ap.add_argument("--codex-timeout", type=int, default=300)
+    ap.add_argument("--codex-timeout", type=int, default=600)
     ap.add_argument("--test-timeout", type=int, default=900)
+    ap.add_argument("--arm-budget", type=float, default=2400.0,
+                    help="wall-clock seconds allowed per bug-method pair (identical for all arms)")
+    ap.add_argument("--max-attempts", type=int, default=MAX_ATTEMPTS)
     ap.add_argument("--workers", type=int, default=1)
     args = ap.parse_args()
     tasks = read_json(ROOT / args.tasks)
@@ -318,10 +407,38 @@ def main() -> None:
     runs.mkdir(parents=True, exist_ok=True)
     results.mkdir(parents=True, exist_ok=True)
     started = time.time()
+    tasks_file = ROOT / args.tasks
+    config = {
+        "tasks_file": str(tasks_file),
+        "tasks_sha256": hashlib.sha256(tasks_file.read_bytes()).hexdigest(),
+        "qids": [task["qid"] for task in tasks],
+        "arms": list(ARMS),
+        "model": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "codex_timeout": args.codex_timeout,
+        "test_timeout": args.test_timeout,
+        "arm_budget": args.arm_budget,
+        "max_attempts": args.max_attempts,
+        "max_supplemental_retrievals": MAX_SUPPLEMENTAL,
+        "retrieval_scope": "version",
+        "retrieval_method": "fuse",
+        "retrieval_top_k": 10,
+        "retrieval_expand_budget": 10,
+        "retrieval_hops": 1,
+        "retrieval_depth": 200,
+        "runs_dir": str(runs),
+        "results_dir": str(results),
+    }
+    provenance = code_provenance(config)
+    write_json(results / "provenance.json", provenance)
+    print("provenance: " + json.dumps({k: provenance[k] for k in
+                                       ("code_git_sha", "code_diff_sha256", "config_sha256")}),
+          flush=True)
     all_rows = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         future_map = {pool.submit(run_task, task, runs, results, args.codex_timeout,
-                                  args.test_timeout): task for task in tasks}
+                                  args.test_timeout, args.arm_budget,
+                                  args.max_attempts, provenance): task for task in tasks}
         for future in concurrent.futures.as_completed(future_map):
             task = future_map[future]
             try:
@@ -337,8 +454,10 @@ def main() -> None:
                 print(f"{task['qid']}: ERROR {exc}", flush=True)
     write_json(results / "run_manifest.json", {
         "tasks": len(tasks), "arms": list(ARMS), "codex_timeout": args.codex_timeout,
-        "test_timeout": args.test_timeout, "started_at": started,
+        "test_timeout": args.test_timeout, "arm_budget": args.arm_budget,
+        "max_attempts": args.max_attempts, "started_at": started,
         "seconds": round(time.time() - started, 2), "rows": len(all_rows),
+        "provenance": provenance,
     })
 
 

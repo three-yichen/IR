@@ -1,0 +1,15 @@
+{
+  "batch": "stage2-r2-2026-11-19",
+  "git_sha": "95a993a6ad34a372a3b50546eaea15ece428c7c1",
+  "note": "sha256 of the exact stage-2 code files used by the R2 batch; generated after the freeze and before any further edit",
+  "files": {
+    "scripts/feedback/repair.py": "4ca1b93be70c8b7cfb07487b6535bad4cc884c021720c06d47736af4cb1fbb85",
+    "scripts/feedback/evaluate.py": "976f01c13597eb98d629c238b7dd90fba58eabc098220f09fcd3c012e0510db6",
+    "scripts/repair/run_experiment.py": "2aa107c748599a41941c14661bd2053a4e7d00f0e9b7cc2bb3b9e3fa12ff2ec3",
+    "scripts/repair/summarize.py": "ad29529c2272be267d224cb3b0c781360831934be9798c91280550f60ab45e94",
+    "scripts/repair/tasks_all.json": "700365bf8b59843eaec6c9f107719f920a854c2da833efb5868fa1df99026ef8",
+    "scripts/repair/build_source_trees.py": "c0c0dac0cc2140d98cb50270fa77a0895f8f46c9b09dd74c272f251ac3c85659",
+    "scripts/repair/verify_source_trees.py": "660d572f3256523cc2b4f563ebfd7f425a8c98974ebad86518875ba19ebcfcfc",
+    "tests/test_stage2_harness.py": "486e90948c7e92a7fba31c1725165be3cc7f60afd8c15e970b769965f8382825"
+  }
+}

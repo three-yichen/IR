@@ -1,0 +1,9 @@
+qid,arm,round,recall_at_10,mrr_at_10,gold_hits_at_10,gold_files,candidate_files,seconds,scope,view_source,view_verified
+django__django-14311,A-native,initial,1.0,1.0,1,1,10,14.75,version,git,True
+django__django-14311,B-rrf-once,initial,1.0,1.0,1,1,10,14.75,version,git,True
+django__django-14311,C-fixed-second,initial,1.0,1.0,1,1,10,14.75,version,git,True
+django__django-14311,D-selective,initial,1.0,1.0,1,1,10,14.75,version,git,True
+django__django-16315,A-native,initial,0.5,0.14285714285714285,1,2,10,14.24,version,git,True
+django__django-16315,B-rrf-once,initial,0.5,0.14285714285714285,1,2,10,14.24,version,git,True
+django__django-16315,C-fixed-second,initial,0.5,0.14285714285714285,1,2,10,14.24,version,git,True
+django__django-16315,D-selective,initial,0.5,0.14285714285714285,1,2,10,14.24,version,git,True

@@ -1,0 +1,5 @@
+arm,tasks,first_success,final_success,valid_patches,mean_wall_seconds,codex_calls,codex_timeouts,retrieval_calls,mean_repair_seconds,mean_retrieval_seconds,input_tokens,output_tokens,token_status
+A-native,2,2,2,2,539.39,2,1,0,461.3,,,,missing
+B-rrf-once,2,2,2,2,523.47,2,1,2,465.83,14.5,,,missing
+C-fixed-second,2,2,2,2,611.98,2,0,2,497.18,14.5,1753039,37934,reported
+D-selective,2,2,2,2,523.02,2,1,2,442.18,14.5,,,missing

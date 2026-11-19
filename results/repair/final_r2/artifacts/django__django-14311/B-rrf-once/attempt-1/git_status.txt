@@ -1,0 +1,6 @@
+ M django/utils/autoreload.py
+ M docs/_theme/djangodocs-epub/static/docicons-behindscenes.png
+ M docs/_theme/djangodocs-epub/static/docicons-note.png
+ M docs/_theme/djangodocs-epub/static/docicons-philosophy.png
+ M docs/_theme/djangodocs-epub/static/docicons-warning.png
+ M tests/utils_tests/test_autoreload.py

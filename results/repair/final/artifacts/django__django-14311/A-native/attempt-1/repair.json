@@ -1,0 +1,54 @@
+{
+  "qid": "django__django-14311",
+  "label": "A-native-a1",
+  "seconds": 421.45,
+  "timed_out": false,
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 683652,
+    "cached_input_tokens": 659712,
+    "output_tokens": 10656,
+    "reasoning_output_tokens": 0,
+    "turns": 1,
+    "tool_calls": 25
+  },
+  "changed_files": [
+    "django/utils/autoreload.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "patch_paths": [
+    "django/utils/autoreload.py"
+  ],
+  "event_paths": [
+    "django/utils/autoreload.py"
+  ],
+  "git_status_paths": [
+    "django/utils/autoreload.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "worktree_dirty": true,
+  "patch_bytes": 1183,
+  "patch_lines": 25,
+  "prompt_chars": 1175,
+  "evidence_mode": "native",
+  "context_files": [],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_final/django__django-14311/A-native/attempt-1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_final/django__django-14311/A-native/attempt-1/patch.diff"
+}

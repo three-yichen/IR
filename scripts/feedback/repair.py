@@ -29,6 +29,11 @@ ROBOCOPY = "/mnt/c/Windows/system32/robocopy.exe"
 GIT = "/mnt/d/Git/cmd/git.exe"
 
 
+def git_bin() -> str:
+    """Windows git is used on the mounted work trees; tests can override it."""
+    return os.environ.get("REPAIR_GIT", GIT)
+
+
 def remove_tree(path: Path) -> None:
     if not path.exists():
         return
@@ -38,7 +43,10 @@ def remove_tree(path: Path) -> None:
 def copy_tree(src: Path, dst: Path) -> None:
     remove_tree(dst)
     dst.mkdir(parents=True, exist_ok=True)
-    subprocess.run([ROBOCOPY, windows_path(src), windows_path(dst), "/E", "/XD", "__pycache__",
+    # /SL keeps the repository's symlinks as links; without it robocopy replaces them
+    # with copies of their targets and every run looks dirty before it starts.
+    subprocess.run([ROBOCOPY, windows_path(src), windows_path(dst), "/E", "/SL",
+                    "/XD", "__pycache__",
                     "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/R:1", "/W:1"], capture_output=True)
 
 
@@ -143,6 +151,60 @@ def changed_paths_from_events(events_path: Path, workspace: Path) -> list[str]:
     return paths
 
 
+def git(workspace: Path, *args: str, timeout: int = 600) -> subprocess.CompletedProcess:
+    return subprocess.run([git_bin(), *args], cwd=workspace, capture_output=True, text=True,
+                          timeout=timeout)
+
+
+def status_paths(workspace: Path) -> tuple[list[str], str]:
+    """Return (paths, raw porcelain text) for the whole work tree."""
+    proc = git(workspace, "status", "--porcelain", "-z", "-uall")
+    raw = proc.stdout
+    paths: list[str] = []
+    for record in raw.split("\0"):
+        if len(record) < 4:
+            continue
+        path = record[3:]
+        if " -> " in path:
+            path = path.split(" -> ", 1)[1]
+        if path not in paths:
+            paths.append(path)
+    return paths, raw.replace("\0", "\n")
+
+
+def capture_patch(workspace: Path, event_paths: list[str]) -> dict:
+    """Reconcile structured events, git status and the final patch.
+
+    The structured file_change events are treated as a claim to check, not as the
+    source of truth: a shell write can change files without an event, and an event
+    can name a file that ended up unchanged. Git status covers both cases.
+    """
+    status_list, raw_status = status_paths(workspace)
+    candidates = list(dict.fromkeys([*event_paths, *status_list]))
+    candidates = [path for path in candidates if path and not path.startswith(".scratch")]
+    if candidates:
+        # Intent-to-add makes new files visible to "git diff" without staging content.
+        untracked = [path for path in candidates
+                     if git(workspace, "ls-files", "--error-unmatch", "--", path).returncode != 0
+                     and (workspace / path).exists()]
+        if untracked:
+            git(workspace, "add", "-N", "--", *untracked)
+    diff = git(workspace, "diff", "HEAD", "--", *candidates).stdout if candidates else ""
+    present = [path for path in candidates if (workspace / path).exists()]
+    return {
+        "git_status_raw": raw_status,
+        "git_status_paths": status_list,
+        "event_paths": event_paths,
+        "candidate_paths": candidates,
+        "changed_files": present,
+        "missing_after_run": [path for path in candidates if not (workspace / path).exists()],
+        "events_without_git_change": [path for path in event_paths if path not in set(status_list)],
+        "git_changes_without_event": [path for path in status_list if path not in set(event_paths)],
+        "patch": diff,
+        "patch_paths": sorted({line[6:] for line in diff.splitlines() if line.startswith("+++ b/")}),
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--qid", required=True)
@@ -194,23 +256,25 @@ def main() -> None:
     elapsed = time.time() - started
 
     event_paths = changed_paths_from_events(events, workspace)
-    # Restrict Git inspection to the files Codex reported changing. A full-tree diff
-    # over the Windows-mounted checkout adds minutes of unrelated I/O.
-    diff = subprocess.run([GIT, "diff", "HEAD", "--", *event_paths], cwd=workspace,
-                          capture_output=True, text=True).stdout if event_paths else ""
+    capture = capture_patch(workspace, event_paths)
+    diff = capture["patch"]
     patch_path = out / "patch.diff"
     patch_path.write_text(diff)
-    changed = (subprocess.run([GIT, "diff", "--name-only", "HEAD", "--", *event_paths], cwd=workspace,
-                              capture_output=True, text=True).stdout.split() if event_paths else [])
-    untracked = [path for path in event_paths if path not in set(changed) and (workspace / path).exists()]
+    (out / "git_status.txt").write_text(capture["git_status_raw"])
+    changed = capture["changed_files"]
     usage = codex_usage(events)
     record = {"qid": args.qid, "label": args.label, "seconds": round(elapsed, 2), "timed_out": timed_out,
               "exit_code": proc.returncode, "usage": usage, "changed_files": changed,
+              "patch_paths": capture["patch_paths"],
+              "event_paths": event_paths,
+              "git_status_paths": capture["git_status_paths"],
+              "events_without_git_change": capture["events_without_git_change"],
+              "git_changes_without_event": capture["git_changes_without_event"],
+              "worktree_dirty": bool(capture["git_status_paths"]),
               "patch_bytes": len(diff), "patch_lines": diff.count("\n"), "prompt_chars": len(text),
               "evidence_mode": "ir" if retrieval else "native",
               "context_files": ([item["path"] for item in retrieval["ranked"][:MAX_CONTEXT_FILES]]
                                 if retrieval else []),
-              "untracked_files_not_in_patch": untracked,
               "feedback_applied": bool(feedback), "model": EXPERIMENT_MODEL,
               "model_requested": EXPERIMENT_MODEL,
               "reasoning_effort": "medium", "workspace": str(workspace), "patch_path": str(patch_path)}

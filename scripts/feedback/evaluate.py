@@ -36,7 +36,8 @@ def remove_tree(path: Path) -> None:
 def copy_tree(src: Path, dst: Path) -> None:
     remove_tree(dst)
     dst.mkdir(parents=True, exist_ok=True)
-    subprocess.run([ROBOCOPY, windows_path(src), windows_path(dst), "/E", "/XD", ".git", "__pycache__",
+    subprocess.run([ROBOCOPY, windows_path(src), windows_path(dst), "/E", "/SL",
+                    "/XD", ".git", "__pycache__",
                     "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/R:1", "/W:1"], capture_output=True)
 
 
@@ -118,6 +119,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--qid", required=True)
     ap.add_argument("--tree", required=True, help="patched working tree to evaluate")
+    ap.add_argument("--base-tree", default=None,
+                    help="pristine base commit tree; test files are restored from it")
     ap.add_argument("--label", required=True)
     ap.add_argument("--out", required=True, help="output directory")
     ap.add_argument("--timeout", type=int, default=1800)
@@ -130,7 +133,7 @@ def main() -> None:
     copy_tree(Path(args.tree), eval_dir)
     # SWE-bench semantics: the official test patch is applied on top of the pristine
     # test files, so edits the agent made to test files never reach evaluation.
-    base_tree = RUNS / args.qid / "repo"
+    base_tree = Path(args.base_tree) if args.base_tree else RUNS / args.qid / "repo"
     for rel in test_files(gold):
         src = base_tree / rel
         dst = eval_dir / rel

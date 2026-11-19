@@ -1,0 +1,274 @@
+{
+  "qid": "django__django-16315",
+  "repo": "django/django",
+  "base_commit": "7d5329852f19c6ae78c6f6f3d3e41835377bf295",
+  "base_tree": "549eeb9d1f63184cf7db1fed67253558076a706e",
+  "arm": "A-native",
+  "max_attempts": 2,
+  "codex_timeout": 600,
+  "arm_budget_seconds": 2400.0,
+  "test_timeout": 900,
+  "source_identity": {
+    "path": "/mnt/f/IR/IR/.scratch/fb_runs/django__django-16315/repo",
+    "git_head": "09d58c9c30ce5b3003fec21544ef72b21b61606b",
+    "git_tree": "549eeb9d1f63184cf7db1fed67253558076a706e"
+  },
+  "started_at": "2026-11-19T20:22:01+0800",
+  "provenance": {
+    "code_git_sha": "95a993a6ad34a372a3b50546eaea15ece428c7c1",
+    "code_diff_sha256": "48ce49b7c12425e63dba1437bbf2815a60a1d758b0b403b2736e193806a7cd87",
+    "code_untracked_files": 46,
+    "config": {
+      "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_all.json",
+      "tasks_sha256": "700365bf8b59843eaec6c9f107719f920a854c2da833efb5868fa1df99026ef8",
+      "qids": [
+        "django__django-16315"
+      ],
+      "arms": [
+        "A-native",
+        "B-rrf-once",
+        "C-fixed-second",
+        "D-selective"
+      ],
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "codex_timeout": 600,
+      "test_timeout": 900,
+      "arm_budget": 2400.0,
+      "max_attempts": 2,
+      "max_supplemental_retrievals": 1,
+      "retrieval_scope": "version",
+      "retrieval_method": "fuse",
+      "retrieval_top_k": 10,
+      "retrieval_expand_budget": 10,
+      "retrieval_hops": 1,
+      "retrieval_depth": 200,
+      "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_r2",
+      "results_dir": "/mnt/f/IR/IR/results/repair/final_r2"
+    },
+    "config_sha256": "ea5aaef9d95560fc4402cd2a8a8cb0c714759b8bb8620e6ed5b1deffa18fd845"
+  },
+  "seconds": 659.96,
+  "attempts": [
+    {
+      "attempt": 1,
+      "label": "A-native-a1",
+      "repair_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.repair",
+          "--qid",
+          "django__django-16315",
+          "--source-tree",
+          "/mnt/f/IR/IR/.scratch/fb_runs/django__django-16315/repo",
+          "--issue-file",
+          "/home/three/ir-work/feedback/issues/django__django-16315.md",
+          "--label",
+          "A-native-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_r2/django__django-16315/A-native/attempt-1",
+          "--timeout",
+          "600"
+        ],
+        "exit_code": 0,
+        "seconds": 627.09,
+        "stdout_tail": "{\n \"qid\": \"django__django-16315\",\n \"label\": \"A-native-a1\",\n \"seconds\": 601.43,\n \"timed_out\": true,\n \"exit_code\": -9,\n \"usage\": {\n  \"input_tokens\": null,\n  \"cached_input_tokens\": null,\n  \"output_tokens\": null,\n  \"reasoning_output_tokens\": null,\n  \"turns\": 0,\n  \"tool_calls\": 36\n },\n \"changed_files\": [\n  \"django/db/models/query.py\",\n  \".check_bulk.py\",\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\"\n ],\n \"patch_paths\": [\n  \".check_bulk.py\",\n  \"django/db/models/query.py\"\n ],\n \"event_paths\": [\n  \"django/db/models/query.py\",\n  \".check_bulk.py\"\n ],\n \"git_status_paths\": [\n  \"django/db/models/query.py\",\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\",\n  \".check_bulk.py\"\n ],\n \"events_without_git_change\": [],\n \"git_changes_without_event\": [\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\"\n ],\n \"worktree_dirty\": true,\n \"patch_bytes\": 3733,\n \"patch_lines\": 95,\n \"prompt_chars\": 1868,\n \"evidence_mode\": \n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "eval_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.evaluate",
+          "--qid",
+          "django__django-16315",
+          "--tree",
+          "/mnt/f/IR/IR/.scratch/stage2_r2/django__django-16315/A-native/attempt-1/repo",
+          "--base-tree",
+          "/mnt/f/IR/IR/.scratch/fb_runs/django__django-16315/repo",
+          "--label",
+          "A-native-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_r2/django__django-16315/A-native/attempt-1",
+          "--timeout",
+          "900"
+        ],
+        "exit_code": 0,
+        "seconds": 32.61,
+        "stdout_tail": "{\n \"label\": \"A-native-a1\",\n \"exit_code\": 0,\n \"seconds\": 22.45,\n \"resolved\": true,\n \"resolved_f2p\": true,\n \"f2p_passed\": 1,\n \"f2p_total\": 1,\n \"p2p_ran\": 40\n}\nf2p: {\n \"test_update_conflicts_unique_fields_update_fields_db_column (bulk_create.tests.BulkCreateTests)\": \"passed\"\n}\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "repair": {
+        "qid": "django__django-16315",
+        "label": "A-native-a1",
+        "seconds": 601.43,
+        "timed_out": true,
+        "exit_code": -9,
+        "usage": {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "reasoning_output_tokens": null,
+          "turns": 0,
+          "tool_calls": 36
+        },
+        "changed_files": [
+          "django/db/models/query.py",
+          ".check_bulk.py",
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+        ],
+        "patch_paths": [
+          ".check_bulk.py",
+          "django/db/models/query.py"
+        ],
+        "event_paths": [
+          "django/db/models/query.py",
+          ".check_bulk.py"
+        ],
+        "git_status_paths": [
+          "django/db/models/query.py",
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+          ".check_bulk.py"
+        ],
+        "events_without_git_change": [],
+        "git_changes_without_event": [
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+        ],
+        "worktree_dirty": true,
+        "patch_bytes": 3733,
+        "patch_lines": 95,
+        "prompt_chars": 1868,
+        "evidence_mode": "native",
+        "context_files": [],
+        "feedback_applied": false,
+        "model": "gpt-6-sol",
+        "model_requested": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/IR/.scratch/stage2_r2/django__django-16315/A-native/attempt-1/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r2/django__django-16315/A-native/attempt-1/patch.diff"
+      },
+      "result": {
+        "qid": "django__django-16315",
+        "label": "A-native-a1",
+        "repo": "django/django",
+        "modules": "bulk_create.tests",
+        "command": [
+          "python",
+          "tests/runtests.py",
+          "--settings=test_sqlite",
+          "bulk_create.tests",
+          "--parallel",
+          "1",
+          "-v",
+          "2"
+        ],
+        "exit_code": 0,
+        "seconds": 22.45,
+        "timed_out": false,
+        "fail_to_pass": {
+          "test_update_conflicts_unique_fields_update_fields_db_column (bulk_create.tests.BulkCreateTests)": "passed"
+        },
+        "pass_to_pass_ran": {
+          "test_batch_same_vals (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_bulk_insert_expressions (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_bulk_insert_nullable_fields (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_efficiency (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_empty_model (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_explicit_batch_size (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_explicit_batch_size_efficiency (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_explicit_batch_size_respects_max_batch_size (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_ignore_conflicts_ignore (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_ignore_update_conflicts_exclusive (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_invalid_batch_size_exception (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_large_batch (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_large_batch_efficiency (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_large_single_field_batch (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_long_and_short_text (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_multi_table_inheritance_unsupported (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_non_auto_increment_pk (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_non_auto_increment_pk_efficiency (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_nullable_fk_after_parent (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_nullable_fk_after_parent_bulk_create (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_proxy_inheritance_supported (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_set_pk_and_insert_single_item (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_set_pk_and_query_efficiency (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_set_state (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_set_state_with_pk_specified (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_simple (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_unsaved_parent (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_invalid_unique_fields (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_invalid_update_fields (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_no_update_fields (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_nonexistent_update_fields (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_pk_in_update_fields (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_two_fields_unique_fields_both (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_two_fields_unique_fields_first (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_two_fields_unique_fields_second (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_unique_fields (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_unique_fields_pk (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_unique_fields_required (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_unique_two_fields_unique_fields_both (bulk_create.tests.BulkCreateTests)": "passed",
+          "test_update_conflicts_unique_two_fields_unique_fields_one (bulk_create.tests.BulkCreateTests)": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": true,
+        "resolved": true,
+        "f2p_passed": 1,
+        "f2p_total": 1,
+        "p2p_ran": 40,
+        "log_path": "/mnt/f/IR/IR/.scratch/stage2_r2/django__django-16315/A-native/attempt-1/tests_A-native-a1.log"
+      }
+    }
+  ],
+  "decision_log": [
+    {
+      "attempt": 1,
+      "decision": "COMPLETE",
+      "reason": "all configured tests passed"
+    }
+  ],
+  "budget_exhausted": false,
+  "pass_at_1": true,
+  "resolved": true,
+  "codex_calls": 1,
+  "timeout_count": 1,
+  "eval_timeout_count": 0,
+  "retrieval_calls": 0,
+  "retrieval_verification": {
+    "applied": false
+  },
+  "supplemental_retrieval_verification": [],
+  "usage": [
+    {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "turns": 0,
+      "tool_calls": 36
+    }
+  ],
+  "artifacts": {
+    "attempt-1": {
+      "prompt.md": "/mnt/f/IR/IR/results/repair/final_r2/artifacts/django__django-16315/A-native/attempt-1/prompt.md",
+      "patch.diff": "/mnt/f/IR/IR/results/repair/final_r2/artifacts/django__django-16315/A-native/attempt-1/patch.diff",
+      "repair.json": "/mnt/f/IR/IR/results/repair/final_r2/artifacts/django__django-16315/A-native/attempt-1/repair.json",
+      "result.json": "/mnt/f/IR/IR/results/repair/final_r2/artifacts/django__django-16315/A-native/attempt-1/result.json",
+      "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_r2/artifacts/django__django-16315/A-native/attempt-1/codex_events.jsonl",
+      "git_status.txt": "/mnt/f/IR/IR/results/repair/final_r2/artifacts/django__django-16315/A-native/attempt-1/git_status.txt",
+      "tests_A-native-a1.log": "/mnt/f/IR/IR/results/repair/final_r2/artifacts/django__django-16315/A-native/attempt-1/tests_A-native-a1.log"
+    }
+  }
+}

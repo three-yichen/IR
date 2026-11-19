@@ -1,0 +1,65 @@
+{
+  "qid": "django__django-16315",
+  "label": "B-rrf-once-a1",
+  "seconds": 600.43,
+  "timed_out": true,
+  "exit_code": -9,
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_output_tokens": null,
+    "turns": 0,
+    "tool_calls": 27
+  },
+  "changed_files": [
+    "django/db/models/query.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "patch_paths": [
+    "django/db/models/query.py"
+  ],
+  "event_paths": [
+    "django/db/models/query.py"
+  ],
+  "git_status_paths": [
+    "django/db/models/query.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "worktree_dirty": true,
+  "patch_bytes": 695,
+  "patch_lines": 16,
+  "prompt_chars": 12083,
+  "evidence_mode": "ir",
+  "context_files": [
+    "tests/bulk_create/tests.py",
+    "django/db/backends/base/features.py",
+    "django/db/models/sql/query.py",
+    "django/db/backends/sqlite3/operations.py",
+    "tests/queries/test_bulk_update.py",
+    "django/db/backends/oracle/operations.py",
+    "django/db/models/query.py",
+    "django/db/backends/sqlite3/features.py",
+    "tests/bulk_create/models.py",
+    "django/db/backends/base/operations.py"
+  ],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_r2/django__django-16315/B-rrf-once/attempt-1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r2/django__django-16315/B-rrf-once/attempt-1/patch.diff"
+}
