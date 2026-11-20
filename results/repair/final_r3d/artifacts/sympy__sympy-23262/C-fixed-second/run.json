@@ -1,0 +1,626 @@
+{
+  "qid": "sympy__sympy-23262",
+  "repo": "sympy/sympy",
+  "base_commit": "fdc707f73a65a429935c01532cd3970d3355eab6",
+  "base_tree": "20d9aa5a006135d5d2c91bda9ca52b8ffd683c00",
+  "arm": "C-fixed-second",
+  "max_attempts": 2,
+  "codex_timeout": 600,
+  "arm_budget_seconds": 2400.0,
+  "test_timeout": 900,
+  "source_identity": {
+    "path": "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-23262/repo",
+    "git_head": "daf4522d78b631393a0064e1d67266515668615b",
+    "git_tree": "20d9aa5a006135d5d2c91bda9ca52b8ffd683c00"
+  },
+  "started_at": "2026-11-20T14:49:27+0800",
+  "provenance": {
+    "code_git_sha": "e21abff0b399dcd6143e1aa82e7ddc834036d080",
+    "code_diff_sha256": "530105a66ba124801e821dd4c112eef4798879acdb0751b014f80a866966f298",
+    "code_untracked_files": 136,
+    "config": {
+      "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_all.json",
+      "tasks_sha256": "700365bf8b59843eaec6c9f107719f920a854c2da833efb5868fa1df99026ef8",
+      "qids": [
+        "sympy__sympy-23262"
+      ],
+      "arms": [
+        "A-native",
+        "B-rrf-once",
+        "C-fixed-second",
+        "D-selective"
+      ],
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "codex_timeout": 600,
+      "test_timeout": 900,
+      "arm_budget": 2400.0,
+      "max_attempts": 2,
+      "max_supplemental_retrievals": 1,
+      "retrieval_scope": "version",
+      "retrieval_method": "fuse",
+      "retrieval_top_k": 10,
+      "retrieval_expand_budget": 10,
+      "retrieval_hops": 1,
+      "retrieval_depth": 200,
+      "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_r3d",
+      "results_dir": "/mnt/f/IR/IR/results/repair/final_r3d"
+    },
+    "config_sha256": "6afd620fb3bcfbb2d32569a63c76c36af3bd51dc42c90d0324d548f94449de55"
+  },
+  "seconds": 1053.74,
+  "attempts": [
+    {
+      "attempt": 1,
+      "label": "C-fixed-second-a1",
+      "repair_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.repair",
+          "--qid",
+          "sympy__sympy-23262",
+          "--source-tree",
+          "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-23262/repo",
+          "--issue-file",
+          "/home/three/ir-work/feedback/issues/sympy__sympy-23262.md",
+          "--label",
+          "C-fixed-second-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-1",
+          "--timeout",
+          "600",
+          "--retrieval",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/retrieval_initial.json"
+        ],
+        "exit_code": 0,
+        "seconds": 368.64,
+        "stdout_tail": "{\n \"qid\": \"sympy__sympy-23262\",\n \"label\": \"C-fixed-second-a1\",\n \"seconds\": 365.74,\n \"timed_out\": false,\n \"exit_code\": 0,\n \"usage\": {\n  \"input_tokens\": 639753,\n  \"cached_input_tokens\": 617088,\n  \"output_tokens\": 5577,\n  \"reasoning_output_tokens\": 0,\n  \"turns\": 1,\n  \"tool_calls\": 21\n },\n \"changed_files\": [\n  \"sympy/utilities/lambdify.py\",\n  \"sympy/utilities/tests/test_lambdify.py\"\n ],\n \"patch_paths\": [\n  \"sympy/utilities/lambdify.py\",\n  \"sympy/utilities/tests/test_lambdify.py\"\n ],\n \"event_paths\": [\n  \"sympy/utilities/lambdify.py\",\n  \"sympy/utilities/tests/test_lambdify.py\"\n ],\n \"git_status_paths\": [\n  \"sympy/utilities/lambdify.py\",\n  \"sympy/utilities/tests/test_lambdify.py\"\n ],\n \"events_without_git_change\": [],\n \"git_changes_without_event\": [],\n \"worktree_dirty\": true,\n \"patch_bytes\": 1146,\n \"patch_lines\": 31,\n \"prompt_chars\": 11422,\n \"evidence_mode\": \"ir\",\n \"context_files\": [\n  \"sympy/utilities/lambdify.py\",\n  \"sympy/utilities/tests/test_lambdify.py\",\n  \"sympy/printing/codeprinter.py\",\n  \"sympy/plotting/experimental_lambdify.py\",\n  \"sympy/printing/theanocode.py\",\n  \"sympy/printing/c.py\",\n  \"sympy/printing/lambdarepr.py\",\n  \"sympy/utilities/codegen.py\",\n  \"sympy/core/sympify.py\",\n  \"sympy/printing/fortran.py\"\n ],\n \"feedback_applied\": false,\n \"model\": \"gpt-6-sol\",\n \"model_requested\": \"gpt-6-sol\",\n \"reasoning_effort\": \"medium\",\n \"workspace\": \"/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-1/repo\",\n \"patch_path\": \"/mnt/f/IR/IR/.scratch/stage2_r3d/sympy_\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "eval_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.evaluate",
+          "--qid",
+          "sympy__sympy-23262",
+          "--tree",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-1/repo",
+          "--base-tree",
+          "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-23262/repo",
+          "--label",
+          "C-fixed-second-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-1",
+          "--timeout",
+          "900"
+        ],
+        "exit_code": 0,
+        "seconds": 33.03,
+        "stdout_tail": "{\n \"label\": \"C-fixed-second-a1\",\n \"exit_code\": 1,\n \"seconds\": 31.92,\n \"resolved\": false,\n \"resolved_f2p\": true,\n \"f2p_passed\": 1,\n \"f2p_total\": 1,\n \"p2p_ran\": 61\n}\nf2p: {\n \"test_issue_14941\": \"passed\"\n}\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "repair": {
+        "qid": "sympy__sympy-23262",
+        "label": "C-fixed-second-a1",
+        "seconds": 365.74,
+        "timed_out": false,
+        "exit_code": 0,
+        "usage": {
+          "input_tokens": 639753,
+          "cached_input_tokens": 617088,
+          "output_tokens": 5577,
+          "reasoning_output_tokens": 0,
+          "turns": 1,
+          "tool_calls": 21
+        },
+        "changed_files": [
+          "sympy/utilities/lambdify.py",
+          "sympy/utilities/tests/test_lambdify.py"
+        ],
+        "patch_paths": [
+          "sympy/utilities/lambdify.py",
+          "sympy/utilities/tests/test_lambdify.py"
+        ],
+        "event_paths": [
+          "sympy/utilities/lambdify.py",
+          "sympy/utilities/tests/test_lambdify.py"
+        ],
+        "git_status_paths": [
+          "sympy/utilities/lambdify.py",
+          "sympy/utilities/tests/test_lambdify.py"
+        ],
+        "events_without_git_change": [],
+        "git_changes_without_event": [],
+        "worktree_dirty": true,
+        "patch_bytes": 1146,
+        "patch_lines": 31,
+        "prompt_chars": 11422,
+        "evidence_mode": "ir",
+        "context_files": [
+          "sympy/utilities/lambdify.py",
+          "sympy/utilities/tests/test_lambdify.py",
+          "sympy/printing/codeprinter.py",
+          "sympy/plotting/experimental_lambdify.py",
+          "sympy/printing/theanocode.py",
+          "sympy/printing/c.py",
+          "sympy/printing/lambdarepr.py",
+          "sympy/utilities/codegen.py",
+          "sympy/core/sympify.py",
+          "sympy/printing/fortran.py"
+        ],
+        "feedback_applied": false,
+        "model": "gpt-6-sol",
+        "model_requested": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-1/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-1/patch.diff"
+      },
+      "result": {
+        "qid": "sympy__sympy-23262",
+        "label": "C-fixed-second-a1",
+        "repo": "sympy/sympy",
+        "modules": "sympy/utilities/tests/test_lambdify.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "sympy/utilities/tests/test_lambdify.py",
+          "-v",
+          "-p",
+          "no:cacheprovider",
+          "--tb=long"
+        ],
+        "exit_code": 1,
+        "seconds": 31.92,
+        "timed_out": false,
+        "fail_to_pass": {
+          "test_issue_14941": "passed"
+        },
+        "pass_to_pass_ran": {
+          "test_no_args": "passed",
+          "test_single_arg": "passed",
+          "test_list_args": "passed",
+          "test_nested_args": "passed",
+          "test_str_args": "passed",
+          "test_own_namespace_1": "passed",
+          "test_own_namespace_2": "passed",
+          "test_own_module": "passed",
+          "test_bad_args": "passed",
+          "test_atoms": "passed",
+          "test_sympy_lambda": "passed",
+          "test_math_lambda": "passed",
+          "test_mpmath_lambda": "passed",
+          "test_number_precision": "passed",
+          "test_mpmath_precision": "passed",
+          "test_math_transl": "passed",
+          "test_mpmath_transl": "passed",
+          "test_empty_modules": "passed",
+          "test_exponentiation": "passed",
+          "test_sqrt": "passed",
+          "test_trig": "passed",
+          "test_integral": "failed",
+          "test_double_integral": "failed",
+          "test_vector_simple": "passed",
+          "test_vector_discontinuous": "passed",
+          "test_trig_symbolic": "passed",
+          "test_trig_float": "passed",
+          "test_docs": "passed",
+          "test_math": "passed",
+          "test_sin": "passed",
+          "test_matrix": "passed",
+          "test_issue9474": "passed",
+          "test_sym_single_arg": "passed",
+          "test_sym_list_args": "passed",
+          "test_sym_integral": "passed",
+          "test_namespace_order": "passed",
+          "test_imps": "passed",
+          "test_imps_errors": "passed",
+          "test_imps_wrong_args": "passed",
+          "test_lambdify_imps": "passed",
+          "test_dummification": "passed",
+          "test_curly_matrix_symbol": "passed",
+          "test_python_keywords": "passed",
+          "test_lambdify_docstring": "passed",
+          "test_special_printers": "passed",
+          "test_true_false": "passed",
+          "test_issue_2790": "passed",
+          "test_issue_12092": "passed",
+          "test_issue_14911": "passed",
+          "test_ITE": "passed",
+          "test_Min_Max": "passed",
+          "test_issue_12173": "passed",
+          "test_sinc_mpmath": "passed",
+          "test_lambdify_dummy_arg": "passed",
+          "test_lambdify_mixed_symbol_dummy_args": "passed",
+          "test_lambdify_inspect": "passed",
+          "test_lambdify_Derivative_arg_issue_16468": "passed",
+          "test_imag_real": "passed",
+          "test_single_e": "passed",
+          "test_beta_math": "passed",
+          "test_lambdify_cse": "passed"
+        },
+        "p2p_regressions": [
+          "test_double_integral",
+          "test_integral"
+        ],
+        "resolved_f2p": true,
+        "resolved": false,
+        "f2p_passed": 1,
+        "f2p_total": 1,
+        "p2p_ran": 61,
+        "log_path": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-1/tests_C-fixed-second-a1.log"
+      },
+      "attribution": {
+        "signals": {
+          "repo": "sympy/sympy",
+          "failing_tests": [
+            "FAILED (sympy/utilities/tests/test_lambdify.py::test_integral)",
+            "FAILED (sympy/utilities/tests/test_lambdify.py::test_double_integral)"
+          ],
+          "exception_types": [],
+          "messages": [],
+          "traceback_frames": [],
+          "traceback_files": [],
+          "has_feedback": true
+        },
+        "attribution": {
+          "category": "PATCH_ERROR",
+          "confidence": 0.72,
+          "evidence": [
+            "patch changed 2 source file(s)"
+          ],
+          "suggested_action": "retain the current evidence and repair the patch; skip another retrieval"
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "label": "C-fixed-second-a2",
+      "repair_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.repair",
+          "--qid",
+          "sympy__sympy-23262",
+          "--source-tree",
+          "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-23262/repo",
+          "--issue-file",
+          "/home/three/ir-work/feedback/issues/sympy__sympy-23262.md",
+          "--label",
+          "C-fixed-second-a2",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-2",
+          "--timeout",
+          "600",
+          "--retrieval",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-1/retrieval_merged.json",
+          "--feedback-file",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-1/feedback.txt",
+          "--apply-patch",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-1/patch.diff"
+        ],
+        "exit_code": 0,
+        "seconds": 604.15,
+        "stdout_tail": "{\n \"qid\": \"sympy__sympy-23262\",\n \"label\": \"C-fixed-second-a2\",\n \"seconds\": 600.51,\n \"timed_out\": true,\n \"exit_code\": -9,\n \"usage\": {\n  \"input_tokens\": null,\n  \"cached_input_tokens\": null,\n  \"output_tokens\": null,\n  \"reasoning_output_tokens\": null,\n  \"turns\": 0,\n  \"tool_calls\": 27\n },\n \"changed_files\": [\n  \"sympy/utilities/lambdify.py\",\n  \"sympy/utilities/tests/test_lambdify.py\",\n  \"pytest_out.txt\"\n ],\n \"patch_paths\": [\n  \"sympy/utilities/lambdify.py\",\n  \"sympy/utilities/tests/test_lambdify.py\"\n ],\n \"event_paths\": [],\n \"git_status_paths\": [\n  \"sympy/utilities/lambdify.py\",\n  \"sympy/utilities/tests/test_lambdify.py\",\n  \"pytest_out.txt\"\n ],\n \"events_without_git_change\": [],\n \"git_changes_without_event\": [\n  \"sympy/utilities/lambdify.py\",\n  \"sympy/utilities/tests/test_lambdify.py\",\n  \"pytest_out.txt\"\n ],\n \"worktree_dirty\": true,\n \"patch_bytes\": 1235,\n \"patch_lines\": 34,\n \"prompt_chars\": 11802,\n \"evidence_mode\": \"ir\",\n \"context_files\": [\n  \"sympy/utilities/lambdify.py\",\n  \"sympy/utilities/tests/test_lambdify.py\",\n  \"sympy/printing/codeprinter.py\",\n  \"sympy/plotting/experimental_lambdify.py\",\n  \"sympy/printing/theanocode.py\",\n  \"sympy/printing/c.py\",\n  \"sympy/printing/lambdarepr.py\",\n  \"sympy/utilities/codegen.py\",\n  \"sympy/core/sympify.py\",\n  \"sympy/printing/fortran.py\"\n ],\n \"feedback_applied\": true,\n \"model\": \"gpt-6-sol\",\n \"model_requested\": \"gpt-6-sol\",\n \"reasoning_effort\": \"medium\",\n \"workspace\": \"/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-2/repo\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "eval_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.evaluate",
+          "--qid",
+          "sympy__sympy-23262",
+          "--tree",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-2/repo",
+          "--base-tree",
+          "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-23262/repo",
+          "--label",
+          "C-fixed-second-a2",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-2",
+          "--timeout",
+          "900"
+        ],
+        "exit_code": 0,
+        "seconds": 34.03,
+        "stdout_tail": "{\n \"label\": \"C-fixed-second-a2\",\n \"exit_code\": 1,\n \"seconds\": 32.9,\n \"resolved\": false,\n \"resolved_f2p\": true,\n \"f2p_passed\": 1,\n \"f2p_total\": 1,\n \"p2p_ran\": 61\n}\nf2p: {\n \"test_issue_14941\": \"passed\"\n}\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "repair": {
+        "qid": "sympy__sympy-23262",
+        "label": "C-fixed-second-a2",
+        "seconds": 600.51,
+        "timed_out": true,
+        "exit_code": -9,
+        "usage": {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "reasoning_output_tokens": null,
+          "turns": 0,
+          "tool_calls": 27
+        },
+        "changed_files": [
+          "sympy/utilities/lambdify.py",
+          "sympy/utilities/tests/test_lambdify.py",
+          "pytest_out.txt"
+        ],
+        "patch_paths": [
+          "sympy/utilities/lambdify.py",
+          "sympy/utilities/tests/test_lambdify.py"
+        ],
+        "event_paths": [],
+        "git_status_paths": [
+          "sympy/utilities/lambdify.py",
+          "sympy/utilities/tests/test_lambdify.py",
+          "pytest_out.txt"
+        ],
+        "events_without_git_change": [],
+        "git_changes_without_event": [
+          "sympy/utilities/lambdify.py",
+          "sympy/utilities/tests/test_lambdify.py",
+          "pytest_out.txt"
+        ],
+        "worktree_dirty": true,
+        "patch_bytes": 1235,
+        "patch_lines": 34,
+        "prompt_chars": 11802,
+        "evidence_mode": "ir",
+        "context_files": [
+          "sympy/utilities/lambdify.py",
+          "sympy/utilities/tests/test_lambdify.py",
+          "sympy/printing/codeprinter.py",
+          "sympy/plotting/experimental_lambdify.py",
+          "sympy/printing/theanocode.py",
+          "sympy/printing/c.py",
+          "sympy/printing/lambdarepr.py",
+          "sympy/utilities/codegen.py",
+          "sympy/core/sympify.py",
+          "sympy/printing/fortran.py"
+        ],
+        "feedback_applied": true,
+        "model": "gpt-6-sol",
+        "model_requested": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-2/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-2/patch.diff"
+      },
+      "result": {
+        "qid": "sympy__sympy-23262",
+        "label": "C-fixed-second-a2",
+        "repo": "sympy/sympy",
+        "modules": "sympy/utilities/tests/test_lambdify.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "sympy/utilities/tests/test_lambdify.py",
+          "-v",
+          "-p",
+          "no:cacheprovider",
+          "--tb=long"
+        ],
+        "exit_code": 1,
+        "seconds": 32.9,
+        "timed_out": false,
+        "fail_to_pass": {
+          "test_issue_14941": "passed"
+        },
+        "pass_to_pass_ran": {
+          "test_no_args": "passed",
+          "test_single_arg": "passed",
+          "test_list_args": "passed",
+          "test_nested_args": "passed",
+          "test_str_args": "passed",
+          "test_own_namespace_1": "passed",
+          "test_own_namespace_2": "passed",
+          "test_own_module": "passed",
+          "test_bad_args": "passed",
+          "test_atoms": "passed",
+          "test_sympy_lambda": "passed",
+          "test_math_lambda": "passed",
+          "test_mpmath_lambda": "passed",
+          "test_number_precision": "passed",
+          "test_mpmath_precision": "passed",
+          "test_math_transl": "passed",
+          "test_mpmath_transl": "passed",
+          "test_empty_modules": "passed",
+          "test_exponentiation": "passed",
+          "test_sqrt": "passed",
+          "test_trig": "passed",
+          "test_integral": "failed",
+          "test_double_integral": "failed",
+          "test_vector_simple": "passed",
+          "test_vector_discontinuous": "passed",
+          "test_trig_symbolic": "passed",
+          "test_trig_float": "passed",
+          "test_docs": "passed",
+          "test_math": "passed",
+          "test_sin": "passed",
+          "test_matrix": "passed",
+          "test_issue9474": "passed",
+          "test_sym_single_arg": "passed",
+          "test_sym_list_args": "passed",
+          "test_sym_integral": "passed",
+          "test_namespace_order": "passed",
+          "test_imps": "passed",
+          "test_imps_errors": "passed",
+          "test_imps_wrong_args": "passed",
+          "test_lambdify_imps": "passed",
+          "test_dummification": "passed",
+          "test_curly_matrix_symbol": "passed",
+          "test_python_keywords": "passed",
+          "test_lambdify_docstring": "passed",
+          "test_special_printers": "passed",
+          "test_true_false": "passed",
+          "test_issue_2790": "passed",
+          "test_issue_12092": "passed",
+          "test_issue_14911": "passed",
+          "test_ITE": "passed",
+          "test_Min_Max": "passed",
+          "test_issue_12173": "passed",
+          "test_sinc_mpmath": "passed",
+          "test_lambdify_dummy_arg": "passed",
+          "test_lambdify_mixed_symbol_dummy_args": "passed",
+          "test_lambdify_inspect": "passed",
+          "test_lambdify_Derivative_arg_issue_16468": "passed",
+          "test_imag_real": "passed",
+          "test_single_e": "passed",
+          "test_beta_math": "passed",
+          "test_lambdify_cse": "passed"
+        },
+        "p2p_regressions": [
+          "test_double_integral",
+          "test_integral"
+        ],
+        "resolved_f2p": true,
+        "resolved": false,
+        "f2p_passed": 1,
+        "f2p_total": 1,
+        "p2p_ran": 61,
+        "log_path": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-2/tests_C-fixed-second-a2.log"
+      }
+    }
+  ],
+  "decision_log": [
+    {
+      "attempt": 1,
+      "action": "RETRIEVE_SUPPLEMENTAL_EVIDENCE",
+      "should_retrieve": true,
+      "reason": "fixed policy performs one supplemental retrieval after failure",
+      "attribution": {
+        "category": "PATCH_ERROR",
+        "confidence": 0.72,
+        "evidence": [
+          "patch changed 2 source file(s)"
+        ],
+        "suggested_action": "retain the current evidence and repair the patch; skip another retrieval"
+      },
+      "retrieval_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.run_retrieval",
+          "--qid",
+          "sympy__sympy-23262",
+          "--query-file",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-1/query_supplemental.md",
+          "--method",
+          "fuse",
+          "--top-k",
+          "10",
+          "--expand-budget",
+          "10",
+          "--hops",
+          "1",
+          "--depth",
+          "200",
+          "--scope",
+          "version",
+          "--policy",
+          "ranked_conditioned",
+          "--label",
+          "C-fixed-second-a2",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-1/retrieval_supplemental.json"
+        ],
+        "exit_code": 0,
+        "seconds": 13.67,
+        "stdout_tail": "{\n \"qid\": \"sympy__sympy-23262\",\n \"label\": \"C-fixed-second-a2\",\n \"seconds\": 11.41,\n \"strategy\": \"fixed-fusion\",\n \"files\": 1463,\n \"ranked\": [\n  \"sympy/utilities/lambdify.py\",\n  \"sympy/utilities/tests/test_lambdify.py\",\n  \"sympy/plotting/experimental_lambdify.py\",\n  \"sympy/printing/codeprinter.py\",\n  \"sympy/printing/theanocode.py\",\n  \"sympy/printing/c.py\",\n  \"sympy/core/sympify.py\",\n  \"sympy/utilities/codegen.py\",\n  \"sympy/printing/tests/test_pycode.py\",\n  \"sympy/printing/lambdarepr.py\"\n ],\n \"expanded\": []\n}\n",
+        "stderr_tail": "<All keys matched successfully>\n",
+        "timed_out": false
+      },
+      "added_paths": [
+        "sympy/printing/tests/test_pycode.py"
+      ]
+    },
+    {
+      "attempt": 2,
+      "decision": "STOP",
+      "reason": "maximum repair attempts reached"
+    }
+  ],
+  "budget_exhausted": false,
+  "pass_at_1": false,
+  "resolved": false,
+  "codex_calls": 2,
+  "timeout_count": 1,
+  "eval_timeout_count": 0,
+  "retrieval_calls": 2,
+  "retrieval_verification": {
+    "applied": true,
+    "requested_scope": "version",
+    "scope": "version",
+    "snapshot_files": 1463,
+    "view_source": "git",
+    "view_verified": true,
+    "retrieval_seconds": 10.56,
+    "ranked_paths": 10,
+    "query_chars": 999
+  },
+  "supplemental_retrieval_verification": [
+    {
+      "applied": true,
+      "requested_scope": "version",
+      "scope": "version",
+      "snapshot_files": 1463,
+      "view_source": "git",
+      "view_verified": true,
+      "retrieval_seconds": 11.41,
+      "ranked_paths": 10,
+      "query_chars": 1299
+    }
+  ],
+  "usage": [
+    {
+      "input_tokens": 639753,
+      "cached_input_tokens": 617088,
+      "output_tokens": 5577,
+      "reasoning_output_tokens": 0,
+      "turns": 1,
+      "tool_calls": 21
+    },
+    {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "turns": 0,
+      "tool_calls": 27
+    }
+  ],
+  "artifacts": {
+    "attempt-1": {
+      "prompt.md": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-1/prompt.md",
+      "patch.diff": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-1/patch.diff",
+      "repair.json": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-1/repair.json",
+      "result.json": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-1/result.json",
+      "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-1/codex_events.jsonl",
+      "git_status.txt": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-1/git_status.txt",
+      "query_supplemental.md": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-1/query_supplemental.md",
+      "retrieval.json": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-1/retrieval.json",
+      "retrieval_supplemental.json": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-1/retrieval_supplemental.json",
+      "retrieval_merged.json": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-1/retrieval_merged.json",
+      "feedback.txt": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-1/feedback.txt",
+      "tests_C-fixed-second-a1.log": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-1/tests_C-fixed-second-a1.log"
+    },
+    "attempt-2": {
+      "prompt.md": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-2/prompt.md",
+      "patch.diff": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-2/patch.diff",
+      "repair.json": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-2/repair.json",
+      "result.json": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-2/result.json",
+      "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-2/codex_events.jsonl",
+      "git_status.txt": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-2/git_status.txt",
+      "retrieval.json": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-2/retrieval.json",
+      "tests_C-fixed-second-a2.log": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-23262/C-fixed-second/attempt-2/tests_C-fixed-second-a2.log"
+    }
+  }
+}

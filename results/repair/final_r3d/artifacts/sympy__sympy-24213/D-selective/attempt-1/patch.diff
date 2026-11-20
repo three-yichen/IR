@@ -1,0 +1,57 @@
+diff --git a/check_fix_tmp.py b/check_fix_tmp.py
+new file mode 100644
+index 0000000..bb7d2e7
+--- /dev/null
++++ b/check_fix_tmp.py
+@@ -0,0 +1,38 @@
++from sympy.physics import units
++from sympy.physics.units.systems.si import SI
++from sympy.physics.units import meter, second, kilometer, hour
++from sympy.physics.units.definitions.dimension_definitions import length, time
++from sympy import symbols
++
++v1 = units.Quantity('v1')
++SI.set_quantity_dimension(v1, units.velocity)
++SI.set_quantity_scale_factor(v1, 2*units.meter/units.second)
++a1 = units.Quantity('a1')
++SI.set_quantity_dimension(a1, units.acceleration)
++SI.set_quantity_scale_factor(a1, -9.8*units.meter/units.second**2)
++t1 = units.Quantity('t1')
++SI.set_quantity_dimension(t1, units.time)
++SI.set_quantity_scale_factor(t1, 5*units.second)
++print(SI._collect_factor_and_dimension(a1*t1 + v1))
++print(SI._collect_factor_and_dimension(v1 + a1*t1))
++
++print(SI._collect_factor_and_dimension(3000))
++print(SI._collect_factor_and_dimension(meter + kilometer))
++print(SI._collect_factor_and_dimension(meter/second + 36*kilometer/(10*hour)))
++x, y = symbols('x y')
++print(SI._collect_factor_and_dimension(x*meter + y*units.centimeter))
++
++def check(e):
++    try:
++        return SI._collect_factor_and_dimension(e)
++    except ValueError as err:
++        return 'ValueError: %s' % err
++
++print(check(meter + second))
++print(check(meter + 1))
++print(check(units.velocity*meter + 1))
++
++dimsys = SI.get_dimension_system()
++print(dimsys.equivalent_dims(units.velocity, units.acceleration*units.time))
++print(dimsys.equivalent_dims(length, time))
++
+diff --git a/sympy/physics/units/unitsystem.py b/sympy/physics/units/unitsystem.py
+index a436880..5705c82 100644
+--- a/sympy/physics/units/unitsystem.py
++++ b/sympy/physics/units/unitsystem.py
+@@ -175,7 +175,7 @@ def _collect_factor_and_dimension(self, expr):
+             for addend in expr.args[1:]:
+                 addend_factor, addend_dim = \
+                     self._collect_factor_and_dimension(addend)
+-                if dim != addend_dim:
++                if not self.get_dimension_system().equivalent_dims(dim, addend_dim):
+                     raise ValueError(
+                         'Dimension of "{}" is {}, '
+                         'but it should be {}'.format(

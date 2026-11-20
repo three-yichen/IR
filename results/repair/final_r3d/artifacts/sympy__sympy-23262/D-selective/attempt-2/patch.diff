@@ -1,0 +1,81 @@
+diff --git a/scratch_check.py b/scratch_check.py
+new file mode 100644
+index 0000000..d05e390
+--- /dev/null
++++ b/scratch_check.py
+@@ -0,0 +1,38 @@
++import inspect
++from sympy import lambdify, Tuple, Symbol
++print(repr(inspect.getsource(lambdify([], tuple([1])))))
++print(repr(inspect.getsource(lambdify([], tuple([1, 2])))))
++print(repr(inspect.getsource(lambdify([], [1]))))
++from sympy.printing.pycode import pycode
++print(pycode(Tuple(1)))
++print(pycode((1,)))
++from sympy.printing.pycode import PythonCodePrinter, MpmathPrinter, SymPyPrinter
++from sympy.printing.numpy import NumPyPrinter, SciPyPrinter, CuPyPrinter
++x = Symbol('x')
++for name, pr in [('python', PythonCodePrinter()), ('mpmath', MpmathPrinter()),
++                 ('sympy', SymPyPrinter()), ('numpy', NumPyPrinter()),
++                 ('scipy', SciPyPrinter())]:
++    print(name, repr(pr.doprint(Tuple(1))), repr(pr.doprint(Tuple(x))))
++for mods in ['numpy', 'math', 'mpmath']:
++    try:
++        print(mods, repr(inspect.getsource(lambdify([], Tuple(1), modules=mods))))
++    except Exception as e:
++        print(mods, 'ERR', e)
++print('cse', repr(inspect.getsource(lambdify([], (Tuple(1),), cse=True))))
++cases = {
++    'tuple1': tuple([1]),
++    'tuple1sym': (x,),
++    'tupletuple1': ((1,),),
++    'tuple1_in_tuple2': ((1,), 2),
++    'list_of_tuple1': [(1,)],
++    'tuple2': (1, x),
++    'symtuple1': Tuple(1),
++    'symtuple_symtuple': Tuple(Tuple(1)),
++    'tuple_inexpr': ((x,), x + 1),
++}
++for name, e in cases.items():
++    try:
++        print(name, repr(inspect.getsource(lambdify([x], e, cse=False))))
++    except Exception as exc:
++        print(name, 'ERR', exc)
++print('cse_tuple1', repr(inspect.getsource(lambdify([x], (x**2,), cse=True))))
+diff --git a/sympy/utilities/lambdify.py b/sympy/utilities/lambdify.py
+index da67263..e50ed82 100644
+--- a/sympy/utilities/lambdify.py
++++ b/sympy/utilities/lambdify.py
+@@ -961,7 +961,11 @@ def _recursive_to_string(doprint, arg):
+             left, right = "()"
+         else:
+             raise NotImplementedError("unhandled type: %s, %s" % (type(arg), arg))
+-        return left +', '.join(_recursive_to_string(doprint, e) for e in arg) + right
++        items = ', '.join(_recursive_to_string(doprint, e) for e in arg)
++        if isinstance(arg, tuple) and len(arg) == 1:
++            # a single element tuple needs a trailing comma
++            items += ','
++        return left + items + right
+     elif isinstance(arg, str):
+         return arg
+     else:
+diff --git a/sympy/utilities/tests/test_lambdify.py b/sympy/utilities/tests/test_lambdify.py
+index 023c2fb..5b3551d 100644
+--- a/sympy/utilities/tests/test_lambdify.py
++++ b/sympy/utilities/tests/test_lambdify.py
+@@ -1182,6 +1182,15 @@ def test_lambdify_inspect():
+     assert 'x**2' in inspect.getsource(f)
+ 
+ 
++def test_single_element_tuple():
++    # A one element tuple must keep its trailing comma, otherwise the
++    # generated code returns the element instead of a tuple.
++    f = lambdify([], tuple([1]))
++    assert f() == (1,)
++    assert 'return (1,)' in inspect.getsource(f)
++    assert lambdify([], [tuple([1])])() == [(1,)]
++
++
+ def test_issue_14941():
+     x, y = Dummy(), Dummy()
+ 

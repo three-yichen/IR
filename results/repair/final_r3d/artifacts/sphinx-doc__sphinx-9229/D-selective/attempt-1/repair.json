@@ -1,0 +1,50 @@
+{
+  "qid": "sphinx-doc__sphinx-9229",
+  "label": "D-selective-a1",
+  "seconds": 600.57,
+  "timed_out": true,
+  "exit_code": -9,
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_output_tokens": null,
+    "turns": 0,
+    "tool_calls": 39
+  },
+  "changed_files": [],
+  "patch_paths": [],
+  "event_paths": [],
+  "git_status_paths": [
+    ".scratch_repro.py",
+    ".scratch_tmp.py"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    ".scratch_repro.py",
+    ".scratch_tmp.py"
+  ],
+  "worktree_dirty": true,
+  "patch_bytes": 0,
+  "patch_lines": 0,
+  "prompt_chars": 13821,
+  "evidence_mode": "ir",
+  "context_files": [
+    "sphinx/directives/__init__.py",
+    "doc/conf.py",
+    "sphinx/ext/apidoc.py",
+    "sphinx/config.py",
+    "tests/test_util_inspect.py",
+    "sphinx/application.py",
+    "sphinx/builders/html/__init__.py",
+    "sphinx/builders/_epub_base.py",
+    "sphinx/ext/doctest.py",
+    "sphinx/writers/html5.py"
+  ],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_r3d/sphinx-doc__sphinx-9229/D-selective/attempt-1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r3d/sphinx-doc__sphinx-9229/D-selective/attempt-1/patch.diff"
+}

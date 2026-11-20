@@ -1,0 +1,149 @@
+diff --git a/_tmp_classes.py b/_tmp_classes.py
+new file mode 100644
+index 0000000..944abf3
+--- /dev/null
++++ b/_tmp_classes.py
+@@ -0,0 +1,9 @@
++class Foo:
++    """Foo docstring"""
++
++
++Alias = Foo
++
++
++AliasWithDocComment = Foo
++"""Alias docstring"""
+diff --git a/_tmp_doc/conf.py b/_tmp_doc/conf.py
+new file mode 100644
+index 0000000..9840795
+--- /dev/null
++++ b/_tmp_doc/conf.py
+@@ -0,0 +1,6 @@
++import os
++import sys
++sys.path.insert(0, os.path.abspath('..'))
++extensions = ['sphinx.ext.autodoc']
++master_doc = 'index'
++project = 'tmp'
+diff --git a/_tmp_doc/index.rst b/_tmp_doc/index.rst
+new file mode 100644
+index 0000000..95349f5
+--- /dev/null
++++ b/_tmp_doc/index.rst
+@@ -0,0 +1,8 @@
++Test
++====
++
++.. autoclass:: _tmp_classes.Foo
++
++.. autoclass:: _tmp_classes.Alias
++
++.. autoclass:: _tmp_classes.AliasWithDocComment
+diff --git a/_tmp_out/.doctrees/environment.pickle b/_tmp_out/.doctrees/environment.pickle
+new file mode 100644
+index 0000000..a454327
+Binary files /dev/null and b/_tmp_out/.doctrees/environment.pickle differ
+diff --git a/_tmp_out/.doctrees/index.doctree b/_tmp_out/.doctrees/index.doctree
+new file mode 100644
+index 0000000..d44b73f
+Binary files /dev/null and b/_tmp_out/.doctrees/index.doctree differ
+diff --git a/_tmp_out/index.txt b/_tmp_out/index.txt
+new file mode 100644
+index 0000000..d033337
+--- /dev/null
++++ b/_tmp_out/index.txt
+@@ -0,0 +1,27 @@
++Test
++****
++
++_tmp_repro_input.FileContents
++
++   When the file content is "None", the file should not be written to
++   disk (empty files are represented by an empty string """" as
++   content).
++
++   alias of "Optional"["str"]
++
++_tmp_repro_input.FileOp
++
++   Signature of functions considered file operations:
++
++   Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++
++   alias of "Callable"[["pathlib.Path", "Optional"["str"],
++   "Dict"["str", "Any"]], "Optional"["pathlib.Path"]]
++
++_tmp_repro_input.ScaffoldOpts
++
++   Dictionary with PyScaffold's options, see
++   "pyscaffold.api.create_project". Should be treated as immutable (if
++   required, copy before changing).
++
++   alias of "Dict"["str", "Any"]
+diff --git a/_tmp_out2/.doctrees/environment.pickle b/_tmp_out2/.doctrees/environment.pickle
+new file mode 100644
+index 0000000..c583469
+Binary files /dev/null and b/_tmp_out2/.doctrees/environment.pickle differ
+diff --git a/_tmp_out2/.doctrees/index.doctree b/_tmp_out2/.doctrees/index.doctree
+new file mode 100644
+index 0000000..da524f8
+Binary files /dev/null and b/_tmp_out2/.doctrees/index.doctree differ
+diff --git a/_tmp_out2/index.txt b/_tmp_out2/index.txt
+new file mode 100644
+index 0000000..f782c27
+--- /dev/null
++++ b/_tmp_out2/index.txt
+@@ -0,0 +1,16 @@
++Test
++****
++
++class _tmp_classes.Foo
++
++   Foo docstring
++
++_tmp_classes.Alias
++
++   alias of "_tmp_classes.Foo"
++
++_tmp_classes.AliasWithDocComment
++
++   Alias docstring
++
++   alias of "_tmp_classes.Foo"
+diff --git a/_tmp_repro.py b/_tmp_repro.py
+new file mode 100644
+index 0000000..ae7fc2b
+--- /dev/null
++++ b/_tmp_repro.py
+@@ -0,0 +1,7 @@
++from sphinx.pycode import ModuleAnalyzer
++
++code = open('_tmp_repro_input.py', encoding='utf-8').read()
++a = ModuleAnalyzer.for_string(code, 'file')
++a.analyze()
++for k, v in a.attr_docs.items():
++    print(repr(k), '=>', repr(v[:2]))
+diff --git a/_tmp_repro_input.py b/_tmp_repro_input.py
+new file mode 100644
+index 0000000..15ce021
+--- /dev/null
++++ b/_tmp_repro_input.py
+@@ -0,0 +1,18 @@
++from pathlib import Path
++from typing import Any, Callable, Dict, Union
++
++ScaffoldOpts = Dict[str, Any]
++"""Dictionary with PyScaffold's options, see ``pyscaffold.api.create_project``.
++Should be treated as immutable (if required, copy before changing).
++"""
++
++FileContents = Union[str, None]
++"""When the file content is ``None``, the file should not be written to
++disk (empty files are represented by an empty string ``""`` as content).
++"""
++
++FileOp = Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++"""Signature of functions considered file operations::
++
++    Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++"""

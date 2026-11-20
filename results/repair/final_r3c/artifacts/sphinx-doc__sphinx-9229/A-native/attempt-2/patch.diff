@@ -1,0 +1,1289 @@
+diff --git a/.tmp_repro/.tmp_repro/_b_inst/.doctrees/environment.pickle b/.tmp_repro/.tmp_repro/_b_inst/.doctrees/environment.pickle
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.tmp_repro/.tmp_repro/_b_inst/.doctrees/index.doctree b/.tmp_repro/.tmp_repro/_b_inst/.doctrees/index.doctree
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.tmp_repro/.tmp_repro/_b_inst/.doctrees/matrix.doctree b/.tmp_repro/.tmp_repro/_b_inst/.doctrees/matrix.doctree
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.tmp_repro/.tmp_repro/_b_inst/index.txt b/.tmp_repro/.tmp_repro/_b_inst/index.txt
+new file mode 100644
+index 0000000..97c4469
+--- /dev/null
++++ b/.tmp_repro/.tmp_repro/_b_inst/index.txt
+@@ -0,0 +1,97 @@
++Test
++****
++
++file.FileContents
++
++   When the file content is "None", the file should not be written to
++   disk (empty files are represented by an empty string """" as
++   content).
++
++   alias of "Optional"["str"]
++
++file.FileOp
++
++   Signature of functions considered file operations:
++
++      Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++
++   * **path** ("pathlib.Path"): file path potentially to be written
++     to/changed in the disk.
++
++   * **contents** ("FileContents"): usually a string that represents a
++     text content of the file. "None" indicates the file should not be
++     written.
++
++   * **opts** ("ScaffoldOpts"): a dict with PyScaffold's options.
++
++   If the file is written (or more generally changed, such as new
++   access permissions), by convention they should return the "file
++   path". If no file was touched, "None" should be returned. Please
++   notice a **FileOp** might return "None" if a pre-existing file in
++   the disk is not modified.
++
++   Note:
++
++     A **FileOp** usually has side effects (e.g. write a file to the
++     disk), see "FileFileContents" and "ScaffoldOpts" for other
++     conventions.
++
++   alias of "Callable"[["pathlib.Path", "Optional"["str"],
++   "Dict"["str", "Any"]], "Optional"["pathlib.Path"]]
++
++file.ScaffoldOpts
++
++   Dictionary with PyScaffold's options, see
++   "pyscaffold.api.create_project". Should be treated as immutable (if
++   required, copy before changing).
++
++   Please notice some behaviours given by the options **SHOULD** be
++   observed.
++
++   alias of "Dict"["str", "Any"]
++
++other.AnnotationAlias
++
++   Annotation alias docstring
++
++   alias of "List"["int"]
++
++class other.Foo
++
++   A class.
++
++   attr
++
++      Class-level alias docstring
++
++      alias of "List"["int"]
++
++   plain
++
++      Class-level plain alias docstring
++
++      alias of "List"["int"]
++
++other.ListAlias
++
++   List alias docstring
++
++   alias of "List"["int"]
++
++other.MultilineAlias
++
++   Multiline alias docstring
++
++   alias of "Dict"["str", "int"]
++
++other.NT
++
++   NewType docstring
++
++   alias of "int"
++
++other.T1
++
++   TypeVar docstring
++
++   alias of TypeVar('T1')
+diff --git a/.tmp_repro/.tmp_repro/_b_inst/matrix.txt b/.tmp_repro/.tmp_repro/_b_inst/matrix.txt
+new file mode 100644
+index 0000000..e66b804
+--- /dev/null
++++ b/.tmp_repro/.tmp_repro/_b_inst/matrix.txt
+@@ -0,0 +1,90 @@
++Matrix
++******
++
++matrix.A1
++
++   A1 doc outdent
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A10
++
++   alias of "dict"
++
++matrix.A11 = 'string'
++
++   A11 doc outdent
++
++matrix.A12
++
++   A12 doc outdent
++
++   with blank line
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A13
++
++   A13 comment style
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A2
++
++   A2 doc outdent
++
++   alias of "Optional"["str"]
++
++matrix.A3
++
++   A3 doc outdent
++
++   alias of "Optional"["str"]
++
++matrix.A4
++
++   A4 doc outdent
++
++   alias of "Callable"[["int"], "None"]
++
++matrix.A5
++
++   A5 doc outdent
++
++   alias of "Tuple"["int", "int"]
++
++matrix.A6
++
++   A6 doc outdent
++
++   alias of "List"["int"]
++
++matrix.A7
++
++   A7 doc outdent
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A8
++
++   A8 doc outdent
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A9
++
++   A9 doc outdent
++
++   alias of "Callable"
++
++class matrix.Klass
++
++   Class doc.
++
++   B1
++
++      B1 doc
++
++      alias of "Dict"["str", "Any"]
++
++matrix.func(x: int) -> None
+diff --git a/.tmp_repro/.tmp_repro/_b_repo/.doctrees/environment.pickle b/.tmp_repro/.tmp_repro/_b_repo/.doctrees/environment.pickle
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.tmp_repro/.tmp_repro/_b_repo/.doctrees/index.doctree b/.tmp_repro/.tmp_repro/_b_repo/.doctrees/index.doctree
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.tmp_repro/.tmp_repro/_b_repo/.doctrees/matrix.doctree b/.tmp_repro/.tmp_repro/_b_repo/.doctrees/matrix.doctree
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.tmp_repro/.tmp_repro/_b_repo/index.txt b/.tmp_repro/.tmp_repro/_b_repo/index.txt
+new file mode 100644
+index 0000000..97c4469
+--- /dev/null
++++ b/.tmp_repro/.tmp_repro/_b_repo/index.txt
+@@ -0,0 +1,97 @@
++Test
++****
++
++file.FileContents
++
++   When the file content is "None", the file should not be written to
++   disk (empty files are represented by an empty string """" as
++   content).
++
++   alias of "Optional"["str"]
++
++file.FileOp
++
++   Signature of functions considered file operations:
++
++      Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++
++   * **path** ("pathlib.Path"): file path potentially to be written
++     to/changed in the disk.
++
++   * **contents** ("FileContents"): usually a string that represents a
++     text content of the file. "None" indicates the file should not be
++     written.
++
++   * **opts** ("ScaffoldOpts"): a dict with PyScaffold's options.
++
++   If the file is written (or more generally changed, such as new
++   access permissions), by convention they should return the "file
++   path". If no file was touched, "None" should be returned. Please
++   notice a **FileOp** might return "None" if a pre-existing file in
++   the disk is not modified.
++
++   Note:
++
++     A **FileOp** usually has side effects (e.g. write a file to the
++     disk), see "FileFileContents" and "ScaffoldOpts" for other
++     conventions.
++
++   alias of "Callable"[["pathlib.Path", "Optional"["str"],
++   "Dict"["str", "Any"]], "Optional"["pathlib.Path"]]
++
++file.ScaffoldOpts
++
++   Dictionary with PyScaffold's options, see
++   "pyscaffold.api.create_project". Should be treated as immutable (if
++   required, copy before changing).
++
++   Please notice some behaviours given by the options **SHOULD** be
++   observed.
++
++   alias of "Dict"["str", "Any"]
++
++other.AnnotationAlias
++
++   Annotation alias docstring
++
++   alias of "List"["int"]
++
++class other.Foo
++
++   A class.
++
++   attr
++
++      Class-level alias docstring
++
++      alias of "List"["int"]
++
++   plain
++
++      Class-level plain alias docstring
++
++      alias of "List"["int"]
++
++other.ListAlias
++
++   List alias docstring
++
++   alias of "List"["int"]
++
++other.MultilineAlias
++
++   Multiline alias docstring
++
++   alias of "Dict"["str", "int"]
++
++other.NT
++
++   NewType docstring
++
++   alias of "int"
++
++other.T1
++
++   TypeVar docstring
++
++   alias of TypeVar('T1')
+diff --git a/.tmp_repro/.tmp_repro/_b_repo/matrix.txt b/.tmp_repro/.tmp_repro/_b_repo/matrix.txt
+new file mode 100644
+index 0000000..e66b804
+--- /dev/null
++++ b/.tmp_repro/.tmp_repro/_b_repo/matrix.txt
+@@ -0,0 +1,90 @@
++Matrix
++******
++
++matrix.A1
++
++   A1 doc outdent
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A10
++
++   alias of "dict"
++
++matrix.A11 = 'string'
++
++   A11 doc outdent
++
++matrix.A12
++
++   A12 doc outdent
++
++   with blank line
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A13
++
++   A13 comment style
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A2
++
++   A2 doc outdent
++
++   alias of "Optional"["str"]
++
++matrix.A3
++
++   A3 doc outdent
++
++   alias of "Optional"["str"]
++
++matrix.A4
++
++   A4 doc outdent
++
++   alias of "Callable"[["int"], "None"]
++
++matrix.A5
++
++   A5 doc outdent
++
++   alias of "Tuple"["int", "int"]
++
++matrix.A6
++
++   A6 doc outdent
++
++   alias of "List"["int"]
++
++matrix.A7
++
++   A7 doc outdent
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A8
++
++   A8 doc outdent
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A9
++
++   A9 doc outdent
++
++   alias of "Callable"
++
++class matrix.Klass
++
++   Class doc.
++
++   B1
++
++      B1 doc
++
++      alias of "Dict"["str", "Any"]
++
++matrix.func(x: int) -> None
+diff --git a/.tmp_repro/_b2/.doctrees/environment.pickle b/.tmp_repro/_b2/.doctrees/environment.pickle
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.tmp_repro/_b2/.doctrees/index.doctree b/.tmp_repro/_b2/.doctrees/index.doctree
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.tmp_repro/_b2/.doctrees/matrix.doctree b/.tmp_repro/_b2/.doctrees/matrix.doctree
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.tmp_repro/_b2/.doctrees/matrix2.doctree b/.tmp_repro/_b2/.doctrees/matrix2.doctree
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.tmp_repro/_b2/index.txt b/.tmp_repro/_b2/index.txt
+new file mode 100644
+index 0000000..97c4469
+--- /dev/null
++++ b/.tmp_repro/_b2/index.txt
+@@ -0,0 +1,97 @@
++Test
++****
++
++file.FileContents
++
++   When the file content is "None", the file should not be written to
++   disk (empty files are represented by an empty string """" as
++   content).
++
++   alias of "Optional"["str"]
++
++file.FileOp
++
++   Signature of functions considered file operations:
++
++      Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++
++   * **path** ("pathlib.Path"): file path potentially to be written
++     to/changed in the disk.
++
++   * **contents** ("FileContents"): usually a string that represents a
++     text content of the file. "None" indicates the file should not be
++     written.
++
++   * **opts** ("ScaffoldOpts"): a dict with PyScaffold's options.
++
++   If the file is written (or more generally changed, such as new
++   access permissions), by convention they should return the "file
++   path". If no file was touched, "None" should be returned. Please
++   notice a **FileOp** might return "None" if a pre-existing file in
++   the disk is not modified.
++
++   Note:
++
++     A **FileOp** usually has side effects (e.g. write a file to the
++     disk), see "FileFileContents" and "ScaffoldOpts" for other
++     conventions.
++
++   alias of "Callable"[["pathlib.Path", "Optional"["str"],
++   "Dict"["str", "Any"]], "Optional"["pathlib.Path"]]
++
++file.ScaffoldOpts
++
++   Dictionary with PyScaffold's options, see
++   "pyscaffold.api.create_project". Should be treated as immutable (if
++   required, copy before changing).
++
++   Please notice some behaviours given by the options **SHOULD** be
++   observed.
++
++   alias of "Dict"["str", "Any"]
++
++other.AnnotationAlias
++
++   Annotation alias docstring
++
++   alias of "List"["int"]
++
++class other.Foo
++
++   A class.
++
++   attr
++
++      Class-level alias docstring
++
++      alias of "List"["int"]
++
++   plain
++
++      Class-level plain alias docstring
++
++      alias of "List"["int"]
++
++other.ListAlias
++
++   List alias docstring
++
++   alias of "List"["int"]
++
++other.MultilineAlias
++
++   Multiline alias docstring
++
++   alias of "Dict"["str", "int"]
++
++other.NT
++
++   NewType docstring
++
++   alias of "int"
++
++other.T1
++
++   TypeVar docstring
++
++   alias of TypeVar('T1')
+diff --git a/.tmp_repro/_b2/matrix.txt b/.tmp_repro/_b2/matrix.txt
+new file mode 100644
+index 0000000..e66b804
+--- /dev/null
++++ b/.tmp_repro/_b2/matrix.txt
+@@ -0,0 +1,90 @@
++Matrix
++******
++
++matrix.A1
++
++   A1 doc outdent
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A10
++
++   alias of "dict"
++
++matrix.A11 = 'string'
++
++   A11 doc outdent
++
++matrix.A12
++
++   A12 doc outdent
++
++   with blank line
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A13
++
++   A13 comment style
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A2
++
++   A2 doc outdent
++
++   alias of "Optional"["str"]
++
++matrix.A3
++
++   A3 doc outdent
++
++   alias of "Optional"["str"]
++
++matrix.A4
++
++   A4 doc outdent
++
++   alias of "Callable"[["int"], "None"]
++
++matrix.A5
++
++   A5 doc outdent
++
++   alias of "Tuple"["int", "int"]
++
++matrix.A6
++
++   A6 doc outdent
++
++   alias of "List"["int"]
++
++matrix.A7
++
++   A7 doc outdent
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A8
++
++   A8 doc outdent
++
++   alias of "Dict"["str", "Any"]
++
++matrix.A9
++
++   A9 doc outdent
++
++   alias of "Callable"
++
++class matrix.Klass
++
++   Class doc.
++
++   B1
++
++      B1 doc
++
++      alias of "Dict"["str", "Any"]
++
++matrix.func(x: int) -> None
+diff --git a/.tmp_repro/_b2/matrix2.txt b/.tmp_repro/_b2/matrix2.txt
+new file mode 100644
+index 0000000..7851a38
+--- /dev/null
++++ b/.tmp_repro/_b2/matrix2.txt
+@@ -0,0 +1,72 @@
++Matrix2
++*******
++
++matrix2.Final1
++
++   Final doc
++
++   alias of "Dict"["str", "Any"]
++
++matrix2.Raw
++
++   Raw doc
++
++   alias of "Dict"["str", "Any"]
++
++matrix2.UnderTry
++
++   UnderTry doc
++
++   alias of "Dict"["str", "Any"]
++
++matrix2.WithAll
++
++   WithAll doc
++
++   alias of "Dict"["str", "Any"]
++
++matrix2.WithAll
++
++   WithAll doc
++
++   alias of "Dict"["str", "Any"]
++
++class matrix2.Outer
++
++   Outer doc.
++
++   Alias
++
++      Outer alias doc
++
++      alias of "Dict"["str", "Any"]
++
++   class Inner
++
++      Inner doc.
++
++      Alias
++
++         Inner alias doc
++
++         alias of "Dict"["str", "Any"]
++
++class matrix2.Derived
++
++   Derived doc.
++
++   Alias
++
++      Outer alias doc
++
++      alias of "Dict"["str", "Any"]
++
++   class Inner
++
++      Inner doc.
++
++      Alias
++
++         Inner alias doc
++
++         alias of "Dict"["str", "Any"]
+diff --git a/.tmp_repro/_build/.doctrees/environment.pickle b/.tmp_repro/_build/.doctrees/environment.pickle
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.tmp_repro/_build/.doctrees/index.doctree b/.tmp_repro/_build/.doctrees/index.doctree
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.tmp_repro/_build/index.txt b/.tmp_repro/_build/index.txt
+new file mode 100644
+index 0000000..04866a1
+--- /dev/null
++++ b/.tmp_repro/_build/index.txt
+@@ -0,0 +1,32 @@
++Test
++****
++
++file.FileContents
++
++   When the file content is "None", the file should not be written to
++   disk (empty files are represented by an empty string """" as
++   content).
++
++   alias of "Optional"["str"]
++
++file.FileOp
++
++   Signature of functions considered file operations:
++
++      Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++
++   If no file was touched, "None" should be returned.
++
++   alias of "Callable"[["Path", "Optional"["str"], "Dict"["str",
++   "Any"]], "Optional"["Path"]]
++
++file.ScaffoldOpts
++
++   Dictionary with PyScaffold's options, see
++   "pyscaffold.api.create_project". Should be treated as immutable (if
++   required, copy before changing).
++
++   Please notice some behaviours given by the options **SHOULD** be
++   observed.
++
++   alias of "Dict"["str", "Any"]
+diff --git a/.tmp_repro/_build_repo/.doctrees/environment.pickle b/.tmp_repro/_build_repo/.doctrees/environment.pickle
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.tmp_repro/_build_repo/.doctrees/index.doctree b/.tmp_repro/_build_repo/.doctrees/index.doctree
+new file mode 100644
+index 0000000..e69de29
+diff --git a/.tmp_repro/_build_repo/index.txt b/.tmp_repro/_build_repo/index.txt
+new file mode 100644
+index 0000000..97c4469
+--- /dev/null
++++ b/.tmp_repro/_build_repo/index.txt
+@@ -0,0 +1,97 @@
++Test
++****
++
++file.FileContents
++
++   When the file content is "None", the file should not be written to
++   disk (empty files are represented by an empty string """" as
++   content).
++
++   alias of "Optional"["str"]
++
++file.FileOp
++
++   Signature of functions considered file operations:
++
++      Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++
++   * **path** ("pathlib.Path"): file path potentially to be written
++     to/changed in the disk.
++
++   * **contents** ("FileContents"): usually a string that represents a
++     text content of the file. "None" indicates the file should not be
++     written.
++
++   * **opts** ("ScaffoldOpts"): a dict with PyScaffold's options.
++
++   If the file is written (or more generally changed, such as new
++   access permissions), by convention they should return the "file
++   path". If no file was touched, "None" should be returned. Please
++   notice a **FileOp** might return "None" if a pre-existing file in
++   the disk is not modified.
++
++   Note:
++
++     A **FileOp** usually has side effects (e.g. write a file to the
++     disk), see "FileFileContents" and "ScaffoldOpts" for other
++     conventions.
++
++   alias of "Callable"[["pathlib.Path", "Optional"["str"],
++   "Dict"["str", "Any"]], "Optional"["pathlib.Path"]]
++
++file.ScaffoldOpts
++
++   Dictionary with PyScaffold's options, see
++   "pyscaffold.api.create_project". Should be treated as immutable (if
++   required, copy before changing).
++
++   Please notice some behaviours given by the options **SHOULD** be
++   observed.
++
++   alias of "Dict"["str", "Any"]
++
++other.AnnotationAlias
++
++   Annotation alias docstring
++
++   alias of "List"["int"]
++
++class other.Foo
++
++   A class.
++
++   attr
++
++      Class-level alias docstring
++
++      alias of "List"["int"]
++
++   plain
++
++      Class-level plain alias docstring
++
++      alias of "List"["int"]
++
++other.ListAlias
++
++   List alias docstring
++
++   alias of "List"["int"]
++
++other.MultilineAlias
++
++   Multiline alias docstring
++
++   alias of "Dict"["str", "int"]
++
++other.NT
++
++   NewType docstring
++
++   alias of "int"
++
++other.T1
++
++   TypeVar docstring
++
++   alias of TypeVar('T1')
+diff --git a/.tmp_repro/conf.py b/.tmp_repro/conf.py
+new file mode 100644
+index 0000000..d579215
+--- /dev/null
++++ b/.tmp_repro/conf.py
+@@ -0,0 +1,6 @@
++import os
++import sys
++sys.path.insert(0, os.path.abspath('.'))
++
++extensions = ['sphinx.ext.autodoc']
++master_doc = 'index'
+diff --git a/.tmp_repro/file.py b/.tmp_repro/file.py
+new file mode 100644
+index 0000000..21154a5
+--- /dev/null
++++ b/.tmp_repro/file.py
+@@ -0,0 +1,37 @@
++from pathlib import Path
++from typing import Any, Callable, Dict, Union
++
++# Signatures for the documentation purposes
++
++ScaffoldOpts = Dict[str, Any]
++"""Dictionary with PyScaffold's options, see ``pyscaffold.api.create_project``.
++Should be treated as immutable (if required, copy before changing).
++
++Please notice some behaviours given by the options **SHOULD** be observed.
++"""
++
++FileContents = Union[str, None]
++"""When the file content is ``None``, the file should not be written to
++disk (empty files are represented by an empty string ``""`` as content).
++"""
++
++FileOp = Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++"""Signature of functions considered file operations::
++
++    Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++
++- **path** (:obj:`pathlib.Path`): file path potentially to be written to/changed
++  in the disk.
++- **contents** (:obj:`FileContents`): usually a string that represents a text content
++  of the file. :obj:`None` indicates the file should not be written.
++- **opts** (:obj:`ScaffoldOpts`): a dict with PyScaffold's options.
++
++If the file is written (or more generally changed, such as new access permissions),
++by convention they should return the :obj:`file path <pathlib.Path>`.
++If no file was touched, :obj:`None` should be returned. Please notice a **FileOp**
++might return :obj:`None` if a pre-existing file in the disk is not modified.
++
++.. note::
++    A **FileOp** usually has side effects (e.g. write a file to the disk), see
++    :obj:`FileFileContents` and :obj:`ScaffoldOpts` for other conventions.
++"""
+diff --git a/.tmp_repro/index.rst b/.tmp_repro/index.rst
+new file mode 100644
+index 0000000..fcac7f2
+--- /dev/null
++++ b/.tmp_repro/index.rst
+@@ -0,0 +1,10 @@
++Test
++====
++
++.. automodule:: file
++   :members:
++   :undoc-members:
++
++.. automodule:: other
++   :members:
++   :undoc-members:
+diff --git a/.tmp_repro/matrix.py b/.tmp_repro/matrix.py
+new file mode 100644
+index 0000000..2e5f581
+--- /dev/null
++++ b/.tmp_repro/matrix.py
+@@ -0,0 +1,55 @@
++import typing
++from typing import Any, Callable, Dict, List, NewType, Optional, Tuple, TypeVar, Union
++
++A1 = Dict[str, Any]
++"""A1 doc outdent"""
++
++A2 = Union[str, None]
++"""A2 doc outdent"""
++
++A3 = Optional[str]
++"""A3 doc outdent"""
++
++A4 = Callable[[int], None]
++"""A4 doc outdent"""
++
++A5 = Tuple[int, int]
++"""A5 doc outdent"""
++
++A6 = List[int]
++"""A6 doc outdent"""
++
++A7: Dict[str, Any] = Dict[str, Any]
++"""A7 doc outdent"""
++
++A8 = typing.Dict[str, Any]
++"""A8 doc outdent"""
++
++def func(x: int) -> None:
++    pass
++
++A9 = Callable
++"""A9 doc outdent"""
++
++A10 = dict
++"""A10 doc outdent"""
++
++A11 = "string"
++"""A11 doc outdent"""
++
++A12 = Dict[str, Any]
++"""A12 doc outdent
++
++with blank line
++"""
++
++#: A13 comment style
++A13 = Dict[str, Any]
++
++
++class Klass:
++    """Class doc."""
++
++    B1 = Dict[str, Any]
++    """B1 doc"""
++
+diff --git a/.tmp_repro/matrix.rst b/.tmp_repro/matrix.rst
+new file mode 100644
+index 0000000..5028b78
+--- /dev/null
++++ b/.tmp_repro/matrix.rst
+@@ -0,0 +1,6 @@
++Matrix
++======
++
++.. automodule:: matrix
++   :members:
++   :undoc-members:
+diff --git a/.tmp_repro/matrix2.py b/.tmp_repro/matrix2.py
+new file mode 100644
+index 0000000..f3c756a
+--- /dev/null
++++ b/.tmp_repro/matrix2.py
+@@ -0,0 +1,51 @@
++import sys
++import typing
++from typing import Any, Dict, Final, List, Optional, TYPE_CHECKING, Union
++
++__all__ = ["WithAll", "UnderTry", "InTypeChecking", "Raw", "Final1"]
++
++WithAll = Dict[str, Any]
++"""WithAll doc"""
++
++if TYPE_CHECKING:
++    InTypeChecking = Dict[str, Any]
++    """InTypeChecking doc"""
++
++try:
++    UnderTry = Dict[str, Any]
++    """UnderTry doc"""
++except ImportError:
++    pass
++
++if True:
++    InIf = Dict[str, Any]
++    """InIf doc"""
++
++Raw = Dict[str, Any]
++r"""Raw doc"""
++
++Final1: Final = Dict[str, Any]
++"""Final doc"""
++
++Annotated: Dict[str, Any] = {}
++"""Annotated doc"""
++
++
++class Outer:
++    """Outer doc."""
++
++    Alias = Dict[str, Any]
++    """Outer alias doc"""
++
++    class Inner:
++        """Inner doc."""
++
++        Alias = Dict[str, Any]
++        """Inner alias doc"""
++
++
++class Derived(Outer):
++    """Derived doc."""
++
++    pass
++
+diff --git a/.tmp_repro/matrix2.rst b/.tmp_repro/matrix2.rst
+new file mode 100644
+index 0000000..0fea150
+--- /dev/null
++++ b/.tmp_repro/matrix2.rst
+@@ -0,0 +1,17 @@
++Matrix2
++=======
++
++.. automodule:: matrix2
++   :members:
++   :undoc-members:
++
++.. autodata:: matrix2.WithAll
++
++.. autoclass:: matrix2.Outer
++   :members:
++   :undoc-members:
++
++.. autoclass:: matrix2.Derived
++   :members:
++   :undoc-members:
++   :inherited-members:
+diff --git a/.tmp_repro/other.py b/.tmp_repro/other.py
+new file mode 100644
+index 0000000..1f55548
+--- /dev/null
++++ b/.tmp_repro/other.py
+@@ -0,0 +1,29 @@
++from typing import Callable, Dict, List, NewType, TypeVar, Union
++
++T1 = TypeVar("T1")
++"""TypeVar docstring"""
++
++NT = NewType("NT", int)
++"""NewType docstring"""
++
++ListAlias = List[int]
++"""List alias docstring"""
++
++MultilineAlias = Dict[
++    str,
++    int,
++]
++"""Multiline alias docstring"""
++
++AnnotationAlias: List[int] = List[int]
++"""Annotation alias docstring"""
++
++
++class Foo:
++    """A class."""
++
++    attr: List[int] = List[int]
++    """Class-level alias docstring"""
++
++    plain = List[int]
++    """Class-level plain alias docstring"""
+diff --git a/.tmp_verify/_b/.doctrees/environment.pickle b/.tmp_verify/_b/.doctrees/environment.pickle
+new file mode 100644
+index 0000000..8cb2c72
+Binary files /dev/null and b/.tmp_verify/_b/.doctrees/environment.pickle differ
+diff --git a/.tmp_verify/_b/.doctrees/index.doctree b/.tmp_verify/_b/.doctrees/index.doctree
+new file mode 100644
+index 0000000..3969fe5
+Binary files /dev/null and b/.tmp_verify/_b/.doctrees/index.doctree differ
+diff --git a/.tmp_verify/_b/index.txt b/.tmp_verify/_b/index.txt
+new file mode 100644
+index 0000000..1a1ecac
+--- /dev/null
++++ b/.tmp_verify/_b/index.txt
+@@ -0,0 +1,44 @@
++Verify
++******
++
++file.Alias1
++
++   Alias1 comment
++
++   alias of "file.Foo"
++
++file.Alias2
++
++   Alias2 doc.
++
++   alias of "file.Foo"
++
++file.Alias3
++
++   alias of "file.Foo"
++
++class file.Bar
++
++   Bar doc.
++
++   Alias4
++
++      Alias4 comment
++
++      alias of "file.Foo"
++
++   Alias5
++
++      Alias5 doc.
++
++      alias of "file.Foo"
++
++class file.Foo
++
++   Foo doc.
++
++file.Nested
++
++   Nested doc
++
++   alias of "Dict"["str", "Any"]
+diff --git a/.tmp_verify/conf.py b/.tmp_verify/conf.py
+new file mode 100644
+index 0000000..8cdf565
+--- /dev/null
++++ b/.tmp_verify/conf.py
+@@ -0,0 +1,7 @@
++import os
++import sys
++sys.path.insert(0, os.path.abspath('.'))
++
++extensions = ['sphinx.ext.autodoc']
++master_doc = 'index'
++
+diff --git a/.tmp_verify/file.py b/.tmp_verify/file.py
+new file mode 100644
+index 0000000..6a3da38
+--- /dev/null
++++ b/.tmp_verify/file.py
+@@ -0,0 +1,27 @@
++from typing import Any, Dict
++
++
++class Foo:
++    """Foo doc."""
++
++
++#: Alias1 comment
++Alias1 = Foo
++
++Alias2 = Foo
++"""Alias2 doc."""
++
++Alias3 = Foo
++
++Nested = Dict[str, Any]
++"""Nested doc"""
++
++
++class Bar:
++    """Bar doc."""
++
++    #: Alias4 comment
++    Alias4 = Foo
++
++    Alias5 = Foo
++    """Alias5 doc."""
+diff --git a/.tmp_verify/index.rst b/.tmp_verify/index.rst
+new file mode 100644
+index 0000000..281630f
+--- /dev/null
++++ b/.tmp_verify/index.rst
+@@ -0,0 +1,7 @@
++Verify
++======
++
++.. automodule:: file
++   :members:
++   :undoc-members:
++
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index 1f4c982..4c64cf8 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -1140,6 +1140,18 @@ class ModuleLevelDocumenter(Documenter):
+                 # ... else, it stays None, which means invalid
+         return modname, parents + [base]
+ 
++    def get_module_comment(self, attrname: str) -> Optional[List[str]]:
++        try:
++            analyzer = ModuleAnalyzer.for_module(self.modname)
++            analyzer.analyze()
++            key = ('', attrname)
++            if key in analyzer.attr_docs:
++                return list(analyzer.attr_docs[key])
++        except PycodeError:
++            pass
++
++        return None
++
+ 
+ class ClassLevelDocumenter(Documenter):
+     """
+@@ -1676,7 +1688,11 @@ class ClassDocumenter(DocstringSignatureMixin, ModuleLevelDocumenter):  # type:
+     def get_doc(self, ignore: int = None) -> Optional[List[List[str]]]:
+         if self.doc_as_attr:
+             # Don't show the docstring of the class when it is an alias.
+-            return None
++            comment = self.get_module_comment(self.objpath[-1])
++            if comment:
++                return [comment]
++            else:
++                return None
+ 
+         lines = getattr(self, '_new_docstrings', None)
+         if lines is not None:
+@@ -1986,18 +2002,6 @@ class DataDocumenter(GenericAliasMixin, NewTypeMixin, TypeVarMixin,
+         real_modname = self.get_attr(self.parent or self.object, '__module__', None)
+         return real_modname or self.modname
+ 
+-    def get_module_comment(self, attrname: str) -> Optional[List[str]]:
+-        try:
+-            analyzer = ModuleAnalyzer.for_module(self.modname)
+-            analyzer.analyze()
+-            key = ('', attrname)
+-            if key in analyzer.attr_docs:
+-                return list(analyzer.attr_docs[key])
+-        except PycodeError:
+-            pass
+-
+-        return None
+-
+     def get_doc(self, ignore: int = None) -> Optional[List[List[str]]]:
+         # Check the variable has a docstring-comment
+         comment = self.get_module_comment(self.objpath[-1])

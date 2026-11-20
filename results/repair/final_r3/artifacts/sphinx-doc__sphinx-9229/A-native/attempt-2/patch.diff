@@ -1,0 +1,543 @@
+diff --git a/.fuzz.out b/.fuzz.out
+new file mode 100644
+index 0000000..388e520
+Binary files /dev/null and b/.fuzz.out differ
+diff --git a/.myrepro.py b/.myrepro.py
+new file mode 100644
+index 0000000..8b852e3
+--- /dev/null
++++ b/.myrepro.py
+@@ -0,0 +1,56 @@
++import os
++import re
++import subprocess
++import sys
++import tempfile
++import textwrap
++
++
++def build(src, directive):
++    d = tempfile.mkdtemp()
++    os.makedirs(os.path.join(d, 'pkg'))
++    open(os.path.join(d, 'pkg', '__init__.py'), 'w').write('')
++    open(os.path.join(d, 'pkg', 'mod.py'), 'w').write(src)
++    docs = os.path.join(d, 'docs')
++    os.makedirs(docs)
++    open(os.path.join(docs, 'conf.py'), 'w').write(textwrap.dedent("""
++    import os, sys
++    sys.path.insert(0, os.path.abspath('..'))
++    extensions = ['sphinx.ext.autodoc']
++    """))
++    open(os.path.join(docs, 'index.rst'), 'w').write("Test\n====\n\n" + directive)
++    p = subprocess.run([sys.executable, '-m', 'sphinx', '-b', 'html', docs,
++                        os.path.join(d, '_build')],
++                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
++                       universal_newlines=True)
++    html = open(os.path.join(d, '_build', 'index.html')).read()
++    body = html[html.find('<section'):]
++    txt = re.sub(r'[ \t]*<[^>]+>', '', body)
++    warn = [l for l in p.stdout.splitlines()
++            if ('WARNING' in l or 'ERROR' in l) and 'meta' not in l]
++    return txt[:1200], warn
++
++
++src = '''
++class Foo:
++    """Foo docstring"""
++
++#: doc comment of Alias
++Alias = Foo
++'''
++txt, warn = build(src, ".. autoclass:: pkg.mod.Alias\n   :members:\n")
++print('=== class alias with leading comment ===')
++print(txt)
++print(warn)
++
++src2 = '''
++class Foo:
++    """Foo docstring"""
++
++Alias = Foo
++"""doc comment of Alias"""
++'''
++txt, warn = build(src2, ".. autoclass:: pkg.mod.Alias\n")
++print('=== class alias with trailing docstring ===')
++print(txt)
++print(warn)
+diff --git a/.myrepro2.py b/.myrepro2.py
+new file mode 100644
+index 0000000..4e94cff
+--- /dev/null
++++ b/.myrepro2.py
+@@ -0,0 +1,58 @@
++import os
++import re
++import subprocess
++import sys
++import tempfile
++import textwrap
++
++
++def build(src, directive, env_extra, cwd_extra=None):
++    d = tempfile.mkdtemp()
++    os.makedirs(os.path.join(d, 'pkg'))
++    open(os.path.join(d, 'pkg', '__init__.py'), 'w').write('')
++    open(os.path.join(d, 'pkg', 'mod.py'), 'w').write(src)
++    docs = os.path.join(d, 'docs')
++    os.makedirs(docs)
++    open(os.path.join(docs, 'conf.py'), 'w').write(textwrap.dedent("""
++    import os, sys
++    sys.path.insert(0, os.path.abspath('..'))
++    extensions = ['sphinx.ext.autodoc']
++    """))
++    open(os.path.join(docs, 'index.rst'), 'w').write("Test\n====\n\n" + directive)
++    env = dict(os.environ)
++    env.update(env_extra)
++    p = subprocess.run([sys.executable, '-m', 'sphinx', '-b', 'html', docs,
++                        os.path.join(d, '_build')],
++                       cwd=d, env=env,
++                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
++                       universal_newlines=True)
++    html = open(os.path.join(d, '_build', 'index.html')).read()
++    body = html[html.find('<section'):]
++    txt = re.sub(r'[ \t]*<[^>]+>', '', body)
++    warn = [l for l in p.stdout.splitlines()
++            if ('WARNING' in l or 'ERROR' in l) and 'meta' not in l]
++    return txt[:900], warn, p.stdout.splitlines()[0]
++
++
++src2 = '''
++class Foo:
++    """Foo docstring"""
++
++AliasHavingDocComment = Foo
++"""docstring of AliasHavingDocComment"""
++
++Alias = Foo
++'''
++
++site = r'D:\python\lib\site-packages'
++txt, warn, first = build(src2, ".. autoclass:: pkg.mod.AliasHavingDocComment\n",
++                         {'PYTHONPATH': site})
++print('=== 5.0.2 class alias with doccomment ===')
++print(txt)
++print(warn)
++
++txt, warn, first = build(src2, ".. autoclass:: pkg.mod.Alias\n",
++                         {'PYTHONPATH': site})
++print('=== 5.0.2 class alias without doccomment ===')
++print(txt)
++print(warn)
+diff --git a/.repro_analyzer.py b/.repro_analyzer.py
+new file mode 100644
+index 0000000..04ebea6
+--- /dev/null
++++ b/.repro_analyzer.py
+@@ -0,0 +1,36 @@
++
++import os, sys, tempfile
++d = tempfile.mkdtemp()
++src = '''from pathlib import Path
++from typing import Any, Callable, Dict, Union
++
++# Signatures for the documentation purposes
++
++ScaffoldOpts = Dict[str, Any]
++"""Dictionary with PyScaffold's options.
++
++Should be treated as immutable (if required, copy before changing).
++"""
++
++FileContents = Union[str, None]
++"""When the file content is ``None``, the file should not be written to
++disk (empty files are represented by an empty string ``""`` as content).
++"""
++
++FileOp = Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++"""Signature of functions considered file operations::
++
++    Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++"""
++'''
++open(os.path.join(d, 'file.py'), 'w').write(src)
++sys.path.insert(0, d)
++from sphinx.pycode import ModuleAnalyzer
++ma = ModuleAnalyzer.for_module('file')
++ma.analyze()
++for k, v in ma.attr_docs.items():
++    print(k, v)
++print('---annotations---')
++for k, v in ma.annotations.items():
++    print(k, v)
++
+diff --git a/.repro_build.py b/.repro_build.py
+new file mode 100644
+index 0000000..e79113d
+--- /dev/null
++++ b/.repro_build.py
+@@ -0,0 +1,48 @@
++
++import os, sys, tempfile, subprocess, textwrap
++d = tempfile.mkdtemp()
++src = '''from pathlib import Path
++from typing import Any, Callable, Dict, Union
++
++# Signatures for the documentation purposes
++
++ScaffoldOpts = Dict[str, Any]
++"""Dictionary with PyScaffold's options, see ``pyscaffold.api.create_project``.
++
++Should be treated as immutable (if required, copy before changing).
++"""
++
++FileContents = Union[str, None]
++"""When the file content is ``None``, the file should not be written to
++disk (empty files are represented by an empty string ``""`` as content).
++"""
++
++FileOp = Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++"""Signature of functions considered file operations::
++
++    Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++
++If no file was touched, ``None`` should be returned.
++"""
++'''
++open(os.path.join(d, 'file.py'), 'w').write(src)
++docs = os.path.join(d, 'docs')
++os.makedirs(docs)
++open(os.path.join(docs, 'conf.py'), 'w').write(textwrap.dedent("""
++import os, sys
++sys.path.insert(0, os.path.abspath('..'))
++extensions = ['sphinx.ext.autodoc']
++"""))
++open(os.path.join(docs, 'index.rst'), 'w').write(textwrap.dedent("""
++Test
++====
++
++.. automodule:: file
++   :members:
++"""))
++subprocess.run([sys.executable, '-m', 'sphinx', '-b', 'html', docs, os.path.join(d, '_build')], check=False, stdout=subprocess.DEVNULL)
++import re
++html = open(os.path.join(d, '_build', 'index.html')).read()
++body = html[html.find('<section'):]
++print(re.sub(r'[ \t]*<[^>]+>', '', body)[:3000])
++
+diff --git a/.repro_build2.py b/.repro_build2.py
+new file mode 100644
+index 0000000..9264b31
+--- /dev/null
++++ b/.repro_build2.py
+@@ -0,0 +1,67 @@
++
++import os, sys, tempfile, subprocess, textwrap, re
++d = tempfile.mkdtemp()
++src = '''from pathlib import Path
++from typing import Any, Callable, Dict, Union
++
++# Signatures for the documentation purposes
++
++ScaffoldOpts = Dict[str, Any]
++"""Dictionary with PyScaffold's options, see ``pyscaffold.api.create_project``.
++Should be treated as immutable (if required, copy before changing).
++
++Please notice some behaviours given by the options **SHOULD** be observed. For example,
++files should be overwritten when the **force** option is ``True``. Similarly when
++**pretend** is ``True``, no operation should be really performed, but any action should
++be logged as if realized.
++"""
++
++FileContents = Union[str, None]
++"""When the file content is ``None``, the file should not be written to
++disk (empty files are represented by an empty string ``""`` as content).
++"""
++
++FileOp = Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++"""Signature of functions considered file operations::
++
++    Callable[[Path, FileContents, ScaffoldOpts], Union[Path, None]]
++
++- **path** (:obj:`pathlib.Path`): file path potentially to be written to/changed
++  in the disk.
++- **contents** (:obj:`FileContents`): usually a string that represents a text content
++  of the file. :obj:`None` indicates the file should not be written.
++- **opts** (:obj:`ScaffoldOpts`): a dict with PyScaffold's options.
++
++If the file is written (or more generally changed, such as new access permissions),
++by convention they should return the :obj:`file path <pathlib.Path>`.
++If no file was touched, :obj:`None` should be returned. Please notice a **FileOp**
++might return :obj:`None` if a pre-existing file in the disk is not modified.
++
++.. note::
++    A **FileOp** usually has side effects (e.g. write a file to the disk), see
++    :obj:`FileFileContents` and :obj:`ScaffoldOpts` for other conventions.
++"""
++'''
++open(os.path.join(d, 'file.py'), 'w').write(src)
++docs = os.path.join(d, 'docs')
++os.makedirs(docs)
++open(os.path.join(docs, 'conf.py'), 'w').write(textwrap.dedent("""
++import os, sys
++sys.path.insert(0, os.path.abspath('..'))
++extensions = ['sphinx.ext.autodoc']
++"""))
++open(os.path.join(docs, 'index.rst'), 'w').write(textwrap.dedent("""
++Test
++====
++
++.. automodule:: file
++   :members:
++   :undoc-members:
++   :show-inheritance:
++"""))
++p = subprocess.run([sys.executable, '-m', 'sphinx', '-b', 'html', docs, os.path.join(d, '_build')], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
++print(p.stdout)
++html = open(os.path.join(d, '_build', 'index.html')).read()
++body = html[html.find('<section'):]
++print(re.sub(r'[ \t]*<[^>]+>', '', body)[:4000])
++
+diff --git a/.repro_build3.py b/.repro_build3.py
+new file mode 100644
+index 0000000..efbad43
+--- /dev/null
++++ b/.repro_build3.py
+@@ -0,0 +1,45 @@
++
++import os, sys, tempfile, subprocess, textwrap, re
++
++def build(modname, src, files=None, rst=None):
++    d = tempfile.mkdtemp()
++    pkgdir = os.path.join(d, 'pkg')
++    os.makedirs(pkgdir)
++    open(os.path.join(pkgdir, '__init__.py'), 'w').write(src) if files is None else None
++    if files:
++        for name, content in files.items():
++            path = os.path.join(d, name)
++            os.makedirs(os.path.dirname(path), exist_ok=True)
++            open(path, 'w').write(content)
++    docs = os.path.join(d, 'docs')
++    os.makedirs(docs)
++    open(os.path.join(docs, 'conf.py'), 'w').write(textwrap.dedent("""
++    import os, sys
++    sys.path.insert(0, os.path.abspath('..'))
++    extensions = ['sphinx.ext.autodoc']
++    """))
++    if rst is None:
++        rst = "Test\n====\n\n.. automodule:: %s\n   :members:\n   :undoc-members:\n   :show-inheritance:\n" % modname
++    open(os.path.join(docs, 'index.rst'), 'w').write(rst)
++    p = subprocess.run([sys.executable, '-m', 'sphinx', '-b', 'html', docs, os.path.join(d, '_build')],
++                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
++    html = open(os.path.join(d, '_build', 'index.html')).read()
++    body = html[html.find('<section'):]
++    txt = re.sub(r'[ \t]*<[^>]+>', '', body)
++    warn = [l for l in p.stdout.splitlines() if 'WARNING' in l or 'ERROR' in l]
++    return txt[:2500], warn
++
++src1 = '''
++from typing import Any, Dict, Optional
++
++X = Dict[str, Any]
++"""docstring of X"""
++
++Y = Optional[str]
++"""docstring of Y"""
++'''
++txt, warn = build('pkg', src1)
++print('=== case1 flat aliases ===')
++print(txt)
++print(warn)
++
+diff --git a/.repro_build4.py b/.repro_build4.py
+new file mode 100644
+index 0000000..6ea788a
+--- /dev/null
++++ b/.repro_build4.py
+@@ -0,0 +1,44 @@
++
++import os, sys, tempfile, subprocess, textwrap, re
++
++def build(src, directive):
++    d = tempfile.mkdtemp()
++    os.makedirs(os.path.join(d, 'pkg'))
++    open(os.path.join(d, 'pkg', '__init__.py'), 'w').write('')
++    open(os.path.join(d, 'pkg', 'mod.py'), 'w').write(src)
++    docs = os.path.join(d, 'docs')
++    os.makedirs(docs)
++    open(os.path.join(docs, 'conf.py'), 'w').write(textwrap.dedent("""
++    import os, sys
++    sys.path.insert(0, os.path.abspath('..'))
++    extensions = ['sphinx.ext.autodoc']
++    """))
++    open(os.path.join(docs, 'index.rst'), 'w').write("Test\n====\n\n" + directive)
++    p = subprocess.run([sys.executable, '-m', 'sphinx', '-b', 'html', docs, os.path.join(d, '_build')],
++                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
++    html = open(os.path.join(d, '_build', 'index.html')).read()
++    body = html[html.find('<section'):]
++    txt = re.sub(r'[ \t]*<[^>]+>', '', body)
++    warn = [l for l in p.stdout.splitlines() if 'WARNING' in l or 'ERROR' in l]
++    return txt[:1800], warn
++
++src = '''
++from typing import Any, Dict, Optional, List
++
++class Foo:
++    attr: Dict[str, Any] = Dict[str, Any]
++    """docstring of Foo.attr"""
++
++    attr2 = List[int]
++    """docstring of Foo.attr2"""
++'''
++txt, warn = build(src, ".. autoclass:: pkg.mod.Foo\n   :members:\n   :undoc-members:\n")
++print('=== class attributes ===')
++print(txt)
++print([w for w in warn if 'meta' not in w])
++
++txt, warn = build(src, ".. autoattribute:: pkg.mod.Foo.attr2\n")
++print('=== autoattribute ===')
++print(txt)
++print([w for w in warn if 'meta' not in w])
++
+diff --git a/.repro_fuzz.py b/.repro_fuzz.py
+new file mode 100644
+index 0000000..ae783ba
+--- /dev/null
++++ b/.repro_fuzz.py
+@@ -0,0 +1,104 @@
++
++import os, sys, tempfile, subprocess, textwrap, re
++
++def build(src, extra_conf='', members=':members:\n   :undoc-members:\n'):
++    d = tempfile.mkdtemp()
++    os.makedirs(os.path.join(d, 'pkg'))
++    open(os.path.join(d, 'pkg', '__init__.py'), 'w').write('')
++    open(os.path.join(d, 'pkg', 'mod.py'), 'w').write(src)
++    docs = os.path.join(d, 'docs')
++    os.makedirs(docs)
++    open(os.path.join(docs, 'conf.py'), 'w').write(textwrap.dedent("""
++    import os, sys
++    sys.path.insert(0, os.path.abspath('..'))
++    extensions = ['sphinx.ext.autodoc']
++    """) + extra_conf)
++    open(os.path.join(docs, 'index.rst'), 'w').write("Test\n====\n\n.. automodule:: pkg.mod\n   " + members)
++    p = subprocess.run([sys.executable, '-m', 'sphinx', '-b', 'html', docs, os.path.join(d, '_build')],
++                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
++    html = open(os.path.join(d, '_build', 'index.html')).read()
++    body = html[html.find('<section'):]
++    txt = re.sub(r'[ \t]*<[^>]+>', '', body)
++    warn = [l for l in p.stdout.splitlines() if ('WARNING' in l or 'ERROR' in l) and 'meta' not in l]
++    return txt, warn
++
++cases = {}
++
++cases['single_union'] = '''
++from typing import Union
++X = Union[int, str]
++"""doc for X"""
++'''
++cases['optional'] = '''
++from typing import Optional
++X = Optional[int]
++"""doc for X"""
++'''
++cases['type_checking'] = '''
++from typing import TYPE_CHECKING, List
++if TYPE_CHECKING:
++    X = List[int]
++    """doc for X"""
++'''
++cases['all_module'] = '''
++from typing import List
++__all__ = ['X']
++X = List[int]
++"""doc for X"""
++'''
++cases['after_func'] = '''
++from typing import List
++def f():
++    pass
++
++X = List[int]
++"""doc for X"""
++'''
++cases['annotated'] = '''
++from typing import List
++X: List[int] = List[int]
++"""doc for X"""
++'''
++cases['class_alias'] = '''
++class A:
++    pass
++X = A
++"""doc for X"""
++'''
++cases['nested_pkg_mod'] = '''
++from typing import List
++X = List[int]
++"""doc for X"""
++Y = dict[str, int] if False else List[str]
++"""doc for Y"""
++'''
++cases['literal'] = '''
++from typing import Literal
++X = Literal['a']
++"""doc for X"""
++'''
++cases['tuple'] = '''
++from typing import Tuple
++X = Tuple[int, ...]
++"""doc for X"""
++'''
++cases['plain_int'] = '''
++X = int
++"""doc for X"""
++'''
++cases['newtype'] = '''
++from typing import NewType
++X = NewType('X', int)
++"""doc for X"""
++'''
++cases['typevar'] = '''
++from typing import TypeVar
++X = TypeVar('X')
++"""doc for X"""
++'''
++
++for name, src in cases.items():
++    txt, warn = build(src)
++    ok = 'doc for X' in txt or 'doc for Y' in txt
++    print('%-18s docstring_shown=%s warns=%s' % (name, ok, warn))
++
+diff --git a/.repro_plain_int.py b/.repro_plain_int.py
+new file mode 100644
+index 0000000..eb17c8e
+--- /dev/null
++++ b/.repro_plain_int.py
+@@ -0,0 +1,27 @@
++
++import os, sys, tempfile, subprocess, textwrap, re
++
++def build(src):
++    d = tempfile.mkdtemp()
++    os.makedirs(os.path.join(d, 'pkg'))
++    open(os.path.join(d, 'pkg', '__init__.py'), 'w').write('')
++    open(os.path.join(d, 'pkg', 'mod.py'), 'w').write(src)
++    docs = os.path.join(d, 'docs')
++    os.makedirs(docs)
++    open(os.path.join(docs, 'conf.py'), 'w').write(textwrap.dedent("""
++    import os, sys
++    sys.path.insert(0, os.path.abspath('..'))
++    extensions = ['sphinx.ext.autodoc']
++    """))
++    open(os.path.join(docs, 'index.rst'), 'w').write("Test\n====\n\n.. automodule:: pkg.mod\n   :members:\n   :undoc-members:\n")
++    p = subprocess.run([sys.executable, '-m', 'sphinx', '-b', 'html', docs, os.path.join(d, '_build')],
++                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
++    html = open(os.path.join(d, '_build', 'index.html')).read()
++    body = html[html.find('<section'):]
++    return re.sub(r'[ \t]*<[^>]+>', '', body)[:1200]
++
++print(build('''
++X = int
++"""doc for X"""
++'''))
++

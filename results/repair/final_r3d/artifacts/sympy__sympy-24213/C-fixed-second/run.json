@@ -1,0 +1,275 @@
+{
+  "qid": "sympy__sympy-24213",
+  "repo": "sympy/sympy",
+  "base_commit": "e8c22f6eac7314be8d92590bfff92ced79ee03e2",
+  "base_tree": "b86b9b19fdba0addfa829aedf7e76a6e6ad2e1c2",
+  "arm": "C-fixed-second",
+  "max_attempts": 2,
+  "codex_timeout": 600,
+  "arm_budget_seconds": 2400.0,
+  "test_timeout": 900,
+  "source_identity": {
+    "path": "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-24213/repo",
+    "git_head": "d356d1292b7a5d0e7559cc59e6a1b90879c98c82",
+    "git_tree": "b86b9b19fdba0addfa829aedf7e76a6e6ad2e1c2"
+  },
+  "started_at": "2026-11-20T15:52:17+0800",
+  "provenance": {
+    "code_git_sha": "e21abff0b399dcd6143e1aa82e7ddc834036d080",
+    "code_diff_sha256": "2592e90e983716e122f77c645f0078c3f1e927dc592270b80e71b1d9d439d150",
+    "code_untracked_files": 202,
+    "config": {
+      "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_all.json",
+      "tasks_sha256": "700365bf8b59843eaec6c9f107719f920a854c2da833efb5868fa1df99026ef8",
+      "qids": [
+        "sympy__sympy-24213"
+      ],
+      "arms": [
+        "A-native",
+        "B-rrf-once",
+        "C-fixed-second",
+        "D-selective"
+      ],
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "codex_timeout": 600,
+      "test_timeout": 900,
+      "arm_budget": 2400.0,
+      "max_attempts": 2,
+      "max_supplemental_retrievals": 1,
+      "retrieval_scope": "version",
+      "retrieval_method": "fuse",
+      "retrieval_top_k": 10,
+      "retrieval_expand_budget": 10,
+      "retrieval_hops": 1,
+      "retrieval_depth": 200,
+      "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_r3d",
+      "results_dir": "/mnt/f/IR/IR/results/repair/final_r3d"
+    },
+    "config_sha256": "e2c972f30af841344ca5aed6af96c2107c471bdb4b28d0529b0444ea7339c4a4"
+  },
+  "seconds": 661.7,
+  "attempts": [
+    {
+      "attempt": 1,
+      "label": "C-fixed-second-a1",
+      "repair_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.repair",
+          "--qid",
+          "sympy__sympy-24213",
+          "--source-tree",
+          "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-24213/repo",
+          "--issue-file",
+          "/home/three/ir-work/feedback/issues/sympy__sympy-24213.md",
+          "--label",
+          "C-fixed-second-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-24213/C-fixed-second/attempt-1",
+          "--timeout",
+          "600",
+          "--retrieval",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-24213/C-fixed-second/retrieval_initial.json"
+        ],
+        "exit_code": 0,
+        "seconds": 633.88,
+        "stdout_tail": "{\n \"qid\": \"sympy__sympy-24213\",\n \"label\": \"C-fixed-second-a1\",\n \"seconds\": 601.62,\n \"timed_out\": true,\n \"exit_code\": -9,\n \"usage\": {\n  \"input_tokens\": null,\n  \"cached_input_tokens\": null,\n  \"output_tokens\": null,\n  \"reasoning_output_tokens\": null,\n  \"turns\": 0,\n  \"tool_calls\": 17\n },\n \"changed_files\": [\n  \"sympy/physics/units/unitsystem.py\",\n  \"check_24213.py\"\n ],\n \"patch_paths\": [\n  \"check_24213.py\",\n  \"sympy/physics/units/unitsystem.py\"\n ],\n \"event_paths\": [\n  \"sympy/physics/units/unitsystem.py\"\n ],\n \"git_status_paths\": [\n  \"sympy/physics/units/unitsystem.py\",\n  \"check_24213.py\"\n ],\n \"events_without_git_change\": [],\n \"git_changes_without_event\": [\n  \"check_24213.py\"\n ],\n \"worktree_dirty\": true,\n \"patch_bytes\": 1882,\n \"patch_lines\": 54,\n \"prompt_chars\": 11346,\n \"evidence_mode\": \"ir\",\n \"context_files\": [\n  \"sympy/physics/units/__init__.py\",\n  \"sympy/physics/units/dimensions.py\",\n  \"sympy/physics/units/tests/test_unitsystem.py\",\n  \"sympy/physics/units/util.py\",\n  \"sympy/physics/units/definitions/unit_definitions.py\",\n  \"sympy/physics/units/unitsystem.py\",\n  \"sympy/physics/units/systems/cgs.py\",\n  \"sympy/physics/units/tests/test_dimensions.py\",\n  \"sympy/physics/units/systems/mks.py\",\n  \"sympy/solvers/ode/systems.py\"\n ],\n \"feedback_applied\": false,\n \"model\": \"gpt-6-sol\",\n \"model_requested\": \"gpt-6-sol\",\n \"reasoning_effort\": \"medium\",\n \"workspace\": \"/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-24213/C-fixed-second/attempt-1/repo\",\n \"patch_path\": \"/mnt/f/IR/IR/.scratch/stage2_r3d\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "eval_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.evaluate",
+          "--qid",
+          "sympy__sympy-24213",
+          "--tree",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-24213/C-fixed-second/attempt-1/repo",
+          "--base-tree",
+          "/mnt/f/IR/IR/.scratch/fb_runs/sympy__sympy-24213/repo",
+          "--label",
+          "C-fixed-second-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-24213/C-fixed-second/attempt-1",
+          "--timeout",
+          "900"
+        ],
+        "exit_code": 0,
+        "seconds": 27.75,
+        "stdout_tail": "{\n \"label\": \"C-fixed-second-a1\",\n \"exit_code\": 0,\n \"seconds\": 26.57,\n \"resolved\": true,\n \"resolved_f2p\": true,\n \"f2p_passed\": 1,\n \"f2p_total\": 1,\n \"p2p_ran\": 31\n}\nf2p: {\n \"test_issue_24211\": \"passed\"\n}\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "repair": {
+        "qid": "sympy__sympy-24213",
+        "label": "C-fixed-second-a1",
+        "seconds": 601.62,
+        "timed_out": true,
+        "exit_code": -9,
+        "usage": {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "reasoning_output_tokens": null,
+          "turns": 0,
+          "tool_calls": 17
+        },
+        "changed_files": [
+          "sympy/physics/units/unitsystem.py",
+          "check_24213.py"
+        ],
+        "patch_paths": [
+          "check_24213.py",
+          "sympy/physics/units/unitsystem.py"
+        ],
+        "event_paths": [
+          "sympy/physics/units/unitsystem.py"
+        ],
+        "git_status_paths": [
+          "sympy/physics/units/unitsystem.py",
+          "check_24213.py"
+        ],
+        "events_without_git_change": [],
+        "git_changes_without_event": [
+          "check_24213.py"
+        ],
+        "worktree_dirty": true,
+        "patch_bytes": 1882,
+        "patch_lines": 54,
+        "prompt_chars": 11346,
+        "evidence_mode": "ir",
+        "context_files": [
+          "sympy/physics/units/__init__.py",
+          "sympy/physics/units/dimensions.py",
+          "sympy/physics/units/tests/test_unitsystem.py",
+          "sympy/physics/units/util.py",
+          "sympy/physics/units/definitions/unit_definitions.py",
+          "sympy/physics/units/unitsystem.py",
+          "sympy/physics/units/systems/cgs.py",
+          "sympy/physics/units/tests/test_dimensions.py",
+          "sympy/physics/units/systems/mks.py",
+          "sympy/solvers/ode/systems.py"
+        ],
+        "feedback_applied": false,
+        "model": "gpt-6-sol",
+        "model_requested": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-24213/C-fixed-second/attempt-1/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-24213/C-fixed-second/attempt-1/patch.diff"
+      },
+      "result": {
+        "qid": "sympy__sympy-24213",
+        "label": "C-fixed-second-a1",
+        "repo": "sympy/sympy",
+        "modules": "sympy/physics/units/tests/test_quantities.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "sympy/physics/units/tests/test_quantities.py",
+          "-v",
+          "-p",
+          "no:cacheprovider",
+          "--tb=long"
+        ],
+        "exit_code": 0,
+        "seconds": 26.57,
+        "timed_out": false,
+        "fail_to_pass": {
+          "test_issue_24211": "passed"
+        },
+        "pass_to_pass_ran": {
+          "test_str_repr": "passed",
+          "test_eq": "passed",
+          "test_convert_to": "passed",
+          "test_Quantity_definition": "passed",
+          "test_abbrev": "passed",
+          "test_print": "passed",
+          "test_Quantity_eq": "passed",
+          "test_add_sub": "passed",
+          "test_quantity_abs": "passed",
+          "test_check_unit_consistency": "passed",
+          "test_mul_div": "passed",
+          "test_units": "passed",
+          "test_issue_quart": "passed",
+          "test_issue_5565": "passed",
+          "test_find_unit": "passed",
+          "test_Quantity_derivative": "passed",
+          "test_quantity_postprocessing": "passed",
+          "test_factor_and_dimension": "passed",
+          "test_dimensional_expr_of_derivative": "passed",
+          "test_get_dimensional_expr_with_function": "passed",
+          "test_binary_information": "passed",
+          "test_conversion_with_2_nonstandard_dimensions": "passed",
+          "test_eval_subs": "passed",
+          "test_issue_14932": "passed",
+          "test_issue_14547": "passed",
+          "test_deprecated_quantity_methods": "passed",
+          "test_issue_22164": "passed",
+          "test_issue_22819": "passed",
+          "test_issue_20288": "passed",
+          "test_issue_24062": "passed",
+          "test_prefixed_property": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": true,
+        "resolved": true,
+        "f2p_passed": 1,
+        "f2p_total": 1,
+        "p2p_ran": 31,
+        "log_path": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-24213/C-fixed-second/attempt-1/tests_C-fixed-second-a1.log"
+      }
+    }
+  ],
+  "decision_log": [
+    {
+      "attempt": 1,
+      "decision": "COMPLETE",
+      "reason": "all configured tests passed"
+    }
+  ],
+  "budget_exhausted": false,
+  "pass_at_1": true,
+  "resolved": true,
+  "codex_calls": 1,
+  "timeout_count": 1,
+  "eval_timeout_count": 0,
+  "retrieval_calls": 1,
+  "retrieval_verification": {
+    "applied": true,
+    "requested_scope": "version",
+    "scope": "version",
+    "snapshot_files": 1473,
+    "view_source": "git",
+    "view_verified": true,
+    "retrieval_seconds": 22.24,
+    "ranked_paths": 10,
+    "query_chars": 996
+  },
+  "supplemental_retrieval_verification": [],
+  "usage": [
+    {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "turns": 0,
+      "tool_calls": 17
+    }
+  ],
+  "artifacts": {
+    "attempt-1": {
+      "prompt.md": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-24213/C-fixed-second/attempt-1/prompt.md",
+      "patch.diff": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-24213/C-fixed-second/attempt-1/patch.diff",
+      "repair.json": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-24213/C-fixed-second/attempt-1/repair.json",
+      "result.json": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-24213/C-fixed-second/attempt-1/result.json",
+      "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-24213/C-fixed-second/attempt-1/codex_events.jsonl",
+      "git_status.txt": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-24213/C-fixed-second/attempt-1/git_status.txt",
+      "retrieval.json": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-24213/C-fixed-second/attempt-1/retrieval.json",
+      "tests_C-fixed-second-a1.log": "/mnt/f/IR/IR/results/repair/final_r3d/artifacts/sympy__sympy-24213/C-fixed-second/attempt-1/tests_C-fixed-second-a1.log"
+    }
+  }
+}

@@ -1,0 +1,489 @@
+{
+  "qid": "sphinx-doc__sphinx-9229",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "876fa81e0a038cda466925b85ccf6c5452e0f685",
+  "base_tree": "a7d6621e661527c096859f260ed8a73e731ed716",
+  "arm": "A-native",
+  "max_attempts": 2,
+  "codex_timeout": 600,
+  "arm_budget_seconds": 2400.0,
+  "test_timeout": 900,
+  "source_identity": {
+    "path": "/mnt/f/IR/IR/.scratch/fb_runs/sphinx-doc__sphinx-9229/repo",
+    "git_head": "74ea96425b8bebd624b5e4832a769163408965bd",
+    "git_tree": "a7d6621e661527c096859f260ed8a73e731ed716"
+  },
+  "started_at": "2026-11-20T11:12:14+0800",
+  "provenance": {
+    "code_git_sha": "b9d484f159a3153a11f813efb00e9f5b657cc35e",
+    "code_diff_sha256": "6478e19914e661d5cf5261da603667d01bef52516c1e60e2c5e20736be44deae",
+    "code_untracked_files": 0,
+    "config": {
+      "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_all.json",
+      "tasks_sha256": "700365bf8b59843eaec6c9f107719f920a854c2da833efb5868fa1df99026ef8",
+      "qids": [
+        "django__django-16560",
+        "sphinx-doc__sphinx-9229",
+        "sympy__sympy-23262",
+        "sympy__sympy-24213"
+      ],
+      "arms": [
+        "A-native",
+        "B-rrf-once",
+        "C-fixed-second",
+        "D-selective"
+      ],
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "codex_timeout": 600,
+      "test_timeout": 900,
+      "arm_budget": 2400.0,
+      "max_attempts": 2,
+      "max_supplemental_retrievals": 1,
+      "retrieval_scope": "version",
+      "retrieval_method": "fuse",
+      "retrieval_top_k": 10,
+      "retrieval_expand_budget": 10,
+      "retrieval_hops": 1,
+      "retrieval_depth": 200,
+      "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_r3",
+      "results_dir": "/mnt/f/IR/IR/results/repair/final_r3"
+    },
+    "config_sha256": "c2bc593a7157fb6d439b2366f8927b63d65eba10c1dbe1b756250c1e175b4e44"
+  },
+  "seconds": 1243.53,
+  "attempts": [
+    {
+      "attempt": 1,
+      "label": "A-native-a1",
+      "repair_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.repair",
+          "--qid",
+          "sphinx-doc__sphinx-9229",
+          "--source-tree",
+          "/mnt/f/IR/IR/.scratch/fb_runs/sphinx-doc__sphinx-9229/repo",
+          "--issue-file",
+          "/home/three/ir-work/feedback/issues/sphinx-doc__sphinx-9229.md",
+          "--label",
+          "A-native-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-1",
+          "--timeout",
+          "600"
+        ],
+        "exit_code": 0,
+        "seconds": 607.11,
+        "stdout_tail": "{\n \"qid\": \"sphinx-doc__sphinx-9229\",\n \"label\": \"A-native-a1\",\n \"seconds\": 600.62,\n \"timed_out\": true,\n \"exit_code\": -9,\n \"usage\": {\n  \"input_tokens\": null,\n  \"cached_input_tokens\": null,\n  \"output_tokens\": null,\n  \"reasoning_output_tokens\": null,\n  \"turns\": 0,\n  \"tool_calls\": 45\n },\n \"changed_files\": [\n  \".repro_analyzer.py\",\n  \".repro_build.py\",\n  \".repro_build2.py\",\n  \".repro_build3.py\",\n  \".repro_build4.py\",\n  \".repro_fuzz.py\",\n  \".repro_plain_int.py\"\n ],\n \"patch_paths\": [\n  \".repro_analyzer.py\",\n  \".repro_build.py\",\n  \".repro_build2.py\",\n  \".repro_build3.py\",\n  \".repro_build4.py\",\n  \".repro_fuzz.py\",\n  \".repro_plain_int.py\"\n ],\n \"event_paths\": [\n  \".repro_analyzer.py\",\n  \".repro_build.py\",\n  \".repro_build2.py\",\n  \".repro_build3.py\",\n  \".repro_build4.py\",\n  \".repro_fuzz.py\",\n  \".repro_plain_int.py\"\n ],\n \"git_status_paths\": [\n  \".repro_analyzer.py\",\n  \".repro_build.py\",\n  \".repro_build2.py\",\n  \".repro_build3.py\",\n  \".repro_build4.py\",\n  \".repro_fuzz.py\",\n  \".repro_plain_int.py\"\n ],\n \"events_without_git_change\": [],\n \"git_changes_without_event\": [],\n \"worktree_dirty\": true,\n \"patch_bytes\": 13330,\n \"patch_lines\": 413,\n \"prompt_chars\": 4303,\n \"evidence_mode\": \"native\",\n \"context_files\": [],\n \"feedback_applied\": false,\n \"model\": \"gpt-6-sol\",\n \"model_requested\": \"gpt-6-sol\",\n \"reasoning_effort\": \"medium\",\n \"workspace\": \"/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-1/repo\",\n \"patch_path\": \"/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-nativ\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "eval_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.evaluate",
+          "--qid",
+          "sphinx-doc__sphinx-9229",
+          "--tree",
+          "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-1/repo",
+          "--base-tree",
+          "/mnt/f/IR/IR/.scratch/fb_runs/sphinx-doc__sphinx-9229/repo",
+          "--label",
+          "A-native-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-1",
+          "--timeout",
+          "900"
+        ],
+        "exit_code": 0,
+        "seconds": 16.63,
+        "stdout_tail": "{\n \"label\": \"A-native-a1\",\n \"exit_code\": 1,\n \"seconds\": 15.29,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 1,\n \"p2p_ran\": 13\n}\nf2p: {\n \"tests/test_ext_autodoc_autoclass.py::test_class_alias_having_doccomment\": \"failed\"\n}\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "repair": {
+        "qid": "sphinx-doc__sphinx-9229",
+        "label": "A-native-a1",
+        "seconds": 600.62,
+        "timed_out": true,
+        "exit_code": -9,
+        "usage": {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "reasoning_output_tokens": null,
+          "turns": 0,
+          "tool_calls": 45
+        },
+        "changed_files": [
+          ".repro_analyzer.py",
+          ".repro_build.py",
+          ".repro_build2.py",
+          ".repro_build3.py",
+          ".repro_build4.py",
+          ".repro_fuzz.py",
+          ".repro_plain_int.py"
+        ],
+        "patch_paths": [
+          ".repro_analyzer.py",
+          ".repro_build.py",
+          ".repro_build2.py",
+          ".repro_build3.py",
+          ".repro_build4.py",
+          ".repro_fuzz.py",
+          ".repro_plain_int.py"
+        ],
+        "event_paths": [
+          ".repro_analyzer.py",
+          ".repro_build.py",
+          ".repro_build2.py",
+          ".repro_build3.py",
+          ".repro_build4.py",
+          ".repro_fuzz.py",
+          ".repro_plain_int.py"
+        ],
+        "git_status_paths": [
+          ".repro_analyzer.py",
+          ".repro_build.py",
+          ".repro_build2.py",
+          ".repro_build3.py",
+          ".repro_build4.py",
+          ".repro_fuzz.py",
+          ".repro_plain_int.py"
+        ],
+        "events_without_git_change": [],
+        "git_changes_without_event": [],
+        "worktree_dirty": true,
+        "patch_bytes": 13330,
+        "patch_lines": 413,
+        "prompt_chars": 4303,
+        "evidence_mode": "native",
+        "context_files": [],
+        "feedback_applied": false,
+        "model": "gpt-6-sol",
+        "model_requested": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-1/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-1/patch.diff"
+      },
+      "result": {
+        "qid": "sphinx-doc__sphinx-9229",
+        "label": "A-native-a1",
+        "repo": "sphinx-doc/sphinx",
+        "modules": "tests/roots/test-ext-autodoc/target/classes.py tests/test_ext_autodoc_autoclass.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/roots/test-ext-autodoc/target/classes.py",
+          "tests/test_ext_autodoc_autoclass.py",
+          "-v",
+          "-p",
+          "no:cacheprovider",
+          "--tb=long"
+        ],
+        "exit_code": 1,
+        "seconds": 15.29,
+        "timed_out": false,
+        "fail_to_pass": {
+          "tests/test_ext_autodoc_autoclass.py::test_class_alias_having_doccomment": "failed"
+        },
+        "pass_to_pass_ran": {
+          "tests/test_ext_autodoc_autoclass.py::test_classes": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_instance_variable": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_inherited_instance_variable": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_uninitialized_attributes": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_undocumented_uninitialized_attributes": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_decorators": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_properties": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_slots_attribute": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_show_inheritance_for_subclass_of_generic_type": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_class_doc_from_class": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_class_doc_from_init": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_class_doc_from_both": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_class_alias": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": false,
+        "resolved": false,
+        "f2p_passed": 0,
+        "f2p_total": 1,
+        "p2p_ran": 13,
+        "log_path": "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-1/tests_A-native-a1.log"
+      },
+      "attribution": {
+        "signals": {
+          "repo": "sphinx-doc/sphinx",
+          "failing_tests": [
+            "test_class_alias_having_doccomment"
+          ],
+          "exception_types": [],
+          "messages": [],
+          "traceback_frames": [],
+          "traceback_files": [],
+          "has_feedback": true
+        },
+        "attribution": {
+          "category": "PATCH_ERROR",
+          "confidence": 0.72,
+          "evidence": [
+            "patch changed 7 source file(s)"
+          ],
+          "suggested_action": "retain the current evidence and repair the patch; skip another retrieval"
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "label": "A-native-a2",
+      "repair_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.repair",
+          "--qid",
+          "sphinx-doc__sphinx-9229",
+          "--source-tree",
+          "/mnt/f/IR/IR/.scratch/fb_runs/sphinx-doc__sphinx-9229/repo",
+          "--issue-file",
+          "/home/three/ir-work/feedback/issues/sphinx-doc__sphinx-9229.md",
+          "--label",
+          "A-native-a2",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-2",
+          "--timeout",
+          "600",
+          "--feedback-file",
+          "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-1/feedback.txt",
+          "--apply-patch",
+          "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-1/patch.diff"
+        ],
+        "exit_code": 0,
+        "seconds": 603.94,
+        "stdout_tail": "{\n \"qid\": \"sphinx-doc__sphinx-9229\",\n \"label\": \"A-native-a2\",\n \"seconds\": 600.62,\n \"timed_out\": true,\n \"exit_code\": -9,\n \"usage\": {\n  \"input_tokens\": null,\n  \"cached_input_tokens\": null,\n  \"output_tokens\": null,\n  \"reasoning_output_tokens\": null,\n  \"turns\": 0,\n  \"tool_calls\": 51\n },\n \"changed_files\": [\n  \".myrepro.py\",\n  \".myrepro2.py\",\n  \".fuzz.out\",\n  \".repro_analyzer.py\",\n  \".repro_build.py\",\n  \".repro_build2.py\",\n  \".repro_build3.py\",\n  \".repro_build4.py\",\n  \".repro_fuzz.py\",\n  \".repro_plain_int.py\"\n ],\n \"patch_paths\": [\n  \".myrepro.py\",\n  \".myrepro2.py\",\n  \".repro_analyzer.py\",\n  \".repro_build.py\",\n  \".repro_build2.py\",\n  \".repro_build3.py\",\n  \".repro_build4.py\",\n  \".repro_fuzz.py\",\n  \".repro_plain_int.py\"\n ],\n \"event_paths\": [\n  \".myrepro.py\",\n  \".myrepro2.py\"\n ],\n \"git_status_paths\": [\n  \".fuzz.out\",\n  \".myrepro.py\",\n  \".myrepro2.py\",\n  \".repro_analyzer.py\",\n  \".repro_build.py\",\n  \".repro_build2.py\",\n  \".repro_build3.py\",\n  \".repro_build4.py\",\n  \".repro_fuzz.py\",\n  \".repro_plain_int.py\"\n ],\n \"events_without_git_change\": [],\n \"git_changes_without_event\": [\n  \".fuzz.out\",\n  \".repro_analyzer.py\",\n  \".repro_build.py\",\n  \".repro_build2.py\",\n  \".repro_build3.py\",\n  \".repro_build4.py\",\n  \".repro_fuzz.py\",\n  \".repro_plain_int.py\"\n ],\n \"worktree_dirty\": true,\n \"patch_bytes\": 17333,\n \"patch_lines\": 543,\n \"prompt_chars\": 4642,\n \"evidence_mode\": \"native\",\n \"context_files\": [],\n \"feedback_applied\": true,\n \"model\": \"gpt-6-sol\",\n \"model_requested\": \"gpt-6-sol\",\n \"reasoning_effort\": \"\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "eval_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.evaluate",
+          "--qid",
+          "sphinx-doc__sphinx-9229",
+          "--tree",
+          "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-2/repo",
+          "--base-tree",
+          "/mnt/f/IR/IR/.scratch/fb_runs/sphinx-doc__sphinx-9229/repo",
+          "--label",
+          "A-native-a2",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-2",
+          "--timeout",
+          "900"
+        ],
+        "exit_code": 0,
+        "seconds": 15.76,
+        "stdout_tail": "{\n \"label\": \"A-native-a2\",\n \"exit_code\": 1,\n \"seconds\": 14.51,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 1,\n \"p2p_ran\": 13\n}\nf2p: {\n \"tests/test_ext_autodoc_autoclass.py::test_class_alias_having_doccomment\": \"failed\"\n}\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "repair": {
+        "qid": "sphinx-doc__sphinx-9229",
+        "label": "A-native-a2",
+        "seconds": 600.62,
+        "timed_out": true,
+        "exit_code": -9,
+        "usage": {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "reasoning_output_tokens": null,
+          "turns": 0,
+          "tool_calls": 51
+        },
+        "changed_files": [
+          ".myrepro.py",
+          ".myrepro2.py",
+          ".fuzz.out",
+          ".repro_analyzer.py",
+          ".repro_build.py",
+          ".repro_build2.py",
+          ".repro_build3.py",
+          ".repro_build4.py",
+          ".repro_fuzz.py",
+          ".repro_plain_int.py"
+        ],
+        "patch_paths": [
+          ".myrepro.py",
+          ".myrepro2.py",
+          ".repro_analyzer.py",
+          ".repro_build.py",
+          ".repro_build2.py",
+          ".repro_build3.py",
+          ".repro_build4.py",
+          ".repro_fuzz.py",
+          ".repro_plain_int.py"
+        ],
+        "event_paths": [
+          ".myrepro.py",
+          ".myrepro2.py"
+        ],
+        "git_status_paths": [
+          ".fuzz.out",
+          ".myrepro.py",
+          ".myrepro2.py",
+          ".repro_analyzer.py",
+          ".repro_build.py",
+          ".repro_build2.py",
+          ".repro_build3.py",
+          ".repro_build4.py",
+          ".repro_fuzz.py",
+          ".repro_plain_int.py"
+        ],
+        "events_without_git_change": [],
+        "git_changes_without_event": [
+          ".fuzz.out",
+          ".repro_analyzer.py",
+          ".repro_build.py",
+          ".repro_build2.py",
+          ".repro_build3.py",
+          ".repro_build4.py",
+          ".repro_fuzz.py",
+          ".repro_plain_int.py"
+        ],
+        "worktree_dirty": true,
+        "patch_bytes": 17333,
+        "patch_lines": 543,
+        "prompt_chars": 4642,
+        "evidence_mode": "native",
+        "context_files": [],
+        "feedback_applied": true,
+        "model": "gpt-6-sol",
+        "model_requested": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-2/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-2/patch.diff"
+      },
+      "result": {
+        "qid": "sphinx-doc__sphinx-9229",
+        "label": "A-native-a2",
+        "repo": "sphinx-doc/sphinx",
+        "modules": "tests/roots/test-ext-autodoc/target/classes.py tests/test_ext_autodoc_autoclass.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/roots/test-ext-autodoc/target/classes.py",
+          "tests/test_ext_autodoc_autoclass.py",
+          "-v",
+          "-p",
+          "no:cacheprovider",
+          "--tb=long"
+        ],
+        "exit_code": 1,
+        "seconds": 14.51,
+        "timed_out": false,
+        "fail_to_pass": {
+          "tests/test_ext_autodoc_autoclass.py::test_class_alias_having_doccomment": "failed"
+        },
+        "pass_to_pass_ran": {
+          "tests/test_ext_autodoc_autoclass.py::test_classes": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_instance_variable": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_inherited_instance_variable": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_uninitialized_attributes": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_undocumented_uninitialized_attributes": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_decorators": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_properties": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_slots_attribute": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_show_inheritance_for_subclass_of_generic_type": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_class_doc_from_class": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_class_doc_from_init": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_class_doc_from_both": "passed",
+          "tests/test_ext_autodoc_autoclass.py::test_class_alias": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": false,
+        "resolved": false,
+        "f2p_passed": 0,
+        "f2p_total": 1,
+        "p2p_ran": 13,
+        "log_path": "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-2/tests_A-native-a2.log"
+      }
+    }
+  ],
+  "decision_log": [
+    {
+      "attempt": 1,
+      "action": "REVISE_PATCH",
+      "should_retrieve": false,
+      "reason": "native Codex retry without injected IR evidence",
+      "attribution": {
+        "category": "PATCH_ERROR",
+        "confidence": 0.72,
+        "evidence": [
+          "patch changed 7 source file(s)"
+        ],
+        "suggested_action": "retain the current evidence and repair the patch; skip another retrieval"
+      }
+    },
+    {
+      "attempt": 2,
+      "decision": "STOP",
+      "reason": "maximum repair attempts reached"
+    }
+  ],
+  "budget_exhausted": false,
+  "pass_at_1": false,
+  "resolved": false,
+  "codex_calls": 2,
+  "timeout_count": 2,
+  "eval_timeout_count": 0,
+  "retrieval_calls": 0,
+  "retrieval_verification": {
+    "applied": false
+  },
+  "supplemental_retrieval_verification": [],
+  "usage": [
+    {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "turns": 0,
+      "tool_calls": 45
+    },
+    {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "turns": 0,
+      "tool_calls": 51
+    }
+  ],
+  "artifacts": {
+    "attempt-1": {
+      "prompt.md": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-1/prompt.md",
+      "patch.diff": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-1/patch.diff",
+      "repair.json": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-1/repair.json",
+      "result.json": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-1/result.json",
+      "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-1/codex_events.jsonl",
+      "git_status.txt": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-1/git_status.txt",
+      "feedback.txt": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-1/feedback.txt",
+      "tests_A-native-a1.log": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-1/tests_A-native-a1.log"
+    },
+    "attempt-2": {
+      "prompt.md": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-2/prompt.md",
+      "patch.diff": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-2/patch.diff",
+      "repair.json": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-2/repair.json",
+      "result.json": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-2/result.json",
+      "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-2/codex_events.jsonl",
+      "git_status.txt": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-2/git_status.txt",
+      "tests_A-native-a2.log": "/mnt/f/IR/IR/results/repair/final_r3/artifacts/sphinx-doc__sphinx-9229/A-native/attempt-2/tests_A-native-a2.log"
+    }
+  }
+}

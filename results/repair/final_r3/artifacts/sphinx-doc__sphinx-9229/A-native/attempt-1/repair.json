@@ -1,0 +1,65 @@
+{
+  "qid": "sphinx-doc__sphinx-9229",
+  "label": "A-native-a1",
+  "seconds": 600.62,
+  "timed_out": true,
+  "exit_code": -9,
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_output_tokens": null,
+    "turns": 0,
+    "tool_calls": 45
+  },
+  "changed_files": [
+    ".repro_analyzer.py",
+    ".repro_build.py",
+    ".repro_build2.py",
+    ".repro_build3.py",
+    ".repro_build4.py",
+    ".repro_fuzz.py",
+    ".repro_plain_int.py"
+  ],
+  "patch_paths": [
+    ".repro_analyzer.py",
+    ".repro_build.py",
+    ".repro_build2.py",
+    ".repro_build3.py",
+    ".repro_build4.py",
+    ".repro_fuzz.py",
+    ".repro_plain_int.py"
+  ],
+  "event_paths": [
+    ".repro_analyzer.py",
+    ".repro_build.py",
+    ".repro_build2.py",
+    ".repro_build3.py",
+    ".repro_build4.py",
+    ".repro_fuzz.py",
+    ".repro_plain_int.py"
+  ],
+  "git_status_paths": [
+    ".repro_analyzer.py",
+    ".repro_build.py",
+    ".repro_build2.py",
+    ".repro_build3.py",
+    ".repro_build4.py",
+    ".repro_fuzz.py",
+    ".repro_plain_int.py"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [],
+  "worktree_dirty": true,
+  "patch_bytes": 13330,
+  "patch_lines": 413,
+  "prompt_chars": 4303,
+  "evidence_mode": "native",
+  "context_files": [],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/A-native/attempt-1/patch.diff"
+}

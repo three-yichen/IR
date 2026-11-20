@@ -1,0 +1,41 @@
+{
+  "qid": "sympy__sympy-23262",
+  "label": "A-native-a1",
+  "seconds": 246.77,
+  "timed_out": false,
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 428991,
+    "cached_input_tokens": 411008,
+    "output_tokens": 5842,
+    "reasoning_output_tokens": 0,
+    "turns": 1,
+    "tool_calls": 26
+  },
+  "changed_files": [
+    "sympy/utilities/lambdify.py"
+  ],
+  "patch_paths": [
+    "sympy/utilities/lambdify.py"
+  ],
+  "event_paths": [
+    "sympy/utilities/lambdify.py"
+  ],
+  "git_status_paths": [
+    "sympy/utilities/lambdify.py"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [],
+  "worktree_dirty": true,
+  "patch_bytes": 771,
+  "patch_lines": 17,
+  "prompt_chars": 1568,
+  "evidence_mode": "native",
+  "context_files": [],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/A-native/attempt-1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/A-native/attempt-1/patch.diff"
+}

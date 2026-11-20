@@ -1,0 +1,44 @@
+{
+  "qid": "sympy__sympy-24213",
+  "label": "A-native-a1",
+  "seconds": 603.78,
+  "timed_out": true,
+  "exit_code": -9,
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_output_tokens": null,
+    "turns": 0,
+    "tool_calls": 33
+  },
+  "changed_files": [
+    "sympy/physics/units/unitsystem.py"
+  ],
+  "patch_paths": [
+    "sympy/physics/units/unitsystem.py"
+  ],
+  "event_paths": [
+    "sympy/physics/units/unitsystem.py",
+    "check_24213.py"
+  ],
+  "git_status_paths": [
+    "sympy/physics/units/unitsystem.py"
+  ],
+  "events_without_git_change": [
+    "check_24213.py"
+  ],
+  "git_changes_without_event": [],
+  "worktree_dirty": true,
+  "patch_bytes": 685,
+  "patch_lines": 13,
+  "prompt_chars": 1566,
+  "evidence_mode": "native",
+  "context_files": [],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-24213/A-native/attempt-1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-24213/A-native/attempt-1/patch.diff"
+}

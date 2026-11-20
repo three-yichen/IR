@@ -1,0 +1,14 @@
+{
+  "batch": "stage2-r3c-r3d-2026-11-20",
+  "git_sha": "e21abff0b399dcd6143e1aa82e7ddc834036d080",
+  "note": "sha256 of the exact stage-2 code used for the sphinx/sympy arms of the final matrix",
+  "files": {
+    "scripts/feedback/repair.py": "62900f78dbda736764767090a5061984ef5962b1bedad965272a04626d34ae00",
+    "scripts/feedback/evaluate.py": "976f01c13597eb98d629c238b7dd90fba58eabc098220f09fcd3c012e0510db6",
+    "scripts/repair/run_experiment.py": "376a0e851e910ad8f1ef0dbaae1b56493b8e906153a3a778248f60b7c5836490",
+    "scripts/repair/summarize.py": "ad29529c2272be267d224cb3b0c781360831934be9798c91280550f60ab45e94",
+    "scripts/repair/control.py": "6b8fa67efd9bca228c04cf497aab4f7d25abca982c63175e653de59d6ada8a01",
+    "scripts/repair/attribution.py": "961baefd7ebbb4f6edca85043e40cd41f01782de59d2aa3dddb6545bc30f4954",
+    "scripts/repair/tasks_all.json": "700365bf8b59843eaec6c9f107719f920a854c2da833efb5868fa1df99026ef8"
+  }
+}

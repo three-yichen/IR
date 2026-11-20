@@ -1,63 +1,64 @@
-# 第二阶段技术报告（暂停快照）
+# 第二阶段技术报告：Codex 修复闭环与 IR 证据注入
 
-日期：2026-11-18。状态：**工程闭环与版本验证完成，正式四组实验暂停，阶段未完成**。
+日期：2026-11-20。覆盖：2026-11-18 至 11-20 的 R1–R3d 全部正式批次。
 
-## 1. 已完成
+## 1. 这一阶段做了什么
 
-- 建立第一阶段 Git 基线：提交 `af22a59`，标签 `stage1-baseline`。
-- 审计并纳入 Stage 2 修复原型源码与历史结果；没有把隐藏测试补丁或原始逐事件流直接加入版本控制。
-- 新增真实的固定 RRF → 隔离 Codex → Docker 测试闭环。
-- 新增确定性失败归因：`RETRIEVAL_GAP`、`PATCH_ERROR`、`ENVIRONMENT_ERROR`、`UNKNOWN`。
-- 新增固定二次检索与选择性二次检索状态机，限制最多两次修复和一次补充检索。
-- 新增 A/B/C/D 四组统一运行器及结果汇总器。
-- 修复 Version Scope 的两个工程缺口：Retrieval 默认 commit 作用域，以及 feedback/app 数据根目录混用。
-- 为 6 个修复 Commit 建立 GitHub tree + 本地 tarball blob 的离线验证。
+在 6 个真实 SWE-bench 风格 Bug 上，用同一套隔离执行环境比较四种给 Codex 的检索条件：
 
-## 2. Git 验证结果
+- A：原生 Codex（不给外部检索结果，允许它自己搜仓库）。
+- B：首次修复前注入一次版本作用域的 RRF 检索结果。
+- C：首轮失败后无条件执行一次补充检索，再修一轮。
+- D：首轮失败后由确定性归因决定“补检索”还是“只重修”。
 
-| 指标 | 结果 | 分母/范围 |
-|---|---:|---|
-| 已验证 Commit | 6 / 6 | Stage 2 修复任务 |
-| 可索引路径覆盖 | 9,935 / 9,935 = 1.0 | GitHub 官方 tree ∩ 语料路径 |
-| 可索引内容一致 | 9,935 / 9,935 = 1.0 | 已验证视图文件 |
-| 快照完整率 | 9,935 / 9,935 = 1.0 | 目标 Commit 应索引文件 |
-| 完整源码树完全一致 | 2 / 6 | 全部 Git blob；其余仅非索引差异或已用精确 blob 修补 |
-| 完整源码树路径 | 25,258 | GitHub tree |
+全部 24 组使用：`gpt-6-sol` + medium、Codex 超时 600 s、评测超时 900 s、每组墙钟预算 2400 s、最多 2 轮修复、最多 1 次补充检索、Docker 无网隔离评测、`scope=version` 的 Git 验证视图。
 
-逐任务结果见 `results/eval/stage2_task_git_integrity.csv`。Django/Sphinx 的 Windows checkout 缺失静态图片或改变换行；其中唯一进入索引范围的 Sphinx 非 UTF-8 测试夹具已从 GitHub blob 精确恢复。
+## 2. 结果
 
-## 3. 修复闭环
+| Bug | A | B | C | D |
+|---|---|---|---|---|
+| django__django-14311 | PASS | PASS | PASS | PASS |
+| django__django-16315 | PASS* | PASS* | PASS | PASS* |
+| django__django-16560 | PASS | PASS | PASS | PASS |
+| sphinx-doc__sphinx-9229 | FAIL | FAIL | PASS* | FAIL |
+| sympy__sympy-23262 | FAIL | FAIL | FAIL | FAIL |
+| sympy__sympy-24213 | PASS* | PASS* | PASS* | PASS* |
 
-正式运行协议固定在 `scripts/repair/tasks_all.json`：相同 base commit、`gpt-6-sol`、medium reasoning、最多两次修复、一次补充检索、相同 Docker 测试超时。A 不给外部 IR；B 只注入一次 RRF；C 首次失败后固定检索一次；D 由确定性归因决定检索或直接重修。
+`PASS*`：补丁通过测试，但 Codex 在 600 s 被终止，非正常退出。
 
-Gold patch、Gold 文件与测试补丁只进入离线 evaluator。Codex 只能看到 issue、base checkout、公开 RRF 结果和真实失败日志。
+| 组 | 首轮成功 | 最终成功 | 超时 attempt | 平均墙钟 s |
+|---|---|---|---|---|
+| A | 4/6 | 4/6 | 5 | 763.3 |
+| B | 4/6 | 4/6 | 5 | 751.7 |
+| C | 4/6 | **5/6** | 4 | 754.4 |
+| D | 4/6 | 4/6 | 5 | 794.3 |
 
-## 4. 实验状态
+检索层：6 个 Bug 的初次 Recall@10 均值 0.75、MRR@10 均值 0.55；sphinx-9229 的 gold 文件从未进入 top-10。
 
-没有有效的正式 A/B/C/D 结果。四组 runner 仅在 Django 14311 的 legacy commit-scope pilot 中完整走通；四组最终均能产出通过测试的补丁。随后发现正式批次曾误用 commit scope 与低效的整树 diff，均主动撤销，并在用户要求暂停时停止最后一批。
+## 3. 主要发现
 
-因此：
+1. **IR 的效果只在最难的一个 Bug 上出现，而且很弱。** sphinx-9229 上 A/B/D 全部失败，只有 C 在第 2 轮修好。但该组二次检索并没有把 gold 文件带进 top-10（Recall 仍为 0），所以更可能是“失败信息 + 再检索 + 再尝试”这一组合起了作用，而不是检索命中本身。单 Bug、单样本，不能作为 IR 有效的证据。
+2. **选择性检索没有体现出优势。** D 在两个失败 Bug 上都没有触发检索：sphinx 首轮空补丁被判 `UNKNOWN`（0.35），23262 被判 `PATCH_ERROR`（0.72）。归因规则在“补丁只改无关文件”与“空补丁”两种真实情形下判断不足，直接压低了 D 的行为空间。
+3. **23262 的失败是模型改错，不是检索问题。** 四组 F2P 都通过，但都引入了 2 个 P2P 回归（`test_integral`、`test_double_integral`）；归因判 `PATCH_ERROR` 是准确的。
+4. **超时是主要干扰项。** 24 组里 10 组是“补丁通过但 Codex 超时”，5 组（23262、sphinx 的失败组）是超时且失败。600 s 对当前模型偏紧。
+5. **数据完整性**：耗时全部完整；Token 只覆盖 2–3 个 Bug/组（超时组无 `turn.completed` 事件），组级合计按缺失处理，未填 0。
 
-- IR 是否帮助 Codex：**暂无有效结论**。
-- 选择性迭代是否优于固定二次检索：**暂无有效结论**。
-- codex token 总量：正式批次无有效值；pilot 中仅 D 组有完整 input/output usage，其余不得填 0。
+## 4. 工程质量
 
-## 5. 测试与运行状态
+- 6/6 源码树用 mirror 的真实 commit tree 验证（含 sympy 执行位修复），不再有自比较。
+- 每个批次写 `provenance.json`（Git SHA / 未提交 diff SHA256 / 配置 SHA256），可判断批次间代码是否一致。
+- 本轮修复 3 个只有在 C/D 真正失败时才会暴露的缺陷：非 UTF-8 补丁采集崩溃、`Decision` dataclass 展开、归因 dict 与 dataclass 不匹配；均有回归测试。
+- sphinx-9229 的 Gold Patch 在本地环境 `resolved=true`，说明失败源于模型，不是环境。
 
-- 单元测试：63 项全部通过。
-- Version Scope 冒烟：`scope=version`、`source=git`、`verified=true`。
-- 固定 RRF、定位结构与检索记录接口已接入 runner。
-- 当前没有运行中的 Codex、评测、实验或 Docker 容器。
-- FastAPI/Web 的 Stage 1 测试仍通过；Stage 2 runner 直接复用 SnapshotIndex，不修改 API 契约。
+## 5. 局限
 
-## 6. 局限与风险
+- 样本 6 个 Bug、1 个难度层，4 个 Bug 四组全通过，天花板效应明显。
+- 24 组中 10 组超时，成功率与 Token 都受此影响；不区分“失败”与“超时失败”会误导结论。
+- 归因四类中 `RETRIEVAL_GAP` 与 `ENVIRONMENT_ERROR` 在真实数据里从未出现，规则未获校准。
+- 二次检索只真实触发 2 次，统计上不足以比较 C 与 D。
 
-1. 正式四组实验未完成，当前成功率与效率数字不能用于论文结论。
-2. 代码补丁采集依赖 Codex 结构化 `file_change` 事件；若模型通过任意 shell 命令写文件且不产生该事件，需要扩展或显式失败。
-3. 完整源码 checkout 仍有 4 个非索引差异；它们不影响 9,935 个可索引文件的验证视图，但影响“整个上游 tree 100% 一致”的更强命题。
-4. 当前只验证了 6 个修复任务，不代表 45 条检索 Query 都有可执行修复环境。
-5. 自动化归因仍是规则系统；没有用 Gold 反向拟合，也没有宣称复杂失败分类已充分校准。
+## 6. 结项判断
 
-## 7. 进入第三阶段判断
+第二阶段的目标是“把检索结论接到真实修复闭环上并能公平比较四组”，这一点已经达成：24 组全部可复现、可审计、协议一致。至于“IR 是否帮助 Codex”，当前数据只给出一句保守结论——**在一个困难 Bug 上出现过一次正向信号，其余样本无法区分四组**。
 
-暂不进入 VS Code 插件开发。应先完成正式四组矩阵并修正所有 runner 级问题；至少获得 3–5 个任务的完整、可审计结果后，再决定默认检索策略和第二阶段接口。
+建议按期收尾第二阶段，进入第三阶段前先做两件事：换一批更难、更多仓库的任务集（需要新建快照索引），以及按本轮真实失败案例重写归因规则（尤其是空补丁与无关文件）。

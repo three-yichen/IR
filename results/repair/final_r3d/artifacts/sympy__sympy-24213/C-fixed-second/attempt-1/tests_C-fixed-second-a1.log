@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /usr/local/bin/python
+architecture: 64-bit
+cache:        yes
+ground types: python 
+
+rootdir: /repo
+configfile: pytest.ini
+collecting ... collected 34 items
+
+sympy/physics/units/tests/test_quantities.py::test_str_repr PASSED       [  2%]
+sympy/physics/units/tests/test_quantities.py::test_eq PASSED             [  5%]
+sympy/physics/units/tests/test_quantities.py::test_convert_to PASSED     [  8%]
+sympy/physics/units/tests/test_quantities.py::test_Quantity_definition PASSED [ 11%]
+sympy/physics/units/tests/test_quantities.py::test_abbrev PASSED         [ 14%]
+sympy/physics/units/tests/test_quantities.py::test_print PASSED          [ 17%]
+sympy/physics/units/tests/test_quantities.py::test_Quantity_eq PASSED    [ 20%]
+sympy/physics/units/tests/test_quantities.py::test_add_sub PASSED        [ 23%]
+sympy/physics/units/tests/test_quantities.py::test_quantity_abs PASSED   [ 26%]
+sympy/physics/units/tests/test_quantities.py::test_check_unit_consistency PASSED [ 29%]
+sympy/physics/units/tests/test_quantities.py::test_mul_div PASSED        [ 32%]
+sympy/physics/units/tests/test_quantities.py::test_units PASSED          [ 35%]
+sympy/physics/units/tests/test_quantities.py::test_issue_quart PASSED    [ 38%]
+sympy/physics/units/tests/test_quantities.py::test_issue_5565 PASSED     [ 41%]
+sympy/physics/units/tests/test_quantities.py::test_find_unit PASSED      [ 44%]
+sympy/physics/units/tests/test_quantities.py::test_Quantity_derivative PASSED [ 47%]
+sympy/physics/units/tests/test_quantities.py::test_quantity_postprocessing PASSED [ 50%]
+sympy/physics/units/tests/test_quantities.py::test_factor_and_dimension PASSED [ 52%]
+sympy/physics/units/tests/test_quantities.py::test_factor_and_dimension_with_Abs XFAIL [ 55%]
+sympy/physics/units/tests/test_quantities.py::test_dimensional_expr_of_derivative PASSED [ 58%]
+sympy/physics/units/tests/test_quantities.py::test_get_dimensional_expr_with_function PASSED [ 61%]
+sympy/physics/units/tests/test_quantities.py::test_binary_information PASSED [ 64%]
+sympy/physics/units/tests/test_quantities.py::test_conversion_with_2_nonstandard_dimensions PASSED [ 67%]
+sympy/physics/units/tests/test_quantities.py::test_eval_subs PASSED      [ 70%]
+sympy/physics/units/tests/test_quantities.py::test_issue_14932 PASSED    [ 73%]
+sympy/physics/units/tests/test_quantities.py::test_issue_14547 PASSED    [ 76%]
+sympy/physics/units/tests/test_quantities.py::test_deprecated_quantity_methods PASSED [ 79%]
+sympy/physics/units/tests/test_quantities.py::test_issue_22164 PASSED    [ 82%]
+sympy/physics/units/tests/test_quantities.py::test_issue_22819 PASSED    [ 85%]
+sympy/physics/units/tests/test_quantities.py::test_issue_20288 PASSED    [ 88%]
+sympy/physics/units/tests/test_quantities.py::test_issue_24062 PASSED    [ 91%]
+sympy/physics/units/tests/test_quantities.py::test_issue_24211 PASSED    [ 94%]
+sympy/physics/units/tests/test_quantities.py::test_prefixed_property PASSED [ 97%]
+sympy/physics/units/tests/test_quantities.py::test_physics_constant PASSED [100%]
+
+======================== 33 passed, 1 xfailed in 6.20s =========================

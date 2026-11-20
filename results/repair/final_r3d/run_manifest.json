@@ -1,0 +1,50 @@
+{
+  "tasks": 1,
+  "arms": [
+    "A-native",
+    "B-rrf-once",
+    "C-fixed-second",
+    "D-selective"
+  ],
+  "codex_timeout": 600,
+  "test_timeout": 900,
+  "arm_budget": 2400.0,
+  "max_attempts": 2,
+  "started_at": 1795159651.1459994,
+  "seconds": 2798.39,
+  "rows": 4,
+  "provenance": {
+    "code_git_sha": "e21abff0b399dcd6143e1aa82e7ddc834036d080",
+    "code_diff_sha256": "2592e90e983716e122f77c645f0078c3f1e927dc592270b80e71b1d9d439d150",
+    "code_untracked_files": 202,
+    "config": {
+      "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_all.json",
+      "tasks_sha256": "700365bf8b59843eaec6c9f107719f920a854c2da833efb5868fa1df99026ef8",
+      "qids": [
+        "sympy__sympy-24213"
+      ],
+      "arms": [
+        "A-native",
+        "B-rrf-once",
+        "C-fixed-second",
+        "D-selective"
+      ],
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "codex_timeout": 600,
+      "test_timeout": 900,
+      "arm_budget": 2400.0,
+      "max_attempts": 2,
+      "max_supplemental_retrievals": 1,
+      "retrieval_scope": "version",
+      "retrieval_method": "fuse",
+      "retrieval_top_k": 10,
+      "retrieval_expand_budget": 10,
+      "retrieval_hops": 1,
+      "retrieval_depth": 200,
+      "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_r3d",
+      "results_dir": "/mnt/f/IR/IR/results/repair/final_r3d"
+    },
+    "config_sha256": "e2c972f30af841344ca5aed6af96c2107c471bdb4b28d0529b0444ea7339c4a4"
+  }
+}

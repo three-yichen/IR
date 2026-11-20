@@ -1,0 +1,56 @@
+{
+  "qid": "sympy__sympy-23262",
+  "label": "C-fixed-second-a1",
+  "seconds": 365.74,
+  "timed_out": false,
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 639753,
+    "cached_input_tokens": 617088,
+    "output_tokens": 5577,
+    "reasoning_output_tokens": 0,
+    "turns": 1,
+    "tool_calls": 21
+  },
+  "changed_files": [
+    "sympy/utilities/lambdify.py",
+    "sympy/utilities/tests/test_lambdify.py"
+  ],
+  "patch_paths": [
+    "sympy/utilities/lambdify.py",
+    "sympy/utilities/tests/test_lambdify.py"
+  ],
+  "event_paths": [
+    "sympy/utilities/lambdify.py",
+    "sympy/utilities/tests/test_lambdify.py"
+  ],
+  "git_status_paths": [
+    "sympy/utilities/lambdify.py",
+    "sympy/utilities/tests/test_lambdify.py"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [],
+  "worktree_dirty": true,
+  "patch_bytes": 1146,
+  "patch_lines": 31,
+  "prompt_chars": 11422,
+  "evidence_mode": "ir",
+  "context_files": [
+    "sympy/utilities/lambdify.py",
+    "sympy/utilities/tests/test_lambdify.py",
+    "sympy/printing/codeprinter.py",
+    "sympy/plotting/experimental_lambdify.py",
+    "sympy/printing/theanocode.py",
+    "sympy/printing/c.py",
+    "sympy/printing/lambdarepr.py",
+    "sympy/utilities/codegen.py",
+    "sympy/core/sympify.py",
+    "sympy/printing/fortran.py"
+  ],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-23262/C-fixed-second/attempt-1/patch.diff"
+}

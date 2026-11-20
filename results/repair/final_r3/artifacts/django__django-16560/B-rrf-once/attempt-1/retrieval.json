@@ -1,0 +1,306 @@
+{
+  "qid": "django__django-16560",
+  "label": "shared-rrf-initial",
+  "method": "fuse",
+  "policy": "ranked_conditioned",
+  "requested_scope": "version",
+  "top_k": 10,
+  "expand_budget": 10,
+  "hops": 1,
+  "depth": 200,
+  "query": "Allow to customize the code attribute of ValidationError raised by BaseConstraint.validate\nDescription\n\t\nIt is currently possible to customize the violation_error_message of a ValidationError raised by a constraint but not the code.\nI'd like to add a new violation_error_message parameter to BaseConstraint to allow to easily add one.\nCurrently, to achieve the same result, you have to subclass the constraint to tweak validate to catch and reraise the ValidationError.\nSince the documentation recommends to Provide a descriptive error code to the constructor: when raising a ValidationError in ​https://docs.djangoproject.com/en/4.1/ref/forms/validation/#raising-validationerror , I think it would make sense to provide this possibility for errors raised by constraints.\nIf you think it would be a good idea, I'd be happy to work on a PR.\n",
+  "query_chars": 840,
+  "seconds": 9.53,
+  "scope": {
+    "repo": "django/django",
+    "commit": "51c9bb7c",
+    "full_commit": "51c9bb7cd16081133af4f0ab6d06572660309730",
+    "files": 2175,
+    "scope": "version"
+  },
+  "strategy": {
+    "requested": "fuse",
+    "effective_weights": {
+      "bm25": 0.5,
+      "dense": 0.5
+    },
+    "routing": {
+      "rule": "fixed",
+      "strategy": "fixed-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "fixed strategy without query-dependent routing",
+      "version": "route-v2"
+    },
+    "evidence": {
+      "chars": 840,
+      "words": 120,
+      "backticked_spans": 0,
+      "backticked_identifiers": 0,
+      "code_identifiers": 0,
+      "mentioned_paths": [],
+      "error_keywords": 0,
+      "has_traceback": false,
+      "code_fences": 0,
+      "exact_anchors": 0,
+      "anchor_density": 0.0
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": false,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 0,
+        "detail": ""
+      },
+      {
+        "name": "code symbols",
+        "value": 0,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 0,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 120,
+        "detail": "0 exact anchors"
+      }
+    ],
+    "dense_available": true,
+    "decision": "fuse",
+    "needs_dense": true,
+    "fusion_config": null,
+    "expansion": {
+      "policy": "ranked_conditioned",
+      "status": "expanded: minimum graph support 2; minimum query overlap 1",
+      "budget": 10,
+      "hops": 1
+    }
+  },
+  "timing": {
+    "evidence_ms": 25.0,
+    "bm25_index_ms": 1532.1,
+    "bm25_ms": 15.7,
+    "dense_encoder_ms": 7549.1,
+    "dense_ms": 310.8,
+    "fuse_ms": 0.3,
+    "graph_load_ms": 3.1,
+    "expand_ms": 0.1,
+    "render_ms": 60.7,
+    "coverage_ms": 28.8,
+    "total_ms": 9525.5
+  },
+  "cost": {
+    "bm25_documents": 2175,
+    "dense_documents": 2162,
+    "ranked_candidates": 10,
+    "expanded_candidates": 0,
+    "graph_nodes_scanned": 0
+  },
+  "coverage": {
+    "repo": "django/django",
+    "commit": "51c9bb7c",
+    "scope": "version",
+    "view": {
+      "source": "git",
+      "verified": true,
+      "git_files": 6650,
+      "paths_in_commit": 2175,
+      "content_matched_documents": 2162,
+      "content_missing_from_archive": 13,
+      "corpus_paths_absent_from_commit": 169,
+      "corpus_documents": null,
+      "corpus_paths": 2344,
+      "resolved_paths": null,
+      "paths_at_base_commit": null,
+      "paths_inherited_from_older_commits": null,
+      "paths_only_archived_after_base": null,
+      "base_rank": null,
+      "cached": false,
+      "build_seconds": 0.24
+    },
+    "snapshot_files": 2175,
+    "corpus_docs_for_commit": 74,
+    "snapshot_corpus_alignment": 29.392,
+    "repo_distinct_paths": 2344,
+    "repo_path_coverage": 0.928,
+    "dense_embedded_docs": 2162,
+    "dense_path_coverage": 0.994,
+    "global_dense_docs": 58058,
+    "graph_available": false,
+    "graph_path_coverage": 0.0,
+    "graph_nodes": 0,
+    "graph_edges": 0,
+    "warnings": [
+      "13 files in this commit were missing from the archive and were read from Git; they have no dense embedding",
+      "dense embeddings cover 2162/2175 snapshot files; unembedded files are ranked after embedded files",
+      "no code graph for this snapshot: structural expansion disabled"
+    ]
+  },
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "django/db/models/constraints.py",
+      "score": 0.014953,
+      "evidence": {
+        "bm25_rank": 14,
+        "bm25_score": 45.5046,
+        "dense_rank": 1,
+        "dense_score": 0.3372,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n\nclass BaseConstraint:\n    default_violation_error_message = _(\"Constraint “%(name)s” is violated.\")\n    violation_error_message = None\n\n    # RemovedInDjango60Warning: When the deprecation ends, replace with:\n    # def __init__(self, *, name, violation_error_message=None):\n    def __init__(self, *args, name=None, violation_error_message=None):\n        # RemovedInDjango60Warning.\n        if name is None and not args:\n            raise TypeError(\n                f\"{self.__class__.__name__}.__init__() missing 1 required keyword-only \"\n                f\"argument: 'name'\"\n            )\n        self.name = name\n        if violation_error_message is not None:\n            self.violation_error_message = violation_error_message\n        else:\n            self.violation_error_message = self.default_violation_error_message\n        # RemovedInDjango60Warning.\n        if args:",
+      "snippet_start_line": 17
+    },
+    {
+      "rank": 2,
+      "path": "django/db/models/base.py",
+      "score": 0.013878,
+      "evidence": {
+        "bm25_rank": 2,
+        "bm25_score": 55.1167,
+        "dense_rank": 26,
+        "dense_score": 0.237,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        errors = {}\n        for model_class, model_constraints in constraints:\n            for constraint in model_constraints:\n                try:\n                    constraint.validate(model_class, self, exclude=exclude, using=using)\n                except ValidationError as e:\n                    if (\n                        getattr(e, \"code\", None) == \"unique\"\n                        and len(constraint.fields) == 1\n                    ):\n                        errors.setdefault(constraint.fields[0], []).append(e)\n                    else:\n                        errors = e.update_error_dict(errors)\n        if errors:\n            raise ValidationError(errors)\n\n    def full_clean(self, exclude=None, validate_unique=True, validate_constraints=True):\n        \"\"\"\n        Call clean_fields(), clean(), validate_unique(), and\n        validate_constraints() on the model. Raise a ValidationError for any\n        errors that occur.\n        \"\"\"",
+      "snippet_start_line": 1441
+    },
+    {
+      "rank": 3,
+      "path": "tests/constraints/tests.py",
+      "score": 0.013131,
+      "evidence": {
+        "bm25_rank": 6,
+        "bm25_score": 49.4273,
+        "dense_rank": 30,
+        "dense_score": 0.2287,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        msg = \"This method must be implemented by a subclass.\"\n        with self.assertRaisesMessage(NotImplementedError, msg):\n            c.validate(None, None)\n\n    def test_default_violation_error_message(self):\n        c = BaseConstraint(name=\"name\")\n        self.assertEqual(\n            c.get_violation_error_message(), \"Constraint “name” is violated.\"\n        )\n\n    def test_custom_violation_error_message(self):\n        c = BaseConstraint(\n            name=\"base_name\", violation_error_message=\"custom %(name)s message\"\n        )\n        self.assertEqual(c.get_violation_error_message(), \"custom base_name message\")\n\n    def test_custom_violation_error_message_clone(self):\n        constraint = BaseConstraint(\n            name=\"base_name\",\n            violation_error_message=\"custom %(name)s message\",\n        ).clone()\n        self.assertEqual(",
+      "snippet_start_line": 54
+    },
+    {
+      "rank": 4,
+      "path": "django/forms/forms.py",
+      "score": 0.012987,
+      "evidence": {
+        "bm25_rank": 17,
+        "bm25_score": 44.6542,
+        "dense_rank": 17,
+        "dense_score": 0.2602,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        Update the content of `self._errors`.\n\n        The `field` argument is the name of the field to which the errors\n        should be added. If it's None, treat the errors as NON_FIELD_ERRORS.\n\n        The `error` argument can be a single error, a list of errors, or a\n        dictionary that maps field names to lists of errors. An \"error\" can be\n        either a simple string or an instance of ValidationError with its\n        message attribute set and a \"list or dictionary\" can be an actual\n        `list` or `dict` or an instance of ValidationError with its\n        `error_list` or `error_dict` attribute set.\n\n        If `error` is a dictionary, the `field` argument *must* be None and\n        errors will be added to the fields that correspond to the keys of the\n        dictionary.\n        \"\"\"\n        if not isinstance(error, ValidationError):\n            # Normalize to ValidationError and let its constructor\n            # do the hard work of making sense of the input.\n            error = ValidationError(error)\n\n        if hasattr(error, \"error_dict\"):",
+      "snippet_start_line": 259
+    },
+    {
+      "rank": 5,
+      "path": "django/forms/models.py",
+      "score": 0.012744,
+      "evidence": {
+        "bm25_rank": 3,
+        "bm25_score": 53.3687,
+        "dense_rank": 44,
+        "dense_score": 0.2172,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        for field, messages in error_dict.items():\n            if (\n                field == NON_FIELD_ERRORS\n                and opts.error_messages\n                and NON_FIELD_ERRORS in opts.error_messages\n            ):\n                error_messages = opts.error_messages[NON_FIELD_ERRORS]\n            elif field in self.fields:\n                error_messages = self.fields[field].error_messages\n            else:\n                continue\n\n            for message in messages:\n                if (\n                    isinstance(message, ValidationError)\n                    and message.code in error_messages\n                ):\n                    message.message = error_messages[message.code]\n\n        self.add_error(None, errors)\n\n    def _post_clean(self):",
+      "snippet_start_line": 441
+    },
+    {
+      "rank": 6,
+      "path": "django/contrib/postgres/constraints.py",
+      "score": 0.012439,
+      "evidence": {
+        "bm25_rank": 28,
+        "bm25_score": 42.2662,
+        "dense_rank": 14,
+        "dense_score": 0.2617,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "                and self.deferrable == other.deferrable\n                and self.include == other.include\n                and self.violation_error_message == other.violation_error_message\n            )\n        return super().__eq__(other)\n\n    def __repr__(self):\n        return \"<%s: index_type=%s expressions=%s name=%s%s%s%s%s>\" % (\n            self.__class__.__qualname__,\n            repr(self.index_type),\n            repr(self.expressions),\n            repr(self.name),\n            \"\" if self.condition is None else \" condition=%s\" % self.condition,\n            \"\" if self.deferrable is None else \" deferrable=%r\" % self.deferrable,\n            \"\" if not self.include else \" include=%s\" % repr(self.include),\n            (\n                \"\"\n                if self.violation_error_message is None\n                or self.violation_error_message == self.default_violation_error_message\n                else \" violation_error_message=%r\" % self.violation_error_message\n            ),\n        )",
+      "snippet_start_line": 150
+    },
+    {
+      "rank": 7,
+      "path": "django/db/backends/mysql/validation.py",
+      "score": 0.012285,
+      "evidence": {
+        "bm25_rank": 29,
+        "bm25_score": 41.9532,
+        "dense_rank": 15,
+        "dense_score": 0.2611,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        \"\"\"\n        MySQL has the following field length restriction:\n        No character (varchar) fields can have a length exceeding 255\n        characters if they have a unique index on them.\n        MySQL doesn't support a database index on some data types.\n        \"\"\"\n        errors = []\n        if (\n            field_type.startswith(\"varchar\")\n            and field.unique\n            and (field.max_length is None or int(field.max_length) > 255)\n        ):\n            errors.append(\n                checks.Warning(\n                    \"%s may not allow unique CharFields to have a max_length \"\n                    \"> 255.\" % self.connection.display_name,\n                    obj=field,\n                    hint=(\n                        \"See: https://docs.djangoproject.com/en/%s/ref/\"\n                        \"databases/#mysql-character-fields\" % get_docs_version()\n                    ),\n                    id=\"mysql.W003\",",
+      "snippet_start_line": 39
+    },
+    {
+      "rank": 8,
+      "path": "django/forms/formsets.py",
+      "score": 0.011673,
+      "evidence": {
+        "bm25_rank": 35,
+        "bm25_score": 39.8705,
+        "dense_rank": 18,
+        "dense_score": 0.26,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "                TOTAL_FORM_COUNT\n            ] > self.absolute_max:\n                raise ValidationError(\n                    self.error_messages[\"too_many_forms\"] % {\"num\": self.max_num},\n                    code=\"too_many_forms\",\n                )\n            if (\n                self.validate_min\n                and self.total_form_count()\n                - len(self.deleted_forms)\n                - empty_forms_count\n                < self.min_num\n            ):\n                raise ValidationError(\n                    self.error_messages[\"too_few_forms\"] % {\"num\": self.min_num},\n                    code=\"too_few_forms\",\n                )\n            # Give self.clean() a chance to do cross-form validation.\n            self.clean()\n        except ValidationError as e:\n            self._non_form_errors = self.error_class(\n                e.error_list,",
+      "snippet_start_line": 436
+    },
+    {
+      "rank": 9,
+      "path": "django/db/backends/mysql/base.py",
+      "score": 0.011046,
+      "evidence": {
+        "bm25_rank": 19,
+        "bm25_score": 44.2051,
+        "dense_rank": 46,
+        "dense_score": 0.2161,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n    operators = {\n        \"exact\": \"= %s\",\n        \"iexact\": \"LIKE %s\",\n        \"contains\": \"LIKE BINARY %s\",\n        \"icontains\": \"LIKE %s\",\n        \"gt\": \"> %s\",\n        \"gte\": \">= %s\",\n        \"lt\": \"< %s\",\n        \"lte\": \"<= %s\",\n        \"startswith\": \"LIKE BINARY %s\",\n        \"endswith\": \"LIKE BINARY %s\",\n        \"istartswith\": \"LIKE %s\",\n        \"iendswith\": \"LIKE %s\",\n    }\n\n    # The patterns below are used to generate SQL pattern lookup clauses when\n    # the right-hand side of the lookup isn't a raw string (it might be an expression\n    # or the result of a bilateral transformation).\n    # In those cases, special characters for LIKE operators (e.g. \\, *, _) should be\n    # escaped on database side.\n    #",
+      "snippet_start_line": 152
+    },
+    {
+      "rank": 10,
+      "path": "tests/validation/tests.py",
+      "score": 0.010931,
+      "evidence": {
+        "bm25_rank": 72,
+        "bm25_score": 33.4683,
+        "dense_rank": 10,
+        "dense_score": 0.2753,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "    ModelToValidate,\n)\n\n\nclass BaseModelValidationTests(ValidationAssertions, TestCase):\n    def test_missing_required_field_raises_error(self):\n        mtv = ModelToValidate(f_with_custom_validator=42)\n        self.assertFailsValidation(mtv.full_clean, [\"name\", \"number\"])\n\n    def test_with_correct_value_model_validates(self):\n        mtv = ModelToValidate(number=10, name=\"Some Name\")\n        self.assertIsNone(mtv.full_clean())\n\n    def test_custom_validate_method(self):\n        mtv = ModelToValidate(number=11)\n        self.assertFailsValidation(mtv.full_clean, [NON_FIELD_ERRORS, \"name\"])\n\n    def test_wrong_FK_value_raises_error(self):\n        mtv = ModelToValidate(number=10, name=\"Some Name\", parent_id=3)\n        self.assertFieldFailsValidationWithMessage(\n            mtv.full_clean,\n            \"parent\",",
+      "snippet_start_line": 12
+    }
+  ],
+  "ranked_paths": [
+    "django/db/models/constraints.py",
+    "django/db/models/base.py",
+    "tests/constraints/tests.py",
+    "django/forms/forms.py",
+    "django/forms/models.py",
+    "django/contrib/postgres/constraints.py",
+    "django/db/backends/mysql/validation.py",
+    "django/forms/formsets.py",
+    "django/db/backends/mysql/base.py",
+    "tests/validation/tests.py"
+  ],
+  "expanded": [],
+  "expanded_paths": [],
+  "feedback_seeds": [],
+  "seeded_expansion": [],
+  "seeded_paths": [],
+  "snapshot_files": 2175
+}

@@ -1,0 +1,5 @@
+The automated test suite was run against your patch and did not pass.
+Failing tests:
+- test_class_alias_having_doccomment
+
+Files your previous attempt changed: .repro_analyzer.py, .repro_build.py, .repro_build2.py, .repro_build3.py, .repro_build4.py, .repro_fuzz.py, .repro_plain_int.py

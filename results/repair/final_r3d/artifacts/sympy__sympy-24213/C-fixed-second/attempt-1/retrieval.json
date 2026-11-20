@@ -1,0 +1,308 @@
+{
+  "qid": "sympy__sympy-24213",
+  "label": "shared-rrf-initial",
+  "method": "fuse",
+  "policy": "ranked_conditioned",
+  "requested_scope": "version",
+  "top_k": 10,
+  "expand_budget": 10,
+  "hops": 1,
+  "depth": 200,
+  "query": "collect_factor_and_dimension does not detect equivalent dimensions in addition\nCode to reproduce:\n```python\nfrom sympy.physics import units\nfrom sympy.physics.units.systems.si import SI\n\nv1 = units.Quantity('v1')\nSI.set_quantity_dimension(v1, units.velocity)\nSI.set_quantity_scale_factor(v1, 2 * units.meter / units.second)\n\na1 = units.Quantity('a1')\nSI.set_quantity_dimension(a1, units.acceleration)\nSI.set_quantity_scale_factor(a1, -9.8 * units.meter / units.second**2)\n\nt1 = units.Quantity('t1')\nSI.set_quantity_dimension(t1, units.time)\nSI.set_quantity_scale_factor(t1, 5 * units.second)\n\nexpr1 = a1*t1 + v1\nSI._collect_factor_and_dimension(expr1)\n```\nResults in:\n```\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n  File \"C:\\Python\\Python310\\lib\\site-packages\\sympy\\physics\\units\\unitsystem.py\", line 179, in _collect_factor_and_dimension\n    raise ValueError(\nValueError: Dimension of \"v1\" is Dimension(velocity), but it should be Dimension(acceleration*time)\n```\n",
+  "query_chars": 996,
+  "seconds": 22.24,
+  "scope": {
+    "repo": "sympy/sympy",
+    "commit": "e8c22f6e",
+    "full_commit": "e8c22f6eac7314be8d92590bfff92ced79ee03e2",
+    "files": 1473,
+    "scope": "version"
+  },
+  "strategy": {
+    "requested": "fuse",
+    "effective_weights": {
+      "bm25": 0.5,
+      "dense": 0.5
+    },
+    "routing": {
+      "rule": "fixed",
+      "strategy": "fixed-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "fixed strategy without query-dependent routing",
+      "version": "route-v2"
+    },
+    "evidence": {
+      "chars": 996,
+      "words": 92,
+      "backticked_spans": 1,
+      "backticked_identifiers": 0,
+      "code_identifiers": 0,
+      "mentioned_paths": [
+        "unitsystem.py"
+      ],
+      "error_keywords": 3,
+      "has_traceback": true,
+      "code_fences": 2,
+      "exact_anchors": 5,
+      "anchor_density": 5.435
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": true,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 1,
+        "detail": "unitsystem.py"
+      },
+      {
+        "name": "code symbols",
+        "value": 0,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 3,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 92,
+        "detail": "5 exact anchors"
+      }
+    ],
+    "dense_available": true,
+    "decision": "fuse",
+    "needs_dense": true,
+    "fusion_config": null,
+    "expansion": {
+      "policy": "ranked_conditioned",
+      "status": "expanded: minimum graph support 2; minimum query overlap 1",
+      "budget": 10,
+      "hops": 1
+    }
+  },
+  "timing": {
+    "evidence_ms": 44.9,
+    "bm25_index_ms": 5321.2,
+    "bm25_ms": 23.6,
+    "dense_encoder_ms": 15647.3,
+    "dense_ms": 1102.4,
+    "fuse_ms": 0.2,
+    "graph_load_ms": 14.7,
+    "expand_ms": 0.1,
+    "render_ms": 62.9,
+    "coverage_ms": 24.0,
+    "total_ms": 22241.4
+  },
+  "cost": {
+    "bm25_documents": 1473,
+    "dense_documents": 1472,
+    "ranked_candidates": 10,
+    "expanded_candidates": 0,
+    "graph_nodes_scanned": 0
+  },
+  "coverage": {
+    "repo": "sympy/sympy",
+    "commit": "e8c22f6e",
+    "scope": "version",
+    "view": {
+      "source": "git",
+      "verified": true,
+      "git_files": 1999,
+      "paths_in_commit": 1473,
+      "content_matched_documents": 1472,
+      "content_missing_from_archive": 1,
+      "corpus_paths_absent_from_commit": 114,
+      "corpus_documents": null,
+      "corpus_paths": 1587,
+      "resolved_paths": null,
+      "paths_at_base_commit": null,
+      "paths_inherited_from_older_commits": null,
+      "paths_only_archived_after_base": null,
+      "base_rank": null,
+      "cached": true,
+      "build_seconds": 0.18
+    },
+    "snapshot_files": 1473,
+    "corpus_docs_for_commit": 88,
+    "snapshot_corpus_alignment": 16.739,
+    "repo_distinct_paths": 1587,
+    "repo_path_coverage": 0.928,
+    "dense_embedded_docs": 1472,
+    "dense_path_coverage": 0.999,
+    "global_dense_docs": 58058,
+    "graph_available": false,
+    "graph_path_coverage": 0.0,
+    "graph_nodes": 0,
+    "graph_edges": 0,
+    "warnings": [
+      "1 files in this commit were missing from the archive and were read from Git; they have no dense embedding",
+      "dense embeddings cover 1472/1473 snapshot files; unembedded files are ranked after embedded files",
+      "no code graph for this snapshot: structural expansion disabled"
+    ]
+  },
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "sympy/physics/units/__init__.py",
+      "score": 0.016261,
+      "evidence": {
+        "bm25_rank": 2,
+        "bm25_score": 86.3558,
+        "dense_rank": 1,
+        "dense_score": 0.3765,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": ")\n\nfrom .systems import (\n    mks, mksa, si\n)\n\n\ndef find_unit(quantity, unit_system=\"SI\"):\n    \"\"\"\n    Return a list of matching units or dimension names.\n\n    - If ``quantity`` is a string -- units/dimensions containing the string\n    `quantity`.\n    - If ``quantity`` is a unit or dimension -- units having matching base\n    units or dimensions.\n\n    Examples\n    ========\n\n    >>> from sympy.physics import units as u\n    >>> u.find_unit('charge')\n    ['C', 'coulomb', 'coulombs', 'planck_charge', 'elementary_charge']",
+      "snippet_start_line": 211
+    },
+    {
+      "rank": 2,
+      "path": "sympy/physics/units/dimensions.py",
+      "score": 0.015749,
+      "evidence": {
+        "bm25_rank": 4,
+        "bm25_score": 78.6417,
+        "dense_rank": 3,
+        "dense_score": 0.3483,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        self._quantity_scale_factors = {}\n\n    def set_quantity_dimension(self, unit, dimension):\n        from sympy.physics.units import Quantity\n        dimension = sympify(dimension)\n        if not isinstance(dimension, Dimension):\n            if dimension == 1:\n                dimension = Dimension(1)\n            else:\n                raise ValueError(\"expected dimension or 1\")\n        elif isinstance(dimension, Quantity):\n            dimension = self.get_quantity_dimension(dimension)\n        self._quantity_dimension_map[unit] = dimension\n\n    def set_quantity_scale_factor(self, unit, scale_factor):\n        from sympy.physics.units import Quantity\n        from sympy.physics.units.prefixes import Prefix\n        scale_factor = sympify(scale_factor)\n        # replace all prefixes by their ratio to canonical units:\n        scale_factor = scale_factor.replace(\n            lambda x: isinstance(x, Prefix),\n            lambda x: x.scale_factor",
+      "snippet_start_line": 38
+    },
+    {
+      "rank": 3,
+      "path": "sympy/physics/units/tests/test_unitsystem.py",
+      "score": 0.015045,
+      "evidence": {
+        "bm25_rank": 8,
+        "bm25_score": 73.5409,
+        "dense_rank": 5,
+        "dense_score": 0.3384,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from sympy.physics.units import DimensionSystem, joule, second, ampere\n\nfrom sympy.core.numbers import Rational\nfrom sympy.core.singleton import S\nfrom sympy.physics.units.definitions import c, kg, m, s\nfrom sympy.physics.units.definitions.dimension_definitions import length, time\nfrom sympy.physics.units.quantities import Quantity\nfrom sympy.physics.units.unitsystem import UnitSystem\nfrom sympy.physics.units.util import convert_to\n\n\ndef test_definition():\n    # want to test if the system can have several units of the same dimension\n    dm = Quantity(\"dm\")\n    base = (m, s)\n    # base_dim = (m.dimension, s.dimension)\n    ms = UnitSystem(base, (c, dm), \"MS\", \"MS system\")\n    ms.set_quantity_dimension(dm, length)\n    ms.set_quantity_scale_factor(dm, Rational(1, 10))\n\n    assert set(ms._base_units) == set(base)\n    assert set(ms._units) == {m, s, c, dm}",
+      "snippet_start_line": 1
+    },
+    {
+      "rank": 4,
+      "path": "sympy/physics/units/util.py",
+      "score": 0.014822,
+      "evidence": {
+        "bm25_rank": 6,
+        "bm25_score": 75.7611,
+        "dense_rank": 9,
+        "dense_score": 0.3165,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from collections.abc import Iterable\nfrom typing import Optional\n\nfrom sympy import default_sort_key\nfrom sympy.core.add import Add\nfrom sympy.core.containers import Tuple\nfrom sympy.core.mul import Mul\nfrom sympy.core.power import Pow\nfrom sympy.core.sorting import ordered\nfrom sympy.core.sympify import sympify\nfrom sympy.matrices.common import NonInvertibleMatrixError\nfrom sympy.physics.units.dimensions import Dimension, DimensionSystem\nfrom sympy.physics.units.prefixes import Prefix\nfrom sympy.physics.units.quantities import Quantity\nfrom sympy.physics.units.unitsystem import UnitSystem\nfrom sympy.utilities.iterables import sift\n\n\ndef _get_conversion_matrix_for_expr(expr, target_units, unit_system):\n    from sympy.matrices.dense import Matrix\n\n    dimension_system = unit_system.get_dimension_system()",
+      "snippet_start_line": 5
+    },
+    {
+      "rank": 5,
+      "path": "sympy/physics/units/definitions/unit_definitions.py",
+      "score": 0.014312,
+      "evidence": {
+        "bm25_rank": 7,
+        "bm25_score": 74.3205,
+        "dense_rank": 13,
+        "dense_score": 0.3008,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "# Common length units\n\nkm = kilometer = kilometers = Quantity(\"kilometer\", abbrev=\"km\")\nkm.set_global_relative_scale_factor(kilo, meter)\n\ndm = decimeter = decimeters = Quantity(\"decimeter\", abbrev=\"dm\")\ndm.set_global_relative_scale_factor(deci, meter)\n\ncm = centimeter = centimeters = Quantity(\"centimeter\", abbrev=\"cm\")\ncm.set_global_relative_scale_factor(centi, meter)\n\nmm = millimeter = millimeters = Quantity(\"millimeter\", abbrev=\"mm\")\nmm.set_global_relative_scale_factor(milli, meter)\n\num = micrometer = micrometers = micron = microns = \\\n    Quantity(\"micrometer\", abbrev=\"um\", latex_repr=r'\\mu\\text{m}')\num.set_global_relative_scale_factor(micro, meter)\n\nnm = nanometer = nanometers = Quantity(\"nanometer\", abbrev=\"nm\")\nnm.set_global_relative_scale_factor(nano, meter)\n\npm = picometer = picometers = Quantity(\"picometer\", abbrev=\"pm\")",
+      "snippet_start_line": 126
+    },
+    {
+      "rank": 6,
+      "path": "sympy/physics/units/unitsystem.py",
+      "score": 0.013825,
+      "evidence": {
+        "bm25_rank": 9,
+        "bm25_score": 69.7218,
+        "dense_rank": 16,
+        "dense_score": 0.2907,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        return S.One\n\n    def _collect_factor_and_dimension(self, expr):\n        \"\"\"\n        Return tuple with scale factor expression and dimension expression.\n        \"\"\"\n        from sympy.physics.units import Quantity\n        if isinstance(expr, Quantity):\n            return expr.scale_factor, expr.dimension\n        elif isinstance(expr, Mul):\n            factor = 1\n            dimension = Dimension(1)\n            for arg in expr.args:\n                arg_factor, arg_dim = self._collect_factor_and_dimension(arg)\n                factor *= arg_factor\n                dimension *= arg_dim\n            return factor, dimension\n        elif isinstance(expr, Pow):\n            factor, dim = self._collect_factor_and_dimension(expr.base)\n            exp_factor, exp_dim = self._collect_factor_and_dimension(expr.exp)\n            if self.get_dimension_system().is_dimensionless(exp_dim):\n                exp_dim = 1",
+      "snippet_start_line": 150
+    },
+    {
+      "rank": 7,
+      "path": "sympy/physics/units/systems/cgs.py",
+      "score": 0.013536,
+      "evidence": {
+        "bm25_rank": 11,
+        "bm25_score": 58.6587,
+        "dense_rank": 17,
+        "dense_score": 0.2841,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\ncgs_gauss.set_quantity_dimension(gauss, magnetic_density)\ncgs_gauss.set_quantity_scale_factor(gauss, sqrt(gram/centimeter)/second)\n\ncgs_gauss.set_quantity_dimension(tesla, magnetic_density)\n\ncgs_gauss.set_quantity_dimension(maxwell, magnetic_flux)\ncgs_gauss.set_quantity_scale_factor(maxwell, sqrt(centimeter**3*gram)/second)\n\n# SI units expressed in CGS-gaussian units:\ncgs_gauss.set_quantity_scale_factor(coulomb, speed_of_light*statcoulomb/10)\ncgs_gauss.set_quantity_scale_factor(ampere, speed_of_light*statcoulomb/second/10)\ncgs_gauss.set_quantity_scale_factor(volt, speed_of_light*statvolt/10**6)\ncgs_gauss.set_quantity_scale_factor(weber, 10**8*maxwell)\ncgs_gauss.set_quantity_scale_factor(tesla, 10**4*gauss)\ncgs_gauss.set_quantity_scale_factor(debye, One/10**18*statcoulomb*centimeter)\ncgs_gauss.set_quantity_scale_factor(oersted, sqrt(gram/centimeter)/second)\ncgs_gauss.set_quantity_scale_factor(ohm, 10**9/speed_of_light**2*second/centimeter)\ncgs_gauss.set_quantity_scale_factor(farad, One/10**9*speed_of_light**2*centimeter)\ncgs_gauss.set_quantity_scale_factor(henry, 10**9/speed_of_light**2/centimeter*second**2)\n\n# Coulomb's constant:",
+      "snippet_start_line": 49
+    },
+    {
+      "rank": 8,
+      "path": "sympy/physics/units/tests/test_dimensions.py",
+      "score": 0.013247,
+      "evidence": {
+        "bm25_rank": 32,
+        "bm25_score": 41.628,
+        "dense_rank": 4,
+        "dense_score": 0.3412,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from sympy.physics.units.systems.si import dimsys_SI\n\nfrom sympy.core.numbers import pi\nfrom sympy.core.singleton import S\nfrom sympy.core.symbol import Symbol\nfrom sympy.functions.elementary.complexes import Abs\nfrom sympy.functions.elementary.exponential import log\nfrom sympy.functions.elementary.miscellaneous import sqrt\nfrom sympy.functions.elementary.trigonometric import (acos, atan2, cos)\nfrom sympy.physics.units.dimensions import Dimension\nfrom sympy.physics.units.definitions.dimension_definitions import (\n    length, time, mass, force, pressure, angle\n)\nfrom sympy.physics.units import foot\nfrom sympy.testing.pytest import raises\n\n\ndef test_Dimension_definition():\n    assert dimsys_SI.get_dimensional_dependencies(length) == {length: 1}\n    assert length.name == Symbol(\"length\")\n    assert length.symbol == Symbol(\"L\")\n",
+      "snippet_start_line": 1
+    },
+    {
+      "rank": 9,
+      "path": "sympy/physics/units/systems/mks.py",
+      "score": 0.012854,
+      "evidence": {
+        "bm25_rank": 14,
+        "bm25_score": 52.3974,
+        "dense_rank": 22,
+        "dense_score": 0.28,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "MKS unit system.\n\nMKS stands for \"meter, kilogram, second\".\n\"\"\"\n\nfrom sympy.physics.units import UnitSystem\nfrom sympy.physics.units.definitions import gravitational_constant, hertz, joule, newton, pascal, watt, speed_of_light, gram, kilogram, meter, second\nfrom sympy.physics.units.definitions.dimension_definitions import (\n    acceleration, action, energy, force, frequency, momentum,\n    power, pressure, velocity, length, mass, time)\nfrom sympy.physics.units.prefixes import PREFIXES, prefix_unit\nfrom sympy.physics.units.systems.length_weight_time import dimsys_length_weight_time\n\ndims = (velocity, acceleration, momentum, force, energy, power, pressure,\n        frequency, action)\n\nunits = [meter, gram, second, joule, newton, watt, pascal, hertz]\nall_units = []\n\n# Prefixes of units like gram, joule, newton etc get added using `prefix_unit`\n# in the for loop, but the actual units have to be added manually.\nall_units.extend([gram, joule, newton, watt, pascal, hertz])",
+      "snippet_start_line": 2
+    },
+    {
+      "rank": 10,
+      "path": "sympy/solvers/ode/systems.py",
+      "score": 0.012739,
+      "evidence": {
+        "bm25_rank": 19,
+        "bm25_score": 46.6343,
+        "dense_rank": 18,
+        "dense_score": 0.2838,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from sympy.core import Add, Mul, S\nfrom sympy.core.containers import Tuple\nfrom sympy.core.exprtools import factor_terms\nfrom sympy.core.numbers import I\nfrom sympy.core.relational import Eq, Equality\nfrom sympy.core.sorting import default_sort_key, ordered\nfrom sympy.core.symbol import Dummy, Symbol\nfrom sympy.core.function import (expand_mul, expand, Derivative,\n                                 AppliedUndef, Function, Subs)\nfrom sympy.functions import (exp, im, cos, sin, re, Piecewise,\n                             piecewise_fold, sqrt, log)\nfrom sympy.functions.combinatorial.factorials import factorial\nfrom sympy.matrices import zeros, Matrix, NonSquareMatrixError, MatrixBase, eye\nfrom sympy.polys import Poly, together\nfrom sympy.simplify import collect, radsimp, signsimp # type: ignore\nfrom sympy.simplify.powsimp import powdenest, powsimp\nfrom sympy.simplify.ratsimp import ratsimp\nfrom sympy.simplify.simplify import simplify\nfrom sympy.sets.sets import FiniteSet\nfrom sympy.solvers.deutils import ode_order\nfrom sympy.solvers.solveset import NonlinearError, solveset\nfrom sympy.utilities.iterables import (connected_components, iterable,",
+      "snippet_start_line": 1
+    }
+  ],
+  "ranked_paths": [
+    "sympy/physics/units/__init__.py",
+    "sympy/physics/units/dimensions.py",
+    "sympy/physics/units/tests/test_unitsystem.py",
+    "sympy/physics/units/util.py",
+    "sympy/physics/units/definitions/unit_definitions.py",
+    "sympy/physics/units/unitsystem.py",
+    "sympy/physics/units/systems/cgs.py",
+    "sympy/physics/units/tests/test_dimensions.py",
+    "sympy/physics/units/systems/mks.py",
+    "sympy/solvers/ode/systems.py"
+  ],
+  "expanded": [],
+  "expanded_paths": [],
+  "feedback_seeds": [],
+  "seeded_expansion": [],
+  "seeded_paths": [],
+  "snapshot_files": 1473
+}

@@ -1,0 +1,5 @@
+{
+  "qid": "sphinx-doc__sphinx-9229",
+  "error": "AttributeError(\"'dict' object has no attribute 'category'\")",
+  "seconds": 4388.16
+}

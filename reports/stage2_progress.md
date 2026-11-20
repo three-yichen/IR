@@ -1,56 +1,65 @@
-# 第二阶段进度（2026-11-19 21:05 更新）
+# 第二阶段进度（2026-11-20 17:30 更新）
 
-上一版进度（11-18 暂停快照）已归档为 `reports/stage2_progress_20261118.md`。
+上一版（R2 批次后）归档为 `reports/stage2_progress_20261119.md`。
 
 ## 1. 当前状态
 
-第二阶段**工程闭环已完成**，正式实验**部分完成**：`django__django-14311` 与 `django__django-16315` 的四组实验全部有效完成（8/8 arm）。其余 4 个 Bug 未开始。
+原定 6 个 Bug × 4 组 = **24 个 arm-run 全部完成**，结果落在 R2 / R3 / R3c / R3d 四个批次目录，互不覆盖。
 
 | 项目 | 状态 |
 |---|---|
-| 源码树门禁（6 任务） | 完成，6/6 `tree_matches_commit=true` |
-| 四组运行器 | 完成，已跑 8 个 arm（2 个 Bug） |
-| 汇总器 | 完成，`--runs`/`--work-dir` 路径统一 |
-| 代码冻结 | 完成，`code_fingerprint.json` + 每批次 `provenance` |
-| 失败归因真实验证 | 未完成（本轮无首轮失败样本） |
-| 二次检索真实触发 | 未完成（C/D 均首轮成功，分支未激活） |
+| 6 × 4 矩阵 | 完成（24/24） |
+| 源码树门禁 | 完成，6/6 `tree_matches_commit=true`（mirror 真实 tree） |
+| 检索 scope 核验 | 完成，24/24 `scope=version`、`source=git`、`verified=true` |
+| 汇总 | 完成，`results/repair/stage2_{summary,per_bug,retrieval}.*` 为 6 Bug 合并结果 |
+| 失败反馈真实样本 | 8 例（sphinx ×4、sympy-23262 ×4），已逐例记录 |
+| Gold 环境核验 | sphinx-9229 应用 Gold Patch 后 `resolved=true` |
+| 样本扩展（P2） | 未做，原因见 §5 |
 
-## 2. 本轮修复的工程问题
+## 2. 本轮修复的工程缺陷
 
-1. **sympy 源码树验证**：废弃 `STAGE2_EXPECTED_FROM_HEAD` 自比较，改为从 mirror 读权威 commit tree。`sympy__sympy-23262`（`20d9aa5`）与 `sympy__sympy-24213`（`b86b9b1`）现在 `head_tree == expected_tree`，`byte_exact=true`，`expected_source=mirror-commit-tree`。此前 tree id 不一致的原因是 Windows 提取丢失 `100755` 执行位，`align_git` 用 `update-index --chmod` 修正。
-2. **汇总器路径**：`summarize` 现在接受 `<results>/runs/` 与直接 runs 目录两种布局，新增 `--work-dir` 指向工作树读取检索记录；同时修掉“找不到 initial 检索文件时把 `.` 当 JSON 读”的崩溃，以及 `retrieval_seconds` 恒为空的字段 bug。
-3. **可复现性**：`run_experiment` 在开跑前计算 `code_git_sha`、`code_diff_sha256`、`config_sha256`，写入每批次 `provenance.json` 与每个 `run.json`；每个 arm 结束后增量写 `<results>/runs/<qid>.json`，中断批次也能拿到已完成的行。
+| 缺陷 | 触发场景 | 修复 | 提交 |
+|---|---|---|---|
+| `git diff` 按 UTF-8 解码，遇非 UTF-8 文件崩溃，补丁丢失 | sphinx B 第 2 轮 | `repair.git()` 改为字节读取 + `errors="replace"`；新增非 UTF-8 回归测试 | `a2c2c84` |
+| `Decision` dataclass 被当映射展开 | 任何 C/D 组首次失败 | 统一 `to_dict()`；新增固定二次检索路径测试 | `69a4168` |
+| `decide_selective` 只接受 dataclass，实参是 dict | 任何 D 组首次失败 | 入口归一化；新增 dict 归因测试 | `e21abff` |
+
+另外新增 `run_experiment --arms`（按 arm 续跑）与“合并写 `<qid>.json`”（重跑不覆盖已有行）。
 
 ## 3. 结果快照
 
-详细表格见 `reports/stage2_experiment.md`，原始数据见 `results/repair/stage2_per_bug.csv`、`stage2_retrieval.csv`、`stage2_summary.csv`、`stage2_summary.json`。
+| Bug | A | B | C | D |
+|---|---|---|---|---|
+| 14311 | PASS | PASS | PASS | PASS |
+| 16315 | PASS* | PASS* | PASS | PASS* |
+| 16560 | PASS | PASS | PASS | PASS |
+| sphinx-9229 | FAIL | FAIL | PASS* | FAIL |
+| sympy-23262 | FAIL | FAIL | FAIL | FAIL |
+| sympy-24213 | PASS* | PASS* | PASS* | PASS* |
 
-- 14311：A/B/C/D 全部 COMPLETED_PASS，首轮成功，F2P 1/1，P2P 53 项 0 回归。
-- 16315：A/B/C/D 全部 COMPLETED_PASS（A/B/D 触达 600 s Codex 超时后补丁仍通过测试）。
-- 检索：14311 Recall@10 1.00 / MRR 1.00；16315 Recall@10 0.50 / MRR 0.143。
+`PASS*` = 补丁通过测试但 Codex 超时。组级：A 4/6、B 4/6、C 5/6、D 4/6。
 
-## 4. 下一轮从哪继续
+## 4. 下一轮入口（若继续做实验）
 
-1. 第一步按顺序跑 `django__django-16560` → `sphinx-doc__sphinx-9229` → `sympy__sympy-23262` → `sympy__sympy-24213`，每组四 arm。
-2. 若目标是回答“IR 是否帮助 Codex”，优先挑更难的 Bug：已完成的两个 Bug 全部首轮成功，天花板效应掩盖了方法差异。
-3. 命令模板（与本轮一致，只换 `--qids`）：
+1. 想确认 C 的优势是否可复现：挑选更多“native 会失败”的 Bug，而不是依赖当前 6 个（其中 4 个对四组都很容易）。
+2. 归因规则需要针对“补丁只改了无关文件 / 空补丁”改进，否则 D 组会继续把检索缺口判成 UNKNOWN/PATCH_ERROR。
+3. 续跑命令（同一冻结协议）：
 
 ```bash
 /home/three/ir-work/venvs/swerank/bin/python -m scripts.repair.run_experiment \
-  --tasks scripts/repair/tasks_all.json --qids <QID> \
-  --workers 1 --codex-timeout 600 --test-timeout 900 \
-  --arm-budget 2400 --max-attempts 2 \
-  --runs-dir /mnt/f/IR/IR/.scratch/stage2_r2 \
-  --results-dir /mnt/f/IR/IR/results/repair/final_r2
+  --tasks scripts/repair/tasks_all.json --qids <QID> --arms <ARM...> \
+  --workers 1 --codex-timeout 600 --test-timeout 900 --arm-budget 2400 --max-attempts 2 \
+  --runs-dir /mnt/f/IR/IR/.scratch/stage2_rX --results-dir /mnt/f/IR/IR/results/repair/final_rX
 
-/home/three/ir-work/venvs/swerank/bin/python -m scripts.repair.summarize \
-  --runs results/repair/final_r2 --work-dir .scratch/stage2_r2 --out results/repair
+/home/three/ir-work/venvs/swerank/bin/python .scratch/tmp/merge_batches.py   # 合并各批次为 6×4 表
 ```
 
-4. 不要删除 `results/repair/final`（11-19 12:04 的历史 A 组）与 `.scratch/stage2_r2`；不要执行 `.scratch/tmp/bug1.sh`。
+## 5. 为什么没有扩大样本（P2）
 
-## 5. 已知风险
+`/home/three/ir-work/feedback/repos/manifest.json` 只有 6 个快照，每个快照只挂 1 个 qid；新增 Bug 需要新建快照目录与其索引（dense 编码），属于本轮明确排除的“重建索引/重复编码”，且会破坏四组检索条件的一致性。因此本轮不扩展到第 7 个 Bug，留待下一阶段用新的任务集重做。
 
-- 任务偏简单：已完成的两个 Bug 四/三组全部首轮成功，方法差异被天花板效应掩盖；要回答“IR 是否帮助 Codex”，需要选更难的 Bug 或增加样本。
-- `code_diff_sha256` 含未跟踪产物，跨批次不完全可比，以 `code_fingerprint.json` 为准。
-- 16315 的 A/B 两组的 Token 缺失（Codex 超时，无 `turn.completed` 事件），汇总时按缺失处理。
+## 6. 已知风险
+
+- 24 组里 10 组是“补丁通过但 Codex 超时”，600 s 上限偏紧，成功率与耗时数据都受其影响。
+- sphinx 的 C 成功与 D 失败均基于单个 Bug，归因与二次检索的差异不能外推。
+- Token 仅覆盖 2–3 个 Bug/组，组级合计为缺失。

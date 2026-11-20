@@ -1,0 +1,37 @@
+{
+  "code_git_sha": "b9d484f159a3153a11f813efb00e9f5b657cc35e",
+  "code_diff_sha256": "6478e19914e661d5cf5261da603667d01bef52516c1e60e2c5e20736be44deae",
+  "code_untracked_files": 0,
+  "config": {
+    "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_all.json",
+    "tasks_sha256": "700365bf8b59843eaec6c9f107719f920a854c2da833efb5868fa1df99026ef8",
+    "qids": [
+      "django__django-16560",
+      "sphinx-doc__sphinx-9229",
+      "sympy__sympy-23262",
+      "sympy__sympy-24213"
+    ],
+    "arms": [
+      "A-native",
+      "B-rrf-once",
+      "C-fixed-second",
+      "D-selective"
+    ],
+    "model": "gpt-6-sol",
+    "reasoning_effort": "medium",
+    "codex_timeout": 600,
+    "test_timeout": 900,
+    "arm_budget": 2400.0,
+    "max_attempts": 2,
+    "max_supplemental_retrievals": 1,
+    "retrieval_scope": "version",
+    "retrieval_method": "fuse",
+    "retrieval_top_k": 10,
+    "retrieval_expand_budget": 10,
+    "retrieval_hops": 1,
+    "retrieval_depth": 200,
+    "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_r3",
+    "results_dir": "/mnt/f/IR/IR/results/repair/final_r3"
+  },
+  "config_sha256": "c2bc593a7157fb6d439b2366f8927b63d65eba10c1dbe1b756250c1e175b4e44"
+}

@@ -1,0 +1,37 @@
+diff --git a/sympy/utilities/lambdify.py b/sympy/utilities/lambdify.py
+index da67263..e50ed82 100644
+--- a/sympy/utilities/lambdify.py
++++ b/sympy/utilities/lambdify.py
+@@ -961,7 +961,11 @@ def _recursive_to_string(doprint, arg):
+             left, right = "()"
+         else:
+             raise NotImplementedError("unhandled type: %s, %s" % (type(arg), arg))
+-        return left +', '.join(_recursive_to_string(doprint, e) for e in arg) + right
++        items = ', '.join(_recursive_to_string(doprint, e) for e in arg)
++        if isinstance(arg, tuple) and len(arg) == 1:
++            # a single element tuple needs a trailing comma
++            items += ','
++        return left + items + right
+     elif isinstance(arg, str):
+         return arg
+     else:
+diff --git a/sympy/utilities/tests/test_lambdify.py b/sympy/utilities/tests/test_lambdify.py
+index 023c2fb..5b3551d 100644
+--- a/sympy/utilities/tests/test_lambdify.py
++++ b/sympy/utilities/tests/test_lambdify.py
+@@ -1182,6 +1182,15 @@ def test_lambdify_inspect():
+     assert 'x**2' in inspect.getsource(f)
+ 
+ 
++def test_single_element_tuple():
++    # A one element tuple must keep its trailing comma, otherwise the
++    # generated code returns the element instead of a tuple.
++    f = lambdify([], tuple([1]))
++    assert f() == (1,)
++    assert 'return (1,)' in inspect.getsource(f)
++    assert lambdify([], [tuple([1])])() == [(1,)]
++
++
+ def test_issue_14941():
+     x, y = Dummy(), Dummy()
+ 

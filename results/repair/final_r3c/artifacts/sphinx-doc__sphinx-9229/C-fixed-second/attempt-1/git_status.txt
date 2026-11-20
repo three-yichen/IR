@@ -1,0 +1,13 @@
+?? _tmp_out/.doctrees/environment.pickle
+?? _tmp_out/.doctrees/index.doctree
+?? _tmp_out/index.txt
+?? _tmp_out2/.doctrees/environment.pickle
+?? _tmp_out2/.doctrees/index.doctree
+?? _tmp_out2/index.txt
+?? _tmp_out3/.doctrees/environment.pickle
+?? _tmp_out3/.doctrees/index.doctree
+?? _tmp_out3/index.txt
+?? _tmp_proj/conf.py
+?? _tmp_proj/index.rst
+?? _tmp_proj/module_aliases.py
+?? _tmp_proj/variants.py

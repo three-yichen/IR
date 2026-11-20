@@ -1,0 +1,3 @@
+The automated test suite was run against your patch and did not pass.
+Failing tests:
+- test_class_alias_having_doccomment

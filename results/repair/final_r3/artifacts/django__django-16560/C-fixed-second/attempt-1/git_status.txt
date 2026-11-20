@@ -1,0 +1,9 @@
+ M django/contrib/postgres/constraints.py
+ M django/db/models/constraints.py
+ M docs/_theme/djangodocs-epub/static/docicons-behindscenes.png
+ M docs/_theme/djangodocs-epub/static/docicons-note.png
+ M docs/_theme/djangodocs-epub/static/docicons-philosophy.png
+ M docs/_theme/djangodocs-epub/static/docicons-warning.png
+ M docs/ref/contrib/postgres/constraints.txt
+ M docs/ref/models/constraints.txt
+ M docs/releases/5.0.txt

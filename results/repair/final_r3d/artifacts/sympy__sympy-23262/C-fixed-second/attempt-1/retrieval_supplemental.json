@@ -1,0 +1,309 @@
+{
+  "qid": "sympy__sympy-23262",
+  "label": "C-fixed-second-a2",
+  "method": "fuse",
+  "policy": "ranked_conditioned",
+  "requested_scope": "version",
+  "top_k": 10,
+  "expand_budget": 10,
+  "hops": 1,
+  "depth": 200,
+  "query": "Python code printer not respecting tuple with one element\nHi,\n\nThanks for the recent updates in SymPy! I'm trying to update my code to use SymPy 1.10 but ran into an issue with the Python code printer. MWE:\n\n\n```python\nimport inspect\nfrom sympy import lambdify\n\ninspect.getsource(lambdify([], tuple([1])))\n```\nSymPy 1.9 and under outputs:\n```\n'def _lambdifygenerated():\\n    return (1,)\\n'\n```\n\nBut SymPy 1.10 gives\n\n```\n'def _lambdifygenerated():\\n    return (1)\\n'\n```\nNote the missing comma after `1` that causes an integer to be returned instead of a tuple. \n\nFor tuples with two or more elements, the generated code is correct:\n```python\ninspect.getsource(lambdify([], tuple([1, 2])))\n```\nIn SymPy  1.10 and under, outputs:\n\n```\n'def _lambdifygenerated():\\n    return (1, 2)\\n'\n```\nThis result is expected.\n\nNot sure if this is a regression. As this breaks my program which assumes the return type to always be a tuple, could you suggest a workaround from the code generation side? Thank you.\nFailure feedback from the failing test run:\nError signals: FAILED (sympy/utilities/tests/test_lambdify.py::test_integral), FAILED (sympy/utilities/tests/test_lambdify.py::test_double_integral)\nAlready modified (fix was insufficient): sympy/utilities/lambdify.py, sympy/utilities/tests/test_lambdify.py",
+  "query_chars": 1299,
+  "seconds": 11.41,
+  "scope": {
+    "repo": "sympy/sympy",
+    "commit": "fdc707f7",
+    "full_commit": "fdc707f73a65a429935c01532cd3970d3355eab6",
+    "files": 1463,
+    "scope": "version"
+  },
+  "strategy": {
+    "requested": "fuse",
+    "effective_weights": {
+      "bm25": 0.5,
+      "dense": 0.5
+    },
+    "routing": {
+      "rule": "fixed",
+      "strategy": "fixed-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "fixed strategy without query-dependent routing",
+      "version": "route-v2"
+    },
+    "evidence": {
+      "chars": 1299,
+      "words": 174,
+      "backticked_spans": 10,
+      "backticked_identifiers": 0,
+      "code_identifiers": 0,
+      "mentioned_paths": [
+        "sympy/utilities/lambdify.py",
+        "sympy/utilities/tests/test_lambdify.py"
+      ],
+      "error_keywords": 1,
+      "has_traceback": false,
+      "code_fences": 5,
+      "exact_anchors": 5,
+      "anchor_density": 2.874
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": false,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 2,
+        "detail": "sympy/utilities/lambdify.py, sympy/utilities/tests/test_lambdify.py"
+      },
+      {
+        "name": "code symbols",
+        "value": 0,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 1,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 174,
+        "detail": "5 exact anchors"
+      }
+    ],
+    "dense_available": true,
+    "decision": "fuse",
+    "needs_dense": true,
+    "fusion_config": null,
+    "expansion": {
+      "policy": "ranked_conditioned",
+      "status": "expanded: minimum graph support 2; minimum query overlap 1",
+      "budget": 10,
+      "hops": 1
+    }
+  },
+  "timing": {
+    "evidence_ms": 30.1,
+    "bm25_index_ms": 3623.1,
+    "bm25_ms": 26.2,
+    "dense_encoder_ms": 7216.3,
+    "dense_ms": 404.5,
+    "fuse_ms": 0.2,
+    "graph_load_ms": 0.1,
+    "expand_ms": 0.1,
+    "render_ms": 88.7,
+    "coverage_ms": 20.1,
+    "total_ms": 11409.3
+  },
+  "cost": {
+    "bm25_documents": 1463,
+    "dense_documents": 1462,
+    "ranked_candidates": 10,
+    "expanded_candidates": 0,
+    "graph_nodes_scanned": 0
+  },
+  "coverage": {
+    "repo": "sympy/sympy",
+    "commit": "fdc707f7",
+    "scope": "version",
+    "view": {
+      "source": "git",
+      "verified": true,
+      "git_files": 1968,
+      "paths_in_commit": 1463,
+      "content_matched_documents": 1462,
+      "content_missing_from_archive": 1,
+      "corpus_paths_absent_from_commit": 124,
+      "corpus_documents": null,
+      "corpus_paths": 1587,
+      "resolved_paths": null,
+      "paths_at_base_commit": null,
+      "paths_inherited_from_older_commits": null,
+      "paths_only_archived_after_base": null,
+      "base_rank": null,
+      "cached": true,
+      "build_seconds": 0.18
+    },
+    "snapshot_files": 1463,
+    "corpus_docs_for_commit": 401,
+    "snapshot_corpus_alignment": 3.648,
+    "repo_distinct_paths": 1587,
+    "repo_path_coverage": 0.922,
+    "dense_embedded_docs": 1462,
+    "dense_path_coverage": 0.999,
+    "global_dense_docs": 58058,
+    "graph_available": false,
+    "graph_path_coverage": 0.0,
+    "graph_nodes": 0,
+    "graph_edges": 0,
+    "warnings": [
+      "1 files in this commit were missing from the archive and were read from Git; they have no dense embedding",
+      "dense embeddings cover 1462/1463 snapshot files; unembedded files are ranked after embedded files",
+      "no code graph for this snapshot: structural expansion disabled"
+    ]
+  },
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "sympy/utilities/lambdify.py",
+      "score": 0.016261,
+      "evidence": {
+        "bm25_rank": 1,
+        "bm25_score": 101.4655,
+        "dense_rank": 2,
+        "dense_score": 0.4312,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        for term in syms:\n            namespace.update({str(term): term})\n\n    if printer is None:\n        if _module_present('mpmath', namespaces):\n            from sympy.printing.pycode import MpmathPrinter as Printer # type: ignore\n        elif _module_present('scipy', namespaces):\n            from sympy.printing.numpy import SciPyPrinter as Printer # type: ignore\n        elif _module_present('numpy', namespaces):\n            from sympy.printing.numpy import NumPyPrinter as Printer # type: ignore\n        elif _module_present('cupy', namespaces):\n            from sympy.printing.numpy import CuPyPrinter as Printer # type: ignore\n        elif _module_present('numexpr', namespaces):\n            from sympy.printing.lambdarepr import NumExprPrinter as Printer # type: ignore\n        elif _module_present('tensorflow', namespaces):\n            from sympy.printing.tensorflow import TensorflowPrinter as Printer # type: ignore\n        elif _module_present('sympy', namespaces):\n            from sympy.printing.pycode import SymPyPrinter as Printer # type: ignore\n        else:\n            from sympy.printing.pycode import PythonCodePrinter as Printer # type: ignore\n        user_functions = {}\n        for m in namespaces[::-1]:",
+      "snippet_start_line": 802
+    },
+    {
+      "rank": 2,
+      "path": "sympy/utilities/tests/test_lambdify.py",
+      "score": 0.014271,
+      "evidence": {
+        "bm25_rank": 5,
+        "bm25_score": 78.4908,
+        "dense_rank": 16,
+        "dense_score": 0.383,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from sympy.functions.elementary.complexes import Abs\nfrom sympy.functions.elementary.exponential import exp\nfrom sympy.functions.elementary.hyperbolic import acosh\nfrom sympy.functions.elementary.integers import floor\nfrom sympy.functions.elementary.miscellaneous import (Max, Min, sqrt)\nfrom sympy.functions.elementary.piecewise import Piecewise\nfrom sympy.functions.elementary.trigonometric import (acos, cos, sin, sinc, tan)\nfrom sympy.functions.special.bessel import (besseli, besselj, besselk, bessely)\nfrom sympy.functions.special.beta_functions import (beta, betainc, betainc_regularized)\nfrom sympy.functions.special.delta_functions import (Heaviside)\nfrom sympy.functions.special.error_functions import (erf, erfc, fresnelc, fresnels)\nfrom sympy.functions.special.gamma_functions import (digamma, gamma, loggamma)\nfrom sympy.integrals.integrals import Integral\nfrom sympy.logic.boolalg import (And, false, ITE, Not, Or, true)\nfrom sympy.matrices.expressions.dotproduct import DotProduct\nfrom sympy.tensor.array import derive_by_array, Array\nfrom sympy.tensor.indexed import IndexedBase\nfrom sympy.utilities.lambdify import lambdify\nfrom sympy.core.expr import UnevaluatedExpr\nfrom sympy.codegen.cfunctions import expm1, log1p, exp2, log2, log10, hypot\nfrom sympy.codegen.numpy_nodes import logaddexp, logaddexp2\nfrom sympy.codegen.scipy_nodes import cosm1",
+      "snippet_start_line": 14
+    },
+    {
+      "rank": 3,
+      "path": "sympy/plotting/experimental_lambdify.py",
+      "score": 0.013371,
+      "evidence": {
+        "bm25_rank": 3,
+        "bm25_score": 91.7035,
+        "dense_rank": 32,
+        "dense_score": 0.3531,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        # XXX Workaround\n        # Ugly workaround because Pow(a,Half) prints as sqrt(a)\n        # and sympy_expression_namespace can not catch it.\n        from sympy.functions.elementary.miscellaneous import sqrt\n        namespace.update({'sqrt': sqrt})\n        namespace.update({'Eq': lambda x, y: x == y})\n        namespace.update({'Ne': lambda x, y: x != y})\n        # End workaround.\n        if use_python_math:\n            namespace.update({'math': __import__('math')})\n        if use_python_cmath:\n            namespace.update({'cmath': __import__('cmath')})\n        if use_np:\n            try:\n                namespace.update({'np': __import__('numpy')})\n            except ImportError:\n                raise ImportError(\n                    'experimental_lambdify failed to import numpy.')\n        if use_interval:\n            namespace.update({'imath': __import__(\n                'sympy.plotting.intervalmath', fromlist=['intervalmath'])})\n            namespace.update({'math': __import__('math')})",
+      "snippet_start_line": 240
+    },
+    {
+      "rank": 4,
+      "path": "sympy/printing/codeprinter.py",
+      "score": 0.012854,
+      "evidence": {
+        "bm25_rank": 22,
+        "bm25_score": 61.9869,
+        "dense_rank": 14,
+        "dense_score": 0.3866,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from typing import Any, Dict as tDict, Set as tSet, Tuple as tTuple\n\nfrom functools import wraps\n\nfrom sympy.core import Add, Expr, Mul, Pow, S, sympify, Float\nfrom sympy.core.basic import Basic\nfrom sympy.core.expr import UnevaluatedExpr\nfrom sympy.core.function import Lambda\nfrom sympy.core.mul import _keep_coeff\nfrom sympy.core.sorting import default_sort_key\nfrom sympy.core.symbol import Symbol\nfrom sympy.functions.elementary.complexes import re\nfrom sympy.printing.str import StrPrinter\nfrom sympy.printing.precedence import precedence, PRECEDENCE\n\n\nclass requires:\n    \"\"\" Decorator for registering requirements on print methods. \"\"\"\n    def __init__(self, **kwargs):\n        self._req = kwargs\n\n    def __call__(self, method):",
+      "snippet_start_line": 1
+    },
+    {
+      "rank": 5,
+      "path": "sympy/printing/theanocode.py",
+      "score": 0.012143,
+      "evidence": {
+        "bm25_rank": 40,
+        "bm25_score": 55.2614,
+        "dense_rank": 10,
+        "dense_score": 0.3914,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\"\"\"\n.. deprecated:: 1.8\n\n  ``sympy.printing.theanocode`` is deprecated. Theano has been renamed to\n  Aesara. Use ``sympy.printing.aesaracode`` instead. See\n  :ref:`theanocode-deprecated` for more information.\n\n\"\"\"\nfrom typing import Any, Dict as tDict\n\nfrom sympy.external import import_module\nfrom sympy.printing.printer import Printer\nfrom sympy.utilities.iterables import is_sequence\nimport sympy\nfrom functools import partial\n\nfrom sympy.utilities.decorator import doctest_depends_on\nfrom sympy.utilities.exceptions import sympy_deprecation_warning\n\ntheano = import_module('theano')\n\nif theano:",
+      "snippet_start_line": 1
+    },
+    {
+      "rank": 6,
+      "path": "sympy/printing/c.py",
+      "score": 0.011825,
+      "evidence": {
+        "bm25_rank": 61,
+        "bm25_score": 50.7938,
+        "dense_rank": 5,
+        "dense_score": 0.4083,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from itertools import chain\n\nfrom sympy.core import S\nfrom sympy.codegen.ast import (\n    Assignment, Pointer, Variable, Declaration, Type,\n    real, complex_, integer, bool_, float32, float64, float80,\n    complex64, complex128, intc, value_const, pointer_const,\n    int8, int16, int32, int64, uint8, uint16, uint32, uint64, untyped,\n    none\n)\nfrom sympy.printing.codeprinter import CodePrinter, requires\nfrom sympy.printing.precedence import precedence, PRECEDENCE\nfrom sympy.sets.fancysets import Range\n\n# These are defined in the other file so we can avoid importing sympy.codegen\n# from the top-level 'import sympy'. Export them here as well.\nfrom sympy.printing.codeprinter import ccode, print_ccode # noqa:F401\n\n# dictionary mapping SymPy function to (argument_conditions, C_function).\n# Used in C89CodePrinter._print_Function(self)\nknown_functions_C89 = {\n    \"Abs\": [(lambda x: not x.is_integer, \"fabs\"), (lambda x: x.is_integer, \"abs\")],",
+      "snippet_start_line": 17
+    },
+    {
+      "rank": 7,
+      "path": "sympy/core/sympify.py",
+      "score": 0.010807,
+      "evidence": {
+        "bm25_rank": 24,
+        "bm25_score": 61.2661,
+        "dense_rank": 43,
+        "dense_score": 0.3334,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\"\"\"sympify -- convert objects SymPy internal format\"\"\"\n\nimport typing\nif typing.TYPE_CHECKING:\n    from typing import Any, Callable, Dict as tDict, Type\n\nfrom inspect import getmro\nimport string\nfrom sympy.core.random import choice\n\nfrom .parameters import global_parameters\n\nfrom sympy.utilities.exceptions import sympy_deprecation_warning\nfrom sympy.utilities.iterables import iterable\n\n\nclass SympifyError(ValueError):\n    def __init__(self, expr, base_exc=None):\n        self.expr = expr\n        self.base_exc = base_exc\n\n    def __str__(self):",
+      "snippet_start_line": 1
+    },
+    {
+      "rank": 8,
+      "path": "sympy/utilities/codegen.py",
+      "score": 0.010701,
+      "evidence": {
+        "bm25_rank": 6,
+        "bm25_score": 76.3866,
+        "dense_rank": 100,
+        "dense_score": 0.2803,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "- ...\n\n\"\"\"\n\nimport os\nimport textwrap\nfrom io import StringIO\n\nfrom sympy import __version__ as sympy_version\nfrom sympy.core import Symbol, S, Tuple, Equality, Function, Basic\nfrom sympy.printing.c import c_code_printers\nfrom sympy.printing.codeprinter import AssignmentError\nfrom sympy.printing.fortran import FCodePrinter\nfrom sympy.printing.julia import JuliaCodePrinter\nfrom sympy.printing.octave import OctaveCodePrinter\nfrom sympy.printing.rust import RustCodePrinter\nfrom sympy.tensor import Idx, Indexed, IndexedBase\nfrom sympy.matrices import (MatrixSymbol, ImmutableMatrix, MatrixBase,\n                            MatrixExpr, MatrixSlice)\nfrom sympy.utilities.iterables import is_sequence\n\n",
+      "snippet_start_line": 78
+    },
+    {
+      "rank": 9,
+      "path": "sympy/printing/tests/test_pycode.py",
+      "score": 0.010668,
+      "evidence": {
+        "bm25_rank": 96,
+        "bm25_score": 45.8909,
+        "dense_rank": 7,
+        "dense_score": 0.4048,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from sympy.codegen import Assignment\nfrom sympy.codegen.ast import none\nfrom sympy.codegen.cfunctions import expm1, log1p\nfrom sympy.codegen.scipy_nodes import cosm1\nfrom sympy.codegen.matrix_nodes import MatrixSolve\nfrom sympy.core import Expr, Mod, symbols, Eq, Le, Gt, zoo, oo, Rational, Pow\nfrom sympy.core.numbers import pi\nfrom sympy.core.singleton import S\nfrom sympy.functions import acos, KroneckerDelta, Piecewise, sign, sqrt, Min, Max\nfrom sympy.logic import And, Or\nfrom sympy.matrices import SparseMatrix, MatrixSymbol, Identity\nfrom sympy.printing.pycode import (\n    MpmathPrinter, PythonCodePrinter, pycode, SymPyPrinter\n)\nfrom sympy.printing.tensorflow import TensorflowPrinter\nfrom sympy.printing.numpy import NumPyPrinter, SciPyPrinter\nfrom sympy.testing.pytest import raises, skip\nfrom sympy.tensor import IndexedBase, Idx\nfrom sympy.tensor.array.expressions.array_expressions import ArraySymbol, ArrayDiagonal, ArrayContraction, ZeroArray, OneArray\nfrom sympy.external import import_module\nfrom sympy.functions.special.gamma_functions import loggamma\nfrom sympy.parsing.latex import parse_latex",
+      "snippet_start_line": 1
+    },
+    {
+      "rank": 10,
+      "path": "sympy/printing/lambdarepr.py",
+      "score": 0.01038,
+      "evidence": {
+        "bm25_rank": 169,
+        "bm25_score": 38.2627,
+        "dense_rank": 1,
+        "dense_score": 0.4335,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        return super()._print_Assignment(expr)\n\n    def _print_CodeBlock(self, expr):\n        from sympy.codegen.ast import CodegenAST\n        from sympy.codegen.pynodes import NumExprEvaluate\n        args = [ arg if isinstance(arg, CodegenAST) else NumExprEvaluate(arg) for arg in expr.args ]\n        return super()._print_CodeBlock(self, expr.func(*args))\n\n\nclass IntervalPrinter(MpmathPrinter, LambdaPrinter):\n    \"\"\"Use ``lambda`` printer but print numbers as ``mpi`` intervals. \"\"\"\n\n    def _print_Integer(self, expr):\n        return \"mpi('%s')\" % super(PythonCodePrinter, self)._print_Integer(expr)\n\n    def _print_Rational(self, expr):\n        return \"mpi('%s')\" % super(PythonCodePrinter, self)._print_Rational(expr)\n\n    def _print_Half(self, expr):\n        return \"mpi('%s')\" % super(PythonCodePrinter, self)._print_Rational(expr)\n\n    def _print_Pow(self, expr):",
+      "snippet_start_line": 207
+    }
+  ],
+  "ranked_paths": [
+    "sympy/utilities/lambdify.py",
+    "sympy/utilities/tests/test_lambdify.py",
+    "sympy/plotting/experimental_lambdify.py",
+    "sympy/printing/codeprinter.py",
+    "sympy/printing/theanocode.py",
+    "sympy/printing/c.py",
+    "sympy/core/sympify.py",
+    "sympy/utilities/codegen.py",
+    "sympy/printing/tests/test_pycode.py",
+    "sympy/printing/lambdarepr.py"
+  ],
+  "expanded": [],
+  "expanded_paths": [],
+  "feedback_seeds": [],
+  "seeded_expansion": [],
+  "seeded_paths": [],
+  "snapshot_files": 1463
+}

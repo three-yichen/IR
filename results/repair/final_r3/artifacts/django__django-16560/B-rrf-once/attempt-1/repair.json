@@ -1,0 +1,75 @@
+{
+  "qid": "django__django-16560",
+  "label": "B-rrf-once-a1",
+  "seconds": 331.44,
+  "timed_out": false,
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 860895,
+    "cached_input_tokens": 836736,
+    "output_tokens": 14601,
+    "reasoning_output_tokens": 0,
+    "turns": 1,
+    "tool_calls": 31
+  },
+  "changed_files": [
+    "django/db/models/constraints.py",
+    "django/contrib/postgres/constraints.py",
+    "docs/ref/models/constraints.txt",
+    "docs/ref/contrib/postgres/constraints.txt",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "patch_paths": [
+    "django/contrib/postgres/constraints.py",
+    "django/db/models/constraints.py"
+  ],
+  "event_paths": [
+    "django/db/models/constraints.py",
+    "django/contrib/postgres/constraints.py",
+    "docs/ref/models/constraints.txt",
+    "docs/ref/contrib/postgres/constraints.txt"
+  ],
+  "git_status_paths": [
+    "django/contrib/postgres/constraints.py",
+    "django/db/models/constraints.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+    "docs/ref/contrib/postgres/constraints.txt",
+    "docs/ref/models/constraints.txt"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "worktree_dirty": true,
+  "patch_bytes": 10940,
+  "patch_lines": 246,
+  "prompt_chars": 10956,
+  "evidence_mode": "ir",
+  "context_files": [
+    "django/db/models/constraints.py",
+    "django/db/models/base.py",
+    "tests/constraints/tests.py",
+    "django/forms/forms.py",
+    "django/forms/models.py",
+    "django/contrib/postgres/constraints.py",
+    "django/db/backends/mysql/validation.py",
+    "django/forms/formsets.py",
+    "django/db/backends/mysql/base.py",
+    "tests/validation/tests.py"
+  ],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_r3/django__django-16560/B-rrf-once/attempt-1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r3/django__django-16560/B-rrf-once/attempt-1/patch.diff"
+}

@@ -1,0 +1,70 @@
+{
+  "qid": "django__django-16560",
+  "label": "A-native-a1",
+  "seconds": 573.5,
+  "timed_out": false,
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 1495749,
+    "cached_input_tokens": 1459584,
+    "output_tokens": 21866,
+    "reasoning_output_tokens": 0,
+    "turns": 1,
+    "tool_calls": 54
+  },
+  "changed_files": [
+    "django/db/models/constraints.py",
+    "django/contrib/postgres/constraints.py",
+    "docs/ref/models/constraints.txt",
+    "docs/ref/contrib/postgres/constraints.txt",
+    "docs/releases/5.0.txt",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "patch_paths": [
+    "django/contrib/postgres/constraints.py",
+    "django/db/models/constraints.py"
+  ],
+  "event_paths": [
+    "django/db/models/constraints.py",
+    "django/contrib/postgres/constraints.py",
+    "docs/ref/models/constraints.txt",
+    "docs/ref/contrib/postgres/constraints.txt",
+    "docs/releases/5.0.txt",
+    "_check_scratch.py"
+  ],
+  "git_status_paths": [
+    "django/contrib/postgres/constraints.py",
+    "django/db/models/constraints.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+    "docs/ref/contrib/postgres/constraints.txt",
+    "docs/ref/models/constraints.txt",
+    "docs/releases/5.0.txt"
+  ],
+  "events_without_git_change": [
+    "_check_scratch.py"
+  ],
+  "git_changes_without_event": [
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "worktree_dirty": true,
+  "patch_bytes": 10600,
+  "patch_lines": 240,
+  "prompt_chars": 1410,
+  "evidence_mode": "native",
+  "context_files": [],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_r3/django__django-16560/A-native/attempt-1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r3/django__django-16560/A-native/attempt-1/patch.diff"
+}

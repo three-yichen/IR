@@ -1,0 +1,13 @@
+?? .scratch_demo/._build/.doctrees/environment.pickle
+?? .scratch_demo/._build/.doctrees/index.doctree
+?? .scratch_demo/._build/index.txt
+?? .scratch_demo/._build2/.doctrees/environment.pickle
+?? .scratch_demo/._build2/.doctrees/index.doctree
+?? .scratch_demo/._build2/index.txt
+?? .scratch_demo/._build5/.doctrees/environment.pickle
+?? .scratch_demo/._build5/.doctrees/index.doctree
+?? .scratch_demo/._build5/index.txt
+?? .scratch_demo/conf.py
+?? .scratch_demo/file.py
+?? .scratch_demo/index.rst
+?? .scratch_demo/parser.diff

@@ -1,0 +1,46 @@
+{
+  "tasks": 1,
+  "arms": [
+    "C-fixed-second",
+    "D-selective"
+  ],
+  "codex_timeout": 600,
+  "test_timeout": 900,
+  "arm_budget": 2400.0,
+  "max_attempts": 2,
+  "started_at": 1795147454.8922992,
+  "seconds": 650.54,
+  "rows": 0,
+  "provenance": {
+    "code_git_sha": "a2c2c843bac3cac24bc74baf1d01dc16ed83f1b2",
+    "code_diff_sha256": "01a07b7b7fe680b4a71cb30abe48337b98a553378afafafdce0c8e74e658ccf6",
+    "code_untracked_files": 61,
+    "config": {
+      "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_all.json",
+      "tasks_sha256": "700365bf8b59843eaec6c9f107719f920a854c2da833efb5868fa1df99026ef8",
+      "qids": [
+        "sphinx-doc__sphinx-9229"
+      ],
+      "arms": [
+        "C-fixed-second",
+        "D-selective"
+      ],
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "codex_timeout": 600,
+      "test_timeout": 900,
+      "arm_budget": 2400.0,
+      "max_attempts": 2,
+      "max_supplemental_retrievals": 1,
+      "retrieval_scope": "version",
+      "retrieval_method": "fuse",
+      "retrieval_top_k": 10,
+      "retrieval_expand_budget": 10,
+      "retrieval_hops": 1,
+      "retrieval_depth": 200,
+      "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_r3b",
+      "results_dir": "/mnt/f/IR/IR/results/repair/final_r3b"
+    },
+    "config_sha256": "7a2b0ab6f1e99e740bad0628c590aa2f16b325a332da0a9e4c5e38f38d56922c"
+  }
+}

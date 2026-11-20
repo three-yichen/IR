@@ -1,0 +1,20 @@
+diff --git a/pytest_out.txt b/pytest_out.txt
+new file mode 100644
+index 0000000..e69de29
+diff --git a/sympy/utilities/lambdify.py b/sympy/utilities/lambdify.py
+index da67263..399e725 100644
+--- a/sympy/utilities/lambdify.py
++++ b/sympy/utilities/lambdify.py
+@@ -961,7 +961,11 @@ def _recursive_to_string(doprint, arg):
+             left, right = "()"
+         else:
+             raise NotImplementedError("unhandled type: %s, %s" % (type(arg), arg))
+-        return left +', '.join(_recursive_to_string(doprint, e) for e in arg) + right
++        inner = ', '.join(_recursive_to_string(doprint, e) for e in arg)
++        if isinstance(arg, tuple) and len(arg) == 1:
++            # Add trailing comma to ensure a tuple with one element
++            inner += ','
++        return left + inner + right
+     elif isinstance(arg, str):
+         return arg
+     else:

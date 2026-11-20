@@ -1,0 +1,69 @@
+{
+  "qid": "sympy__sympy-24213",
+  "label": "B-rrf-once-a1",
+  "seconds": 603.41,
+  "timed_out": true,
+  "exit_code": -9,
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_output_tokens": null,
+    "turns": 0,
+    "tool_calls": 36
+  },
+  "changed_files": [
+    "sympy/physics/units/unitsystem.py",
+    "sympy/physics/units/tests/test_quantities.py",
+    "check_units.py",
+    "fix_edit.py",
+    "reproduce.py"
+  ],
+  "patch_paths": [
+    "check_units.py",
+    "fix_edit.py",
+    "reproduce.py",
+    "sympy/physics/units/tests/test_quantities.py",
+    "sympy/physics/units/unitsystem.py"
+  ],
+  "event_paths": [
+    "sympy/physics/units/unitsystem.py",
+    "sympy/physics/units/tests/test_quantities.py"
+  ],
+  "git_status_paths": [
+    "sympy/physics/units/tests/test_quantities.py",
+    "sympy/physics/units/unitsystem.py",
+    "check_units.py",
+    "fix_edit.py",
+    "reproduce.py"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    "check_units.py",
+    "fix_edit.py",
+    "reproduce.py"
+  ],
+  "worktree_dirty": true,
+  "patch_bytes": 4685,
+  "patch_lines": 130,
+  "prompt_chars": 11346,
+  "evidence_mode": "ir",
+  "context_files": [
+    "sympy/physics/units/__init__.py",
+    "sympy/physics/units/dimensions.py",
+    "sympy/physics/units/tests/test_unitsystem.py",
+    "sympy/physics/units/util.py",
+    "sympy/physics/units/definitions/unit_definitions.py",
+    "sympy/physics/units/unitsystem.py",
+    "sympy/physics/units/systems/cgs.py",
+    "sympy/physics/units/tests/test_dimensions.py",
+    "sympy/physics/units/systems/mks.py",
+    "sympy/solvers/ode/systems.py"
+  ],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-24213/B-rrf-once/attempt-1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_r3d/sympy__sympy-24213/B-rrf-once/attempt-1/patch.diff"
+}

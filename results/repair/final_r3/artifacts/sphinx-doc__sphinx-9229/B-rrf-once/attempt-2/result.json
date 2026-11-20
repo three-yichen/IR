@@ -1,0 +1,45 @@
+{
+  "qid": "sphinx-doc__sphinx-9229",
+  "label": "B-rrf-once-a2",
+  "repo": "sphinx-doc/sphinx",
+  "modules": "tests/roots/test-ext-autodoc/target/classes.py tests/test_ext_autodoc_autoclass.py",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "tests/roots/test-ext-autodoc/target/classes.py",
+    "tests/test_ext_autodoc_autoclass.py",
+    "-v",
+    "-p",
+    "no:cacheprovider",
+    "--tb=long"
+  ],
+  "exit_code": 1,
+  "seconds": 14.74,
+  "timed_out": false,
+  "fail_to_pass": {
+    "tests/test_ext_autodoc_autoclass.py::test_class_alias_having_doccomment": "failed"
+  },
+  "pass_to_pass_ran": {
+    "tests/test_ext_autodoc_autoclass.py::test_classes": "passed",
+    "tests/test_ext_autodoc_autoclass.py::test_instance_variable": "passed",
+    "tests/test_ext_autodoc_autoclass.py::test_inherited_instance_variable": "passed",
+    "tests/test_ext_autodoc_autoclass.py::test_uninitialized_attributes": "passed",
+    "tests/test_ext_autodoc_autoclass.py::test_undocumented_uninitialized_attributes": "passed",
+    "tests/test_ext_autodoc_autoclass.py::test_decorators": "passed",
+    "tests/test_ext_autodoc_autoclass.py::test_properties": "passed",
+    "tests/test_ext_autodoc_autoclass.py::test_slots_attribute": "passed",
+    "tests/test_ext_autodoc_autoclass.py::test_show_inheritance_for_subclass_of_generic_type": "passed",
+    "tests/test_ext_autodoc_autoclass.py::test_class_doc_from_class": "passed",
+    "tests/test_ext_autodoc_autoclass.py::test_class_doc_from_init": "passed",
+    "tests/test_ext_autodoc_autoclass.py::test_class_doc_from_both": "passed",
+    "tests/test_ext_autodoc_autoclass.py::test_class_alias": "passed"
+  },
+  "p2p_regressions": [],
+  "resolved_f2p": false,
+  "resolved": false,
+  "f2p_passed": 0,
+  "f2p_total": 1,
+  "p2p_ran": 13,
+  "log_path": "/mnt/f/IR/IR/.scratch/stage2_r3/sphinx-doc__sphinx-9229/B-rrf-once/attempt-2/tests_B-rrf-once-a2.log"
+}

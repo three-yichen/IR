@@ -1,0 +1,3 @@
+ M sympy/utilities/lambdify.py
+ M sympy/utilities/tests/test_lambdify.py
+?? scratch_check.py

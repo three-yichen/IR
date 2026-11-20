@@ -1,0 +1,115 @@
+Testing against Django installed in '/repo/django'
+Importing application constraints
+Found 78 test(s).
+Skipping setup of unused database(s): other.
+Operations to perform:
+  Synchronize unmigrated apps: auth, constraints, contenttypes, messages, sessions, staticfiles
+  Apply all migrations: admin, sites
+Synchronizing apps without migrations:
+  Creating tables...
+    Creating table django_content_type
+    Creating table auth_permission
+    Creating table auth_group
+    Creating table auth_user
+    Creating table django_session
+    Creating table constraints_product
+    Creating table constraints_uniqueconstraintproduct
+    Creating table constraints_childuniqueconstraintproduct
+    Creating table constraints_uniqueconstraintconditionproduct
+    Creating table constraints_childmodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+System check identified no issues (0 silenced).
+
+--- stderr ---
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+test_abstract_name (constraints.tests.CheckConstraintTests) ... ok
+test_database_constraint (constraints.tests.CheckConstraintTests) ... ok
+test_database_constraint_unicode (constraints.tests.CheckConstraintTests) ... ok
+test_deconstruction (constraints.tests.CheckConstraintTests) ... ok
+test_eq (constraints.tests.CheckConstraintTests) ... ok
+test_invalid_check_types (constraints.tests.CheckConstraintTests) ... ok
+test_name (constraints.tests.CheckConstraintTests) ... ok
+test_repr (constraints.tests.CheckConstraintTests) ... ok
+test_repr_with_violation_error_code (constraints.tests.CheckConstraintTests) ... ok
+test_repr_with_violation_error_message (constraints.tests.CheckConstraintTests) ... ok
+test_validate (constraints.tests.CheckConstraintTests) ... ok
+test_validate_boolean_expressions (constraints.tests.CheckConstraintTests) ... ok
+test_validate_custom_error (constraints.tests.CheckConstraintTests) ... ok
+test_validate_nullable_field_with_isnull (constraints.tests.CheckConstraintTests) ... skipped 'Database has feature(s) supports_comparing_boolean_expr'
+test_validate_nullable_field_with_none (constraints.tests.CheckConstraintTests) ... ok
+test_validate_rawsql_expressions_noop (constraints.tests.CheckConstraintTests) ... ok
+test_condition_must_be_q (constraints.tests.UniqueConstraintTests) ... ok
+test_database_constraint (constraints.tests.UniqueConstraintTests) ... ok
+test_database_constraint_with_condition (constraints.tests.UniqueConstraintTests) ... ok
+test_deconstruction (constraints.tests.UniqueConstraintTests) ... ok
+test_deconstruction_with_condition (constraints.tests.UniqueConstraintTests) ... ok
+test_deconstruction_with_deferrable (constraints.tests.UniqueConstraintTests) ... ok
+test_deconstruction_with_expressions (constraints.tests.UniqueConstraintTests) ... ok
+test_deconstruction_with_include (constraints.tests.UniqueConstraintTests) ... ok
+test_deconstruction_with_opclasses (constraints.tests.UniqueConstraintTests) ... ok
+test_deferrable_with_condition (constraints.tests.UniqueConstraintTests) ... ok
+test_deferrable_with_expressions (constraints.tests.UniqueConstraintTests) ... ok
+test_deferrable_with_include (constraints.tests.UniqueConstraintTests) ... ok
+test_deferrable_with_opclasses (constraints.tests.UniqueConstraintTests) ... ok
+test_eq (constraints.tests.UniqueConstraintTests) ... ok
+test_eq_with_condition (constraints.tests.UniqueConstraintTests) ... ok
+test_eq_with_deferrable (constraints.tests.UniqueConstraintTests) ... ok
+test_eq_with_expressions (constraints.tests.UniqueConstraintTests) ... ok
+test_eq_with_include (constraints.tests.UniqueConstraintTests) ... ok
+test_eq_with_opclasses (constraints.tests.UniqueConstraintTests) ... ok
+test_expressions_and_fields_mutually_exclusive (constraints.tests.UniqueConstraintTests) ... ok
+test_expressions_with_opclasses (constraints.tests.UniqueConstraintTests) ... ok
+test_include_database_constraint (constraints.tests.UniqueConstraintTests) ... skipped "Database doesn't support feature(s): supports_table_check_constraints, supports_covering_indexes"
+test_initially_deferred_database_constraint (constraints.tests.UniqueConstraintTests) ... skipped "Database doesn't support feature(s): supports_deferrable_unique_constraints"
+test_initially_immediate_database_constraint (constraints.tests.UniqueConstraintTests) ... skipped "Database doesn't support feature(s): supports_deferrable_unique_constraints"
+test_invalid_defer_argument (constraints.tests.UniqueConstraintTests) ... ok
+test_invalid_include_argument (constraints.tests.UniqueConstraintTests) ... ok
+test_invalid_opclasses_argument (constraints.tests.UniqueConstraintTests) ... ok
+test_model_validation (constraints.tests.UniqueConstraintTests) ... ok
+test_model_validation_constraint_no_code_error (constraints.tests.UniqueConstraintTests) ... ok
+test_model_validation_with_condition (constraints.tests.UniqueConstraintTests)
+Partial unique constraints are not ignored by ... ok
+test_name (constraints.tests.UniqueConstraintTests) ... ok
+test_opclasses_and_fields_same_length (constraints.tests.UniqueConstraintTests) ... ok
+test_repr (constraints.tests.UniqueConstraintTests) ... ok
+test_repr_with_condition (constraints.tests.UniqueConstraintTests) ... ok
+test_repr_with_deferrable (constraints.tests.UniqueConstraintTests) ... ok
+test_repr_with_expressions (constraints.tests.UniqueConstraintTests) ... ok
+test_repr_with_include (constraints.tests.UniqueConstraintTests) ... ok
+test_repr_with_opclasses (constraints.tests.UniqueConstraintTests) ... ok
+test_repr_with_violation_error_code (constraints.tests.UniqueConstraintTests) ... ok
+test_repr_with_violation_error_message (constraints.tests.UniqueConstraintTests) ... ok
+test_requires_field_or_expression (constraints.tests.UniqueConstraintTests) ... ok
+test_requires_name (constraints.tests.UniqueConstraintTests) ... ok
+test_validate (constraints.tests.UniqueConstraintTests) ... ok
+test_validate_condition (constraints.tests.UniqueConstraintTests) ... ok
+test_validate_conditon_custom_error (constraints.tests.UniqueConstraintTests) ... ok
+test_validate_expression (constraints.tests.UniqueConstraintTests) ... ok
+test_validate_expression_condition (constraints.tests.UniqueConstraintTests) ... ok
+test_validate_expression_str (constraints.tests.UniqueConstraintTests) ... ok
+test_validate_ordered_expression (constraints.tests.UniqueConstraintTests) ... ok
+test_constraint_sql (constraints.tests.BaseConstraintTests) ... ok
+test_contains_expressions (constraints.tests.BaseConstraintTests) ... ok
+test_create_sql (constraints.tests.BaseConstraintTests) ... ok
+test_custom_violation_code_message (constraints.tests.BaseConstraintTests) ... ok
+test_custom_violation_error_message (constraints.tests.BaseConstraintTests) ... ok
+test_custom_violation_error_message_clone (constraints.tests.BaseConstraintTests) ... ok
+test_deconstruction (constraints.tests.BaseConstraintTests) ... ok
+test_default_violation_error_message (constraints.tests.BaseConstraintTests) ... ok
+test_deprecation (constraints.tests.BaseConstraintTests) ... ok
+test_name_required (constraints.tests.BaseConstraintTests) ... ok
+test_positional_arguments (constraints.tests.BaseConstraintTests) ... ok
+test_remove_sql (constraints.tests.BaseConstraintTests) ... ok
+test_validate (constraints.tests.BaseConstraintTests) ... ok
+
+----------------------------------------------------------------------
+Ran 78 tests in 0.077s
+
+OK (skipped=4)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...

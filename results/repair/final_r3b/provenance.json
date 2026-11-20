@@ -1,0 +1,35 @@
+{
+  "code_git_sha": "a2c2c843bac3cac24bc74baf1d01dc16ed83f1b2",
+  "code_diff_sha256": "7a45627cd88e18b0a5a1b8de5f24ae2a2740e50afdc6c1a731aa6cd8f3b681df",
+  "code_untracked_files": 64,
+  "config": {
+    "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_all.json",
+    "tasks_sha256": "700365bf8b59843eaec6c9f107719f920a854c2da833efb5868fa1df99026ef8",
+    "qids": [
+      "sympy__sympy-23262",
+      "sympy__sympy-24213"
+    ],
+    "arms": [
+      "A-native",
+      "B-rrf-once",
+      "C-fixed-second",
+      "D-selective"
+    ],
+    "model": "gpt-6-sol",
+    "reasoning_effort": "medium",
+    "codex_timeout": 600,
+    "test_timeout": 900,
+    "arm_budget": 2400.0,
+    "max_attempts": 2,
+    "max_supplemental_retrievals": 1,
+    "retrieval_scope": "version",
+    "retrieval_method": "fuse",
+    "retrieval_top_k": 10,
+    "retrieval_expand_budget": 10,
+    "retrieval_hops": 1,
+    "retrieval_depth": 200,
+    "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_r3b",
+    "results_dir": "/mnt/f/IR/IR/results/repair/final_r3b"
+  },
+  "config_sha256": "3ea5890765441c86a696309f730f7887b04fab16a525dec0c6d932c5eae7e2ef"
+}
