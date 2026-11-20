@@ -14,9 +14,9 @@
 | 类别判断与动作分离 | 实现并测试 | `scripts/repair/control.py` |
 | 真实轨迹回放 | 完成 | 8 个首轮失败案例，`tests/test_repair_control.py` |
 | Token / 补丁超时状态采集 | 实现并测试 | `scripts/feedback/repair.py`、`scripts/repair/summarize.py` |
-| E 反馈重试对照 | 运行器实现并测试，无真实实验 | `scripts/repair/run_experiment.py` |
-| 独立候选集 | 15 条，Git commit 已核验，其余门禁未完成 | `results/repair/stage2_1_candidates.json` |
-| 新任务真实实验 | 0 | 本轮没有启动 Codex 修复 |
+| E 反馈重试对照 | 首轮已启动，但截至硬截止没有有效结果 | `results/repair/final_stage2_1_r1/` |
+| 独立候选集 | 15 条，1 条通过全部门禁，14 条尚未完成其余门禁 | `results/repair/stage2_1_candidates.json`、`results/eval/stage2_1_task_gates.json` |
+| 新任务真实实验 | 1 个 Bug；A/B/C/D 已完成，E 中断 | `results/repair/final_stage2_1_r1/` |
 | 全量单元测试 | 83/83 通过 | `/home/three/ir-work/venvs/swerank/bin/python -m unittest discover -s tests -v` |
 
 ## 2. 真实失败分析结论
@@ -84,7 +84,7 @@
 - 最大轮数、模型、超时和预算保持一致；
 - 默认 `ARMS` 仍是冻结的 A/B/C/D，E 通过 `--arms E-feedback-retry` 显式启用。
 
-测试确认：E 第二轮收到 feedback，系统只记录 1 次初次检索，没有调用补充检索。该 arm 没有运行真实 Bug，因此还没有 E 的效果数据。
+运行器已用测试确认 E 的第二轮会收到 feedback，且只记录 1 次初次检索、不调用补充检索。本轮独立批次已启动 E 的首轮，但在 120 分钟硬截止前终止，没有 `run.json` 或测试结果，因此不计为完成 arm。历史 Stage 2 的 `B-rrf-once` 仍与 E 重叠；本轮使用 `B-rrf-blind-retry`，其第二轮不接收失败反馈。
 
 ## 6. 新独立任务候选
 
@@ -110,11 +110,18 @@
 - 新候选没有快照和结构图；当前 6 个旧快照无法直接复用。
 - 本轮没有新的真实实验，因此已有 Stage 2 成功率、C 与 D 的效果结论保持不变。
 
-## 8. 下一轮入口
+## 8. 本轮独立任务门禁与正式实验
 
-1. 先对 15 个候选逐个导出 base commit 快照；只对缺少的 commit/文件做增量导入与编码；
-2. 生成结构图并验证 tree、`scope=version`、`source=git`、`verified=true`；
-3. 在干净 base 和对 Gold Patch 分别运行 Docker F2P/P2P 基线，淘汰环境不可判定任务；
-4. 冻结候选、代码 diff SHA256、配置 SHA256 和 A/B/C/D/E 五组协议；
-5. 优先串行运行 3–5 个已通过门禁的任务；每完成一个 arm 落盘，每完成一个 Bug 检查五组齐全；
-6. 用 E 区分“二检索”与“再次尝试”，再判断 D 的选择性二检索是否值得保留。
+本轮代码和协议在实验前冻结为 `5766ed1444c7c2bb60e36253ece0945b4ea7edda`；正式批次 provenance 记录代码 diff SHA256 `2239fc18b9b42b31b0b6c07b00fa6284aa379f38d118caeb18641e5be86571e6`、配置 SHA256 `cc9ca8b4f0ac2c38b084aab3ebc3924aacc3df90091eeaf9160cc6895b5a21a3`。
+
+15 个候选中，`django__django-13033` 完成了真实 Git tree、Version Scope 快照、检索索引、结构图、Docker base 负对照和 Gold Patch 正对照。其 base tree 与物化 tree 均为 `4af5159c39ab39b8659a946f3bd6a1cab3ae5e6a`；索引包含 2,099 个文件，`scope=version`、`source=git`、`verified=true`，结构图覆盖率为 1.0。其余 14 条只完成候选与 commit 可用性核验，未通过完整实验门禁。
+
+正式批次只包含一个独立 Bug，A/B/C/D 四组均为 F2P 1/1、P2P 12 项无回归。A 和 D 正常完成；B 和 C 均有超时前生成且测试通过的补丁，但标为 `timeout_with_patch`。四组首轮均成功，因此 C/D 没有真实触发补充检索；E 没有可比较的完成结果。详见 `reports/stage2_1_independent_results.md`。
+
+## 9. 下一轮入口
+
+1. 先补完 `django__django-13033` 的 E 组，形成首个完整五组配对；
+2. 按冻结候选顺序从 `django__django-14053` 恢复门禁，完成快照、索引、结构和 Docker 正负对照；
+3. 再按固定顺序准备后续候选，不按实验结果挑选或删除任务；
+4. 每个 arm 独立工作树、结束即落盘，批量运行前保留足够的硬截止收尾时间；
+5. 积累多个完整五组配对后，才比较 C、D、E 的成功率与效率，不以单样本作显著性结论。

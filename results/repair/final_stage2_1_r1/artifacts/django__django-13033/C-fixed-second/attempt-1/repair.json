@@ -1,0 +1,72 @@
+{
+  "qid": "django__django-13033",
+  "label": "C-fixed-second-a1",
+  "seconds": 602.26,
+  "timed_out": true,
+  "exit_code": -9,
+  "codex_status": "timeout_with_patch",
+  "patch_before_timeout": true,
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_output_tokens": null,
+    "cache_write_input_tokens": null,
+    "turns": 0,
+    "tool_calls": 35,
+    "turn_started": 1,
+    "usage_status": "missing_turn_completed",
+    "token_value_kind": "missing",
+    "last_event_type": "item.completed"
+  },
+  "changed_files": [
+    "django/db/models/sql/compiler.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "patch_paths": [
+    "django/db/models/sql/compiler.py"
+  ],
+  "event_paths": [
+    "django/db/models/sql/compiler.py"
+  ],
+  "git_status_paths": [
+    "django/db/models/sql/compiler.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "worktree_dirty": true,
+  "patch_bytes": 925,
+  "patch_lines": 16,
+  "prompt_chars": 14687,
+  "evidence_mode": "ir",
+  "context_files": [
+    "tests/queries/models.py",
+    "django/db/models/sql/compiler.py",
+    "tests/ordering/tests.py",
+    "django/db/models/fields/related.py",
+    "django/db/models/query.py",
+    "django/db/models/fields/related_descriptors.py",
+    "tests/gis_tests/relatedapp/tests.py",
+    "django/db/models/fields/reverse_related.py",
+    "tests/ordering/models.py",
+    "django/db/models/query_utils.py"
+  ],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_1_r1/django__django-13033/C-fixed-second/attempt-1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_1_r1/django__django-13033/C-fixed-second/attempt-1/patch.diff"
+}

@@ -1,0 +1,6 @@
+qid,batch,arm,status,codex_status,codex_timed_out,patch_bytes,attempt1_resolved,final_resolved,f2p_passed,f2p_total,p2p_ran,p2p_regressions,codex_calls,arm_seconds,codex_seconds,test_seconds,retrieval_calls,supplemental_retrieval_calls,initial_retrieval_seconds,input_tokens,cached_input_tokens,output_tokens,token_quality
+django__django-13033,final_stage2_1_r1,A-native,COMPLETED_PASS,normal_exit,false,879,true,true,1,1,12,0,1,225.89,185.74,18.84,0,0,NA,215097,200448,5871,exact
+django__django-13033,final_stage2_1_r1,B-rrf-blind-retry,COMPLETED_PASS_PATCH_TIMEOUT,timeout_with_patch,true,919,true,true,1,1,12,0,1,642.15,601.02,19.87,1,0,11.06,NA,NA,NA,missing
+django__django-13033,final_stage2_1_r1,C-fixed-second,COMPLETED_PASS_PATCH_TIMEOUT,timeout_with_patch,true,925,true,true,1,1,12,0,1,641.99,602.26,19.00,1,0,11.06,NA,NA,NA,missing
+django__django-13033,final_stage2_1_r1,D-selective,COMPLETED_PASS,normal_exit,false,879,true,true,1,1,12,0,1,604.36,540.08,35.27,1,0,11.06,520170,501888,14514,exact
+django__django-13033,final_stage2_1_r1,E-feedback-retry,INTERRUPTED,interrupted_before_result,NA,NA,NA,NA,NA,NA,NA,NA,1,NA,NA,NA,1,0,NA,NA,NA,NA,missing
