@@ -364,7 +364,7 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
 
 def run_task(task: dict, runs: Path, results: Path, codex_timeout: int, test_timeout: int,
              arm_budget: float = 2400.0, max_attempts: int = MAX_ATTEMPTS,
-             provenance: dict | None = None) -> list[dict]:
+             provenance: dict | None = None, arms: tuple[str, ...] = ARMS) -> list[dict]:
     qid = task["qid"]
     source = Path(task["source_tree"])
     issue = WORK / "issues" / task["issue"]
@@ -378,10 +378,14 @@ def run_task(task: dict, runs: Path, results: Path, codex_timeout: int, test_tim
     write_json(shared_dir / "retrieval_verification.json", scope_verification(shared))
     rows: list[dict] = []
     # Write after every arm so an interrupted batch still leaves readable rows.
-    for arm in ARMS:
+    for arm in arms:
         rows.append(run_arm(task, arm, shared, runs, results, codex_timeout, test_timeout,
                             arm_budget, max_attempts, provenance))
-        write_json(results / "runs" / f"{qid}.json", rows)
+        run_path = results / "runs" / f"{qid}.json"
+        previous = read_json(run_path) if run_path.exists() else []
+        current = {row["arm"] for row in rows}
+        merged = [row for row in previous if row.get("arm") not in current] + rows
+        write_json(run_path, merged)
     return rows
 
 
@@ -397,7 +401,13 @@ def main() -> None:
                     help="wall-clock seconds allowed per bug-method pair (identical for all arms)")
     ap.add_argument("--max-attempts", type=int, default=MAX_ATTEMPTS)
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--arms", nargs="*", default=None,
+                    help="subset of arms to run (default: all four)")
     args = ap.parse_args()
+    arms = tuple(args.arms) if args.arms else ARMS
+    unknown = [arm for arm in arms if arm not in ARMS]
+    if unknown:
+        raise SystemExit(f"unknown arms: {unknown}")
     tasks = read_json(ROOT / args.tasks)
     if args.qids:
         tasks = [task for task in tasks if task["qid"] in set(args.qids)]
@@ -412,7 +422,7 @@ def main() -> None:
         "tasks_file": str(tasks_file),
         "tasks_sha256": hashlib.sha256(tasks_file.read_bytes()).hexdigest(),
         "qids": [task["qid"] for task in tasks],
-        "arms": list(ARMS),
+        "arms": list(arms),
         "model": "gpt-6-sol",
         "reasoning_effort": "medium",
         "codex_timeout": args.codex_timeout,
@@ -438,7 +448,7 @@ def main() -> None:
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         future_map = {pool.submit(run_task, task, runs, results, args.codex_timeout,
                                   args.test_timeout, args.arm_budget,
-                                  args.max_attempts, provenance): task for task in tasks}
+                                  args.max_attempts, provenance, arms): task for task in tasks}
         for future in concurrent.futures.as_completed(future_map):
             task = future_map[future]
             try:
@@ -453,7 +463,7 @@ def main() -> None:
                 })
                 print(f"{task['qid']}: ERROR {exc}", flush=True)
     write_json(results / "run_manifest.json", {
-        "tasks": len(tasks), "arms": list(ARMS), "codex_timeout": args.codex_timeout,
+        "tasks": len(tasks), "arms": list(arms), "codex_timeout": args.codex_timeout,
         "test_timeout": args.test_timeout, "arm_budget": args.arm_budget,
         "max_attempts": args.max_attempts, "started_at": started,
         "seconds": round(time.time() - started, 2), "rows": len(all_rows),

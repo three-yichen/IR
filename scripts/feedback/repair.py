@@ -16,6 +16,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
@@ -151,9 +152,20 @@ def changed_paths_from_events(events_path: Path, workspace: Path) -> list[str]:
     return paths
 
 
-def git(workspace: Path, *args: str, timeout: int = 600) -> subprocess.CompletedProcess:
-    return subprocess.run([git_bin(), *args], cwd=workspace, capture_output=True, text=True,
+def git(workspace: Path, *args: str, timeout: int = 600):
+    """Run git without assuming UTF-8: some repos ship non UTF-8 fixtures.
+
+    Decoding with ``text=True`` aborts the whole capture when a legacy encoded file
+    is part of the diff, which silently loses the patch of an otherwise valid run.
+    Decode as UTF-8 with replacement instead; git already labels binaries.
+    """
+    proc = subprocess.run([git_bin(), *args], cwd=workspace, capture_output=True,
                           timeout=timeout)
+    return SimpleNamespace(
+        returncode=proc.returncode,
+        stdout=proc.stdout.decode("utf-8", "replace"),
+        stderr=proc.stderr.decode("utf-8", "replace"),
+    )
 
 
 def status_paths(workspace: Path) -> tuple[list[str], str]:

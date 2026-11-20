@@ -54,6 +54,23 @@ class SourceTreeBuildTests(unittest.TestCase):
 
 
 class PatchCaptureTests(unittest.TestCase):
+    def test_non_utf8_candidate_file_does_not_break_capture(self):
+        with tempfile.TemporaryDirectory() as temp:
+            workspace = Path(temp) / "ws"
+            init_repo(workspace)
+            (workspace / "legacy.po").write_bytes(b"msgstr \xff\xfe latin-1\n")
+            (workspace / "a.py").write_text("value = 1\n")
+            run_git("add", "-A", cwd=workspace)
+            run_git("commit", "-q", "-m", "base", cwd=workspace)
+
+            (workspace / "legacy.po").write_bytes(b"msgstr \xff\xfe changed\n")
+            (workspace / "a.py").write_text("value = 2\n")
+            with mock.patch.dict(os.environ, {"REPAIR_GIT": "git"}):
+                capture = capture_patch(workspace, ["a.py", "legacy.po"])
+
+            self.assertIn("a.py", capture["patch_paths"])
+            self.assertIn("value = 2", capture["patch"])
+
     def test_shell_write_without_event_still_lands_in_patch(self):
         with tempfile.TemporaryDirectory() as temp:
             workspace = Path(temp) / "ws"
