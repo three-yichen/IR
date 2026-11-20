@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
 from dataclasses import asdict, dataclass
 
 from scripts.repair.attribution import (
     ENVIRONMENT_ERROR,
     PATCH_ERROR,
     RETRIEVAL_GAP,
+    UNKNOWN,
     Attribution,
 )
 
@@ -27,6 +30,18 @@ class Decision:
         return asdict(self)
 
 
+def _normalise(attribution: Attribution | Mapping) -> Attribution:
+    """Accept either the dataclass or the dict form written into run records."""
+    if isinstance(attribution, Mapping):
+        return Attribution(
+            category=attribution.get("category") or UNKNOWN,
+            confidence=float(attribution.get("confidence") or 0.0),
+            evidence=tuple(attribution.get("evidence") or ()),
+            suggested_action=attribution.get("suggested_action") or "",
+        )
+    return attribution
+
+
 def decide_selective(
     attribution: Attribution,
     completed_attempts: int,
@@ -35,6 +50,7 @@ def decide_selective(
     max_supplemental_retrievals: int = 1,
 ) -> Decision:
     """Choose the next action using only attribution and explicit budgets."""
+    attribution = _normalise(attribution)
     if completed_attempts >= max_attempts:
         return Decision(STOP, False, "maximum repair attempts reached")
     if supplemental_retrievals >= max_supplemental_retrievals:

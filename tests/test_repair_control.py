@@ -17,6 +17,16 @@ from scripts.feedback.repair import changed_paths_from_events, prompt
 
 
 class AttributionTests(unittest.TestCase):
+    def test_selective_policy_accepts_dict_attribution(self):
+        decision = decide_selective(
+            {"category": RETRIEVAL_GAP, "confidence": 0.6, "evidence": ["x"],
+             "suggested_action": "retrieve"},
+            completed_attempts=1,
+            supplemental_retrievals=0,
+        )
+        self.assertEqual(decision.action, RETRIEVE)
+        self.assertTrue(decision.should_retrieve)
+
     def test_environment_failure_is_not_reported_as_search_gap(self):
         result = classify(
             {"exception_types": ["ModuleNotFoundError"], "messages": ["No module named 'pytest'"],
