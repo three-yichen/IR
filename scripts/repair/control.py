@@ -13,6 +13,7 @@ from scripts.repair.attribution import (
     UNKNOWN,
     Attribution,
 )
+from scripts.repair.profile import FailureProfile
 
 RETRIEVE = "RETRIEVE_SUPPLEMENTAL_EVIDENCE"
 REVISE = "REVISE_PATCH"
@@ -48,19 +49,51 @@ def decide_selective(
     supplemental_retrievals: int,
     max_attempts: int = 2,
     max_supplemental_retrievals: int = 1,
+    profile: FailureProfile | Mapping | None = None,
 ) -> Decision:
-    """Choose the next action using only attribution and explicit budgets."""
+    """Backward-compatible entry point for the selective policy."""
+    return decide_action(attribution, profile, completed_attempts, supplemental_retrievals,
+                         max_attempts, max_supplemental_retrievals)
+
+
+def decide_action(
+    attribution: Attribution | Mapping,
+    profile: FailureProfile | Mapping | None,
+    completed_attempts: int,
+    supplemental_retrievals: int,
+    max_attempts: int = 2,
+    max_supplemental_retrievals: int = 1,
+) -> Decision:
+    """Choose an action while keeping the failure category as separate evidence."""
     attribution = _normalise(attribution)
     if completed_attempts >= max_attempts:
         return Decision(STOP, False, "maximum repair attempts reached")
+    if attribution.category == ENVIRONMENT_ERROR:
+        return Decision(DIAGNOSE, False, "failure evidence points to the test environment")
     if supplemental_retrievals >= max_supplemental_retrievals:
         if attribution.category in (RETRIEVAL_GAP, PATCH_ERROR):
             return Decision(REVISE, False, "supplemental retrieval budget exhausted")
         return Decision(STOP, False, "retrieval budget exhausted and no safe action remains")
-    if attribution.category == ENVIRONMENT_ERROR:
-        return Decision(DIAGNOSE, False, "failure evidence points to the test environment")
+    if isinstance(profile, Mapping):
+        test_only = bool(profile.get("test_changes")) and bool(
+            profile.get("no_substantive_patch"))
+        retryable_worktree = bool(profile.get("no_substantive_patch")) and not test_only
+    elif isinstance(profile, FailureProfile):
+        test_only = profile.no_substantive_patch and bool(profile.test_changes)
+        retryable_worktree = profile.no_substantive_patch and not test_only
+    else:
+        test_only = False
+        retryable_worktree = False
+    if test_only:
+        return Decision(REVISE, False, "the patch changed tests; repair product source instead")
+    if retryable_worktree:
+        return Decision(RETRIEVE, True,
+                        "no substantive source patch exists; use the remaining retrieval budget")
     if attribution.category == RETRIEVAL_GAP:
-        return Decision(RETRIEVE, True, "failure trace exposes code outside the supplied evidence")
+        if attribution.confidence >= 0.50:
+            return Decision(RETRIEVE, True,
+                            "failure evidence supports one bounded supplemental retrieval")
+        return Decision(REVISE, False, "low-confidence retrieval signal; retry the patch")
     if attribution.category == PATCH_ERROR:
         return Decision(REVISE, False, "relevant evidence is present; fix the previous patch")
     return Decision(REVISE, False, "uncertain attribution uses a bounded patch-only retry")

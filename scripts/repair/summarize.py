@@ -29,7 +29,10 @@ def token_pair(repair: dict) -> tuple[int | None, int | None, str]:
     inp, out = usage.get("input_tokens"), usage.get("output_tokens")
     if inp is None or out is None:
         return None, None, "missing"
-    return int(inp), int(out), "reported"
+    kind = usage.get("token_value_kind")
+    if kind == "lower_bound" or usage.get("usage_status") == "incomplete_lower_bound":
+        return int(inp), int(out), "lower_bound"
+    return int(inp), int(out), "exact"
 
 
 def retrieval_metrics(retrieval: dict, gold: dict) -> dict:
@@ -77,8 +80,13 @@ def summarize(run_dir: Path, out_dir: Path, work_dir: Path | None = None) -> tup
             first = attempts[0]["result"] if attempts else {}
             final = attempts[-1]["result"] if attempts else {}
             usage_pairs = [token_pair(item.get("repair") or {}) for item in attempts]
-            input_sum = sum(x[0] for x in usage_pairs) if usage_pairs and all(x[0] is not None for x in usage_pairs) else None
-            output_sum = sum(x[1] for x in usage_pairs) if usage_pairs and all(x[1] is not None for x in usage_pairs) else None
+            if not usage_pairs or any(x[2] == "missing" for x in usage_pairs):
+                token_status = "missing"
+                input_sum = output_sum = None
+            else:
+                input_sum = sum(int(x[0]) for x in usage_pairs)
+                output_sum = sum(int(x[1]) for x in usage_pairs)
+                token_status = "lower_bound" if any(x[2] == "lower_bound" for x in usage_pairs) else "exact"
             repair_seconds = sum(float((item.get("repair") or {}).get("seconds") or 0) for item in attempts)
             eval_seconds = sum(float((item.get("result") or {}).get("seconds") or 0) for item in attempts)
             attributions = [item.get("attribution", {}).get("attribution", {}) for item in attempts
@@ -102,8 +110,10 @@ def summarize(run_dir: Path, out_dir: Path, work_dir: Path | None = None) -> tup
                 "codex_calls": arm.get("codex_calls"), "retrieval_calls": arm.get("retrieval_calls"),
                 "repair_seconds": round(repair_seconds, 2), "eval_seconds": round(eval_seconds, 2),
                 "wall_seconds": arm.get("seconds"), "input_tokens": input_sum, "output_tokens": output_sum,
-                "token_status": "reported" if input_sum is not None else "missing",
+                "token_status": token_status,
                 "codex_timeouts": arm.get("timeout_count"),
+                "patched_before_codex_timeout": sum(
+                    bool((item.get("repair") or {}).get("patch_before_timeout")) for item in attempts),
                 "eval_timeouts": arm.get("eval_timeout_count"),
                 "budget_exhausted": arm.get("budget_exhausted"),
                 "retrieval_scope": verify.get("scope"),
@@ -145,7 +155,7 @@ def summarize(run_dir: Path, out_dir: Path, work_dir: Path | None = None) -> tup
         grouped[row["arm"]].append(row)
     summary = []
     for arm, rows in sorted(grouped.items()):
-        token_rows = [row for row in rows if row["token_status"] == "reported"]
+        token_rows = [row for row in rows if row["token_status"] != "missing"]
         summary.append({
             "arm": arm, "tasks": len(rows), "first_success": sum(bool(r["pass_at_1"]) for r in rows),
             "final_success": sum(bool(r["final_resolved"]) for r in rows),
@@ -153,6 +163,8 @@ def summarize(run_dir: Path, out_dir: Path, work_dir: Path | None = None) -> tup
             "mean_wall_seconds": round(statistics.mean(float(r["wall_seconds"] or 0) for r in rows), 2),
             "codex_calls": sum(int(r["codex_calls"] or 0) for r in rows),
             "codex_timeouts": sum(int(r.get("codex_timeouts") or 0) for r in rows),
+            "patched_before_codex_timeout": sum(
+                int(r.get("patched_before_codex_timeout") or 0) for r in rows),
             "retrieval_calls": sum(int(r["retrieval_calls"] or 0) for r in rows),
             "mean_repair_seconds": round(statistics.mean(float(r["repair_seconds"] or 0) for r in rows), 2),
             "mean_retrieval_seconds": round(statistics.mean(
@@ -160,7 +172,9 @@ def summarize(run_dir: Path, out_dir: Path, work_dir: Path | None = None) -> tup
                 r.get("retrieval_seconds") for r in rows) else None,
             "input_tokens": sum(int(r["input_tokens"]) for r in token_rows) if len(token_rows) == len(rows) else None,
             "output_tokens": sum(int(r["output_tokens"]) for r in token_rows) if len(token_rows) == len(rows) else None,
-            "token_status": "reported" if len(token_rows) == len(rows) else "missing",
+            "token_status": (("lower_bound" if any(r["token_status"] == "lower_bound"
+                                                     for r in token_rows) else "exact")
+                             if len(token_rows) == len(rows) else "missing"),
         })
     per_fields = list(per_bug[0].keys()) if per_bug else []
     sum_fields = list(summary[0].keys()) if summary else []

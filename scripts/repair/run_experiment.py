@@ -19,10 +19,13 @@ sys.path.insert(0, str(ROOT))
 from scripts.feedback.common import WORK, read_json, write_json  # noqa: E402
 from scripts.feedback.feedback import build_query_b, extract, feedback_text  # noqa: E402
 from scripts.repair.attribution import classify  # noqa: E402
-from scripts.repair.control import RETRIEVE, decide_fixed, decide_selective  # noqa: E402
+from scripts.repair.control import RETRIEVE, decide_action, decide_fixed  # noqa: E402
+from scripts.repair.profile import build_profile  # noqa: E402
 
 PY = sys.executable
 ARMS = ("A-native", "B-rrf-once", "C-fixed-second", "D-selective")
+E_ARM = "E-feedback-retry"
+SUPPORTED_ARMS = (*ARMS, E_ARM)
 MAX_ATTEMPTS = 2
 MAX_SUPPLEMENTAL = 1
 
@@ -181,13 +184,23 @@ def classify_attempt(task: dict, attempt_dir: Path, retrieval_path: Path | None)
     if retrieval_path and retrieval_path.exists():
         evidence = read_json(retrieval_path).get("ranked_paths", [])
     failure = extract(log_text, task["repo"])
-    attribution = classify(
+    result = read_json(attempt_dir / "result.json") if (attempt_dir / "result.json").exists() else {}
+    profile = build_profile(
         failure,
         changed_files=repair.get("changed_files", []),
         evidence_files=evidence,
         patch_bytes=int(repair.get("patch_bytes") or 0),
+        p2p_regressions=result.get("p2p_regressions", []),
+        f2p_passed=int(result.get("f2p_passed") or 0),
+        f2p_total=int(result.get("f2p_total") or 0),
+        timed_out=bool(repair.get("timed_out")),
     )
-    return {"signals": failure, "attribution": attribution.to_dict()}
+    attribution = classify(
+        failure,
+        profile=profile,
+    )
+    return {"signals": failure, "attribution": attribution.to_dict(),
+            "profile": profile.to_dict()}
 
 
 def artifact(attempt_dir: Path, outputs: Path) -> dict:
@@ -301,11 +314,14 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
         if arm == "C-fixed-second":
             decision = decide_fixed(attempt_no, 0, max_attempts, MAX_SUPPLEMENTAL)
         elif arm == "D-selective":
-            decision = decide_selective(classification["attribution"], attempt_no, 0,
-                                        max_attempts, MAX_SUPPLEMENTAL)
+            decision = decide_action(classification["attribution"], classification["profile"],
+                                     attempt_no, 0, max_attempts, MAX_SUPPLEMENTAL)
         elif arm == "A-native":
             decision = {"action": "REVISE_PATCH", "should_retrieve": False,
                         "reason": "native Codex retry without injected IR evidence"}
+        elif arm == E_ARM:
+            decision = {"action": "REVISE_PATCH", "should_retrieve": False,
+                        "reason": "matched feedback-only retry; keep the initial RRF evidence"}
         else:
             decision = {"action": "REVISE_PATCH", "should_retrieve": False,
                         "reason": "one-RRF arm never injects another external retrieval"}
@@ -403,10 +419,10 @@ def main() -> None:
     ap.add_argument("--max-attempts", type=int, default=MAX_ATTEMPTS)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--arms", nargs="*", default=None,
-                    help="subset of arms to run (default: all four)")
+                    help="subset of arms to run (default: frozen A/B/C/D)")
     args = ap.parse_args()
     arms = tuple(args.arms) if args.arms else ARMS
-    unknown = [arm for arm in arms if arm not in ARMS]
+    unknown = [arm for arm in arms if arm not in SUPPORTED_ARMS]
     if unknown:
         raise SystemExit(f"unknown arms: {unknown}")
     tasks = read_json(ROOT / args.tasks)

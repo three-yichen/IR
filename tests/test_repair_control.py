@@ -11,12 +11,116 @@ from scripts.repair.attribution import (
     UNKNOWN,
     classify,
 )
-from scripts.repair.control import DIAGNOSE, RETRIEVE, REVISE, STOP, decide_fixed, decide_selective
-from scripts.repair.run_experiment import merge_retrievals
-from scripts.feedback.repair import changed_paths_from_events, prompt
+from scripts.repair.control import (
+    DIAGNOSE, RETRIEVE, REVISE, STOP, decide_action, decide_fixed, decide_selective,
+)
+from scripts.repair.profile import build_profile
+from scripts.repair.run_experiment import classify_attempt, merge_retrievals
+from scripts.repair.summarize import token_pair
+from scripts.feedback.repair import changed_paths_from_events, codex_usage, prompt
 
 
 class AttributionTests(unittest.TestCase):
+    def test_scratch_only_patch_is_not_reported_as_a_source_edit(self):
+        for changed in (["_tmp_proj/repro.py"], [".pytest_cache/v/cache/nodeids"]):
+            result = classify(
+                {"exception_types": ["AssertionError"],
+                 "messages": ["expected alias output"], "traceback_files": [],
+                 "failing_tests": ["tests/test_ext.py::test_alias"]},
+                changed_files=changed, evidence_files=["pkg/relevant.py"], patch_bytes=400,
+            )
+            self.assertEqual(result.category, RETRIEVAL_GAP)
+            self.assertGreaterEqual(result.confidence, 0.75)
+
+    def test_empty_patch_with_existing_evidence_requests_retrieval(self):
+        failure = {"exception_types": ["AssertionError"], "messages": ["wrong output"],
+                   "traceback_files": [], "failing_tests": ["x"]}
+        result = classify(failure, evidence_files=["pkg/a.py"], patch_bytes=0)
+        self.assertEqual(result.category, RETRIEVAL_GAP)
+        profile = build_profile(failure, evidence_files=["pkg/a.py"])
+        decision = decide_action(result, profile, 1, 0)
+        self.assertEqual(decision.action, RETRIEVE)
+
+    def test_test_only_patch_is_a_patch_error_even_with_unknown_text(self):
+        failure = {"messages": ["wrong behavior"], "traceback_files": [],
+                   "failing_tests": ["tests/test_pkg.py::test_case"]}
+        result = classify(
+            failure, changed_files=["tests/test_pkg.py"], patch_bytes=20,
+        )
+        self.assertEqual(result.category, PATCH_ERROR)
+        profile = build_profile(failure, changed_files=["tests/test_pkg.py"], patch_bytes=20)
+        self.assertEqual(decide_action(result, profile, 1, 0).action, REVISE)
+
+    def test_p2p_regression_after_source_edit_is_strong_patch_evidence(self):
+        failure = {"exception_types": ["ModuleNotFoundError"],
+                   "messages": ["No module named 'scipy'"],
+                   "traceback_files": [], "failing_tests": ["x"]}
+        result = classify(
+            failure, changed_files=["pkg/lambdify.py"], evidence_files=["pkg/lambdify.py"],
+            patch_bytes=300, p2p_regressions=["test_integral"], f2p_passed=1, f2p_total=1,
+        )
+        self.assertEqual(result.category, PATCH_ERROR)
+        self.assertGreaterEqual(result.confidence, 0.90)
+
+    def test_substantive_patch_outside_evidence_is_low_confidence_retrieval_gap(self):
+        failure = {"messages": ["wrong output"], "traceback_files": [],
+                   "failing_tests": ["x"]}
+        result = classify(
+            failure, changed_files=["pkg/unexpected.py"],
+            evidence_files=["pkg/retrieved.py"], patch_bytes=50,
+        )
+        self.assertEqual(result.category, RETRIEVAL_GAP)
+        self.assertEqual(result.category, "RETRIEVAL_GAP")
+        profile = build_profile(
+            failure, changed_files=["pkg/unexpected.py"],
+            evidence_files=["pkg/retrieved.py"], patch_bytes=50,
+        )
+        self.assertEqual(decide_action(result, profile, 1, 0).action, RETRIEVE)
+
+    def test_action_and_category_are_separate(self):
+        failure = {"messages": ["wrong output"], "traceback_files": [],
+                   "failing_tests": ["x"]}
+        result = classify(failure, patch_bytes=0)
+        empty = build_profile(failure, patch_bytes=0)
+        test_only = build_profile(failure, changed_files=["tests/test_x.py"], patch_bytes=30)
+        self.assertEqual(result.category, "RETRIEVAL_GAP")
+        self.assertEqual(decide_action(result, empty, 1, 0).action, RETRIEVE)
+        self.assertEqual(decide_action(result, test_only, 1, 0).action, REVISE)
+
+    @unittest.skipUnless(
+        (Path(__file__).resolve().parents[1] / "results/repair/final_r3c/artifacts").exists(),
+        "real R3c trajectories are not available",
+    )
+    def test_real_sphinx_trajectories_replay_as_retrieval_gap(self):
+        project = Path(__file__).resolve().parents[1]
+        task = {"repo": "sphinx-doc/sphinx"}
+        roots = {
+            "A-native": project / "results/repair/final_r3c/artifacts",
+            "B-rrf-once": project / "results/repair/final_r3c/artifacts",
+            "C-fixed-second": project / "results/repair/final_r3c/artifacts",
+            "D-selective": project / "results/repair/final_r3d/artifacts",
+        }
+        for arm, root in roots.items():
+            attempt = root / "sphinx-doc__sphinx-9229" / arm / "attempt-1"
+            classification = classify_attempt(task, attempt, attempt / "retrieval.json")
+            self.assertEqual(classification["attribution"]["category"], RETRIEVAL_GAP,
+                             msg=arm)
+            decision = decide_action(classification["attribution"], classification["profile"], 1, 0)
+            self.assertEqual(decision.action, RETRIEVE, msg=arm)
+
+    @unittest.skipUnless(
+        (Path(__file__).resolve().parents[1] / "results/repair/final_r3d/artifacts").exists(),
+        "real R3d trajectories are not available",
+    )
+    def test_real_sympy_regression_replays_as_patch_error(self):
+        root = Path(__file__).resolve().parents[1] / "results/repair/final_r3d/artifacts"
+        attempt = root / "sympy__sympy-23262" / "A-native" / "attempt-1"
+        classification = classify_attempt(
+            {"repo": "sympy/sympy"}, attempt, attempt / "retrieval.json")
+        self.assertEqual(classification["attribution"]["category"], PATCH_ERROR)
+        decision = decide_action(classification["attribution"], classification["profile"], 1, 0)
+        self.assertEqual(decision.action, REVISE)
+
     def test_selective_policy_accepts_dict_attribution(self):
         decision = decide_selective(
             {"category": RETRIEVAL_GAP, "confidence": 0.6, "evidence": ["x"],
@@ -102,6 +206,71 @@ class AttributionTests(unittest.TestCase):
                 '{"path":"' + str(workspace / "pkg/mod.py").replace(chr(92), chr(92) * 2) + '"}]}}\n'
             )
             self.assertEqual(changed_paths_from_events(events, workspace), ["pkg/mod.py"])
+
+    def test_codex_usage_is_exact_only_when_all_turns_complete(self):
+        with tempfile.TemporaryDirectory() as temp:
+            events = Path(temp) / "events.jsonl"
+            events.write_text(
+                '{"type":"turn.started"}\n'
+                '{"type":"turn.completed","usage":{"input_tokens":100,'
+                '"cached_input_tokens":80,"cache_write_input_tokens":3,'
+                '"output_tokens":20,"reasoning_output_tokens":5}}\n',
+                encoding="utf-8",
+            )
+            usage = codex_usage(events)
+            self.assertEqual(usage["input_tokens"], 100)
+            self.assertEqual(usage["cached_input_tokens"], 80)
+            self.assertEqual(usage["cache_write_input_tokens"], 3)
+            self.assertEqual(usage["token_value_kind"], "exact")
+
+    def test_unfinished_codex_turn_never_reports_zero_usage(self):
+        with tempfile.TemporaryDirectory() as temp:
+            events = Path(temp) / "events.jsonl"
+            events.write_text(
+                '{"type":"turn.started"}\n'
+                '{"type":"item.completed","item":{"type":"command_execution"}}\n',
+                encoding="utf-8",
+            )
+            usage = codex_usage(events)
+            self.assertIsNone(usage["input_tokens"])
+            self.assertIsNone(usage["output_tokens"])
+            self.assertEqual(usage["token_value_kind"], "missing")
+
+    def test_completed_usage_followed_by_unfinished_turn_is_a_lower_bound(self):
+        with tempfile.TemporaryDirectory() as temp:
+            events = Path(temp) / "events.jsonl"
+            events.write_text(
+                '{"type":"turn.started"}\n'
+                '{"type":"turn.completed","usage":{"input_tokens":7,'
+                '"cached_input_tokens":2,"output_tokens":3,"reasoning_output_tokens":0}}\n'
+                '{"type":"turn.started"}\n',
+                encoding="utf-8",
+            )
+            usage = codex_usage(events)
+            self.assertEqual(usage["input_tokens"], 7)
+            self.assertEqual(usage["token_value_kind"], "lower_bound")
+
+    def test_duplicate_turn_completed_usage_is_not_summed_as_exact(self):
+        with tempfile.TemporaryDirectory() as temp:
+            events = Path(temp) / "events.jsonl"
+            completed = ('{"type":"turn.completed","usage":{"input_tokens":7,'
+                         '"cached_input_tokens":2,"output_tokens":3,"reasoning_output_tokens":0}}\n')
+            events.write_text('{"type":"turn.started"}\n' + completed + completed,
+                              encoding="utf-8")
+            usage = codex_usage(events)
+            self.assertIsNone(usage["input_tokens"])
+            self.assertEqual(usage["usage_status"], "ambiguous_duplicate_turn_completed")
+            self.assertEqual(usage["token_value_kind"], "missing")
+
+    def test_summary_preserves_exact_lower_bound_and_missing_token_states(self):
+        self.assertEqual(token_pair({"usage": {"input_tokens": 2, "output_tokens": 1,
+                                                "token_value_kind": "exact"}}),
+                         (2, 1, "exact"))
+        self.assertEqual(token_pair({"usage": {"input_tokens": 2, "output_tokens": 1,
+                                                "token_value_kind": "lower_bound"}}),
+                         (2, 1, "lower_bound"))
+        self.assertEqual(token_pair({"usage": {"input_tokens": None, "output_tokens": None}}),
+                         (None, None, "missing"))
 
 
 if __name__ == "__main__":

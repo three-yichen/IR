@@ -91,6 +91,62 @@ class PatchCaptureTests(unittest.TestCase):
 
 
 class ArmBudgetTests(unittest.TestCase):
+    def test_feedback_retry_arm_receives_feedback_without_second_retrieval(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "source"
+            source.mkdir()
+            (root / "issues").mkdir()
+            (root / "issues" / "demo.md").write_text("something is broken\n")
+            initial = root / "retrieval_initial.json"
+            initial.write_text(json.dumps({"ranked": [{"path": "a.py"}], "ranked_paths": ["a.py"]}))
+            task = {"qid": "demo__pkg-1", "repo": "demo/pkg", "base_commit": "0" * 40,
+                    "source_tree": str(source), "issue": "demo.md"}
+            feedback_seen = []
+            retrieval_calls = []
+
+            def fake_repair(task, source_tree, issue_path, attempt_dir, label, retrieval, feedback,
+                            previous_patch, timeout):
+                attempt_dir.mkdir(parents=True, exist_ok=True)
+                feedback_seen.append(feedback)
+                (attempt_dir / "repair.json").write_text(json.dumps({"changed_files": ["a.py"]}))
+                (attempt_dir / "patch.diff").write_text("--- a/a.py\n+++ b/a.py\n")
+                return {"exit_code": 0, "seconds": 1.0}
+
+            def fake_eval(task, attempt_dir, label, timeout, base_tree):
+                resolved = label.endswith("a2")
+                (attempt_dir / "result.json").write_text(json.dumps(
+                    {"label": label, "resolved": resolved, "p2p_regressions": [],
+                     "f2p_passed": 1 if resolved else 0, "f2p_total": 1}))
+                return {"exit_code": 0 if resolved else 1}
+
+            def fake_retrieval(*args):
+                retrieval_calls.append(args)
+                return {"exit_code": 0}
+
+            classification = {"signals": {"repo": "demo/pkg", "failing_tests": ["t1"],
+                                           "exception_types": [], "messages": [],
+                                           "traceback_frames": [], "traceback_files": [],
+                                           "has_feedback": True},
+                              "attribution": {"category": "RETRIEVAL_GAP", "confidence": 0.8,
+                                              "evidence": [], "suggested_action": ""},
+                              "profile": {"no_substantive_patch": False, "test_changes": []}}
+            with mock.patch.object(run_experiment, "invoke_repair", fake_repair), \
+                    mock.patch.object(run_experiment, "invoke_eval", fake_eval), \
+                    mock.patch.object(run_experiment, "invoke_retrieval", fake_retrieval), \
+                    mock.patch.object(run_experiment, "WORK", root), \
+                    mock.patch.object(run_experiment, "classify_attempt", lambda *a, **k: classification):
+                overview = run_experiment.run_arm(
+                    task, run_experiment.E_ARM, initial, root / "runs", root / "results",
+                    codex_timeout=10, test_timeout=10, arm_budget=2400.0, max_attempts=2)
+
+            self.assertTrue(overview["resolved"])
+            self.assertEqual(overview["retrieval_calls"], 1)
+            self.assertEqual(retrieval_calls, [])
+            self.assertIsNone(feedback_seen[0])
+            self.assertIsNotNone(feedback_seen[1])
+            self.assertEqual(overview["decision_log"][0]["action"], "REVISE_PATCH")
+
     def test_fixed_second_arm_retrieves_after_failure(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

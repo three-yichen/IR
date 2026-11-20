@@ -100,7 +100,13 @@ def prompt(issue: str, context: str, feedback: str | None, evidence_mode: str = 
 
 def codex_usage(events_path: Path) -> dict:
     usage = {"input_tokens": None, "cached_input_tokens": None, "output_tokens": None,
-             "reasoning_output_tokens": None, "turns": 0, "tool_calls": 0}
+             "reasoning_output_tokens": None, "cache_write_input_tokens": None,
+             "turns": 0, "tool_calls": 0, "turn_started": 0, "usage_status": "missing",
+             "token_value_kind": "missing", "last_event_type": None}
+    reported_keys = ("input_tokens", "cached_input_tokens", "output_tokens",
+                     "reasoning_output_tokens", "cache_write_input_tokens")
+    totals = {key: 0 for key in reported_keys}
+    observed = {key: False for key in reported_keys}
     for line in events_path.read_text(errors="replace").splitlines():
         line = line.strip()
         if not line.startswith("{"):
@@ -109,16 +115,42 @@ def codex_usage(events_path: Path) -> dict:
             ev = json.loads(line)
         except json.JSONDecodeError:
             continue
+        usage["last_event_type"] = ev.get("type")
+        if ev.get("type") == "turn.started":
+            usage["turn_started"] += 1
         if ev.get("type") == "turn.completed":
             u = ev.get("usage", {})
             usage["turns"] += 1
-            for key in ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens"):
+            for key in reported_keys:
                 if key in u and u[key] is not None:
-                    usage[key] = int(usage[key] or 0) + int(u[key])
+                    totals[key] += int(u[key])
+                    observed[key] = True
         item = ev.get("item") or {}
         if ev.get("type") == "item.completed" and item.get("type") in (
                 "command_execution", "file_change", "mcp_tool_call", "web_search"):
             usage["tool_calls"] += 1
+    for key in reported_keys:
+        usage[key] = totals[key] if observed[key] else None
+    core_complete = all(observed[key] for key in (
+        "input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens"))
+    duplicate_completions = usage["turns"] > usage["turn_started"]
+    all_turns_completed = usage["turn_started"] == usage["turns"] and usage["turns"] > 0
+    if duplicate_completions:
+        # Repeated completion records may contain cumulative rather than per-turn
+        # values. Summing them would silently double count.
+        for key in reported_keys:
+            usage[key] = None
+        usage["usage_status"] = "ambiguous_duplicate_turn_completed"
+        usage["token_value_kind"] = "missing"
+    elif core_complete and all_turns_completed:
+        usage["usage_status"] = "complete"
+        usage["token_value_kind"] = "exact"
+    elif usage["turns"] > 0 and observed["input_tokens"] and observed["output_tokens"]:
+        usage["usage_status"] = "incomplete_lower_bound"
+        usage["token_value_kind"] = "lower_bound"
+    else:
+        usage["usage_status"] = "missing_turn_completed" if usage["turn_started"] else "missing"
+        usage["token_value_kind"] = "missing"
     return usage
 
 
@@ -275,8 +307,16 @@ def main() -> None:
     (out / "git_status.txt").write_text(capture["git_status_raw"])
     changed = capture["changed_files"]
     usage = codex_usage(events)
+    patch_before_timeout = bool(timed_out and diff.strip())
+    if timed_out:
+        codex_status = "timeout_with_patch" if patch_before_timeout else "timeout_without_patch"
+    elif proc.returncode == 0:
+        codex_status = "normal_exit"
+    else:
+        codex_status = "process_error"
     record = {"qid": args.qid, "label": args.label, "seconds": round(elapsed, 2), "timed_out": timed_out,
-              "exit_code": proc.returncode, "usage": usage, "changed_files": changed,
+              "exit_code": proc.returncode, "codex_status": codex_status,
+              "patch_before_timeout": patch_before_timeout, "usage": usage, "changed_files": changed,
               "patch_paths": capture["patch_paths"],
               "event_paths": event_paths,
               "git_status_paths": capture["git_status_paths"],
