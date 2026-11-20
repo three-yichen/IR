@@ -1,0 +1,64 @@
+[
+  {
+    "order": 1,
+    "qid": "django__django-13033",
+    "repo": "django/django",
+    "base_commit": "a59de6e89e8dc1f3e71c9a5a5bbceb373ea5247e",
+    "base_tree": "4af5159c39ab39b8659a946f3bd6a1cab3ae5e6a",
+    "git_tree": "PASS",
+    "snapshot": "PASS",
+    "index": "PASS",
+    "graph": "PASS",
+    "docker_base": "PASS",
+    "docker_gold": "PASS",
+    "formal_ready": true,
+    "error": "",
+    "docker_base_result": {
+      "exit_code": 1,
+      "timed_out": false,
+      "resolved": false,
+      "resolved_f2p": false,
+      "f2p_passed": 0,
+      "f2p_total": 1,
+      "p2p_ran": 12,
+      "p2p_regressions": [],
+      "seconds": 22.56
+    },
+    "docker_base_error": "",
+    "docker_gold_result": {
+      "exit_code": 0,
+      "timed_out": false,
+      "resolved": true,
+      "resolved_f2p": true,
+      "f2p_passed": 1,
+      "f2p_total": 1,
+      "p2p_ran": 12,
+      "p2p_regressions": [],
+      "seconds": 26.54
+    },
+    "docker_gold_error": "",
+    "materialized_tree": "4af5159c39ab39b8659a946f3bd6a1cab3ae5e6a",
+    "index_result": {
+      "scope": {
+        "repo": "django/django",
+        "commit": "a59de6e8",
+        "full_commit": "a59de6e89e8dc1f3e71c9a5a5bbceb373ea5247e",
+        "files": 2099,
+        "scope": "version"
+      },
+      "view_source": "git",
+      "view_verified": true,
+      "snapshot_files": 2099,
+      "dense_path_coverage": 0.999,
+      "graph_available": true,
+      "graph_path_coverage": 1.0,
+      "seconds": 9.85
+    },
+    "graph_result": {
+      "status": "ok",
+      "nodes": 36040,
+      "edges": 148707,
+      "seconds": 91.4
+    }
+  }
+]

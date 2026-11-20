@@ -1,0 +1,13 @@
+{
+  "a59de6e89e8dc1f3e71c9a5a5bbceb373ea5247e": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-13033"
+    ],
+    "snapshot_files": 6262,
+    "status": "ok",
+    "seconds": 91.4,
+    "nodes": 36040,
+    "edges": 148707
+  }
+}

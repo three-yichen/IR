@@ -23,9 +23,12 @@ from scripts.repair.control import RETRIEVE, decide_action, decide_fixed  # noqa
 from scripts.repair.profile import build_profile  # noqa: E402
 
 PY = sys.executable
-ARMS = ("A-native", "B-rrf-once", "C-fixed-second", "D-selective")
+PROTOCOL_VERSION = "2.1"
+B_BLIND_ARM = "B-rrf-blind-retry"
 E_ARM = "E-feedback-retry"
-SUPPORTED_ARMS = (*ARMS, E_ARM)
+ARMS = ("A-native", B_BLIND_ARM, "C-fixed-second", "D-selective", E_ARM)
+LEGACY_ARMS = ("B-rrf-once",)
+SUPPORTED_ARMS = (*ARMS, *LEGACY_ARMS)
 MAX_ATTEMPTS = 2
 MAX_SUPPLEMENTAL = 1
 
@@ -285,8 +288,13 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
         if current_retrieval is not None and not (attempt_dir / "retrieval.json").exists():
             shutil.copy2(current_retrieval, attempt_dir / "retrieval.json")
         label = f"{arm}-a{attempt_no}".replace("/", "-")
+        # Stage 2.1 B is the blind-retry control: it retains the initial RRF
+        # evidence and previous patch but does not receive the test-failure report.
+        # E uses the same initial evidence and receives that report. The legacy
+        # B-rrf-once label keeps its historical Stage-2 behavior (feedback retry).
+        feedback_for_attempt = feedback_path if attempt_no > 1 and arm != B_BLIND_ARM else None
         repair_process = invoke_repair(task, source, issue, attempt_dir, label,
-                                       current_retrieval, None if attempt_no == 1 else feedback_path,
+                                       current_retrieval, None if attempt_no == 1 else feedback_for_attempt,
                                        None if attempt_no == 1 else previous_patch, codex_timeout)
         eval_process = invoke_eval(task, attempt_dir, label, test_timeout, source)
         result = read_result(attempt_dir, label)
@@ -319,6 +327,9 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
         elif arm == "A-native":
             decision = {"action": "REVISE_PATCH", "should_retrieve": False,
                         "reason": "native Codex retry without injected IR evidence"}
+        elif arm == B_BLIND_ARM:
+            decision = {"action": "REVISE_PATCH", "should_retrieve": False,
+                        "reason": "blind retry with initial RRF and no failure feedback"}
         elif arm == E_ARM:
             decision = {"action": "REVISE_PATCH", "should_retrieve": False,
                         "reason": "matched feedback-only retry; keep the initial RRF evidence"}
@@ -436,10 +447,18 @@ def main() -> None:
     started = time.time()
     tasks_file = ROOT / args.tasks
     config = {
+        "protocol_version": PROTOCOL_VERSION,
         "tasks_file": str(tasks_file),
         "tasks_sha256": hashlib.sha256(tasks_file.read_bytes()).hexdigest(),
         "qids": [task["qid"] for task in tasks],
         "arms": list(arms),
+        "arm_definitions": {
+            "A-native": "no initial IR; failure feedback retry",
+            B_BLIND_ARM: "initial RRF; no failure feedback; blind retry",
+            "C-fixed-second": "initial RRF; failure feedback; fixed supplemental retrieval",
+            "D-selective": "initial RRF; failure feedback; evidence-driven supplemental retrieval",
+            E_ARM: "initial RRF; failure feedback; retry without supplemental retrieval",
+        },
         "model": "gpt-6-sol",
         "reasoning_effort": "medium",
         "codex_timeout": args.codex_timeout,

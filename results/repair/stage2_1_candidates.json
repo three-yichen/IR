@@ -122,11 +122,12 @@
       ],
       "validation": {
         "git_commit_available": true,
-        "snapshot_exported": false,
-        "graph_ready": false,
-        "test_image_validated": false,
-        "version_retrieval_validated": false,
-        "f2p_p2p_baseline_validated": false
+        "snapshot_exported": true,
+        "graph_ready": true,
+        "test_image_validated": true,
+        "version_retrieval_validated": true,
+        "f2p_p2p_baseline_validated": true,
+        "formal_ready": true
       }
     },
     {

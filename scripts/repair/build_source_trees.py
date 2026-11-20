@@ -19,6 +19,8 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
+import re
 import shlex
 import shutil
 import subprocess
@@ -69,12 +71,40 @@ def extract_archive(mirror: Path, commit: str, dst: Path) -> None:
     if dst.exists():
         shutil.rmtree(dst, ignore_errors=True)
     dst.mkdir(parents=True, exist_ok=True)
-    pipeline = "git -C %s archive %s | tar -x -C %s" % (
-        shlex.quote(str(mirror)), shlex.quote(commit), shlex.quote(str(dst)))
-    proc = subprocess.run(["bash", "-lc", pipeline], capture_output=True, text=True,
-                          timeout=3600)
-    if proc.returncode != 0:
-        raise RuntimeError(f"archive extraction failed: {proc.stderr[-800:]}")
+    git_error = ""
+    if os.environ.get("IR_PREFER_CODELOAD") != "1":
+        pipeline = "git -C %s archive %s | tar -x -C %s" % (
+            shlex.quote(str(mirror)), shlex.quote(commit), shlex.quote(str(dst)))
+        proc = subprocess.run(["bash", "-lc", pipeline], capture_output=True, text=True,
+                              timeout=3600)
+        if proc.returncode == 0:
+            return
+        git_error = proc.stderr[-800:]
+    # Partial mirrors deliberately omit blobs. GitHub's lazy object endpoint can
+    # fail independently of the repository, so use the pinned codeload archive as
+    # a byte source. build_task still proves the result against the mirror tree and
+    # repairs any archive omissions before accepting it.
+    remote = git(["-C", str(mirror), "config", "--get", "remote.origin.url"],
+                 check=False).stdout.strip()
+    match = re.search(r"github[.]com[/:]([^/]+)/([^/]+?)(?:[.]git)?$", remote)
+    if not match:
+        raise RuntimeError(f"archive extraction failed: {git_error}")
+    owner, repo = match.groups()
+    cache = mirror.parent / f"{owner}__{repo}-{commit}.tar.gz"
+    if not cache.exists():
+        downloaded = subprocess.run(
+            ["curl", "--http1.1", "-L", "--fail", "--retry", "5", "--max-time", "600",
+             "-sS", f"https://codeload.github.com/{owner}/{repo}/tar.gz/{commit}", "-o", str(cache)],
+            capture_output=True, text=True, timeout=660,
+        )
+        if downloaded.returncode != 0:
+            raise RuntimeError(f"Git and GitHub archive extraction failed: {downloaded.stderr[-800:]}")
+    extracted = subprocess.run(
+        ["tar", "-x", "-z", "-f", str(cache), "--strip-components=1", "-C", str(dst)],
+        capture_output=True, text=True, timeout=600,
+    )
+    if extracted.returncode != 0:
+        raise RuntimeError(f"GitHub archive extraction failed: {extracted.stderr[-800:]}")
 
 
 def repair_path(mirror: Path, dst: Path, path: str, mode: str, sha: str) -> str:
@@ -95,7 +125,9 @@ def repair_path(mirror: Path, dst: Path, path: str, mode: str, sha: str) -> str:
 def commit_tree(dst: Path, qid: str, commit: str) -> None:
     git(["init", "-q", "-b", "stage2-base"], cwd=dst)
     for key, value in (("core.autocrlf", "false"), ("core.safecrlf", "false"),
-                       ("core.eol", "lf"), ("gc.auto", "0"), ("user.name", "stage2-harness"),
+                       ("core.eol", "lf"), ("core.symlinks", "true"), ("core.filemode", "true"),
+                       ("gc.auto", "0"),
+                       ("user.name", "stage2-harness"),
                        ("user.email", "stage2@local")):
         git(["config", key, value], cwd=dst)
     attributes = dst / ".git" / "info" / "attributes"
