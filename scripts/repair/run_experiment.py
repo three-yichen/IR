@@ -309,6 +309,7 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
         else:
             decision = {"action": "REVISE_PATCH", "should_retrieve": False,
                         "reason": "one-RRF arm never injects another external retrieval"}
+        decision = decision.to_dict() if hasattr(decision, "to_dict") else dict(decision)
         decision_log.append({"attempt": attempt_no, **decision, "attribution": classification["attribution"]})
         if decision["action"] in ("STOP", "DIAGNOSE_ENVIRONMENT"):
             break
