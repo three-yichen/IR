@@ -9,8 +9,8 @@ from pathlib import Path
 from unittest import mock
 
 from scripts.feedback.repair import capture_patch
-from scripts.repair import run_experiment
-from scripts.repair.build_source_trees import build_task
+from scripts.repair import run_env_gates, run_experiment
+from scripts.repair.build_source_trees import blob_sha, build_task, repair_path
 
 
 def run_git(*args: str, cwd: Path) -> str:
@@ -51,6 +51,33 @@ class SourceTreeBuildTests(unittest.TestCase):
             self.assertEqual((source / "crlf.txt").read_bytes(), b"first\r\nsecond\r\n")
             self.assertTrue((source / "link.py").is_symlink())
             self.assertTrue(row["worktree_clean"])
+
+    def test_matching_materialized_file_needs_no_promisor_fetch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            destination = root / "tree"
+            destination.mkdir()
+            payload = b"value = 1\n"
+            (destination / "a.py").write_bytes(payload)
+            with mock.patch("scripts.repair.build_source_trees.blob_bytes") as fetched:
+                repaired = repair_path(root / "missing.git", destination, "a.py",
+                                       "100644", blob_sha(payload), None)
+            self.assertEqual(repaired, "a.py")
+            fetched.assert_not_called()
+
+
+class TaskSelectorTests(unittest.TestCase):
+    def test_empty_selector_is_rejected_before_docker(self):
+        with mock.patch.object(run_env_gates, "read_json", return_value={}), \
+                mock.patch.object(run_env_gates, "test_command", return_value=(["python"], "")):
+            error = run_env_gates.selector_error("demo")
+        self.assertIn("selector is empty", error)
+
+    def test_real_selector_is_accepted(self):
+        with mock.patch.object(run_env_gates, "read_json", return_value={}), \
+                mock.patch.object(run_env_gates, "test_command",
+                                  return_value=(["python"], "aggregation.tests")):
+            self.assertIsNone(run_env_gates.selector_error("demo"))
 
 
 class PatchCaptureTests(unittest.TestCase):

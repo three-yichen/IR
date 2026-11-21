@@ -1,0 +1,305 @@
+{
+  "qid": "django__django-10880",
+  "label": "stage2_1_gate",
+  "method": "fuse",
+  "policy": "ranked_conditioned",
+  "requested_scope": "version",
+  "top_k": 10,
+  "expand_budget": 10,
+  "hops": 1,
+  "depth": 200,
+  "query": "Query syntax error with condition and distinct combination\nDescription\n\t\nA Count annotation containing both a Case condition and a distinct=True param produces a query error on Django 2.2 (whatever the db backend). A space is missing at least (... COUNT(DISTINCTCASE WHEN ...).\n",
+  "query_chars": 278,
+  "seconds": 10.45,
+  "scope": {
+    "repo": "django/django",
+    "commit": "838e432e",
+    "full_commit": "838e432e3e5519c5383d12018e6c78f8ec7833c1",
+    "files": 2024,
+    "scope": "version"
+  },
+  "strategy": {
+    "requested": "fuse",
+    "effective_weights": {
+      "bm25": 0.5,
+      "dense": 0.5
+    },
+    "routing": {
+      "rule": "fixed",
+      "strategy": "fixed-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "fixed strategy without query-dependent routing",
+      "version": "route-v2"
+    },
+    "evidence": {
+      "chars": 278,
+      "words": 42,
+      "backticked_spans": 0,
+      "backticked_identifiers": 0,
+      "code_identifiers": 0,
+      "mentioned_paths": [],
+      "error_keywords": 0,
+      "has_traceback": false,
+      "code_fences": 0,
+      "exact_anchors": 0,
+      "anchor_density": 0.0
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": false,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 0,
+        "detail": ""
+      },
+      {
+        "name": "code symbols",
+        "value": 0,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 0,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 42,
+        "detail": "0 exact anchors"
+      }
+    ],
+    "dense_available": true,
+    "decision": "fuse",
+    "needs_dense": true,
+    "fusion_config": null,
+    "expansion": {
+      "policy": "ranked_conditioned",
+      "status": "expanded: minimum graph support 2; minimum query overlap 1",
+      "budget": 10,
+      "hops": 1
+    }
+  },
+  "timing": {
+    "evidence_ms": 38.4,
+    "bm25_index_ms": 1982.1,
+    "bm25_ms": 14.4,
+    "dense_encoder_ms": 7616.5,
+    "dense_ms": 167.3,
+    "fuse_ms": 0.3,
+    "graph_load_ms": 486.4,
+    "expand_ms": 12.9,
+    "render_ms": 60.8,
+    "coverage_ms": 64.7,
+    "total_ms": 10443.7
+  },
+  "cost": {
+    "bm25_documents": 2024,
+    "dense_documents": 2021,
+    "ranked_candidates": 10,
+    "expanded_candidates": 0,
+    "graph_nodes_scanned": 0
+  },
+  "coverage": {
+    "repo": "django/django",
+    "commit": "838e432e",
+    "scope": "version",
+    "view": {
+      "source": "git",
+      "verified": true,
+      "git_files": 6046,
+      "paths_in_commit": 2024,
+      "content_matched_documents": 2021,
+      "content_missing_from_archive": 3,
+      "corpus_paths_absent_from_commit": 320,
+      "corpus_documents": null,
+      "corpus_paths": 2344,
+      "resolved_paths": null,
+      "paths_at_base_commit": null,
+      "paths_inherited_from_older_commits": null,
+      "paths_only_archived_after_base": null,
+      "base_rank": null,
+      "cached": true,
+      "build_seconds": 0.32
+    },
+    "snapshot_files": 2024,
+    "corpus_docs_for_commit": 330,
+    "snapshot_corpus_alignment": 6.133,
+    "repo_distinct_paths": 2344,
+    "repo_path_coverage": 0.863,
+    "dense_embedded_docs": 2021,
+    "dense_path_coverage": 0.999,
+    "global_dense_docs": 58058,
+    "graph_available": true,
+    "graph_path_coverage": 1.0,
+    "graph_nodes": 34000,
+    "graph_edges": 55272,
+    "warnings": [
+      "3 files in this commit were missing from the archive and were read from Git; they have no dense embedding",
+      "dense embeddings cover 2021/2024 snapshot files; unembedded files are ranked after embedded files"
+    ]
+  },
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "django/db/models/sql/query.py",
+      "score": 0.01555,
+      "evidence": {
+        "bm25_rank": 1,
+        "bm25_score": 41.6509,
+        "dense_rank": 8,
+        "dense_score": 0.2997,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from itertools import chain, count, product\nfrom string import ascii_uppercase\n\nfrom django.core.exceptions import (\n    EmptyResultSet, FieldDoesNotExist, FieldError,\n)\nfrom django.db import DEFAULT_DB_ALIAS, NotSupportedError, connections\nfrom django.db.models.aggregates import Count\nfrom django.db.models.constants import LOOKUP_SEP\nfrom django.db.models.expressions import Col, F, Ref, SimpleCol\nfrom django.db.models.fields import Field\nfrom django.db.models.fields.related_lookups import MultiColSource\nfrom django.db.models.lookups import Lookup\nfrom django.db.models.query_utils import (\n    Q, check_rel_lookup_compatibility, refs_expression,\n)\nfrom django.db.models.sql.constants import (\n    INNER, LOUTER, ORDER_DIR, ORDER_PATTERN, SINGLE,\n)\nfrom django.db.models.sql.datastructures import (\n    BaseTable, Empty, Join, MultiJoin,\n)",
+      "snippet_start_line": 13
+    },
+    {
+      "rank": 2,
+      "path": "tests/annotations/tests.py",
+      "score": 0.015512,
+      "evidence": {
+        "bm25_rank": 6,
+        "bm25_score": 28.8631,
+        "dense_rank": 3,
+        "dense_score": 0.326,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "import datetime\nfrom decimal import Decimal\n\nfrom django.core.exceptions import FieldDoesNotExist, FieldError\nfrom django.db.models import (\n    BooleanField, CharField, Count, DateTimeField, ExpressionWrapper, F, Func,\n    IntegerField, NullBooleanField, OuterRef, Q, Subquery, Sum, Value,\n)\nfrom django.db.models.expressions import RawSQL\nfrom django.db.models.functions import Length, Lower\nfrom django.test import TestCase, skipUnlessDBFeature\n\nfrom .models import (\n    Author, Book, Company, DepartmentStore, Employee, Publisher, Store, Ticket,\n)\n\n\ndef cxOracle_py3_bug(func):\n    \"\"\"\n    There's a bug in Django/cx_Oracle with respect to string handling under\n    Python 3 (essentially, they treat Python 3 strings as Python 2 strings\n    rather than unicode). This makes some tests here fail under Python 3, so",
+      "snippet_start_line": 1
+    },
+    {
+      "rank": 3,
+      "path": "django/db/models/aggregates.py",
+      "score": 0.015239,
+      "evidence": {
+        "bm25_rank": 11,
+        "bm25_score": 25.1467,
+        "dense_rank": 1,
+        "dense_score": 0.406,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "Classes to represent the definitions of aggregate functions.\n\"\"\"\nfrom django.core.exceptions import FieldError\nfrom django.db.models.expressions import Case, Func, Star, When\nfrom django.db.models.fields import IntegerField\nfrom django.db.models.functions.mixins import (\n    FixDurationInputMixin, NumericOutputFieldMixin,\n)\n\n__all__ = [\n    'Aggregate', 'Avg', 'Count', 'Max', 'Min', 'StdDev', 'Sum', 'Variance',\n]\n\n\nclass Aggregate(Func):\n    template = '%(function)s(%(distinct)s%(expressions)s)'\n    contains_aggregate = True\n    name = None\n    filter_template = '%s FILTER (WHERE %%(filter)s)'\n    window_compatible = True\n    allow_distinct = False\n",
+      "snippet_start_line": 2
+    },
+    {
+      "rank": 4,
+      "path": "django/db/models/sql/compiler.py",
+      "score": 0.014315,
+      "evidence": {
+        "bm25_rank": 2,
+        "bm25_score": 35.2924,
+        "dense_rank": 20,
+        "dense_score": 0.2744,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from itertools import chain\n\nfrom django.core.exceptions import EmptyResultSet, FieldError\nfrom django.db.models.constants import LOOKUP_SEP\nfrom django.db.models.expressions import OrderBy, Random, RawSQL, Ref, Subquery\nfrom django.db.models.query_utils import QueryWrapper, select_related_descend\nfrom django.db.models.sql.constants import (\n    CURSOR, GET_ITERATOR_CHUNK_SIZE, MULTI, NO_RESULTS, ORDER_DIR, SINGLE,\n)\nfrom django.db.models.sql.query import Query, get_order_dir\nfrom django.db.transaction import TransactionManagementError\nfrom django.db.utils import DatabaseError, NotSupportedError\nfrom django.utils.deprecation import RemovedInDjango31Warning\n\nFORCE = object()\n\n\nclass SQLCompiler:\n    def __init__(self, query, connection, using):\n        self.query = query\n        self.connection = connection\n        self.using = using",
+      "snippet_start_line": 4
+    },
+    {
+      "rank": 5,
+      "path": "tests/queries/test_qs_combinators.py",
+      "score": 0.014237,
+      "evidence": {
+        "bm25_rank": 21,
+        "bm25_score": 21.7045,
+        "dense_rank": 2,
+        "dense_score": 0.3294,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from django.db.models import Exists, F, IntegerField, OuterRef, Value\nfrom django.db.utils import DatabaseError, NotSupportedError\nfrom django.test import TestCase, skipIfDBFeature, skipUnlessDBFeature\n\nfrom .models import Number, ReservedName\n\n\n@skipUnlessDBFeature('supports_select_union')\nclass QuerySetSetOperationTests(TestCase):\n    @classmethod\n    def setUpTestData(cls):\n        Number.objects.bulk_create(Number(num=i) for i in range(10))\n\n    def number_transform(self, value):\n        return value.num\n\n    def assertNumbersEqual(self, queryset, expected_numbers, ordered=True):\n        self.assertQuerysetEqual(queryset, expected_numbers, self.number_transform, ordered)\n\n    def test_simple_union(self):\n        qs1 = Number.objects.filter(num__lte=1)\n        qs2 = Number.objects.filter(num__gte=8)",
+      "snippet_start_line": 1
+    },
+    {
+      "rank": 6,
+      "path": "django/db/models/expressions.py",
+      "score": 0.01356,
+      "evidence": {
+        "bm25_rank": 27,
+        "bm25_score": 20.3385,
+        "dense_rank": 4,
+        "dense_score": 0.3217,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "import copy\nimport datetime\nimport inspect\nfrom decimal import Decimal\n\nfrom django.core.exceptions import EmptyResultSet, FieldError\nfrom django.db import connection\nfrom django.db.models import fields\nfrom django.db.models.query_utils import Q\nfrom django.utils.deconstruct import deconstructible\nfrom django.utils.functional import cached_property\nfrom django.utils.hashable import make_hashable\n\n\nclass SQLiteNumericMixin:\n    \"\"\"\n    Some expressions with output_field=DecimalField() must be cast to\n    numeric to be properly filtered.\n    \"\"\"\n    def as_sqlite(self, compiler, connection, **extra_context):\n        sql, params = self.as_sql(compiler, connection, **extra_context)\n        try:",
+      "snippet_start_line": 1
+    },
+    {
+      "rank": 7,
+      "path": "tests/queries/tests.py",
+      "score": 0.012955,
+      "evidence": {
+        "bm25_rank": 5,
+        "bm25_score": 30.2058,
+        "dense_rank": 35,
+        "dense_score": 0.2607,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "import unittest\nfrom collections import OrderedDict\nfrom operator import attrgetter\n\nfrom django.core.exceptions import EmptyResultSet, FieldError\nfrom django.db import DEFAULT_DB_ALIAS, connection\nfrom django.db.models import Count, F, Q\nfrom django.db.models.sql.constants import LOUTER\nfrom django.db.models.sql.where import NothingNode, WhereNode\nfrom django.test import SimpleTestCase, TestCase, skipUnlessDBFeature\nfrom django.test.utils import CaptureQueriesContext\n\nfrom .models import (\n    FK1, Annotation, Article, Author, BaseA, Book, CategoryItem,\n    CategoryRelationship, Celebrity, Channel, Chapter, Child, ChildObjectA,\n    Classroom, CommonMixedCaseForeignKeys, Company, Cover, CustomPk,\n    CustomPkTag, Detail, DumbCategory, Eaten, Employment, ExtraInfo, Fan, Food,\n    Identifier, Individual, Item, Job, JobResponsibilities, Join, LeafA, LeafB,\n    LoopX, LoopZ, ManagedModel, Member, MixedCaseDbColumnCategoryItem,\n    MixedCaseFieldCategoryItem, ModelA, ModelB, ModelC, ModelD, MyObject,\n    NamedCategory, Node, Note, NullableName, Number, ObjectA, ObjectB, ObjectC,\n    OneToOneCategory, Order, OrderItem, Page, Paragraph, Person, Plaything,",
+      "snippet_start_line": 3
+    },
+    {
+      "rank": 8,
+      "path": "django/db/models/query.py",
+      "score": 0.01194,
+      "evidence": {
+        "bm25_rank": 8,
+        "bm25_score": 27.6053,
+        "dense_rank": 49,
+        "dense_score": 0.2446,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from itertools import chain\n\nfrom django.conf import settings\nfrom django.core import exceptions\nfrom django.db import (\n    DJANGO_VERSION_PICKLE_KEY, IntegrityError, connections, router,\n    transaction,\n)\nfrom django.db.models import DateField, DateTimeField, sql\nfrom django.db.models.constants import LOOKUP_SEP\nfrom django.db.models.deletion import Collector\nfrom django.db.models.expressions import Case, Expression, F, Value, When\nfrom django.db.models.fields import AutoField\nfrom django.db.models.functions import Cast, Trunc\nfrom django.db.models.query_utils import FilteredRelation, InvalidQuery, Q\nfrom django.db.models.sql.constants import CURSOR, GET_ITERATOR_CHUNK_SIZE\nfrom django.db.utils import NotSupportedError\nfrom django.utils import timezone\nfrom django.utils.functional import cached_property, partition\nfrom django.utils.version import get_version\n\n# The maximum number of items to display in a QuerySet.__repr__",
+      "snippet_start_line": 10
+    },
+    {
+      "rank": 9,
+      "path": "tests/expressions_case/tests.py",
+      "score": 0.011764,
+      "evidence": {
+        "bm25_rank": 19,
+        "bm25_score": 22.3274,
+        "dense_rank": 32,
+        "dense_score": 0.2645,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from uuid import UUID\n\nfrom django.core.exceptions import FieldError\nfrom django.db import models\nfrom django.db.models import F, Max, Min, Q, Sum, Value\nfrom django.db.models.expressions import Case, When\nfrom django.test import SimpleTestCase, TestCase\n\nfrom .models import CaseTestModel, Client, FKCaseTestModel, O2OCaseTestModel\n\ntry:\n    from PIL import Image\nexcept ImportError:\n    Image = None\n\n\nclass CaseExpressionTests(TestCase):\n    @classmethod\n    def setUpTestData(cls):\n        o = CaseTestModel.objects.create(integer=1, integer2=1, string='1')\n        O2OCaseTestModel.objects.create(o2o=o, integer=1)\n        FKCaseTestModel.objects.create(fk=o, integer=1)",
+      "snippet_start_line": 5
+    },
+    {
+      "rank": 10,
+      "path": "tests/raw_query/tests.py",
+      "score": 0.011664,
+      "evidence": {
+        "bm25_rank": 7,
+        "bm25_score": 28.6785,
+        "dense_rank": 59,
+        "dense_score": 0.2388,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        query = \"SELECT * FROM raw_query_book\"\n        books = Book.objects.all()\n        self.assertSuccessfulRawQuery(Book, query, books)\n\n    def test_db_column_handler(self):\n        \"\"\"\n        Test of a simple raw query against a model containing a field with\n        db_column defined.\n        \"\"\"\n        query = \"SELECT * FROM raw_query_coffee\"\n        coffees = Coffee.objects.all()\n        self.assertSuccessfulRawQuery(Coffee, query, coffees)\n\n    def test_pk_with_mixed_case_db_column(self):\n        \"\"\"\n        A raw query with a model that has a pk db_column with mixed case.\n        \"\"\"\n        query = \"SELECT * FROM raw_query_mixedcaseidcolumn\"\n        queryset = MixedCaseIDColumn.objects.all()\n        self.assertSuccessfulRawQuery(MixedCaseIDColumn, query, queryset)\n\n    def test_order_handler(self):",
+      "snippet_start_line": 122
+    }
+  ],
+  "ranked_paths": [
+    "django/db/models/sql/query.py",
+    "tests/annotations/tests.py",
+    "django/db/models/aggregates.py",
+    "django/db/models/sql/compiler.py",
+    "tests/queries/test_qs_combinators.py",
+    "django/db/models/expressions.py",
+    "tests/queries/tests.py",
+    "django/db/models/query.py",
+    "tests/expressions_case/tests.py",
+    "tests/raw_query/tests.py"
+  ],
+  "expanded": [],
+  "expanded_paths": [],
+  "feedback_seeds": [],
+  "seeded_expansion": [],
+  "seeded_paths": [],
+  "snapshot_files": 2024
+}

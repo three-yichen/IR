@@ -14,7 +14,19 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from scripts.feedback.common import GOLD, RUNS, read_json, write_json  # noqa: E402
+from scripts.feedback.evaluate import command as test_command
 from scripts.feedback.evaluate import copy_tree  # noqa: E402
+
+
+def selector_error(qid: str) -> str | None:
+    """Reject tasks whose metadata cannot select any real tests."""
+    gold = read_json(GOLD / f"{qid}.json")
+    try:
+        _command, selector = test_command(gold)
+    except Exception as exc:  # noqa: BLE001
+        return f"test command construction failed: {type(exc).__name__}: {exc}"
+    return None if selector.strip() else (
+        "test selector is empty; metadata F2P entries do not map to runnable test modules or files")
 
 
 def evaluate(qid: str, tree: Path, base: Path, label: str, out: Path, timeout: int) -> dict:
@@ -47,6 +59,16 @@ def main() -> None:
         row = gate_by_qid[qid]
         gate_root = Path(args.gate_root) / qid
         base_out = gate_root / "base"
+        selector_problem = selector_error(qid)
+        if selector_problem:
+            row["docker_base"] = "FAIL"
+            row["docker_gold"] = "NOT_RUN"
+            row["formal_ready"] = False
+            row["docker_base_error"] = selector_problem
+            write_json(gates_path, [gate_by_qid[key] for key in wanted if key in gate_by_qid] +
+                       [entry for key, entry in gate_by_qid.items() if key not in wanted])
+            print(qid, "base", "FAIL", selector_problem, flush=True)
+            continue
         if args.force or row.get("docker_base") != "PASS":
             base = evaluate(qid, Path(task["source_tree"]), Path(task["source_tree"]),
                             "stage2_1_gate_base", base_out, args.test_timeout)

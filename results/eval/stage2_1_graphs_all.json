@@ -1,0 +1,63 @@
+{
+  "a59de6e89e8dc1f3e71c9a5a5bbceb373ea5247e": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-13033"
+    ],
+    "snapshot_files": 6262,
+    "status": "ok",
+    "seconds": 91.4,
+    "nodes": 36040,
+    "edges": 148707
+  },
+  "179ee13eb37348cd87169a198aec18fedccc8668": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-14053"
+    ],
+    "snapshot_files": 6437,
+    "snapshot_py_files": 2685,
+    "status": "ok",
+    "nodes": 37226,
+    "edges": 156010,
+    "node_types": {
+      "directory": 630,
+      "file": 2685,
+      "function": 24624,
+      "class": 9287
+    },
+    "edge_types": {
+      "contains": 37324,
+      "imports": 13380,
+      "invokes": 97103,
+      "inherits": 8203
+    },
+    "graph_build_seconds": 131.2828790970002,
+    "graph_path": "/home/three/ir-work/stage2_1_app/graphs/179ee13eb37348cd87169a198aec18fedccc8668.pkl"
+  },
+  "838e432e3e5519c5383d12018e6c78f8ec7833c1": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-10880"
+    ],
+    "snapshot_files": 6050,
+    "snapshot_py_files": 2533,
+    "status": "ok",
+    "nodes": 34000,
+    "edges": 55272,
+    "node_types": {
+      "directory": 605,
+      "file": 2533,
+      "function": 22533,
+      "class": 8329
+    },
+    "edge_types": {
+      "contains": 34104,
+      "invokes": 16158,
+      "imports": 2957,
+      "inherits": 2053
+    },
+    "graph_build_seconds": 35.379967294999915,
+    "graph_path": "/home/three/ir-work/stage2_1_app/graphs/838e432e3e5519c5383d12018e6c78f8ec7833c1.pkl"
+  }
+}

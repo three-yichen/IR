@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import re
@@ -25,6 +26,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tarfile
 import time
 from pathlib import Path
 
@@ -67,7 +69,7 @@ def blob_bytes(mirror: Path, sha: str) -> bytes:
     return proc.stdout
 
 
-def extract_archive(mirror: Path, commit: str, dst: Path) -> None:
+def extract_archive(mirror: Path, commit: str, dst: Path) -> Path | None:
     if dst.exists():
         shutil.rmtree(dst, ignore_errors=True)
     dst.mkdir(parents=True, exist_ok=True)
@@ -78,7 +80,7 @@ def extract_archive(mirror: Path, commit: str, dst: Path) -> None:
         proc = subprocess.run(["bash", "-lc", pipeline], capture_output=True, text=True,
                               timeout=3600)
         if proc.returncode == 0:
-            return
+            return None
         git_error = proc.stderr[-800:]
     # Partial mirrors deliberately omit blobs. GitHub's lazy object endpoint can
     # fail independently of the repository, so use the pinned codeload archive as
@@ -91,27 +93,93 @@ def extract_archive(mirror: Path, commit: str, dst: Path) -> None:
         raise RuntimeError(f"archive extraction failed: {git_error}")
     owner, repo = match.groups()
     cache = mirror.parent / f"{owner}__{repo}-{commit}.tar.gz"
-    if not cache.exists():
+
+    def archive_is_complete(path: Path) -> bool:
+        if not path.exists() or path.stat().st_size < 1024:
+            return False
+        checked = subprocess.run(
+            ["tar", "-tzf", str(path)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+            text=True,
+            timeout=180,
+        )
+        return checked.returncode == 0
+
+    if not archive_is_complete(cache):
+        # A network failure can leave a nonempty but truncated archive. Preserve
+        # that file for diagnosis, then download to a temporary path and replace
+        # the cache only after gzip/tar validation succeeds.
+        if cache.exists():
+            stamp = time.strftime("%Y%m%dT%H%M%S", time.localtime(cache.stat().st_mtime))
+            cache.replace(cache.with_name(cache.name + f".corrupt-{stamp}"))
+        temporary = cache.with_name(cache.name + ".tmp")
+        temporary.unlink(missing_ok=True)
         downloaded = subprocess.run(
             ["curl", "--http1.1", "-L", "--fail", "--retry", "5", "--max-time", "600",
-             "-sS", f"https://codeload.github.com/{owner}/{repo}/tar.gz/{commit}", "-o", str(cache)],
+             "-sS", f"https://codeload.github.com/{owner}/{repo}/tar.gz/{commit}", "-o", str(temporary)],
             capture_output=True, text=True, timeout=660,
         )
-        if downloaded.returncode != 0:
-            raise RuntimeError(f"Git and GitHub archive extraction failed: {downloaded.stderr[-800:]}")
+        if downloaded.returncode != 0 or not archive_is_complete(temporary):
+            temporary.unlink(missing_ok=True)
+            detail = downloaded.stderr[-800:]
+            raise RuntimeError(f"Git and GitHub archive extraction failed: {detail}")
+        temporary.replace(cache)
     extracted = subprocess.run(
         ["tar", "-x", "-z", "-f", str(cache), "--strip-components=1", "-C", str(dst)],
         capture_output=True, text=True, timeout=600,
     )
     if extracted.returncode != 0:
         raise RuntimeError(f"GitHub archive extraction failed: {extracted.stderr[-800:]}")
+    return cache
 
 
-def repair_path(mirror: Path, dst: Path, path: str, mode: str, sha: str) -> str:
+def blob_sha(data: bytes) -> str:
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def read_path_payload(target: Path) -> bytes | None:
+    if target.is_symlink():
+        return os.readlink(target).encode("utf-8", "surrogateescape")
+    if target.is_file():
+        return target.read_bytes()
+    return None
+
+
+def archive_payload(archive: Path | None, path: str, expected: str) -> bytes | None:
+    if archive is None or not archive.exists():
+        return None
+    with tarfile.open(archive, "r:gz") as handle:
+        for member in handle:
+            relative = member.name.split("/", 1)[1] if "/" in member.name else ""
+            if relative != path:
+                continue
+            if member.issym():
+                data = member.linkname.encode("utf-8", "surrogateescape")
+            elif member.isfile():
+                source = handle.extractfile(member)
+                data = source.read() if source is not None else None
+            else:
+                return None
+            return data if data is not None and blob_sha(data) == expected else None
+    return None
+
+
+def repair_path(mirror: Path, dst: Path, path: str, mode: str, sha: str,
+                archive: Path | None) -> str:
     """Recreate one path from the exact blob stored in the mirror."""
-    blob = blob_bytes(mirror, sha)
     target = dst / path
     target.parent.mkdir(parents=True, exist_ok=True)
+    existing = read_path_payload(target)
+    if existing is not None and blob_sha(existing) == sha:
+        if mode != "120000":
+            target.chmod(0o755 if mode == "100755" else 0o644)
+        return path
+    blob = archive_payload(archive, path, sha)
+    if blob is None:
+        blob = blob_bytes(mirror, sha)
+    if blob_sha(blob) != sha:
+        raise RuntimeError(f"blob hash mismatch while repairing {path}: expected {sha}")
     if target.is_symlink() or target.exists():
         target.unlink()
     if mode == "120000":
@@ -149,7 +217,7 @@ def build_task(task: dict, mirror_root: Path, out_root: Path) -> dict:
     expected_tree = git(["-C", str(mirror), "rev-parse", f"{commit}^{{tree}}"]).stdout.strip()
     expected = tree_entries(mirror, commit)
 
-    extract_archive(mirror, commit, dst)
+    archive = extract_archive(mirror, commit, dst)
     commit_tree(dst, qid, commit)
     actual_tree = git(["-C", str(dst), "rev-parse", "HEAD^{tree}"]).stdout.strip()
     actual = tree_entries(dst, "HEAD")
@@ -162,7 +230,7 @@ def build_task(task: dict, mirror_root: Path, out_root: Path) -> dict:
             if path not in expected:
                 continue
             mode, sha = expected[path]
-            repaired.append(repair_path(mirror, dst, path, mode, sha))
+            repaired.append(repair_path(mirror, dst, path, mode, sha, archive))
         git(["add", "-A", "-f"], cwd=dst)
         git(["commit", "-q", "--amend", "--no-verify", "-m",
              f"Stage 2 base tree for {qid} @ {commit}"], cwd=dst)

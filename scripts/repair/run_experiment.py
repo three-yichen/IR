@@ -241,6 +241,9 @@ def scope_verification(retrieval_path: Path | None) -> dict:
         "snapshot_files": (record.get("scope") or {}).get("files"),
         "view_source": view.get("source"),
         "view_verified": view.get("verified"),
+        "dense_path_coverage": coverage.get("dense_path_coverage"),
+        "graph_available": coverage.get("graph_available"),
+        "graph_path_coverage": coverage.get("graph_path_coverage"),
         "retrieval_seconds": record.get("seconds"),
         "ranked_paths": len(record.get("ranked_paths") or []),
         "query_chars": record.get("query_chars"),
@@ -430,7 +433,7 @@ def main() -> None:
     ap.add_argument("--max-attempts", type=int, default=MAX_ATTEMPTS)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--arms", nargs="*", default=None,
-                    help="subset of arms to run (default: frozen A/B/C/D)")
+        help="subset of arms to run (default: frozen A/B/C/D/E)")
     args = ap.parse_args()
     arms = tuple(args.arms) if args.arms else ARMS
     unknown = [arm for arm in arms if arm not in SUPPORTED_ARMS]
@@ -472,6 +475,7 @@ def main() -> None:
         "retrieval_expand_budget": 10,
         "retrieval_hops": 1,
         "retrieval_depth": 200,
+        "retrieval_app_work": os.environ.get("IR_APP_WORK", "/home/three/ir-work"),
         "runs_dir": str(runs),
         "results_dir": str(results),
     }
