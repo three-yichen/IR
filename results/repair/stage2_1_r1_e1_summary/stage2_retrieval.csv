@@ -1,0 +1,2 @@
+qid,arm,round,recall_at_10,mrr_at_10,gold_hits_at_10,gold_files,candidate_files,seconds,scope,view_source,view_verified
+django__django-13033,E-feedback-retry,initial,1.0,0.5,1,1,10,11.06,version,git,True

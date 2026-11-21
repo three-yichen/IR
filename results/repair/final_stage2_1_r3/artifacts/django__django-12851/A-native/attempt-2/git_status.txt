@@ -1,0 +1,12 @@
+ M django/bin/django-admin.py
+ M django/conf/project_template/manage.py-tpl
+ M django/template/defaulttags.py
+ T docs/_theme/djangodocs-epub/static/docicons-behindscenes.png
+ T docs/_theme/djangodocs-epub/static/docicons-note.png
+ T docs/_theme/djangodocs-epub/static/docicons-philosophy.png
+ T docs/_theme/djangodocs-epub/static/docicons-warning.png
+ M extras/django_bash_completion
+ M tests/admin_scripts/custom_templates/project_template/manage.py-tpl
+ M tests/i18n/sampleproject/manage.py
+ M tests/i18n/sampleproject/update_catalogs.py
+ M tests/runtests.py

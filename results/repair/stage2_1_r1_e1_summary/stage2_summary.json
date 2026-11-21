@@ -1,0 +1,74 @@
+{
+  "summary": [
+    {
+      "arm": "E-feedback-retry",
+      "tasks": 1,
+      "first_success": 1,
+      "final_success": 1,
+      "valid_patches": 1,
+      "mean_wall_seconds": 631.15,
+      "codex_calls": 1,
+      "codex_timeouts": 1,
+      "patched_before_codex_timeout": 1,
+      "retrieval_calls": 1,
+      "mean_repair_seconds": 577.5,
+      "mean_retrieval_seconds": 10.95,
+      "input_tokens": null,
+      "output_tokens": null,
+      "token_status": "missing"
+    }
+  ],
+  "per_bug": [
+    {
+      "qid": "django__django-13033",
+      "repo": "django/django",
+      "base_commit": "a59de6e89e8dc1f3e71c9a5a5bbceb373ea5247e",
+      "arm": "E-feedback-retry",
+      "source_git_head": "f2288f8afdaf73e459482d41617560ff172f0e86",
+      "source_git_tree": "4af5159c39ab39b8659a946f3bd6a1cab3ae5e6a",
+      "source_tree_matches_commit": true,
+      "attempts": 1,
+      "pass_at_1": true,
+      "final_resolved": true,
+      "f2p_passed": 1,
+      "f2p_total": 1,
+      "p2p_ran": 12,
+      "p2p_regressions": 0,
+      "codex_calls": 1,
+      "retrieval_calls": 1,
+      "repair_seconds": 577.5,
+      "eval_seconds": 19.59,
+      "wall_seconds": 631.15,
+      "input_tokens": null,
+      "output_tokens": null,
+      "token_status": "missing",
+      "codex_timeouts": 1,
+      "patched_before_codex_timeout": 1,
+      "eval_timeouts": 0,
+      "budget_exhausted": false,
+      "retrieval_scope": "version",
+      "retrieval_view_source": "git",
+      "retrieval_view_verified": true,
+      "retrieval_seconds": 10.95,
+      "supplemental_added_paths": 0,
+      "first_attribution": null,
+      "first_confidence": null
+    }
+  ],
+  "retrieval": [
+    {
+      "qid": "django__django-13033",
+      "arm": "E-feedback-retry",
+      "round": "initial",
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.5,
+      "gold_hits_at_10": 1,
+      "gold_files": 1,
+      "candidate_files": 10,
+      "seconds": 11.06,
+      "scope": "version",
+      "view_source": "git",
+      "view_verified": true
+    }
+  ]
+}

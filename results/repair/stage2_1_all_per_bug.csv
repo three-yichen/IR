@@ -1,0 +1,4 @@
+qid,repo,base_commit,completed_arms,completed_arm_names,paired_A_B_C_D_E,first_successes,final_successes,codex_timeouts,exact_token_arms,missing_token_arms,supplemental_retrievals
+django__django-13033,django/django,a59de6e89e8dc1f3e71c9a5a5bbceb373ea5247e,5,A-native;B-rrf-blind-retry;C-fixed-second;D-selective;E-feedback-retry,True,5,5,3,2,3,0
+django__django-10880,django/django,838e432e3e5519c5383d12018e6c78f8ec7833c1,5,A-native;B-rrf-blind-retry;C-fixed-second;D-selective;E-feedback-retry,True,5,5,0,5,0,0
+django__django-12851,django/django,ccb1cfb64e919e163c51995ed99bff3c92d7d006,3,A-native;B-rrf-blind-retry;C-fixed-second,False,0,0,3,0,3,1

@@ -1,0 +1,417 @@
+{
+  "qid": "sphinx-doc__sphinx-9698",
+  "label": "stage2_1_gate",
+  "method": "fuse",
+  "policy": "ranked_conditioned",
+  "requested_scope": "version",
+  "top_k": 10,
+  "expand_budget": 10,
+  "hops": 1,
+  "depth": 200,
+  "query": "An index entry with parens was registered for `py:method` directive with `:property:` option\n### Describe the bug\n\nAn index entry with parens was registered for `py:method` directive with `:property:` option. It should not have parens.\n\n\n### How to Reproduce\n\n```\n# index.rst\n\n.. py:method:: Foo.bar\n   :property:\n\n.. py:property:: Foo.baz\n```\n\n### Expected behavior\n\nAn index entry for the property should not have parens.\n\n### Your project\n\nN/A\n\n### Screenshots\n\n<img width=\"528\" alt=\"スクリーンショット 2021-10-03 13 00 53\" src=\"https://user-images.githubusercontent.com/748828/135739148-7f404a37-159b-4032-ac68-efb0aaacb726.png\">\n\n\n### OS\n\nMac\n\n### Python version\n\n3.9.6\n\n### Sphinx version\n\nHEAD of 4.x\n\n### Sphinx extensions\n\n_No response_\n\n### Extra tools\n\n_No response_\n\n### Additional context\n\n_No response_\n",
+  "query_chars": 808,
+  "seconds": 7.41,
+  "scope": {
+    "repo": "sphinx-doc/sphinx",
+    "commit": "f050a777",
+    "full_commit": "f050a7775dfc9000f55d023d36d925a8d02ccfa8",
+    "files": 511,
+    "scope": "version"
+  },
+  "strategy": {
+    "requested": "fuse",
+    "effective_weights": {
+      "bm25": 0.5,
+      "dense": 0.5
+    },
+    "routing": {
+      "rule": "fixed",
+      "strategy": "fixed-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "fixed strategy without query-dependent routing",
+      "version": "route-v2"
+    },
+    "evidence": {
+      "chars": 808,
+      "words": 105,
+      "backticked_spans": 5,
+      "backticked_identifiers": 0,
+      "code_identifiers": 0,
+      "mentioned_paths": [],
+      "error_keywords": 0,
+      "has_traceback": false,
+      "code_fences": 1,
+      "exact_anchors": 0,
+      "anchor_density": 0.0
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": false,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 0,
+        "detail": ""
+      },
+      {
+        "name": "code symbols",
+        "value": 0,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 0,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 105,
+        "detail": "0 exact anchors"
+      }
+    ],
+    "dense_available": true,
+    "decision": "fuse",
+    "needs_dense": true,
+    "fusion_config": null,
+    "expansion": {
+      "policy": "ranked_conditioned",
+      "status": "expanded: minimum graph support 2; minimum query overlap 1",
+      "budget": 10,
+      "hops": 1
+    }
+  },
+  "timing": {
+    "evidence_ms": 22.5,
+    "bm25_index_ms": 503.0,
+    "bm25_ms": 5.4,
+    "dense_encoder_ms": 6152.1,
+    "dense_ms": 378.9,
+    "fuse_ms": 0.1,
+    "graph_load_ms": 141.0,
+    "expand_ms": 115.1,
+    "render_ms": 49.8,
+    "coverage_ms": 39.6,
+    "total_ms": 7407.3
+  },
+  "cost": {
+    "bm25_documents": 511,
+    "dense_documents": 510,
+    "ranked_candidates": 10,
+    "expanded_candidates": 10,
+    "graph_nodes_scanned": 7467
+  },
+  "coverage": {
+    "repo": "sphinx-doc/sphinx",
+    "commit": "f050a777",
+    "scope": "version",
+    "view": {
+      "source": "git",
+      "verified": true,
+      "git_files": 1576,
+      "paths_in_commit": 511,
+      "content_matched_documents": 510,
+      "content_missing_from_archive": 1,
+      "corpus_paths_absent_from_commit": 62,
+      "corpus_documents": null,
+      "corpus_paths": 573,
+      "resolved_paths": null,
+      "paths_at_base_commit": null,
+      "paths_inherited_from_older_commits": null,
+      "paths_only_archived_after_base": null,
+      "base_rank": null,
+      "cached": true,
+      "build_seconds": 0.07
+    },
+    "snapshot_files": 511,
+    "corpus_docs_for_commit": 20,
+    "snapshot_corpus_alignment": 25.55,
+    "repo_distinct_paths": 573,
+    "repo_path_coverage": 0.892,
+    "dense_embedded_docs": 510,
+    "dense_path_coverage": 0.998,
+    "global_dense_docs": 58058,
+    "graph_available": true,
+    "graph_path_coverage": 0.998,
+    "graph_nodes": 7467,
+    "graph_edges": 31843,
+    "warnings": [
+      "1 files in this commit were missing from the archive and were read from Git; they have no dense embedding",
+      "dense embeddings cover 510/511 snapshot files; unembedded files are ranked after embedded files"
+    ]
+  },
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "tests/test_directive_code.py",
+      "score": 0.013496,
+      "evidence": {
+        "bm25_rank": 20,
+        "bm25_score": 36.4864,
+        "dense_rank": 9,
+        "dense_score": 0.3179,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n\n@pytest.mark.sphinx('latex', testroot='directive-code')\ndef test_literalinclude_caption_latex(app, status, warning):\n    app.builder.build('index')\n    latex = (app.outdir / 'python.tex').read_text()\n    caption = '\\\\sphinxSetupCaptionForVerbatim{caption \\\\sphinxstylestrong{test} py}'\n    label = '\\\\def\\\\sphinxLiteralBlockLabel{\\\\label{\\\\detokenize{caption:id2}}}'\n    link = '\\\\hyperref[\\\\detokenize{caption:name-test-py}]' \\\n           '{Listing \\\\ref{\\\\detokenize{caption:name-test-py}}}'\n    assert caption in latex\n    assert label in latex\n    assert link in latex\n\n\n@pytest.mark.sphinx('latex', testroot='directive-code')\ndef test_literalinclude_namedlink_latex(app, status, warning):\n    app.builder.build('index')\n    latex = (app.outdir / 'python.tex').read_text()\n    label1 = '\\\\def\\\\sphinxLiteralBlockLabel{\\\\label{\\\\detokenize{caption:name-test-py}}}'\n    link1 = '\\\\hyperref[\\\\detokenize{caption:name-test-py}]'\\\n            '{\\\\sphinxcrossref{\\\\DUrole{std,std-ref}{Python}}'",
+      "snippet_start_line": 462
+    },
+    {
+      "rank": 2,
+      "path": "sphinx/directives/__init__.py",
+      "score": 0.013492,
+      "evidence": {
+        "bm25_rank": 30,
+        "bm25_score": 32.7408,
+        "dense_rank": 3,
+        "dense_score": 0.3464,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "    Handlers for additional ReST directives.\n\n    :copyright: Copyright 2007-2021 by the Sphinx team, see AUTHORS.\n    :license: BSD, see LICENSE for details.\n\"\"\"\n\nimport re\nfrom typing import TYPE_CHECKING, Any, Dict, Generic, List, Tuple, TypeVar, cast\n\nfrom docutils import nodes\nfrom docutils.nodes import Node\nfrom docutils.parsers.rst import directives, roles\n\nfrom sphinx import addnodes\nfrom sphinx.addnodes import desc_signature\nfrom sphinx.deprecation import RemovedInSphinx50Warning, deprecated_alias\nfrom sphinx.util import docutils\nfrom sphinx.util.docfields import DocFieldTransformer, Field, TypedField\nfrom sphinx.util.docutils import SphinxDirective\nfrom sphinx.util.typing import OptionSpec\n\nif TYPE_CHECKING:",
+      "snippet_start_line": 5
+    },
+    {
+      "rank": 3,
+      "path": "sphinx/registry.py",
+      "score": 0.012519,
+      "evidence": {
+        "bm25_rank": 33,
+        "bm25_score": 32.3807,
+        "dense_rank": 10,
+        "dense_score": 0.3174,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from docutils.nodes import Element, Node, TextElement\nfrom docutils.parsers import Parser\nfrom docutils.parsers.rst import Directive\nfrom docutils.transforms import Transform\nfrom pkg_resources import iter_entry_points\n\nfrom sphinx.builders import Builder\nfrom sphinx.config import Config\nfrom sphinx.deprecation import RemovedInSphinx60Warning\nfrom sphinx.domains import Domain, Index, ObjType\nfrom sphinx.domains.std import GenericObject, Target\nfrom sphinx.environment import BuildEnvironment\nfrom sphinx.errors import ExtensionError, SphinxError, VersionRequirementError\nfrom sphinx.extension import Extension\nfrom sphinx.locale import __\nfrom sphinx.parsers import Parser as SphinxParser\nfrom sphinx.roles import XRefRole\nfrom sphinx.util import logging\nfrom sphinx.util.logging import prefixed_warnings\nfrom sphinx.util.typing import RoleFunction, TitleGetter\n\nif TYPE_CHECKING:",
+      "snippet_start_line": 20
+    },
+    {
+      "rank": 4,
+      "path": "doc/conf.py",
+      "score": 0.012419,
+      "evidence": {
+        "bm25_rank": 11,
+        "bm25_score": 40.9445,
+        "dense_rank": 33,
+        "dense_score": 0.2711,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\nroot_doc = 'contents'\ntemplates_path = ['_templates']\nexclude_patterns = ['_build']\n\nproject = 'Sphinx'\ncopyright = '2007-2021, Georg Brandl and the Sphinx team'\nversion = sphinx.__display_version__\nrelease = version\nshow_authors = True\n\nhtml_theme = 'sphinx13'\nhtml_theme_path = ['_themes']\nmodindex_common_prefix = ['sphinx.']\nhtml_static_path = ['_static']\nhtml_sidebars = {'index': ['indexsidebar.html', 'searchbox.html']}\nhtml_title = 'Sphinx documentation'\nhtml_additional_pages = {'index': 'index.html'}\nhtml_use_opensearch = 'https://www.sphinx-doc.org/en/master'\nhtml_baseurl = 'https://www.sphinx-doc.org/en/master/'\nhtml_favicon = '_static/favicon.svg'\n",
+      "snippet_start_line": 11
+    },
+    {
+      "rank": 5,
+      "path": "tests/test_directive_patch.py",
+      "score": 0.012338,
+      "evidence": {
+        "bm25_rank": 57,
+        "bm25_score": 27.625,
+        "dense_rank": 2,
+        "dense_score": 0.36,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "                                              nodes.colspec,\n                                              [nodes.tbody, nodes.row])],))\n    assert_node(doctree[0][0][3][0],\n                ([nodes.entry, nodes.paragraph, \"FOO\"],\n                 [nodes.entry, nodes.paragraph, \"BAR\"],\n                 [nodes.entry, nodes.paragraph, \"BAZ\"]))\n\n    # absolute path from source directory\n    text = ('.. csv-table::\\n'\n            '   :file: /example.csv\\n')\n    doctree = restructuredtext.parse(app, text, docname=\"subdir/index\")\n    assert_node(doctree,\n                ([nodes.table, nodes.tgroup, (nodes.colspec,\n                                              nodes.colspec,\n                                              nodes.colspec,\n                                              [nodes.tbody, nodes.row])],))\n    assert_node(doctree[0][0][3][0],\n                ([nodes.entry, nodes.paragraph, \"foo\"],\n                 [nodes.entry, nodes.paragraph, \"bar\"],\n                 [nodes.entry, nodes.paragraph, \"baz\"]))\n\n",
+      "snippet_start_line": 67
+    },
+    {
+      "rank": 6,
+      "path": "tests/test_directive_other.py",
+      "score": 0.012165,
+      "evidence": {
+        "bm25_rank": 66,
+        "bm25_score": 26.529,
+        "dense_rank": 1,
+        "dense_score": 0.3865,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\nfrom sphinx import addnodes\nfrom sphinx.testing import restructuredtext\nfrom sphinx.testing.util import assert_node\n\n\n@pytest.mark.sphinx(testroot='toctree-glob')\ndef test_toctree(app):\n    text = (\".. toctree::\\n\"\n            \"\\n\"\n            \"   foo\\n\"\n            \"   bar/index\\n\"\n            \"   baz\\n\")\n\n    app.env.find_files(app.config, app.builder)\n    doctree = restructuredtext.parse(app, text, 'index')\n    assert_node(doctree, [nodes.document, nodes.compound, addnodes.toctree])\n    assert_node(doctree[0][0],\n                entries=[(None, 'foo'), (None, 'bar/index'), (None, 'baz')],\n                includefiles=['foo', 'bar/index', 'baz'])\n\n",
+      "snippet_start_line": 13
+    },
+    {
+      "rank": 7,
+      "path": "sphinx/domains/python.py",
+      "score": 0.011976,
+      "evidence": {
+        "bm25_rank": 24,
+        "bm25_score": 35.4802,
+        "dense_rank": 23,
+        "dense_score": 0.2836,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        'class':           PyClasslike,\n        'exception':       PyClasslike,\n        'method':          PyMethod,\n        'classmethod':     PyClassMethod,\n        'staticmethod':    PyStaticMethod,\n        'attribute':       PyAttribute,\n        'property':        PyProperty,\n        'module':          PyModule,\n        'currentmodule':   PyCurrentModule,\n        'decorator':       PyDecoratorFunction,\n        'decoratormethod': PyDecoratorMethod,\n    }\n    roles = {\n        'data':  PyXRefRole(),\n        'exc':   PyXRefRole(),\n        'func':  PyXRefRole(fix_parens=True),\n        'class': PyXRefRole(),\n        'const': PyXRefRole(),\n        'attr':  PyXRefRole(),\n        'meth':  PyXRefRole(fix_parens=True),\n        'mod':   PyXRefRole(),\n        'obj':   PyXRefRole(),",
+      "snippet_start_line": 1179
+    },
+    {
+      "rank": 8,
+      "path": "sphinx/util/__init__.py",
+      "score": 0.011905,
+      "evidence": {
+        "bm25_rank": 31,
+        "bm25_score": 32.5431,
+        "dense_rank": 18,
+        "dense_score": 0.2917,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "    last_msgs = ''\n    if app is not None:\n        last_msgs = '\\n'.join(\n            '#   %s' % strip_colors(s).strip()\n            for s in app.messagelog)\n    os.write(fd, (_DEBUG_HEADER %\n                  (sphinx.__display_version__,\n                   platform.python_version(),\n                   platform.python_implementation(),\n                   docutils.__version__, docutils.__version_details__,\n                   jinja2.__version__,\n                   last_msgs)).encode())\n    if app is not None:\n        for ext in app.extensions.values():\n            modfile = getattr(ext.module, '__file__', 'unknown')\n            if ext.version != 'builtin':\n                os.write(fd, ('#   %s (%s) from %s\\n' %\n                              (ext.name, ext.version, modfile)).encode())\n    os.write(fd, exc_format.encode())\n    os.close(fd)\n    return path\n",
+      "snippet_start_line": 228
+    },
+    {
+      "rank": 9,
+      "path": "tests/test_build_linkcheck.py",
+      "score": 0.011825,
+      "evidence": {
+        "bm25_rank": 5,
+        "bm25_score": 48.7621,
+        "dense_rank": 61,
+        "dense_score": 0.2462,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "    assert dnerow['lineno'] == 13\n    assert dnerow['status'] == 'broken'\n    assert dnerow['code'] == 0\n    assert dnerow['uri'] == 'https://localhost:7777/doesnotexist'\n    assert rowsby['https://www.google.com/image2.png'] == {\n        'filename': 'links.txt',\n        'lineno': 19,\n        'status': 'broken',\n        'code': 0,\n        'uri': 'https://www.google.com/image2.png',\n        'info': '404 Client Error: Not Found for url: https://www.google.com/image2.png'\n    }\n    # looking for '#top' and '#does-not-exist' not found should fail\n    assert \"Anchor 'top' not found\" == \\\n        rowsby[\"https://www.google.com/#top\"][\"info\"]\n    assert \"Anchor 'does-not-exist' not found\" == \\\n        rowsby[\"http://www.sphinx-doc.org/en/master/index.html#does-not-exist\"][\"info\"]\n    # images should fail\n    assert \"Not Found for url: https://www.google.com/image.png\" in \\\n        rowsby[\"https://www.google.com/image.png\"][\"info\"]\n\n",
+      "snippet_start_line": 85
+    },
+    {
+      "rank": 10,
+      "path": "sphinx/directives/patches.py",
+      "score": 0.011259,
+      "evidence": {
+        "bm25_rank": 68,
+        "bm25_score": 25.7356,
+        "dense_rank": 8,
+        "dense_score": 0.3226,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "import os\nimport warnings\nfrom os import path\nfrom typing import TYPE_CHECKING, Any, Dict, List, Tuple, cast\n\nfrom docutils import nodes\nfrom docutils.nodes import Node, make_id, system_message\nfrom docutils.parsers.rst import directives\nfrom docutils.parsers.rst.directives import images, tables\n\nfrom sphinx import addnodes\nfrom sphinx.deprecation import RemovedInSphinx60Warning\nfrom sphinx.directives import optional_int\nfrom sphinx.domains.math import MathDomain\nfrom sphinx.locale import __\nfrom sphinx.util import logging\nfrom sphinx.util.docutils import SphinxDirective\nfrom sphinx.util.nodes import set_source_info\nfrom sphinx.util.osutil import SEP, os_path, relpath\nfrom sphinx.util.typing import OptionSpec\n\ntry:",
+      "snippet_start_line": 9
+    }
+  ],
+  "ranked_paths": [
+    "tests/test_directive_code.py",
+    "sphinx/directives/__init__.py",
+    "sphinx/registry.py",
+    "doc/conf.py",
+    "tests/test_directive_patch.py",
+    "tests/test_directive_other.py",
+    "sphinx/domains/python.py",
+    "sphinx/util/__init__.py",
+    "tests/test_build_linkcheck.py",
+    "sphinx/directives/patches.py"
+  ],
+  "expanded": [
+    {
+      "path": "sphinx/addnodes.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "sphinx/domains/python.py -[invokes]-> sphinx/addnodes.py",
+      "seed": "sphinx/domains/python.py",
+      "score": 58.0,
+      "support": 4,
+      "query_overlap": 14
+    },
+    {
+      "path": "sphinx/directives/code.py",
+      "hops": 1,
+      "via": "imports",
+      "relation": "sphinx/util/__init__.py <-[imports]- sphinx/directives/code.py",
+      "seed": "sphinx/util/__init__.py",
+      "score": 49.0,
+      "support": 4,
+      "query_overlap": 10
+    },
+    {
+      "path": "sphinx/application.py",
+      "hops": 1,
+      "via": "imports",
+      "relation": "sphinx/util/__init__.py <-[imports]- sphinx/application.py",
+      "seed": "sphinx/util/__init__.py",
+      "score": 44.0,
+      "support": 4,
+      "query_overlap": 29
+    },
+    {
+      "path": "sphinx/util/logging.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "sphinx/util/__init__.py -[invokes]-> sphinx/util/logging.py",
+      "seed": "sphinx/util/__init__.py",
+      "score": 25.0,
+      "support": 4,
+      "query_overlap": 7
+    },
+    {
+      "path": "sphinx/config.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/test_directive_code.py -[invokes]-> sphinx/config.py",
+      "seed": "tests/test_directive_code.py",
+      "score": 22.0,
+      "support": 4,
+      "query_overlap": 14
+    },
+    {
+      "path": "sphinx/errors.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "sphinx/util/__init__.py -[invokes]-> sphinx/errors.py",
+      "seed": "sphinx/util/__init__.py",
+      "score": 19.0,
+      "support": 4,
+      "query_overlap": 9
+    },
+    {
+      "path": "sphinx/builders/linkcheck.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/test_build_linkcheck.py -[invokes]-> sphinx/builders/linkcheck.py",
+      "seed": "tests/test_build_linkcheck.py",
+      "score": 17.0,
+      "support": 4,
+      "query_overlap": 14
+    },
+    {
+      "path": "sphinx/builders/html/__init__.py",
+      "hops": 1,
+      "via": "imports",
+      "relation": "sphinx/util/__init__.py <-[imports]- sphinx/builders/html/__init__.py",
+      "seed": "sphinx/util/__init__.py",
+      "score": 16.0,
+      "support": 4,
+      "query_overlap": 21
+    },
+    {
+      "path": "sphinx/builders/__init__.py",
+      "hops": 1,
+      "via": "imports",
+      "relation": "sphinx/util/__init__.py <-[imports]- sphinx/builders/__init__.py",
+      "seed": "sphinx/util/__init__.py",
+      "score": 12.0,
+      "support": 4,
+      "query_overlap": 14
+    },
+    {
+      "path": "sphinx/util/nodes.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "sphinx/directives/patches.py -[invokes]-> sphinx/util/nodes.py",
+      "seed": "sphinx/directives/patches.py",
+      "score": 11.0,
+      "support": 4,
+      "query_overlap": 19
+    }
+  ],
+  "expanded_paths": [
+    "sphinx/addnodes.py",
+    "sphinx/directives/code.py",
+    "sphinx/application.py",
+    "sphinx/util/logging.py",
+    "sphinx/config.py",
+    "sphinx/errors.py",
+    "sphinx/builders/linkcheck.py",
+    "sphinx/builders/html/__init__.py",
+    "sphinx/builders/__init__.py",
+    "sphinx/util/nodes.py"
+  ],
+  "feedback_seeds": [],
+  "seeded_expansion": [],
+  "seeded_paths": [],
+  "snapshot_files": 511
+}

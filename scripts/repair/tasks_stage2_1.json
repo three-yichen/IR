@@ -54,5 +54,45 @@
     "base_tree": "784b35f5072f229b8e0c47d6894432ee2b78689d",
     "issue": "sphinx-doc__sphinx-9128.md",
     "source_tree": "/mnt/f/IR/IR/.scratch/stage2_1_src/sphinx-doc__sphinx-9128"
+  },
+  {
+    "qid": "sphinx-doc__sphinx-8264",
+    "repo": "sphinx-doc/sphinx",
+    "base_commit": "d1f8dddeff742ca09dca6ab829410248b919a5c5",
+    "base_tree": "b5dda0a299962cf7fb02b249f1f8c621ec2d8499",
+    "issue": "sphinx-doc__sphinx-8264.md",
+    "source_tree": "/mnt/f/IR/IR/.scratch/stage2_1_src/sphinx-doc__sphinx-8264"
+  },
+  {
+    "qid": "sphinx-doc__sphinx-10323",
+    "repo": "sphinx-doc/sphinx",
+    "base_commit": "31eba1a76dd485dc633cae48227b46879eda5df4",
+    "base_tree": "221989e45dffcf98538e72da2ced67bbad548cd6",
+    "issue": "sphinx-doc__sphinx-10323.md",
+    "source_tree": "/mnt/f/IR/IR/.scratch/stage2_1_src/sphinx-doc__sphinx-10323"
+  },
+  {
+    "qid": "sphinx-doc__sphinx-7501",
+    "repo": "sphinx-doc/sphinx",
+    "base_commit": "50d2d289e150cb429de15770bdd48a723de8c45d",
+    "base_tree": "4bc721672a2a95ec179bcc6a647bce8276ac1f0c",
+    "issue": "sphinx-doc__sphinx-7501.md",
+    "source_tree": "/mnt/f/IR/IR/.scratch/stage2_1_src/sphinx-doc__sphinx-7501"
+  },
+  {
+    "qid": "sympy__sympy-23534",
+    "repo": "sympy/sympy",
+    "base_commit": "832c24fec1046eaa544a4cab4c69e3af3e651759",
+    "base_tree": "1ff23de82d74c15a3809c4b9caa40549135113c3",
+    "issue": "sympy__sympy-23534.md",
+    "source_tree": "/mnt/f/IR/IR/.scratch/stage2_1_src/sympy__sympy-23534"
+  },
+  {
+    "qid": "sympy__sympy-20049",
+    "repo": "sympy/sympy",
+    "base_commit": "d57aaf064041fe52c0fa357639b069100f8b28e1",
+    "base_tree": "479269d1df3a7678fe31caf04ae6eca4f5a9e3ff",
+    "issue": "sympy__sympy-20049.md",
+    "source_tree": "/mnt/f/IR/IR/.scratch/stage2_1_src/sympy__sympy-20049"
   }
 ]

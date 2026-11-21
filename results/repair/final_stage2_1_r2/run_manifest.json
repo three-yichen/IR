@@ -1,0 +1,61 @@
+{
+  "tasks": 1,
+  "arms": [
+    "A-native",
+    "B-rrf-blind-retry",
+    "C-fixed-second",
+    "D-selective",
+    "E-feedback-retry"
+  ],
+  "codex_timeout": 600,
+  "test_timeout": 900,
+  "arm_budget": 2400.0,
+  "max_attempts": 2,
+  "started_at": 1795234778.4236796,
+  "seconds": 2110.55,
+  "rows": 5,
+  "provenance": {
+    "code_git_sha": "b025755fa878101ccd8b562f311395e2e62fb8e3",
+    "code_diff_sha256": "4066a0e15a31ba9fb3de0fcd6e0cb7282a4907a8dfb11ce2bf355e6e8de97137",
+    "code_untracked_files": 11,
+    "config": {
+      "protocol_version": "2.1",
+      "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_stage2_1.json",
+      "tasks_sha256": "7533492e91b683d2ae542c777ec9b3b3a48fe1e15a28124140f7610f885db533",
+      "qids": [
+        "django__django-10880"
+      ],
+      "arms": [
+        "A-native",
+        "B-rrf-blind-retry",
+        "C-fixed-second",
+        "D-selective",
+        "E-feedback-retry"
+      ],
+      "arm_definitions": {
+        "A-native": "no initial IR; failure feedback retry",
+        "B-rrf-blind-retry": "initial RRF; no failure feedback; blind retry",
+        "C-fixed-second": "initial RRF; failure feedback; fixed supplemental retrieval",
+        "D-selective": "initial RRF; failure feedback; evidence-driven supplemental retrieval",
+        "E-feedback-retry": "initial RRF; failure feedback; retry without supplemental retrieval"
+      },
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "codex_timeout": 600,
+      "test_timeout": 900,
+      "arm_budget": 2400.0,
+      "max_attempts": 2,
+      "max_supplemental_retrievals": 1,
+      "retrieval_scope": "version",
+      "retrieval_method": "fuse",
+      "retrieval_top_k": 10,
+      "retrieval_expand_budget": 10,
+      "retrieval_hops": 1,
+      "retrieval_depth": 200,
+      "retrieval_app_work": "/home/three/ir-work/stage2_1_app",
+      "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_1_r2",
+      "results_dir": "/mnt/f/IR/IR/results/repair/final_stage2_1_r2"
+    },
+    "config_sha256": "3a46e17fec4236147e9844d3a4a3164e1aa3c3253014cbb8535e75acf54a121e"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "tasks": 1,
+  "arms": [
+    "E-feedback-retry"
+  ],
+  "codex_timeout": 600,
+  "test_timeout": 900,
+  "arm_budget": 2400.0,
+  "max_attempts": 2,
+  "started_at": 1795227940.99776,
+  "seconds": 651.3,
+  "rows": 1,
+  "provenance": {
+    "code_git_sha": "6c9870d23d2939dd3cb98235edc30260d1d1a05e",
+    "code_diff_sha256": "2239fc18b9b42b31b0b6c07b00fa6284aa379f38d118caeb18641e5be86571e6",
+    "code_untracked_files": 0,
+    "config": {
+      "protocol_version": "2.1",
+      "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_stage2_1.json",
+      "tasks_sha256": "e7d6805e1fab76aaccecea001783cccae32ae75d15673478b4783b6880122a4f",
+      "qids": [
+        "django__django-13033"
+      ],
+      "arms": [
+        "E-feedback-retry"
+      ],
+      "arm_definitions": {
+        "A-native": "no initial IR; failure feedback retry",
+        "B-rrf-blind-retry": "initial RRF; no failure feedback; blind retry",
+        "C-fixed-second": "initial RRF; failure feedback; fixed supplemental retrieval",
+        "D-selective": "initial RRF; failure feedback; evidence-driven supplemental retrieval",
+        "E-feedback-retry": "initial RRF; failure feedback; retry without supplemental retrieval"
+      },
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "codex_timeout": 600,
+      "test_timeout": 900,
+      "arm_budget": 2400.0,
+      "max_attempts": 2,
+      "max_supplemental_retrievals": 1,
+      "retrieval_scope": "version",
+      "retrieval_method": "fuse",
+      "retrieval_top_k": 10,
+      "retrieval_expand_budget": 10,
+      "retrieval_hops": 1,
+      "retrieval_depth": 200,
+      "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_1_r1_e1",
+      "results_dir": "/mnt/f/IR/IR/results/repair/final_stage2_1_r1_e1"
+    },
+    "config_sha256": "f97f0d84b2ef53f11a856d20984173ccb25ce6cb80ad79ec896ed1237c9f5013"
+  }
+}

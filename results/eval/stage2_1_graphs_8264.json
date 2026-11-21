@@ -1,0 +1,27 @@
+{
+  "d1f8dddeff742ca09dca6ab829410248b919a5c5": {
+    "repo": "sphinx-doc/sphinx",
+    "query_ids": [
+      "sphinx-doc__sphinx-8264"
+    ],
+    "snapshot_files": 1442,
+    "snapshot_py_files": 515,
+    "status": "ok",
+    "nodes": 7046,
+    "edges": 30076,
+    "node_types": {
+      "directory": 178,
+      "file": 514,
+      "class": 943,
+      "function": 5411
+    },
+    "edge_types": {
+      "contains": 7074,
+      "imports": 1868,
+      "invokes": 20622,
+      "inherits": 512
+    },
+    "graph_build_seconds": 13.960426663000362,
+    "graph_path": "/home/three/ir-work/stage2_1_app/graphs/d1f8dddeff742ca09dca6ab829410248b919a5c5.pkl"
+  }
+}

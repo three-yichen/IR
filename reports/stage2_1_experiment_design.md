@@ -146,3 +146,19 @@ Stage 2.1 不在旧 6 个 Bug 上宣称新规则有效。旧样本只用于开�
 Token 只有在所有相关 `turn.completed` 事件可归属时记为精确值；只有部分 turn 完成时记为 lower bound；没有可靠 usage 时记为 NA。禁止以 0 代替缺失，也禁止用耗时估算精确 Token。
 
 6–15 个 Bug 仍然是小样本。逐 Bug 配对结果应展示原始方向和不确定区间；不因 1 个 Bug 的差异宣称统计显著，也不把 Recall@10 当作修复成功率。
+
+## 8. 四小时轮次的冻结与解释澄清
+
+本轮没有改变 FailureProfile 的分类规则、阈值或检索参数。实验使用的模型仍为 `gpt-6-sol`、reasoning `medium`，Codex 单次上限 600 秒、测试上限 900 秒、arm 上限 2,400 秒、最多 2 轮；B/C/D/E 均使用 `scope=version`、RRF Top-10。
+
+各 arm 的协议边界保持为：
+
+- A-native：不注入外部 IR；允许 Codex 自行搜索；失败后重试。
+- B-rrf-blind-retry：注入初次 RRF；失败后不提供测试反馈，不补充检索。
+- C-fixed-second：注入初次 RRF；首轮失败后固定追加一次检索，并合并初始与补充证据。
+- D-selective：注入初次 RRF；首轮失败后由冻结的 FailureProfile 决定重写补丁或追加检索。
+- E-feedback-retry：注入与 B/C/D 相同的初次 RRF；失败后提供反馈，但不追加外部检索。
+
+批次 provenance 以每个 `run.json` 为准。`final_stage2_1_r1` 与 `final_stage2_1_r1_e1` 的代码 diff SHA256 相同；`final_stage2_1_r2` 和 `final_stage2_1_r3` 使用同一代码提交，但任务清单扩充后配置 SHA 不同。因此可以比较同一 Bug 内的 arm，不能把跨 Bug 的 wall time 或 Token 差异当成纯粹的 arm 效果。
+
+本轮新增的证据边界是：`django__django-12851` 出现真实补丁错误，但 A/B/C 均未修复；C 的补充检索新增了文件，未新增 Gold 文件，最终补丁与 A/B 相同。该案例可用于诊断，不足以验证 D 的决策收益。

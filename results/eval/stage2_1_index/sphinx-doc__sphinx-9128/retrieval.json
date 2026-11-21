@@ -1,0 +1,419 @@
+{
+  "qid": "sphinx-doc__sphinx-9128",
+  "label": "stage2_1_gate",
+  "method": "fuse",
+  "policy": "ranked_conditioned",
+  "requested_scope": "version",
+  "top_k": 10,
+  "expand_budget": 10,
+  "hops": 1,
+  "depth": 200,
+  "query": "autodoc: duplication warning on documenting aliased object\n**Describe the bug**\nautodoc: duplication warning on documenting aliased object\n\n**To Reproduce**\n```\n# example.py\nfrom io import StringIO\n```\n```\n# index.rst\n.. autoclass:: example.StringIO\n.. autoclass:: io.StringIO\n```\n```\nRemoving everything under '_build'...\nRunning Sphinx v4.0.0+/dfdc7626b\nmaking output directory... done\n[autosummary] generating autosummary for: index.rst\nbuilding [mo]: targets for 0 po files that are out of date\nbuilding [html]: targets for 1 source files that are out of date\nupdating environment: [new config] 1 added, 0 changed, 0 removed\nreading sources... [100%] index\ndocstring of _io.StringIO:1: WARNING: duplicate object description of _io.StringIO, other instance in index, use :noindex: for one of them\nlooking for now-outdated files... none found\npickling environment... done\nchecking consistency... done\npreparing documents... done\nwriting output... [100%] index\ngenerating indices... genindex done\nwriting additional pages... search done\ncopying static files... done\ncopying extra files... done\ndumping search index in English (code: en)... done\ndumping object inventory... done\nbuild succeeded, 1 warning.\n\nThe HTML pages are in _build/html.\n```\n\n**Expected behavior**\nNo warning\n\n**Your project**\nN/A\n\n**Screenshots**\nN/A\n\n**Environment info**\n- OS: Mac\n- Python version: 3.9.4\n- Sphinx version: HEAD of 4.0.x\n- Sphinx extensions: sphinx.ext.autodoc\n- Extra tools: No\n\n**Additional context**\nNo\n\n",
+  "query_chars": 1498,
+  "seconds": 7.25,
+  "scope": {
+    "repo": "sphinx-doc/sphinx",
+    "commit": "dfdc7626",
+    "full_commit": "dfdc7626b5dd06bff3d326e6efddc492ef00c471",
+    "files": 502,
+    "scope": "version"
+  },
+  "strategy": {
+    "requested": "fuse",
+    "effective_weights": {
+      "bm25": 0.5,
+      "dense": 0.5
+    },
+    "routing": {
+      "rule": "fixed",
+      "strategy": "fixed-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "fixed strategy without query-dependent routing",
+      "version": "route-v2"
+    },
+    "evidence": {
+      "chars": 1498,
+      "words": 205,
+      "backticked_spans": 4,
+      "backticked_identifiers": 0,
+      "code_identifiers": 0,
+      "mentioned_paths": [
+        "example.py"
+      ],
+      "error_keywords": 0,
+      "has_traceback": false,
+      "code_fences": 3,
+      "exact_anchors": 2,
+      "anchor_density": 0.976
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": false,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 1,
+        "detail": "example.py"
+      },
+      {
+        "name": "code symbols",
+        "value": 0,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 0,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 205,
+        "detail": "2 exact anchors"
+      }
+    ],
+    "dense_available": true,
+    "decision": "fuse",
+    "needs_dense": true,
+    "fusion_config": null,
+    "expansion": {
+      "policy": "ranked_conditioned",
+      "status": "expanded: minimum graph support 2; minimum query overlap 1",
+      "budget": 10,
+      "hops": 1
+    }
+  },
+  "timing": {
+    "evidence_ms": 26.2,
+    "bm25_index_ms": 399.2,
+    "bm25_ms": 6.0,
+    "dense_encoder_ms": 6151.6,
+    "dense_ms": 366.5,
+    "fuse_ms": 0.2,
+    "graph_load_ms": 142.8,
+    "expand_ms": 77.4,
+    "render_ms": 42.4,
+    "coverage_ms": 36.4,
+    "total_ms": 7248.6
+  },
+  "cost": {
+    "bm25_documents": 502,
+    "dense_documents": 443,
+    "ranked_candidates": 10,
+    "expanded_candidates": 10,
+    "graph_nodes_scanned": 7333
+  },
+  "coverage": {
+    "repo": "sphinx-doc/sphinx",
+    "commit": "dfdc7626",
+    "scope": "version",
+    "view": {
+      "source": "git",
+      "verified": true,
+      "git_files": 1512,
+      "paths_in_commit": 502,
+      "content_matched_documents": 443,
+      "content_missing_from_archive": 59,
+      "corpus_paths_absent_from_commit": 71,
+      "corpus_documents": null,
+      "corpus_paths": 573,
+      "resolved_paths": null,
+      "paths_at_base_commit": null,
+      "paths_inherited_from_older_commits": null,
+      "paths_only_archived_after_base": null,
+      "base_rank": null,
+      "cached": false,
+      "build_seconds": 0.26
+    },
+    "snapshot_files": 502,
+    "corpus_docs_for_commit": 0,
+    "snapshot_corpus_alignment": 0.0,
+    "repo_distinct_paths": 573,
+    "repo_path_coverage": 0.876,
+    "dense_embedded_docs": 443,
+    "dense_path_coverage": 0.882,
+    "global_dense_docs": 58058,
+    "graph_available": true,
+    "graph_path_coverage": 0.998,
+    "graph_nodes": 7333,
+    "graph_edges": 31224,
+    "warnings": [
+      "59 files in this commit were missing from the archive and were read from Git; they have no dense embedding",
+      "dense embeddings cover 443/502 snapshot files; unembedded files are ranked after embedded files"
+    ]
+  },
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "doc/conf.py",
+      "score": 0.013657,
+      "evidence": {
+        "bm25_rank": 9,
+        "bm25_score": 76.4857,
+        "dense_rank": 18,
+        "dense_score": 0.3621,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "root_doc = 'contents'\ntemplates_path = ['_templates']\nexclude_patterns = ['_build']\n\nproject = 'Sphinx'\ncopyright = '2007-2021, Georg Brandl and the Sphinx team'\nversion = sphinx.__display_version__\nrelease = version\nshow_authors = True\n\nhtml_theme = 'sphinx13'\nhtml_theme_path = ['_themes']\nmodindex_common_prefix = ['sphinx.']\nhtml_static_path = ['_static']\nhtml_sidebars = {'index': ['indexsidebar.html', 'searchbox.html']}\nhtml_title = 'Sphinx documentation'\nhtml_additional_pages = {'index': 'index.html'}\nhtml_use_opensearch = 'https://www.sphinx-doc.org/en/master'\nhtml_baseurl = 'https://www.sphinx-doc.org/en/master/'\nhtml_favicon = '_static/favicon.svg'\n\nhtmlhelp_basename = 'Sphinxdoc'",
+      "snippet_start_line": 12
+    },
+    {
+      "rank": 2,
+      "path": "sphinx/builders/singlehtml.py",
+      "score": 0.012971,
+      "evidence": {
+        "bm25_rank": 8,
+        "bm25_score": 76.7043,
+        "dense_rank": 29,
+        "dense_score": 0.3362,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n    def finish(self) -> None:\n        self.write_additional_files()\n        self.copy_image_files()\n        self.copy_download_files()\n        self.copy_static_files()\n        self.copy_extra_files()\n        self.write_buildinfo()\n        self.dump_inventory()\n\n    @progress_message(__('writing additional files'))\n    def write_additional_files(self) -> None:\n        # no indices or search pages are supported\n\n        # additional pages from conf.py\n        for pagename, template in self.config.html_additional_pages.items():\n            logger.info(' ' + pagename, nonl=True)\n            self.handle_page(pagename, {}, template)\n\n        if self.config.html_use_opensearch:\n            logger.info(' opensearch', nonl=True)\n            fn = path.join(self.outdir, '_static', 'opensearch.xml')",
+      "snippet_start_line": 165
+    },
+    {
+      "rank": 3,
+      "path": "sphinx/builders/_epub_base.py",
+      "score": 0.012626,
+      "evidence": {
+        "bm25_rank": 12,
+        "bm25_score": 71.4203,
+        "dense_rank": 28,
+        "dense_score": 0.3363,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\"\"\"\n\nimport html\nimport os\nimport re\nfrom os import path\nfrom typing import Any, Dict, List, NamedTuple, Set, Tuple\nfrom zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile\n\nfrom docutils import nodes\nfrom docutils.nodes import Element, Node\nfrom docutils.utils import smartquotes\n\nfrom sphinx import addnodes\nfrom sphinx.builders.html import BuildInfo, StandaloneHTMLBuilder\nfrom sphinx.locale import __\nfrom sphinx.util import logging, status_iterator\nfrom sphinx.util.fileutil import copy_asset_file\nfrom sphinx.util.i18n import format_date\nfrom sphinx.util.osutil import copyfile, ensuredir\n\ntry:",
+      "snippet_start_line": 9
+    },
+    {
+      "rank": 4,
+      "path": "sphinx/ext/intersphinx.py",
+      "score": 0.012537,
+      "evidence": {
+        "bm25_rank": 31,
+        "bm25_score": 57.8636,
+        "dense_rank": 11,
+        "dense_score": 0.3799,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "import time\nfrom os import path\nfrom typing import IO, Any, Dict, List, Tuple\nfrom urllib.parse import urlsplit, urlunsplit\n\nfrom docutils import nodes\nfrom docutils.nodes import TextElement\nfrom docutils.utils import relative_path\n\nimport sphinx\nfrom sphinx.addnodes import pending_xref\nfrom sphinx.application import Sphinx\nfrom sphinx.builders.html import INVENTORY_FILENAME\nfrom sphinx.config import Config\nfrom sphinx.environment import BuildEnvironment\nfrom sphinx.locale import _, __\nfrom sphinx.util import logging, requests\nfrom sphinx.util.inventory import InventoryFile\nfrom sphinx.util.nodes import find_pending_xref_condition\nfrom sphinx.util.typing import Inventory\n\nlogger = logging.getLogger(__name__)",
+      "snippet_start_line": 30
+    },
+    {
+      "rank": 5,
+      "path": "sphinx/io.py",
+      "score": 0.011718,
+      "evidence": {
+        "bm25_rank": 82,
+        "bm25_score": 41.2991,
+        "dense_rank": 1,
+        "dense_score": 0.46,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from docutils.core import Publisher\nfrom docutils.frontend import Values\nfrom docutils.io import FileInput, Input, NullOutput\nfrom docutils.parsers import Parser\nfrom docutils.parsers.rst import Parser as RSTParser\nfrom docutils.readers import standalone\nfrom docutils.transforms import Transform\nfrom docutils.transforms.references import DanglingReferences\nfrom docutils.writers import UnfilteredWriter\n\nfrom sphinx import addnodes\nfrom sphinx.environment import BuildEnvironment\nfrom sphinx.transforms import (AutoIndexUpgrader, DoctreeReadEvent, FigureAligner,\n                               SphinxTransformer)\nfrom sphinx.transforms.i18n import (Locale, PreserveTranslatableMessages,\n                                    RemoveTranslatableInline)\nfrom sphinx.transforms.references import SphinxDomains\nfrom sphinx.util import UnicodeDecodeErrorHandler, get_filetype, logging\nfrom sphinx.util.docutils import LoggingReporter\nfrom sphinx.versioning import UIDTransform\n\nif TYPE_CHECKING:",
+      "snippet_start_line": 14
+    },
+    {
+      "rank": 6,
+      "path": "sphinx/ext/doctest.py",
+      "score": 0.011619,
+      "evidence": {
+        "bm25_rank": 18,
+        "bm25_score": 66.7368,
+        "dense_rank": 36,
+        "dense_score": 0.3263,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "import sys\nimport time\nfrom io import StringIO\nfrom os import path\nfrom typing import (TYPE_CHECKING, Any, Callable, Dict, Iterable, List, Sequence, Set, Tuple,\n                    Type)\n\nfrom docutils import nodes\nfrom docutils.nodes import Element, Node, TextElement\nfrom docutils.parsers.rst import directives\nfrom packaging.specifiers import InvalidSpecifier, SpecifierSet\nfrom packaging.version import Version\n\nimport sphinx\nfrom sphinx.builders import Builder\nfrom sphinx.locale import __\nfrom sphinx.util import logging\nfrom sphinx.util.console import bold  # type: ignore\nfrom sphinx.util.docutils import SphinxDirective\nfrom sphinx.util.osutil import relpath\nfrom sphinx.util.typing import OptionSpec\n",
+      "snippet_start_line": 14
+    },
+    {
+      "rank": 7,
+      "path": "sphinx/cmd/quickstart.py",
+      "score": 0.011252,
+      "evidence": {
+        "bm25_rank": 6,
+        "bm25_score": 80.9054,
+        "dense_rank": 76,
+        "dense_score": 0.2935,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from docutils.utils import column_width\n\nimport sphinx.locale\nfrom sphinx import __display_version__, package_dir\nfrom sphinx.locale import __\nfrom sphinx.util.console import bold, color_terminal, colorize, nocolor, red  # type: ignore\nfrom sphinx.util.osutil import ensuredir\nfrom sphinx.util.template import SphinxRenderer\n\nEXTENSIONS = OrderedDict([\n    ('autodoc', __('automatically insert docstrings from modules')),\n    ('doctest', __('automatically test code snippets in doctest blocks')),\n    ('intersphinx', __('link between Sphinx documentation of different projects')),\n    ('todo', __('write \"todo\" entries that can be shown or hidden on build')),\n    ('coverage', __('checks for documentation coverage')),\n    ('imgmath', __('include math, rendered as PNG or SVG images')),\n    ('mathjax', __('include math, rendered in the browser by MathJax')),\n    ('ifconfig', __('conditional inclusion of content based on config values')),\n    ('viewcode', __('include links to the source code of documented Python objects')),\n    ('githubpages', __('create .nojekyll file to publish the document on GitHub pages')),\n])\n",
+      "snippet_start_line": 33
+    },
+    {
+      "rank": 8,
+      "path": "tests/test_quickstart.py",
+      "score": 0.011165,
+      "evidence": {
+        "bm25_rank": 84,
+        "bm25_score": 41.1703,
+        "dense_rank": 5,
+        "dense_score": 0.3939,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\"\"\"\n    test_quickstart\n    ~~~~~~~~~~~~~~~\n\n    Test the sphinx.quickstart module.\n\n    :copyright: Copyright 2007-2021 by the Sphinx team, see AUTHORS.\n    :license: BSD, see LICENSE for details.\n\"\"\"\n\nimport time\nfrom io import StringIO\n\nimport pytest\n\nfrom sphinx import application\nfrom sphinx.cmd import quickstart as qs\nfrom sphinx.util.console import coloron, nocolor\n\nwarnfile = StringIO()\n\n",
+      "snippet_start_line": 1
+    },
+    {
+      "rank": 9,
+      "path": "sphinx/builders/latex/__init__.py",
+      "score": 0.01083,
+      "evidence": {
+        "bm25_rank": 11,
+        "bm25_score": 72.2264,
+        "dense_rank": 72,
+        "dense_score": 0.2953,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\nimport sphinx.builders.latex.nodes  # NOQA  # Workaround: import this before writer to avoid ImportError\nfrom sphinx import addnodes, highlighting, package_dir\nfrom sphinx.application import Sphinx\nfrom sphinx.builders import Builder\nfrom sphinx.builders.latex.constants import ADDITIONAL_SETTINGS, DEFAULT_SETTINGS, SHORTHANDOFF\nfrom sphinx.builders.latex.theming import Theme, ThemeFactory\nfrom sphinx.builders.latex.util import ExtBabel\nfrom sphinx.config import ENUM, Config\nfrom sphinx.deprecation import RemovedInSphinx50Warning\nfrom sphinx.environment.adapters.asset import ImageAdapter\nfrom sphinx.errors import NoUri, SphinxError\nfrom sphinx.locale import _, __\nfrom sphinx.util import logging, progress_message, status_iterator, texescape\nfrom sphinx.util.console import bold, darkgreen  # type: ignore\nfrom sphinx.util.docutils import SphinxFileOutput, new_document\nfrom sphinx.util.fileutil import copy_asset_file\nfrom sphinx.util.i18n import format_date\nfrom sphinx.util.nodes import inline_all_toctrees\nfrom sphinx.util.osutil import SEP, make_filename_from_project\nfrom sphinx.util.template import LaTeXRenderer\nfrom sphinx.writers.latex import LaTeXTranslator, LaTeXWriter",
+      "snippet_start_line": 18
+    },
+    {
+      "rank": 10,
+      "path": "sphinx/builders/texinfo.py",
+      "score": 0.010718,
+      "evidence": {
+        "bm25_rank": 21,
+        "bm25_score": 65.4251,
+        "dense_rank": 50,
+        "dense_score": 0.3132,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\nfrom docutils import nodes\nfrom docutils.frontend import OptionParser\nfrom docutils.io import FileOutput\nfrom docutils.nodes import Node\n\nfrom sphinx import addnodes, package_dir\nfrom sphinx.application import Sphinx\nfrom sphinx.builders import Builder\nfrom sphinx.config import Config\nfrom sphinx.environment.adapters.asset import ImageAdapter\nfrom sphinx.errors import NoUri\nfrom sphinx.locale import _, __\nfrom sphinx.util import logging, progress_message, status_iterator\nfrom sphinx.util.console import darkgreen  # type: ignore\nfrom sphinx.util.docutils import new_document\nfrom sphinx.util.fileutil import copy_asset_file\nfrom sphinx.util.nodes import inline_all_toctrees\nfrom sphinx.util.osutil import SEP, ensuredir, make_filename_from_project\nfrom sphinx.writers.texinfo import TexinfoTranslator, TexinfoWriter\n\nlogger = logging.getLogger(__name__)",
+      "snippet_start_line": 14
+    }
+  ],
+  "ranked_paths": [
+    "doc/conf.py",
+    "sphinx/builders/singlehtml.py",
+    "sphinx/builders/_epub_base.py",
+    "sphinx/ext/intersphinx.py",
+    "sphinx/io.py",
+    "sphinx/ext/doctest.py",
+    "sphinx/cmd/quickstart.py",
+    "tests/test_quickstart.py",
+    "sphinx/builders/latex/__init__.py",
+    "sphinx/builders/texinfo.py"
+  ],
+  "expanded": [
+    {
+      "path": "sphinx/builders/html/__init__.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "sphinx/ext/intersphinx.py -[invokes]-> sphinx/builders/html/__init__.py",
+      "seed": "sphinx/ext/intersphinx.py",
+      "score": 31.0,
+      "support": 4,
+      "query_overlap": 55
+    },
+    {
+      "path": "sphinx/addnodes.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "sphinx/io.py -[invokes]-> sphinx/addnodes.py",
+      "seed": "sphinx/io.py",
+      "score": 23.0,
+      "support": 4,
+      "query_overlap": 31
+    },
+    {
+      "path": "sphinx/util/logging.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "sphinx/builders/texinfo.py -[invokes]-> sphinx/util/logging.py",
+      "seed": "sphinx/builders/texinfo.py",
+      "score": 23.0,
+      "support": 4,
+      "query_overlap": 17
+    },
+    {
+      "path": "sphinx/application.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "sphinx/builders/texinfo.py -[invokes]-> sphinx/application.py",
+      "seed": "sphinx/builders/texinfo.py",
+      "score": 18.0,
+      "support": 4,
+      "query_overlap": 59
+    },
+    {
+      "path": "sphinx/deprecation.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "sphinx/builders/latex/__init__.py -[invokes]-> sphinx/deprecation.py",
+      "seed": "sphinx/builders/latex/__init__.py",
+      "score": 17.0,
+      "support": 4,
+      "query_overlap": 10
+    },
+    {
+      "path": "sphinx/builders/__init__.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "sphinx/builders/texinfo.py -[invokes]-> sphinx/builders/__init__.py",
+      "seed": "sphinx/builders/texinfo.py",
+      "score": 15.0,
+      "support": 4,
+      "query_overlap": 51
+    },
+    {
+      "path": "sphinx/util/osutil.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "sphinx/builders/texinfo.py -[invokes]-> sphinx/util/osutil.py",
+      "seed": "sphinx/builders/texinfo.py",
+      "score": 11.0,
+      "support": 4,
+      "query_overlap": 28
+    },
+    {
+      "path": "sphinx/builders/epub3.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "sphinx/builders/_epub_base.py <-[invokes]- sphinx/builders/epub3.py",
+      "seed": "sphinx/builders/_epub_base.py",
+      "score": 10.0,
+      "support": 4,
+      "query_overlap": 26
+    },
+    {
+      "path": "sphinx/util/fileutil.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "sphinx/builders/texinfo.py -[invokes]-> sphinx/util/fileutil.py",
+      "seed": "sphinx/builders/texinfo.py",
+      "score": 10.0,
+      "support": 4,
+      "query_overlap": 13
+    },
+    {
+      "path": "sphinx/util/__init__.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "sphinx/builders/texinfo.py -[invokes]-> sphinx/util/__init__.py",
+      "seed": "sphinx/builders/texinfo.py",
+      "score": 9.0,
+      "support": 4,
+      "query_overlap": 29
+    }
+  ],
+  "expanded_paths": [
+    "sphinx/builders/html/__init__.py",
+    "sphinx/addnodes.py",
+    "sphinx/util/logging.py",
+    "sphinx/application.py",
+    "sphinx/deprecation.py",
+    "sphinx/builders/__init__.py",
+    "sphinx/util/osutil.py",
+    "sphinx/builders/epub3.py",
+    "sphinx/util/fileutil.py",
+    "sphinx/util/__init__.py"
+  ],
+  "feedback_seeds": [],
+  "seeded_expansion": [],
+  "seeded_paths": [],
+  "snapshot_files": 502
+}

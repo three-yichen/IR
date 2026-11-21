@@ -59,5 +59,155 @@
     },
     "graph_build_seconds": 35.379967294999915,
     "graph_path": "/home/three/ir-work/stage2_1_app/graphs/838e432e3e5519c5383d12018e6c78f8ec7833c1.pkl"
+  },
+  "ccb1cfb64e919e163c51995ed99bff3c92d7d006": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-12851"
+    ],
+    "snapshot_files": 6218,
+    "snapshot_py_files": 2614,
+    "status": "ok",
+    "nodes": 35783,
+    "edges": 146982,
+    "node_types": {
+      "directory": 617,
+      "file": 2614,
+      "function": 23651,
+      "class": 8901
+    },
+    "edge_types": {
+      "contains": 35881,
+      "imports": 13022,
+      "invokes": 90176,
+      "inherits": 7903
+    },
+    "graph_build_seconds": 124.07759614000042,
+    "graph_path": "/home/three/ir-work/stage2_1_app/graphs/ccb1cfb64e919e163c51995ed99bff3c92d7d006.pkl"
+  },
+  "f050a7775dfc9000f55d023d36d925a8d02ccfa8": {
+    "repo": "sphinx-doc/sphinx",
+    "query_ids": [
+      "sphinx-doc__sphinx-9698"
+    ],
+    "snapshot_files": 1576,
+    "snapshot_py_files": 548,
+    "status": "ok",
+    "nodes": 7467,
+    "edges": 31843,
+    "node_types": {
+      "directory": 194,
+      "file": 547,
+      "class": 1026,
+      "function": 5700
+    },
+    "edge_types": {
+      "contains": 7500,
+      "imports": 1925,
+      "invokes": 21876,
+      "inherits": 542
+    },
+    "graph_build_seconds": 14.595422282000072,
+    "graph_path": "/home/three/ir-work/stage2_1_app/graphs/f050a7775dfc9000f55d023d36d925a8d02ccfa8.pkl"
+  },
+  "dfdc7626b5dd06bff3d326e6efddc492ef00c471": {
+    "repo": "sphinx-doc/sphinx",
+    "query_ids": [
+      "sphinx-doc__sphinx-9128"
+    ],
+    "snapshot_files": 1512,
+    "snapshot_py_files": 538,
+    "status": "ok",
+    "nodes": 7333,
+    "edges": 31224,
+    "node_types": {
+      "directory": 187,
+      "file": 537,
+      "class": 1020,
+      "function": 5589
+    },
+    "edge_types": {
+      "contains": 7357,
+      "imports": 1906,
+      "invokes": 21421,
+      "inherits": 540
+    },
+    "graph_build_seconds": 14.106682968000314,
+    "graph_path": "/home/three/ir-work/stage2_1_app/graphs/dfdc7626b5dd06bff3d326e6efddc492ef00c471.pkl"
+  },
+  "d1f8dddeff742ca09dca6ab829410248b919a5c5": {
+    "repo": "sphinx-doc/sphinx",
+    "query_ids": [
+      "sphinx-doc__sphinx-8264"
+    ],
+    "snapshot_files": 1442,
+    "snapshot_py_files": 515,
+    "status": "ok",
+    "nodes": 7046,
+    "edges": 30076,
+    "node_types": {
+      "directory": 178,
+      "file": 514,
+      "class": 943,
+      "function": 5411
+    },
+    "edge_types": {
+      "contains": 7074,
+      "imports": 1868,
+      "invokes": 20622,
+      "inherits": 512
+    },
+    "graph_build_seconds": 13.960426663000362,
+    "graph_path": "/home/three/ir-work/stage2_1_app/graphs/d1f8dddeff742ca09dca6ab829410248b919a5c5.pkl"
+  },
+  "31eba1a76dd485dc633cae48227b46879eda5df4": {
+    "repo": "sphinx-doc/sphinx",
+    "query_ids": [
+      "sphinx-doc__sphinx-10323"
+    ],
+    "snapshot_files": 1591,
+    "snapshot_py_files": 551,
+    "status": "ok",
+    "nodes": 7542,
+    "edges": 32155,
+    "node_types": {
+      "directory": 198,
+      "file": 550,
+      "class": 1039,
+      "function": 5755
+    },
+    "edge_types": {
+      "contains": 7575,
+      "imports": 1950,
+      "invokes": 22081,
+      "inherits": 549
+    },
+    "graph_build_seconds": 18.878732946000127,
+    "graph_path": "/home/three/ir-work/stage2_1_app/graphs/31eba1a76dd485dc633cae48227b46879eda5df4.pkl"
+  },
+  "50d2d289e150cb429de15770bdd48a723de8c45d": {
+    "repo": "sphinx-doc/sphinx",
+    "query_ids": [
+      "sphinx-doc__sphinx-7501"
+    ],
+    "snapshot_files": 1398,
+    "snapshot_py_files": 487,
+    "status": "ok",
+    "nodes": 6650,
+    "edges": 28277,
+    "node_types": {
+      "directory": 169,
+      "file": 486,
+      "class": 871,
+      "function": 5124
+    },
+    "edge_types": {
+      "contains": 6666,
+      "imports": 1798,
+      "invokes": 19318,
+      "inherits": 495
+    },
+    "graph_build_seconds": 10.228248888000053,
+    "graph_path": "/home/three/ir-work/stage2_1_app/graphs/50d2d289e150cb429de15770bdd48a723de8c45d.pkl"
   }
 }

@@ -75,3 +75,89 @@ A/B/C/D 均完成真实 Docker 测试；E 在硬截止时刚进入首轮，没�
 截止时已停止本轮 `run_experiment`、Codex 和评测子进程，只读检查未发现遗留实验容器。没有清理其他项目或历史工作树。
 
 下一轮先补跑本批次的 `E-feedback-retry`，再按候选固定顺序从 `django__django-14053` 完成全部门禁。所有新结果必须写入新的批次目录，不得覆盖 `final_stage2_1_r1`。
+
+## 8. 2026-11-21 四小时轮次结果
+
+### 8.1 批次与配对范围
+
+| Bug | 批次目录 | 完成 arm | 完整五组配对 |
+|---|---|---|---|
+| `django__django-13033` | `final_stage2_1_r1/` + `final_stage2_1_r1_e1/` | A/B/C/D/E | 是 |
+| `django__django-10880` | `final_stage2_1_r2/` | A/B/C/D/E | 是 |
+| `django__django-12851` | `final_stage2_1_r3/` | A/B/C | 否；D 启动即中止，E 未启动 |
+
+`13033` 的 E 沿用了 A–D 的同一任务配置和检索策略；代码 diff SHA256 与 A–D 相同，只有批次路径和 arm 列表导致 config SHA 不同。`10880` 的代码提交为 `b025755fa878101ccd8b562f311395e2e62fb8e3`，配置 SHA256 为 `3a46e17fec4236147e9844d3a4a3164e1aa3c3253014cbb8535e75acf54a121e`。`12851` 使用同一代码提交，因任务清单扩充，配置 SHA256 为 `d30df665a5ed9eb5dbb204010da596d3de05b1660bea75a9b5fcdb836c5f95fa`。各 Bug 内五组参数一致；跨 Bug 不应把配置 SHA 差异解释为算法变化。
+
+### 8.2 修复层
+
+两个完整配对的逐组结果：
+
+| 组 | 首次成功 | 最终成功 | 有效配对样本 | Codex 超时 | Token 完整 |
+|---|---:|---:|---:|---:|---:|
+| A-native | 2/2 | 2/2 | 2 | 0 | 2/2 |
+| B-rrf-blind-retry | 2/2 | 2/2 | 2 | 1 | 1/2 |
+| C-fixed-second | 2/2 | 2/2 | 2 | 1 | 1/2 |
+| D-selective | 2/2 | 2/2 | 2 | 0 | 2/2 |
+| E-feedback-retry | 2/2 | 2/2 | 2 | 1 | 1/2 |
+
+`13033` 的 B/C/E 都是“补丁测试通过但 Codex 在 600 秒处超时”，不能写成正常完成。两个完整配对中 C/D 的补充检索次数都是 0，因为首轮即通过；因此这些数据没有检验失败后的检索决策。
+
+### 8.3 `django__django-12851` 的真实失败
+
+| 组 | 首次 | 最终 | Codex 状态 | F2P | P2P | 补丁 |
+|---|---|---|---|---:|---:|---:|
+| A | FAIL | FAIL | 两次超时，均有补丁 | 0/2 | 0（导入错误，未运行） | 2,831 B |
+| B | FAIL | FAIL | 首轮正常，第二轮超时 | 0/2 | 0（导入错误，未运行） | 2,831 B |
+| C | FAIL | FAIL | 首轮正常，第二轮超时 | 0/2 | 0（导入错误，未运行） | 2,831 B |
+
+三次完整 arm 的测试错误相同：`tests/template_tests/syntax_tests/test_if_equal.py` 导入 `IfEqualNode` 失败，因为智能体从 `django/template/defaulttags.py` 删除了该类。第一次测试在收集阶段就中止，所以 P2P 没有实际运行；不能把 `p2p_ran=0` 解释为“没有回归”。
+
+B 首轮归因为 `PATCH_ERROR`，置信度 0.85，证据包括补丁改写的文件和 `IfEqualNode` 导入错误，这与轨迹一致。A 首轮归因却为 `RETRIEVAL_GAP`，置信度 0.82，并把“未生成源码补丁”作为证据；实际 A 已生成 2,831 字节补丁。这是归因器应当修复的真实错误。
+
+C 首轮失败后确实执行一次固定补充检索，耗时 10.75 秒。补充结果新增 7 个路径：
+
+- `django/template/base.py`
+- `django/template/engine.py`
+- `django/template/loader_tags.py`
+- `tests/template_tests/syntax_tests/test_include.py`
+- `tests/template_tests/syntax_tests/i18n/test_translate.py`
+- `tests/template_tests/tests.py`
+- `tests/template_tests/test_custom.py`
+
+新增路径中没有新的 Gold 文件；Gold 文件 `django/template/defaulttags.py` 初始已排第 2。第二轮仍然输出同一个 2,831 字节补丁并失败。没有观察到新增代码证据改变了补丁，因此这次数据支持“检索已覆盖、问题是补丁实现错误”，但不支持二次检索带来收益。
+
+### 8.4 检索层
+
+| Bug | Gold 排名 | Recall@1 | Recall@5 | Recall@10 | MRR@10 | 初始检索秒 |
+|---|---:|---:|---:|---:|---:|---:|
+| `django__django-13033` | 2 | 0.0 | 1.0 | 1.0 | 0.500 | 11.06 |
+| `django__django-10880` | 3 | 0.0 | 1.0 | 1.0 | 0.333 | 12.39 |
+| `django__django-12851` | 2 | 0.0 | 1.0 | 1.0 | 0.500 | 7.57 |
+
+三次正式 Bug 的初始检索均为 `scope=version`、`source=git`、`verified=true`。完整逐 arm 数据见 `results/repair/stage2_1_all_retrieval.csv`。
+
+### 8.5 效率层
+
+两个完整五组配对的均值：
+
+| 组 | 平均墙钟秒 | 平均 Codex 秒 | 平均测试秒 | 检索次数/任务 | 输入 Token | 输出 Token |
+|---|---:|---:|---:|---:|---|---|
+| A | 297.62 | 253.14 | 20.86 | 0 | 673,977 exact | 14,476 exact |
+| B | 483.15 | 438.97 | 20.00 | 1 | NA（一组缺失） | NA（一组缺失） |
+| C | 482.21 | 438.81 | 19.89 | 1 | NA（一组缺失） | NA（一组缺失） |
+| D | 572.25 | 513.77 | 28.67 | 1 | 1,560,782 exact | 27,972 exact |
+| E | 566.14 | 512.14 | 20.36 | 1 | NA（一组缺失） | NA（一组缺失） |
+
+完整配对共 10 个 arm，3 个因 `turn.completed` 缺失而只能记 token missing；7 个为 exact。`10880` 正式运行时有准备任务并行，墙钟与 Token 可能受资源竞争影响，不能用于细粒度效率结论。`12851` 的 A/B/C 都至少有一轮缺失 token usage，最终 arm 级 Token 均只能记 missing。
+
+### 8.6 可下的结论和不能下的结论
+
+- 能确认：隔离运行、Docker F2P/P2P、Version Scope、固定补充检索、超时与补丁分离、轨迹和原始测试日志都能真实落盘。
+- 能确认：在 `12851` 中初始检索已覆盖 Gold 文件，固定二次检索也执行，但补丁错误没有因此修复。
+- 不能确认：IR 已提高修复成功率。两个完整配对都是首轮成功，没有 A 失败而 B–E 成功的配对。
+- 不能确认：D 优于 C 或 E。`12851` 的 D/E 未完成，且已有完整配对中 D 的补充检索没有触发。
+- 不能把 R@10=1.0 当成修复成功，也不能把超时前补丁通过测试写成 Codex 正常完成。
+
+### 8.7 清理与恢复
+
+本轮只终止自己的 `run_experiment`、`feedback.repair`、`feedback.evaluate` 和对应 Codex 子进程；没有停止或删除其他项目的容器。`12851` 的 D 轨迹保留在 `.scratch/stage2_1_r3/.../D-selective/attempt-1/`，但没有 `run.json` 和最终测试，不能计为 arm。下一轮从 `final_stage2_1_r3` 新建 D/E 批次开始。

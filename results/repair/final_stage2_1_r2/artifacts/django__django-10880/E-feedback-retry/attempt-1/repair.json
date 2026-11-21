@@ -1,0 +1,75 @@
+{
+  "qid": "django__django-10880",
+  "label": "E-feedback-retry-a1",
+  "seconds": 446.77,
+  "timed_out": false,
+  "exit_code": 0,
+  "codex_status": "normal_exit",
+  "patch_before_timeout": false,
+  "usage": {
+    "input_tokens": 877527,
+    "cached_input_tokens": 802313,
+    "output_tokens": 10840,
+    "reasoning_output_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "turns": 1,
+    "tool_calls": 39,
+    "turn_started": 1,
+    "usage_status": "complete",
+    "token_value_kind": "exact",
+    "last_event_type": "turn.completed"
+  },
+  "changed_files": [
+    "django/db/models/aggregates.py",
+    "tests/aggregation/tests.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "patch_paths": [
+    "django/db/models/aggregates.py"
+  ],
+  "event_paths": [
+    "django/db/models/aggregates.py",
+    "tests/aggregation/tests.py"
+  ],
+  "git_status_paths": [
+    "django/db/models/aggregates.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+    "tests/aggregation/tests.py"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "worktree_dirty": true,
+  "patch_bytes": 633,
+  "patch_lines": 13,
+  "prompt_chars": 9805,
+  "evidence_mode": "ir",
+  "context_files": [
+    "django/db/models/sql/query.py",
+    "tests/annotations/tests.py",
+    "django/db/models/aggregates.py",
+    "django/db/models/sql/compiler.py",
+    "tests/queries/test_qs_combinators.py",
+    "django/db/models/expressions.py",
+    "tests/queries/tests.py",
+    "django/db/models/query.py",
+    "tests/expressions_case/tests.py",
+    "tests/raw_query/tests.py"
+  ],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_1_r2/django__django-10880/E-feedback-retry/attempt-1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_1_r2/django__django-10880/E-feedback-retry/attempt-1/patch.diff"
+}

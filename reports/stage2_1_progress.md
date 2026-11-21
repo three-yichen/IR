@@ -125,3 +125,45 @@
 3. 再按固定顺序准备后续候选，不按实验结果挑选或删除任务；
 4. 每个 arm 独立工作树、结束即落盘，批量运行前保留足够的硬截止收尾时间；
 5. 积累多个完整五组配对后，才比较 C、D、E 的成功率与效率，不以单样本作显著性结论。
+
+## 10. 2026-11-21 四小时轮次的增量结果
+
+本轮从 2026-11-21 10:23（Asia/Shanghai）开始，在 13:58 左右停止启动新 arm，并终止本轮自己的调度进程。它补齐了 `django__django-13033` 的 E 组，新增 `django__django-10880` 的完整 A/B/C/D/E，并完成 `django__django-12851` 的 A/B/C；D 的首轮刚启动即按截止规则中止，E 未启动。最新落盘结果和门禁快照分别见 `results/repair/stage2_1_all_per_arm.csv`、`results/repair/stage2_1_all_per_bug.csv`、`results/eval/stage2_1_task_gates_round2.csv`。
+
+### 完成度
+
+- 目前有 2 个真正完整的独立五组配对：`django__django-13033` 和 `django__django-10880`。
+- 两者共 10 个 arm 的首轮和最终测试都成功；但这是小样本，且没有出现首轮失败后由 C/D/E 修复的配对案例。
+- `django__django-12851` 出现真实首轮失败。A/B/C 最终都是 F2P 0/2；C 确实执行了一次固定补充检索，但第二轮仍失败。该 Bug 没有 A–E 完整配对，不能并入五组成功率。
+- 15 个候选中，正式可用数由 1 增至 4：`django__django-13033`、`django__django-10880`、`django__django-12851`、`sphinx-doc__sphinx-9698`。
+
+### 任务准备门禁
+
+| 门禁 | 通过数 | 说明 |
+|---|---:|---|
+| 真实 commit 可用 | 15/15 | 冻结候选均能在 mirror 中解析 |
+| Git tree 与物化源码一致 | 10/15 | 14053、16408 失败；后 3 个 SymPy 候选未执行 |
+| Version Scope 快照 | 10/15 | 与 Git tree 通过数一致 |
+| Dense 路径覆盖至少 0.95 的检索索引 | 8/15 | 9128 为 0.882；SymPy 后 5 个未完成 |
+| 结构图 | 9/15 | 14053 结构图存在但该任务最终不可用；3 个后续 Sphinx 任务已有图但仍缺 Docker |
+| Docker base 负对照 | 5/15 | 14053 selector 为空；其余多数尚未进入 Docker 门禁 |
+| Docker Gold 正对照 | 5/15 | 与 base 通过数一致 |
+| 正式准入 | 4/15 | 只有上列四个任务全部通过 |
+
+逐任务状态在 `results/eval/stage2_1_task_gates_round2.csv`。该文件以实际图、索引和实验日志补充了旧 gate 记录中尚未回写的部分；它不覆盖旧记录。
+
+### 准备速度与限制
+
+- Django 14053 直接在 `/mnt/f` 构建时约耗时 14 分钟。改为在 ext4 的 `/home/three/ir-work/stage2_1_src_build/<qid>` 构建并验证完整 tree 后，再复制到共享工作区；10880 的同类流程约 5 分钟。
+- Stage 2.1 使用独立应用缓存 `/home/three/ir-work/stage2_1_app`，复用 58,058 条既有 dense 文档，只处理 commit 对应的新增或缺失内容，没有重建全量嵌入。
+- 图构建仍明显昂贵：12851 图耗时约 124 秒，13033 约 91 秒，10880 约 35 秒；Docker 测试与 Git 物化仍需要逐任务执行。
+- `/mnt/f` 的 drvfs 不能表达 POSIX executable bit。完整内容与权限在 ext4 构建树核验，表面工作树用 `core.filemode=false`；这会在补丁里留下若干纯 mode 行，但本批实验的语义补丁路径仍可从 `patch.diff` 单独核验。
+
+### 下一轮入口
+
+1. 先完成 `django__django-12851` 的 D 和 E，得到该 Bug 的完整五组；D 必须从新目录启动，不能把本轮启动后即中止的 D 轨迹当作有效 arm。
+2. 对 `sphinx-doc__sphinx-9698` 直接启动完整 A/B/C/D/E；它已经通过当前全部门禁。
+3. 继续按冻结顺序完成 8264、10323、7501 的 Docker base/Gold 门禁；这三项已有可信快照、检索和结构图。
+4. 修复 `django__django-14053` 的测试 selector；不要运行其无法映射的说明性 F2P 文本。
+5. 重新物化并核验 `django__django-16408`；不得使用现有失败快照。
+6. 用新的轨迹检查原生 A 的失败归因。12851 A 在已有 2,831 字节源码补丁的情况下被标为 `RETRIEVAL_GAP`，证据却写成“未生成源码补丁”，该归因错误尚未在当前冻结批次中修正。

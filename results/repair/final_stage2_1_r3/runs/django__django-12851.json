@@ -1,0 +1,2035 @@
+[
+  {
+    "qid": "django__django-12851",
+    "repo": "django/django",
+    "base_commit": "ccb1cfb64e919e163c51995ed99bff3c92d7d006",
+    "base_tree": "b2ef3d7a2941fcaecc7ad70af79467be349b9756",
+    "arm": "A-native",
+    "max_attempts": 2,
+    "codex_timeout": 600,
+    "arm_budget_seconds": 2400.0,
+    "test_timeout": 900,
+    "source_identity": {
+      "path": "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+      "git_head": "84a524eb4e8c268ddeb90e59eacc3a260a3bcd50",
+      "git_tree": "b2ef3d7a2941fcaecc7ad70af79467be349b9756"
+    },
+    "started_at": "2026-11-21T12:56:10+0800",
+    "provenance": {
+      "code_git_sha": "b025755fa878101ccd8b562f311395e2e62fb8e3",
+      "code_diff_sha256": "37668236712172a6e1ecf3480884f518af1ca581be7b813df8682cd52437e4ab",
+      "code_untracked_files": 65,
+      "config": {
+        "protocol_version": "2.1",
+        "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_stage2_1.json",
+        "tasks_sha256": "79591bc1d956eb71c9fffd2748408e4fda95bca8bcae61a0afe5ae4a7b710faf",
+        "qids": [
+          "django__django-12851"
+        ],
+        "arms": [
+          "A-native",
+          "B-rrf-blind-retry",
+          "C-fixed-second",
+          "D-selective",
+          "E-feedback-retry"
+        ],
+        "arm_definitions": {
+          "A-native": "no initial IR; failure feedback retry",
+          "B-rrf-blind-retry": "initial RRF; no failure feedback; blind retry",
+          "C-fixed-second": "initial RRF; failure feedback; fixed supplemental retrieval",
+          "D-selective": "initial RRF; failure feedback; evidence-driven supplemental retrieval",
+          "E-feedback-retry": "initial RRF; failure feedback; retry without supplemental retrieval"
+        },
+        "model": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "codex_timeout": 600,
+        "test_timeout": 900,
+        "arm_budget": 2400.0,
+        "max_attempts": 2,
+        "max_supplemental_retrievals": 1,
+        "retrieval_scope": "version",
+        "retrieval_method": "fuse",
+        "retrieval_top_k": 10,
+        "retrieval_expand_budget": 10,
+        "retrieval_hops": 1,
+        "retrieval_depth": 200,
+        "retrieval_app_work": "/home/three/ir-work/stage2_1_app",
+        "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_1_r3",
+        "results_dir": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3"
+      },
+      "config_sha256": "d30df665a5ed9eb5dbb204010da596d3de05b1660bea75a9b5fcdb836c5f95fa"
+    },
+    "seconds": 1293.84,
+    "attempts": [
+      {
+        "attempt": 1,
+        "label": "A-native-a1",
+        "repair_process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.repair",
+            "--qid",
+            "django__django-12851",
+            "--source-tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+            "--issue-file",
+            "/home/three/ir-work/feedback/issues/django__django-12851.md",
+            "--label",
+            "A-native-a1",
+            "--out",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-1",
+            "--timeout",
+            "600"
+          ],
+          "exit_code": 0,
+          "seconds": 616.03,
+          "stdout_tail": "{\n \"qid\": \"django__django-12851\",\n \"label\": \"A-native-a1\",\n \"seconds\": 600.57,\n \"timed_out\": true,\n \"exit_code\": -9,\n \"codex_status\": \"timeout_with_patch\",\n \"patch_before_timeout\": true,\n \"usage\": {\n  \"input_tokens\": null,\n  \"cached_input_tokens\": null,\n  \"output_tokens\": null,\n  \"reasoning_output_tokens\": null,\n  \"cache_write_input_tokens\": null,\n  \"turns\": 0,\n  \"tool_calls\": 29,\n  \"turn_started\": 1,\n  \"usage_status\": \"missing_turn_completed\",\n  \"token_value_kind\": \"missing\",\n  \"last_event_type\": \"item.completed\"\n },\n \"changed_files\": [\n  \"django/template/defaulttags.py\",\n  \"docs/ref/templates/builtins.txt\",\n  \"docs/releases/3.1.txt\",\n  \"tests/template_tests/syntax_tests/test_autoescape.py\",\n  \"tests/template_tests/syntax_tests/test_resetcycle.py\",\n  \"tests/template_tests/test_nodelist.py\",\n  \"django/bin/django-admin.py\",\n  \"django/conf/project_template/manage.py-tpl\",\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\",\n  \"extras/django_bash_completion\",\n  \"tests/admin_scripts/custom_templates/project_template/manage.py-tpl\",\n  \"tests/i18n/sampleproject/manage.py\",\n  \"tests/i18n/sampleproject/update_catalogs.py\",\n  \"tests/runtests.py\"\n ],\n \"patch_paths\": [\n  \"django/template/defaulttags.py\"\n ],\n \"event_paths\": [\n  \"django/template/defaulttags.py\",\n  \"docs/ref/templates/builtins.txt\n",
+          "stderr_tail": "",
+          "timed_out": false
+        },
+        "eval_process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.evaluate",
+            "--qid",
+            "django__django-12851",
+            "--tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-1/repo",
+            "--base-tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+            "--label",
+            "A-native-a1",
+            "--out",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-1",
+            "--timeout",
+            "900"
+          ],
+          "exit_code": 0,
+          "seconds": 30.62,
+          "stdout_tail": "{\n \"label\": \"A-native-a1\",\n \"exit_code\": 1,\n \"seconds\": 21.61,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 2,\n \"p2p_ran\": 0\n}\nf2p: {\n \"test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)\": \"not-run\",\n \"test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)\": \"not-run\"\n}\n",
+          "stderr_tail": "",
+          "timed_out": false
+        },
+        "repair": {
+          "qid": "django__django-12851",
+          "label": "A-native-a1",
+          "seconds": 600.57,
+          "timed_out": true,
+          "exit_code": -9,
+          "codex_status": "timeout_with_patch",
+          "patch_before_timeout": true,
+          "usage": {
+            "input_tokens": null,
+            "cached_input_tokens": null,
+            "output_tokens": null,
+            "reasoning_output_tokens": null,
+            "cache_write_input_tokens": null,
+            "turns": 0,
+            "tool_calls": 29,
+            "turn_started": 1,
+            "usage_status": "missing_turn_completed",
+            "token_value_kind": "missing",
+            "last_event_type": "item.completed"
+          },
+          "changed_files": [
+            "django/template/defaulttags.py",
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            "tests/template_tests/test_nodelist.py",
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py"
+          ],
+          "patch_paths": [
+            "django/template/defaulttags.py"
+          ],
+          "event_paths": [
+            "django/template/defaulttags.py",
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "tests/template_tests/syntax_tests/test_if_equal.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            "tests/template_tests/test_nodelist.py"
+          ],
+          "git_status_paths": [
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "django/template/defaulttags.py",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "tests/template_tests/syntax_tests/test_if_equal.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            "tests/template_tests/test_nodelist.py"
+          ],
+          "events_without_git_change": [],
+          "git_changes_without_event": [
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py"
+          ],
+          "worktree_dirty": true,
+          "patch_bytes": 2831,
+          "patch_lines": 89,
+          "prompt_chars": 753,
+          "evidence_mode": "native",
+          "context_files": [],
+          "feedback_applied": false,
+          "model": "gpt-6-sol",
+          "model_requested": "gpt-6-sol",
+          "reasoning_effort": "medium",
+          "workspace": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-1/repo",
+          "patch_path": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-1/patch.diff"
+        },
+        "result": {
+          "qid": "django__django-12851",
+          "label": "A-native-a1",
+          "repo": "django/django",
+          "modules": "template_tests.syntax_tests.test_if_equal",
+          "command": [
+            "python",
+            "tests/runtests.py",
+            "--settings=test_sqlite",
+            "template_tests.syntax_tests.test_if_equal",
+            "--parallel",
+            "1",
+            "-v",
+            "2"
+          ],
+          "exit_code": 1,
+          "seconds": 21.61,
+          "timed_out": false,
+          "fail_to_pass": {
+            "test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run",
+            "test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run"
+          },
+          "pass_to_pass_ran": {},
+          "p2p_regressions": [],
+          "resolved_f2p": false,
+          "resolved": false,
+          "f2p_passed": 0,
+          "f2p_total": 2,
+          "p2p_ran": 0,
+          "log_path": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-1/tests_A-native-a1.log"
+        },
+        "attribution": {
+          "signals": {
+            "repo": "django/django",
+            "failing_tests": [
+              "test_if_equal (unittest.loader._FailedTest)",
+              "(errors=1)"
+            ],
+            "exception_types": [
+              "ImportError"
+            ],
+            "messages": [
+              "ImportError: Failed to import test module: test_if_equal",
+              "ImportError: cannot import name 'IfEqualNode' from 'django.template.defaulttags' (/repo/django/template/defaulttags.py)"
+            ],
+            "traceback_frames": [
+              {
+                "file": "/usr/local/lib/python3.10/unittest/loader.py",
+                "line": 154,
+                "function": "loadTestsFromName"
+              },
+              {
+                "file": "tests/template_tests/syntax_tests/test_if_equal.py",
+                "line": 2,
+                "function": "<module>"
+              }
+            ],
+            "traceback_files": [],
+            "has_feedback": true
+          },
+          "attribution": {
+            "category": "RETRIEVAL_GAP",
+            "confidence": 0.82,
+            "evidence": [
+              "failing test: test_if_equal (unittest.loader._FailedTest)",
+              "no source patch was produced",
+              "ImportError"
+            ],
+            "suggested_action": "extract identifiers and paths from the failure, then retrieve supplemental evidence"
+          },
+          "profile": {
+            "patch_bytes": 2831,
+            "changed_files": [
+              "django/template/defaulttags.py",
+              "docs/ref/templates/builtins.txt",
+              "docs/releases/3.1.txt",
+              "tests/template_tests/syntax_tests/test_autoescape.py",
+              "tests/template_tests/syntax_tests/test_resetcycle.py",
+              "tests/template_tests/test_nodelist.py",
+              "django/bin/django-admin.py",
+              "django/conf/project_template/manage.py-tpl",
+              "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+              "docs/_theme/djangodocs-epub/static/docicons-note.png",
+              "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+              "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+              "extras/django_bash_completion",
+              "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+              "tests/i18n/sampleproject/manage.py",
+              "tests/i18n/sampleproject/update_catalogs.py",
+              "tests/runtests.py"
+            ],
+            "substantive_changes": [
+              "django/template/defaulttags.py",
+              "django/bin/django-admin.py",
+              "django/conf/project_template/manage.py-tpl",
+              "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+              "docs/_theme/djangodocs-epub/static/docicons-note.png",
+              "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+              "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+              "extras/django_bash_completion"
+            ],
+            "noise_changes": [
+              "docs/ref/templates/builtins.txt",
+              "docs/releases/3.1.txt"
+            ],
+            "test_changes": [
+              "tests/template_tests/syntax_tests/test_autoescape.py",
+              "tests/template_tests/syntax_tests/test_resetcycle.py",
+              "tests/template_tests/test_nodelist.py",
+              "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+              "tests/i18n/sampleproject/manage.py",
+              "tests/i18n/sampleproject/update_catalogs.py",
+              "tests/runtests.py"
+            ],
+            "evidence_files": [],
+            "evidence_overlap": [],
+            "unseen_trace": [],
+            "changed_in_trace": [],
+            "failing_tests": [
+              "test_if_equal (unittest.loader._FailedTest)",
+              "(errors=1)"
+            ],
+            "p2p_regressions": [],
+            "f2p_passed": 0,
+            "f2p_total": 2,
+            "new_identifiers": [
+              "ImportError",
+              "import",
+              "module",
+              "test_if_equal",
+              "cannot",
+              "name",
+              "IfEqualNode",
+              "from"
+            ],
+            "timed_out": true,
+            "empty_patch": false,
+            "scratch_only": false,
+            "no_substantive_patch": false,
+            "f2p_regressed": true
+          }
+        }
+      },
+      {
+        "attempt": 2,
+        "label": "A-native-a2",
+        "repair_process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.repair",
+            "--qid",
+            "django__django-12851",
+            "--source-tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+            "--issue-file",
+            "/home/three/ir-work/feedback/issues/django__django-12851.md",
+            "--label",
+            "A-native-a2",
+            "--out",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-2",
+            "--timeout",
+            "600",
+            "--feedback-file",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-1/feedback.txt",
+            "--apply-patch",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-1/patch.diff"
+          ],
+          "exit_code": 0,
+          "seconds": 619.04,
+          "stdout_tail": "{\n \"qid\": \"django__django-12851\",\n \"label\": \"A-native-a2\",\n \"seconds\": 600.63,\n \"timed_out\": true,\n \"exit_code\": -9,\n \"codex_status\": \"timeout_with_patch\",\n \"patch_before_timeout\": true,\n \"usage\": {\n  \"input_tokens\": null,\n  \"cached_input_tokens\": null,\n  \"output_tokens\": null,\n  \"reasoning_output_tokens\": null,\n  \"cache_write_input_tokens\": null,\n  \"turns\": 0,\n  \"tool_calls\": 20,\n  \"turn_started\": 1,\n  \"usage_status\": \"missing_turn_completed\",\n  \"token_value_kind\": \"missing\",\n  \"last_event_type\": \"item.completed\"\n },\n \"changed_files\": [\n  \"django/bin/django-admin.py\",\n  \"django/conf/project_template/manage.py-tpl\",\n  \"django/template/defaulttags.py\",\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\",\n  \"extras/django_bash_completion\",\n  \"tests/admin_scripts/custom_templates/project_template/manage.py-tpl\",\n  \"tests/i18n/sampleproject/manage.py\",\n  \"tests/i18n/sampleproject/update_catalogs.py\",\n  \"tests/runtests.py\"\n ],\n \"patch_paths\": [\n  \"django/template/defaulttags.py\"\n ],\n \"event_paths\": [],\n \"git_status_paths\": [\n  \"django/bin/django-admin.py\",\n  \"django/conf/project_template/manage.py-tpl\",\n  \"django/template/defaulttags.py\",\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-ep\n",
+          "stderr_tail": "",
+          "timed_out": false
+        },
+        "eval_process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.evaluate",
+            "--qid",
+            "django__django-12851",
+            "--tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-2/repo",
+            "--base-tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+            "--label",
+            "A-native-a2",
+            "--out",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-2",
+            "--timeout",
+            "900"
+          ],
+          "exit_code": 0,
+          "seconds": 28.04,
+          "stdout_tail": "{\n \"label\": \"A-native-a2\",\n \"exit_code\": 1,\n \"seconds\": 19.3,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 2,\n \"p2p_ran\": 0\n}\nf2p: {\n \"test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)\": \"not-run\",\n \"test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)\": \"not-run\"\n}\n",
+          "stderr_tail": "",
+          "timed_out": false
+        },
+        "repair": {
+          "qid": "django__django-12851",
+          "label": "A-native-a2",
+          "seconds": 600.63,
+          "timed_out": true,
+          "exit_code": -9,
+          "codex_status": "timeout_with_patch",
+          "patch_before_timeout": true,
+          "usage": {
+            "input_tokens": null,
+            "cached_input_tokens": null,
+            "output_tokens": null,
+            "reasoning_output_tokens": null,
+            "cache_write_input_tokens": null,
+            "turns": 0,
+            "tool_calls": 20,
+            "turn_started": 1,
+            "usage_status": "missing_turn_completed",
+            "token_value_kind": "missing",
+            "last_event_type": "item.completed"
+          },
+          "changed_files": [
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "django/template/defaulttags.py",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py"
+          ],
+          "patch_paths": [
+            "django/template/defaulttags.py"
+          ],
+          "event_paths": [],
+          "git_status_paths": [
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "django/template/defaulttags.py",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py"
+          ],
+          "events_without_git_change": [],
+          "git_changes_without_event": [
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "django/template/defaulttags.py",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py"
+          ],
+          "worktree_dirty": true,
+          "patch_bytes": 2831,
+          "patch_lines": 89,
+          "prompt_chars": 2122,
+          "evidence_mode": "native",
+          "context_files": [],
+          "feedback_applied": true,
+          "model": "gpt-6-sol",
+          "model_requested": "gpt-6-sol",
+          "reasoning_effort": "medium",
+          "workspace": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-2/repo",
+          "patch_path": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-2/patch.diff"
+        },
+        "result": {
+          "qid": "django__django-12851",
+          "label": "A-native-a2",
+          "repo": "django/django",
+          "modules": "template_tests.syntax_tests.test_if_equal",
+          "command": [
+            "python",
+            "tests/runtests.py",
+            "--settings=test_sqlite",
+            "template_tests.syntax_tests.test_if_equal",
+            "--parallel",
+            "1",
+            "-v",
+            "2"
+          ],
+          "exit_code": 1,
+          "seconds": 19.3,
+          "timed_out": false,
+          "fail_to_pass": {
+            "test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run",
+            "test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run"
+          },
+          "pass_to_pass_ran": {},
+          "p2p_regressions": [],
+          "resolved_f2p": false,
+          "resolved": false,
+          "f2p_passed": 0,
+          "f2p_total": 2,
+          "p2p_ran": 0,
+          "log_path": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-2/tests_A-native-a2.log"
+        }
+      }
+    ],
+    "decision_log": [
+      {
+        "attempt": 1,
+        "action": "REVISE_PATCH",
+        "should_retrieve": false,
+        "reason": "native Codex retry without injected IR evidence",
+        "attribution": {
+          "category": "RETRIEVAL_GAP",
+          "confidence": 0.82,
+          "evidence": [
+            "failing test: test_if_equal (unittest.loader._FailedTest)",
+            "no source patch was produced",
+            "ImportError"
+          ],
+          "suggested_action": "extract identifiers and paths from the failure, then retrieve supplemental evidence"
+        }
+      },
+      {
+        "attempt": 2,
+        "decision": "STOP",
+        "reason": "maximum repair attempts reached"
+      }
+    ],
+    "budget_exhausted": false,
+    "pass_at_1": false,
+    "resolved": false,
+    "codex_calls": 2,
+    "timeout_count": 2,
+    "eval_timeout_count": 0,
+    "retrieval_calls": 0,
+    "retrieval_verification": {
+      "applied": false
+    },
+    "supplemental_retrieval_verification": [],
+    "usage": [
+      {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "cache_write_input_tokens": null,
+        "turns": 0,
+        "tool_calls": 29,
+        "turn_started": 1,
+        "usage_status": "missing_turn_completed",
+        "token_value_kind": "missing",
+        "last_event_type": "item.completed"
+      },
+      {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "cache_write_input_tokens": null,
+        "turns": 0,
+        "tool_calls": 20,
+        "turn_started": 1,
+        "usage_status": "missing_turn_completed",
+        "token_value_kind": "missing",
+        "last_event_type": "item.completed"
+      }
+    ],
+    "artifacts": {
+      "attempt-1": {
+        "prompt.md": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-1/prompt.md",
+        "patch.diff": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-1/patch.diff",
+        "repair.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-1/repair.json",
+        "result.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-1/result.json",
+        "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-1/codex_events.jsonl",
+        "git_status.txt": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-1/git_status.txt",
+        "feedback.txt": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-1/feedback.txt",
+        "tests_A-native-a1.log": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-1/tests_A-native-a1.log"
+      },
+      "attempt-2": {
+        "prompt.md": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-2/prompt.md",
+        "patch.diff": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-2/patch.diff",
+        "repair.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-2/repair.json",
+        "result.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-2/result.json",
+        "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-2/codex_events.jsonl",
+        "git_status.txt": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-2/git_status.txt",
+        "tests_A-native-a2.log": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/A-native/attempt-2/tests_A-native-a2.log"
+      }
+    }
+  },
+  {
+    "qid": "django__django-12851",
+    "repo": "django/django",
+    "base_commit": "ccb1cfb64e919e163c51995ed99bff3c92d7d006",
+    "base_tree": "b2ef3d7a2941fcaecc7ad70af79467be349b9756",
+    "arm": "B-rrf-blind-retry",
+    "max_attempts": 2,
+    "codex_timeout": 600,
+    "arm_budget_seconds": 2400.0,
+    "test_timeout": 900,
+    "source_identity": {
+      "path": "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+      "git_head": "84a524eb4e8c268ddeb90e59eacc3a260a3bcd50",
+      "git_tree": "b2ef3d7a2941fcaecc7ad70af79467be349b9756"
+    },
+    "started_at": "2026-11-21T13:17:45+0800",
+    "provenance": {
+      "code_git_sha": "b025755fa878101ccd8b562f311395e2e62fb8e3",
+      "code_diff_sha256": "37668236712172a6e1ecf3480884f518af1ca581be7b813df8682cd52437e4ab",
+      "code_untracked_files": 65,
+      "config": {
+        "protocol_version": "2.1",
+        "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_stage2_1.json",
+        "tasks_sha256": "79591bc1d956eb71c9fffd2748408e4fda95bca8bcae61a0afe5ae4a7b710faf",
+        "qids": [
+          "django__django-12851"
+        ],
+        "arms": [
+          "A-native",
+          "B-rrf-blind-retry",
+          "C-fixed-second",
+          "D-selective",
+          "E-feedback-retry"
+        ],
+        "arm_definitions": {
+          "A-native": "no initial IR; failure feedback retry",
+          "B-rrf-blind-retry": "initial RRF; no failure feedback; blind retry",
+          "C-fixed-second": "initial RRF; failure feedback; fixed supplemental retrieval",
+          "D-selective": "initial RRF; failure feedback; evidence-driven supplemental retrieval",
+          "E-feedback-retry": "initial RRF; failure feedback; retry without supplemental retrieval"
+        },
+        "model": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "codex_timeout": 600,
+        "test_timeout": 900,
+        "arm_budget": 2400.0,
+        "max_attempts": 2,
+        "max_supplemental_retrievals": 1,
+        "retrieval_scope": "version",
+        "retrieval_method": "fuse",
+        "retrieval_top_k": 10,
+        "retrieval_expand_budget": 10,
+        "retrieval_hops": 1,
+        "retrieval_depth": 200,
+        "retrieval_app_work": "/home/three/ir-work/stage2_1_app",
+        "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_1_r3",
+        "results_dir": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3"
+      },
+      "config_sha256": "d30df665a5ed9eb5dbb204010da596d3de05b1660bea75a9b5fcdb836c5f95fa"
+    },
+    "seconds": 1289.98,
+    "attempts": [
+      {
+        "attempt": 1,
+        "label": "B-rrf-blind-retry-a1",
+        "repair_process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.repair",
+            "--qid",
+            "django__django-12851",
+            "--source-tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+            "--issue-file",
+            "/home/three/ir-work/feedback/issues/django__django-12851.md",
+            "--label",
+            "B-rrf-blind-retry-a1",
+            "--out",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/attempt-1",
+            "--timeout",
+            "600",
+            "--retrieval",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/retrieval_initial.json"
+          ],
+          "exit_code": 0,
+          "seconds": 612.52,
+          "stdout_tail": "{\n \"qid\": \"django__django-12851\",\n \"label\": \"B-rrf-blind-retry-a1\",\n \"seconds\": 592.9,\n \"timed_out\": false,\n \"exit_code\": 0,\n \"codex_status\": \"normal_exit\",\n \"patch_before_timeout\": false,\n \"usage\": {\n  \"input_tokens\": 1677347,\n  \"cached_input_tokens\": 1542525,\n  \"output_tokens\": 16231,\n  \"reasoning_output_tokens\": 0,\n  \"cache_write_input_tokens\": 0,\n  \"turns\": 1,\n  \"tool_calls\": 55,\n  \"turn_started\": 1,\n  \"usage_status\": \"complete\",\n  \"token_value_kind\": \"exact\",\n  \"last_event_type\": \"turn.completed\"\n },\n \"changed_files\": [\n  \"django/template/defaulttags.py\",\n  \"tests/template_tests/test_nodelist.py\",\n  \"tests/template_tests/syntax_tests/test_resetcycle.py\",\n  \"tests/template_tests/syntax_tests/test_autoescape.py\",\n  \"docs/ref/templates/builtins.txt\",\n  \"docs/releases/3.1.txt\",\n  \"django/bin/django-admin.py\",\n  \"django/conf/project_template/manage.py-tpl\",\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\",\n  \"extras/django_bash_completion\",\n  \"tests/admin_scripts/custom_templates/project_template/manage.py-tpl\",\n  \"tests/i18n/sampleproject/manage.py\",\n  \"tests/i18n/sampleproject/update_catalogs.py\",\n  \"tests/runtests.py\"\n ],\n \"patch_paths\": [\n  \"django/template/defaulttags.py\"\n ],\n \"event_paths\": [\n  \"django/template/defaulttags.py\",\n  \"tests/template_tests/test_nodelist.py\",\n  \"t\n",
+          "stderr_tail": "",
+          "timed_out": false
+        },
+        "eval_process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.evaluate",
+            "--qid",
+            "django__django-12851",
+            "--tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/attempt-1/repo",
+            "--base-tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+            "--label",
+            "B-rrf-blind-retry-a1",
+            "--out",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/attempt-1",
+            "--timeout",
+            "900"
+          ],
+          "exit_code": 0,
+          "seconds": 28.77,
+          "stdout_tail": "{\n \"label\": \"B-rrf-blind-retry-a1\",\n \"exit_code\": 1,\n \"seconds\": 20.05,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 2,\n \"p2p_ran\": 0\n}\nf2p: {\n \"test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)\": \"not-run\",\n \"test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)\": \"not-run\"\n}\n",
+          "stderr_tail": "",
+          "timed_out": false
+        },
+        "repair": {
+          "qid": "django__django-12851",
+          "label": "B-rrf-blind-retry-a1",
+          "seconds": 592.9,
+          "timed_out": false,
+          "exit_code": 0,
+          "codex_status": "normal_exit",
+          "patch_before_timeout": false,
+          "usage": {
+            "input_tokens": 1677347,
+            "cached_input_tokens": 1542525,
+            "output_tokens": 16231,
+            "reasoning_output_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "turns": 1,
+            "tool_calls": 55,
+            "turn_started": 1,
+            "usage_status": "complete",
+            "token_value_kind": "exact",
+            "last_event_type": "turn.completed"
+          },
+          "changed_files": [
+            "django/template/defaulttags.py",
+            "tests/template_tests/test_nodelist.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt",
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py"
+          ],
+          "patch_paths": [
+            "django/template/defaulttags.py"
+          ],
+          "event_paths": [
+            "django/template/defaulttags.py",
+            "tests/template_tests/test_nodelist.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "tests/template_tests/syntax_tests/test_if_equal.py",
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt"
+          ],
+          "git_status_paths": [
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "django/template/defaulttags.py",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "tests/template_tests/syntax_tests/test_if_equal.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            "tests/template_tests/test_nodelist.py"
+          ],
+          "events_without_git_change": [],
+          "git_changes_without_event": [
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py"
+          ],
+          "worktree_dirty": true,
+          "patch_bytes": 2831,
+          "patch_lines": 89,
+          "prompt_chars": 9164,
+          "evidence_mode": "ir",
+          "context_files": [
+            "tests/template_tests/syntax_tests/test_if_equal.py",
+            "django/template/defaulttags.py",
+            "tests/template_tests/test_nodelist.py",
+            "tests/template_tests/syntax_tests/i18n/test_language.py",
+            "django/templatetags/i18n.py",
+            "tests/template_tests/syntax_tests/i18n/base.py",
+            "django/core/management/templates.py",
+            "django/template/defaultfilters.py",
+            "tests/template_tests/syntax_tests/i18n/test_underscore_syntax.py",
+            "tests/template_tests/syntax_tests/i18n/test_get_current_language_bidi.py"
+          ],
+          "feedback_applied": false,
+          "model": "gpt-6-sol",
+          "model_requested": "gpt-6-sol",
+          "reasoning_effort": "medium",
+          "workspace": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/attempt-1/repo",
+          "patch_path": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/attempt-1/patch.diff"
+        },
+        "result": {
+          "qid": "django__django-12851",
+          "label": "B-rrf-blind-retry-a1",
+          "repo": "django/django",
+          "modules": "template_tests.syntax_tests.test_if_equal",
+          "command": [
+            "python",
+            "tests/runtests.py",
+            "--settings=test_sqlite",
+            "template_tests.syntax_tests.test_if_equal",
+            "--parallel",
+            "1",
+            "-v",
+            "2"
+          ],
+          "exit_code": 1,
+          "seconds": 20.05,
+          "timed_out": false,
+          "fail_to_pass": {
+            "test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run",
+            "test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run"
+          },
+          "pass_to_pass_ran": {},
+          "p2p_regressions": [],
+          "resolved_f2p": false,
+          "resolved": false,
+          "f2p_passed": 0,
+          "f2p_total": 2,
+          "p2p_ran": 0,
+          "log_path": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/attempt-1/tests_B-rrf-blind-retry-a1.log"
+        },
+        "attribution": {
+          "signals": {
+            "repo": "django/django",
+            "failing_tests": [
+              "test_if_equal (unittest.loader._FailedTest)",
+              "(errors=1)"
+            ],
+            "exception_types": [
+              "ImportError"
+            ],
+            "messages": [
+              "ImportError: Failed to import test module: test_if_equal",
+              "ImportError: cannot import name 'IfEqualNode' from 'django.template.defaulttags' (/repo/django/template/defaulttags.py)"
+            ],
+            "traceback_frames": [
+              {
+                "file": "/usr/local/lib/python3.10/unittest/loader.py",
+                "line": 154,
+                "function": "loadTestsFromName"
+              },
+              {
+                "file": "tests/template_tests/syntax_tests/test_if_equal.py",
+                "line": 2,
+                "function": "<module>"
+              }
+            ],
+            "traceback_files": [],
+            "has_feedback": true
+          },
+          "attribution": {
+            "category": "PATCH_ERROR",
+            "confidence": 0.85,
+            "evidence": [
+              "patch changed 8 source file(s)",
+              "patch overlaps supplied evidence: django/template/defaulttags.py",
+              "ImportError: Failed to import test module: test_if_equal\nImportError: cannot import name 'IfEqualNode' from 'django.template.defaulttags' (/repo/django/template/defaulttags.py)"
+            ],
+            "suggested_action": "retain the current evidence and repair the patch; skip another retrieval"
+          },
+          "profile": {
+            "patch_bytes": 2831,
+            "changed_files": [
+              "django/template/defaulttags.py",
+              "tests/template_tests/test_nodelist.py",
+              "tests/template_tests/syntax_tests/test_resetcycle.py",
+              "tests/template_tests/syntax_tests/test_autoescape.py",
+              "docs/ref/templates/builtins.txt",
+              "docs/releases/3.1.txt",
+              "django/bin/django-admin.py",
+              "django/conf/project_template/manage.py-tpl",
+              "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+              "docs/_theme/djangodocs-epub/static/docicons-note.png",
+              "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+              "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+              "extras/django_bash_completion",
+              "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+              "tests/i18n/sampleproject/manage.py",
+              "tests/i18n/sampleproject/update_catalogs.py",
+              "tests/runtests.py"
+            ],
+            "substantive_changes": [
+              "django/template/defaulttags.py",
+              "django/bin/django-admin.py",
+              "django/conf/project_template/manage.py-tpl",
+              "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+              "docs/_theme/djangodocs-epub/static/docicons-note.png",
+              "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+              "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+              "extras/django_bash_completion"
+            ],
+            "noise_changes": [
+              "docs/ref/templates/builtins.txt",
+              "docs/releases/3.1.txt"
+            ],
+            "test_changes": [
+              "tests/template_tests/test_nodelist.py",
+              "tests/template_tests/syntax_tests/test_resetcycle.py",
+              "tests/template_tests/syntax_tests/test_autoescape.py",
+              "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+              "tests/i18n/sampleproject/manage.py",
+              "tests/i18n/sampleproject/update_catalogs.py",
+              "tests/runtests.py"
+            ],
+            "evidence_files": [
+              "tests/template_tests/syntax_tests/test_if_equal.py",
+              "django/template/defaulttags.py",
+              "tests/template_tests/test_nodelist.py",
+              "tests/template_tests/syntax_tests/i18n/test_language.py",
+              "django/templatetags/i18n.py",
+              "tests/template_tests/syntax_tests/i18n/base.py",
+              "django/core/management/templates.py",
+              "django/template/defaultfilters.py",
+              "tests/template_tests/syntax_tests/i18n/test_underscore_syntax.py",
+              "tests/template_tests/syntax_tests/i18n/test_get_current_language_bidi.py"
+            ],
+            "evidence_overlap": [
+              "django/template/defaulttags.py"
+            ],
+            "unseen_trace": [],
+            "changed_in_trace": [],
+            "failing_tests": [
+              "test_if_equal (unittest.loader._FailedTest)",
+              "(errors=1)"
+            ],
+            "p2p_regressions": [],
+            "f2p_passed": 0,
+            "f2p_total": 2,
+            "new_identifiers": [
+              "ImportError",
+              "import",
+              "module",
+              "test_if_equal",
+              "cannot",
+              "name",
+              "IfEqualNode",
+              "from"
+            ],
+            "timed_out": false,
+            "empty_patch": false,
+            "scratch_only": false,
+            "no_substantive_patch": false,
+            "f2p_regressed": true
+          }
+        }
+      },
+      {
+        "attempt": 2,
+        "label": "B-rrf-blind-retry-a2",
+        "repair_process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.repair",
+            "--qid",
+            "django__django-12851",
+            "--source-tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+            "--issue-file",
+            "/home/three/ir-work/feedback/issues/django__django-12851.md",
+            "--label",
+            "B-rrf-blind-retry-a2",
+            "--out",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/attempt-2",
+            "--timeout",
+            "600",
+            "--retrieval",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/retrieval_initial.json",
+            "--apply-patch",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/attempt-1/patch.diff"
+          ],
+          "exit_code": 0,
+          "seconds": 620.04,
+          "stdout_tail": "{\n \"qid\": \"django__django-12851\",\n \"label\": \"B-rrf-blind-retry-a2\",\n \"seconds\": 600.59,\n \"timed_out\": true,\n \"exit_code\": -9,\n \"codex_status\": \"timeout_with_patch\",\n \"patch_before_timeout\": true,\n \"usage\": {\n  \"input_tokens\": null,\n  \"cached_input_tokens\": null,\n  \"output_tokens\": null,\n  \"reasoning_output_tokens\": null,\n  \"cache_write_input_tokens\": null,\n  \"turns\": 0,\n  \"tool_calls\": 50,\n  \"turn_started\": 1,\n  \"usage_status\": \"missing_turn_completed\",\n  \"token_value_kind\": \"missing\",\n  \"last_event_type\": \"item.started\"\n },\n \"changed_files\": [\n  \"docs/ref/templates/builtins.txt\",\n  \"docs/releases/3.1.txt\",\n  \"tests/template_tests/test_nodelist.py\",\n  \"tests/template_tests/syntax_tests/test_autoescape.py\",\n  \"tests/template_tests/syntax_tests/test_resetcycle.py\",\n  \"django/bin/django-admin.py\",\n  \"django/conf/project_template/manage.py-tpl\",\n  \"django/template/defaulttags.py\",\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\",\n  \"extras/django_bash_completion\",\n  \"tests/admin_scripts/custom_templates/project_template/manage.py-tpl\",\n  \"tests/i18n/sampleproject/manage.py\",\n  \"tests/i18n/sampleproject/update_catalogs.py\",\n  \"tests/runtests.py\"\n ],\n \"patch_paths\": [\n  \"django/template/defaulttags.py\"\n ],\n \"event_paths\": [\n  \"docs/ref/templates/builtins.txt\",\n  \"docs/releases/3.1.txt\",\n",
+          "stderr_tail": "",
+          "timed_out": false
+        },
+        "eval_process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.evaluate",
+            "--qid",
+            "django__django-12851",
+            "--tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/attempt-2/repo",
+            "--base-tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+            "--label",
+            "B-rrf-blind-retry-a2",
+            "--out",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/attempt-2",
+            "--timeout",
+            "900"
+          ],
+          "exit_code": 0,
+          "seconds": 28.43,
+          "stdout_tail": "{\n \"label\": \"B-rrf-blind-retry-a2\",\n \"exit_code\": 1,\n \"seconds\": 19.2,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 2,\n \"p2p_ran\": 0\n}\nf2p: {\n \"test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)\": \"not-run\",\n \"test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)\": \"not-run\"\n}\n",
+          "stderr_tail": "",
+          "timed_out": false
+        },
+        "repair": {
+          "qid": "django__django-12851",
+          "label": "B-rrf-blind-retry-a2",
+          "seconds": 600.59,
+          "timed_out": true,
+          "exit_code": -9,
+          "codex_status": "timeout_with_patch",
+          "patch_before_timeout": true,
+          "usage": {
+            "input_tokens": null,
+            "cached_input_tokens": null,
+            "output_tokens": null,
+            "reasoning_output_tokens": null,
+            "cache_write_input_tokens": null,
+            "turns": 0,
+            "tool_calls": 50,
+            "turn_started": 1,
+            "usage_status": "missing_turn_completed",
+            "token_value_kind": "missing",
+            "last_event_type": "item.started"
+          },
+          "changed_files": [
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt",
+            "tests/template_tests/test_nodelist.py",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "django/template/defaulttags.py",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py"
+          ],
+          "patch_paths": [
+            "django/template/defaulttags.py"
+          ],
+          "event_paths": [
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt",
+            "tests/template_tests/test_nodelist.py",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            "tests/template_tests/syntax_tests/test_if_equal.py"
+          ],
+          "git_status_paths": [
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "django/template/defaulttags.py",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "tests/template_tests/syntax_tests/test_if_equal.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            "tests/template_tests/test_nodelist.py"
+          ],
+          "events_without_git_change": [],
+          "git_changes_without_event": [
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "django/template/defaulttags.py",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py"
+          ],
+          "worktree_dirty": true,
+          "patch_bytes": 2831,
+          "patch_lines": 89,
+          "prompt_chars": 9164,
+          "evidence_mode": "ir",
+          "context_files": [
+            "tests/template_tests/syntax_tests/test_if_equal.py",
+            "django/template/defaulttags.py",
+            "tests/template_tests/test_nodelist.py",
+            "tests/template_tests/syntax_tests/i18n/test_language.py",
+            "django/templatetags/i18n.py",
+            "tests/template_tests/syntax_tests/i18n/base.py",
+            "django/core/management/templates.py",
+            "django/template/defaultfilters.py",
+            "tests/template_tests/syntax_tests/i18n/test_underscore_syntax.py",
+            "tests/template_tests/syntax_tests/i18n/test_get_current_language_bidi.py"
+          ],
+          "feedback_applied": false,
+          "model": "gpt-6-sol",
+          "model_requested": "gpt-6-sol",
+          "reasoning_effort": "medium",
+          "workspace": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/attempt-2/repo",
+          "patch_path": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/attempt-2/patch.diff"
+        },
+        "result": {
+          "qid": "django__django-12851",
+          "label": "B-rrf-blind-retry-a2",
+          "repo": "django/django",
+          "modules": "template_tests.syntax_tests.test_if_equal",
+          "command": [
+            "python",
+            "tests/runtests.py",
+            "--settings=test_sqlite",
+            "template_tests.syntax_tests.test_if_equal",
+            "--parallel",
+            "1",
+            "-v",
+            "2"
+          ],
+          "exit_code": 1,
+          "seconds": 19.2,
+          "timed_out": false,
+          "fail_to_pass": {
+            "test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run",
+            "test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run"
+          },
+          "pass_to_pass_ran": {},
+          "p2p_regressions": [],
+          "resolved_f2p": false,
+          "resolved": false,
+          "f2p_passed": 0,
+          "f2p_total": 2,
+          "p2p_ran": 0,
+          "log_path": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/B-rrf-blind-retry/attempt-2/tests_B-rrf-blind-retry-a2.log"
+        }
+      }
+    ],
+    "decision_log": [
+      {
+        "attempt": 1,
+        "action": "REVISE_PATCH",
+        "should_retrieve": false,
+        "reason": "blind retry with initial RRF and no failure feedback",
+        "attribution": {
+          "category": "PATCH_ERROR",
+          "confidence": 0.85,
+          "evidence": [
+            "patch changed 8 source file(s)",
+            "patch overlaps supplied evidence: django/template/defaulttags.py",
+            "ImportError: Failed to import test module: test_if_equal\nImportError: cannot import name 'IfEqualNode' from 'django.template.defaulttags' (/repo/django/template/defaulttags.py)"
+          ],
+          "suggested_action": "retain the current evidence and repair the patch; skip another retrieval"
+        }
+      },
+      {
+        "attempt": 2,
+        "decision": "STOP",
+        "reason": "maximum repair attempts reached"
+      }
+    ],
+    "budget_exhausted": false,
+    "pass_at_1": false,
+    "resolved": false,
+    "codex_calls": 2,
+    "timeout_count": 1,
+    "eval_timeout_count": 0,
+    "retrieval_calls": 1,
+    "retrieval_verification": {
+      "applied": true,
+      "requested_scope": "version",
+      "scope": "version",
+      "snapshot_files": 2094,
+      "view_source": "git",
+      "view_verified": true,
+      "dense_path_coverage": 0.996,
+      "graph_available": true,
+      "graph_path_coverage": 1.0,
+      "retrieval_seconds": 7.57,
+      "ranked_paths": 10,
+      "query_chars": 183
+    },
+    "supplemental_retrieval_verification": [],
+    "usage": [
+      {
+        "input_tokens": 1677347,
+        "cached_input_tokens": 1542525,
+        "output_tokens": 16231,
+        "reasoning_output_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "turns": 1,
+        "tool_calls": 55,
+        "turn_started": 1,
+        "usage_status": "complete",
+        "token_value_kind": "exact",
+        "last_event_type": "turn.completed"
+      },
+      {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "cache_write_input_tokens": null,
+        "turns": 0,
+        "tool_calls": 50,
+        "turn_started": 1,
+        "usage_status": "missing_turn_completed",
+        "token_value_kind": "missing",
+        "last_event_type": "item.started"
+      }
+    ],
+    "artifacts": {
+      "attempt-1": {
+        "prompt.md": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-1/prompt.md",
+        "patch.diff": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-1/patch.diff",
+        "repair.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-1/repair.json",
+        "result.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-1/result.json",
+        "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-1/codex_events.jsonl",
+        "git_status.txt": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-1/git_status.txt",
+        "retrieval.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-1/retrieval.json",
+        "feedback.txt": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-1/feedback.txt",
+        "tests_B-rrf-blind-retry-a1.log": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-1/tests_B-rrf-blind-retry-a1.log"
+      },
+      "attempt-2": {
+        "prompt.md": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-2/prompt.md",
+        "patch.diff": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-2/patch.diff",
+        "repair.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-2/repair.json",
+        "result.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-2/result.json",
+        "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-2/codex_events.jsonl",
+        "git_status.txt": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-2/git_status.txt",
+        "retrieval.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-2/retrieval.json",
+        "tests_B-rrf-blind-retry-a2.log": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/B-rrf-blind-retry/attempt-2/tests_B-rrf-blind-retry-a2.log"
+      }
+    }
+  },
+  {
+    "qid": "django__django-12851",
+    "repo": "django/django",
+    "base_commit": "ccb1cfb64e919e163c51995ed99bff3c92d7d006",
+    "base_tree": "b2ef3d7a2941fcaecc7ad70af79467be349b9756",
+    "arm": "C-fixed-second",
+    "max_attempts": 2,
+    "codex_timeout": 600,
+    "arm_budget_seconds": 2400.0,
+    "test_timeout": 900,
+    "source_identity": {
+      "path": "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+      "git_head": "84a524eb4e8c268ddeb90e59eacc3a260a3bcd50",
+      "git_tree": "b2ef3d7a2941fcaecc7ad70af79467be349b9756"
+    },
+    "started_at": "2026-11-21T13:39:17+0800",
+    "provenance": {
+      "code_git_sha": "b025755fa878101ccd8b562f311395e2e62fb8e3",
+      "code_diff_sha256": "37668236712172a6e1ecf3480884f518af1ca581be7b813df8682cd52437e4ab",
+      "code_untracked_files": 65,
+      "config": {
+        "protocol_version": "2.1",
+        "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_stage2_1.json",
+        "tasks_sha256": "79591bc1d956eb71c9fffd2748408e4fda95bca8bcae61a0afe5ae4a7b710faf",
+        "qids": [
+          "django__django-12851"
+        ],
+        "arms": [
+          "A-native",
+          "B-rrf-blind-retry",
+          "C-fixed-second",
+          "D-selective",
+          "E-feedback-retry"
+        ],
+        "arm_definitions": {
+          "A-native": "no initial IR; failure feedback retry",
+          "B-rrf-blind-retry": "initial RRF; no failure feedback; blind retry",
+          "C-fixed-second": "initial RRF; failure feedback; fixed supplemental retrieval",
+          "D-selective": "initial RRF; failure feedback; evidence-driven supplemental retrieval",
+          "E-feedback-retry": "initial RRF; failure feedback; retry without supplemental retrieval"
+        },
+        "model": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "codex_timeout": 600,
+        "test_timeout": 900,
+        "arm_budget": 2400.0,
+        "max_attempts": 2,
+        "max_supplemental_retrievals": 1,
+        "retrieval_scope": "version",
+        "retrieval_method": "fuse",
+        "retrieval_top_k": 10,
+        "retrieval_expand_budget": 10,
+        "retrieval_hops": 1,
+        "retrieval_depth": 200,
+        "retrieval_app_work": "/home/three/ir-work/stage2_1_app",
+        "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_1_r3",
+        "results_dir": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3"
+      },
+      "config_sha256": "d30df665a5ed9eb5dbb204010da596d3de05b1660bea75a9b5fcdb836c5f95fa"
+    },
+    "seconds": 1121.46,
+    "attempts": [
+      {
+        "attempt": 1,
+        "label": "C-fixed-second-a1",
+        "repair_process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.repair",
+            "--qid",
+            "django__django-12851",
+            "--source-tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+            "--issue-file",
+            "/home/three/ir-work/feedback/issues/django__django-12851.md",
+            "--label",
+            "C-fixed-second-a1",
+            "--out",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-1",
+            "--timeout",
+            "600",
+            "--retrieval",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/retrieval_initial.json"
+          ],
+          "exit_code": 0,
+          "seconds": 428.75,
+          "stdout_tail": "{\n \"qid\": \"django__django-12851\",\n \"label\": \"C-fixed-second-a1\",\n \"seconds\": 408.03,\n \"timed_out\": false,\n \"exit_code\": 0,\n \"codex_status\": \"normal_exit\",\n \"patch_before_timeout\": false,\n \"usage\": {\n  \"input_tokens\": 771075,\n  \"cached_input_tokens\": 698230,\n  \"output_tokens\": 12592,\n  \"reasoning_output_tokens\": 0,\n  \"cache_write_input_tokens\": 0,\n  \"turns\": 1,\n  \"tool_calls\": 29,\n  \"turn_started\": 1,\n  \"usage_status\": \"complete\",\n  \"token_value_kind\": \"exact\",\n  \"last_event_type\": \"turn.completed\"\n },\n \"changed_files\": [\n  \"django/template/defaulttags.py\",\n  \"tests/template_tests/syntax_tests/test_autoescape.py\",\n  \"tests/template_tests/syntax_tests/test_resetcycle.py\",\n  \"tests/template_tests/test_nodelist.py\",\n  \"docs/ref/templates/builtins.txt\",\n  \"docs/releases/3.1.txt\",\n  \"django/bin/django-admin.py\",\n  \"django/conf/project_template/manage.py-tpl\",\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\",\n  \"extras/django_bash_completion\",\n  \"tests/admin_scripts/custom_templates/project_template/manage.py-tpl\",\n  \"tests/i18n/sampleproject/manage.py\",\n  \"tests/i18n/sampleproject/update_catalogs.py\",\n  \"tests/runtests.py\"\n ],\n \"patch_paths\": [\n  \"django/template/defaulttags.py\"\n ],\n \"event_paths\": [\n  \"django/template/defaulttags.py\",\n  \"tests/template_tests/syntax_tests/test_autoescap\n",
+          "stderr_tail": "",
+          "timed_out": false
+        },
+        "eval_process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.evaluate",
+            "--qid",
+            "django__django-12851",
+            "--tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-1/repo",
+            "--base-tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+            "--label",
+            "C-fixed-second-a1",
+            "--out",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-1",
+            "--timeout",
+            "900"
+          ],
+          "exit_code": 0,
+          "seconds": 29.13,
+          "stdout_tail": "{\n \"label\": \"C-fixed-second-a1\",\n \"exit_code\": 1,\n \"seconds\": 19.95,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 2,\n \"p2p_ran\": 0\n}\nf2p: {\n \"test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)\": \"not-run\",\n \"test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)\": \"not-run\"\n}\n",
+          "stderr_tail": "",
+          "timed_out": false
+        },
+        "repair": {
+          "qid": "django__django-12851",
+          "label": "C-fixed-second-a1",
+          "seconds": 408.03,
+          "timed_out": false,
+          "exit_code": 0,
+          "codex_status": "normal_exit",
+          "patch_before_timeout": false,
+          "usage": {
+            "input_tokens": 771075,
+            "cached_input_tokens": 698230,
+            "output_tokens": 12592,
+            "reasoning_output_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "turns": 1,
+            "tool_calls": 29,
+            "turn_started": 1,
+            "usage_status": "complete",
+            "token_value_kind": "exact",
+            "last_event_type": "turn.completed"
+          },
+          "changed_files": [
+            "django/template/defaulttags.py",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            "tests/template_tests/test_nodelist.py",
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt",
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py"
+          ],
+          "patch_paths": [
+            "django/template/defaulttags.py"
+          ],
+          "event_paths": [
+            "django/template/defaulttags.py",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "tests/template_tests/syntax_tests/test_if_equal.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            "tests/template_tests/test_nodelist.py",
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt",
+            "_check_ifequal.py"
+          ],
+          "git_status_paths": [
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "django/template/defaulttags.py",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "tests/template_tests/syntax_tests/test_if_equal.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            "tests/template_tests/test_nodelist.py"
+          ],
+          "events_without_git_change": [
+            "_check_ifequal.py"
+          ],
+          "git_changes_without_event": [
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py"
+          ],
+          "worktree_dirty": true,
+          "patch_bytes": 2831,
+          "patch_lines": 89,
+          "prompt_chars": 9164,
+          "evidence_mode": "ir",
+          "context_files": [
+            "tests/template_tests/syntax_tests/test_if_equal.py",
+            "django/template/defaulttags.py",
+            "tests/template_tests/test_nodelist.py",
+            "tests/template_tests/syntax_tests/i18n/test_language.py",
+            "django/templatetags/i18n.py",
+            "tests/template_tests/syntax_tests/i18n/base.py",
+            "django/core/management/templates.py",
+            "django/template/defaultfilters.py",
+            "tests/template_tests/syntax_tests/i18n/test_underscore_syntax.py",
+            "tests/template_tests/syntax_tests/i18n/test_get_current_language_bidi.py"
+          ],
+          "feedback_applied": false,
+          "model": "gpt-6-sol",
+          "model_requested": "gpt-6-sol",
+          "reasoning_effort": "medium",
+          "workspace": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-1/repo",
+          "patch_path": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-1/patch.diff"
+        },
+        "result": {
+          "qid": "django__django-12851",
+          "label": "C-fixed-second-a1",
+          "repo": "django/django",
+          "modules": "template_tests.syntax_tests.test_if_equal",
+          "command": [
+            "python",
+            "tests/runtests.py",
+            "--settings=test_sqlite",
+            "template_tests.syntax_tests.test_if_equal",
+            "--parallel",
+            "1",
+            "-v",
+            "2"
+          ],
+          "exit_code": 1,
+          "seconds": 19.95,
+          "timed_out": false,
+          "fail_to_pass": {
+            "test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run",
+            "test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run"
+          },
+          "pass_to_pass_ran": {},
+          "p2p_regressions": [],
+          "resolved_f2p": false,
+          "resolved": false,
+          "f2p_passed": 0,
+          "f2p_total": 2,
+          "p2p_ran": 0,
+          "log_path": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-1/tests_C-fixed-second-a1.log"
+        },
+        "attribution": {
+          "signals": {
+            "repo": "django/django",
+            "failing_tests": [
+              "test_if_equal (unittest.loader._FailedTest)",
+              "(errors=1)"
+            ],
+            "exception_types": [
+              "ImportError"
+            ],
+            "messages": [
+              "ImportError: Failed to import test module: test_if_equal",
+              "ImportError: cannot import name 'IfEqualNode' from 'django.template.defaulttags' (/repo/django/template/defaulttags.py)"
+            ],
+            "traceback_frames": [
+              {
+                "file": "/usr/local/lib/python3.10/unittest/loader.py",
+                "line": 154,
+                "function": "loadTestsFromName"
+              },
+              {
+                "file": "tests/template_tests/syntax_tests/test_if_equal.py",
+                "line": 2,
+                "function": "<module>"
+              }
+            ],
+            "traceback_files": [],
+            "has_feedback": true
+          },
+          "attribution": {
+            "category": "PATCH_ERROR",
+            "confidence": 0.85,
+            "evidence": [
+              "patch changed 8 source file(s)",
+              "patch overlaps supplied evidence: django/template/defaulttags.py",
+              "ImportError: Failed to import test module: test_if_equal\nImportError: cannot import name 'IfEqualNode' from 'django.template.defaulttags' (/repo/django/template/defaulttags.py)"
+            ],
+            "suggested_action": "retain the current evidence and repair the patch; skip another retrieval"
+          },
+          "profile": {
+            "patch_bytes": 2831,
+            "changed_files": [
+              "django/template/defaulttags.py",
+              "tests/template_tests/syntax_tests/test_autoescape.py",
+              "tests/template_tests/syntax_tests/test_resetcycle.py",
+              "tests/template_tests/test_nodelist.py",
+              "docs/ref/templates/builtins.txt",
+              "docs/releases/3.1.txt",
+              "django/bin/django-admin.py",
+              "django/conf/project_template/manage.py-tpl",
+              "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+              "docs/_theme/djangodocs-epub/static/docicons-note.png",
+              "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+              "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+              "extras/django_bash_completion",
+              "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+              "tests/i18n/sampleproject/manage.py",
+              "tests/i18n/sampleproject/update_catalogs.py",
+              "tests/runtests.py"
+            ],
+            "substantive_changes": [
+              "django/template/defaulttags.py",
+              "django/bin/django-admin.py",
+              "django/conf/project_template/manage.py-tpl",
+              "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+              "docs/_theme/djangodocs-epub/static/docicons-note.png",
+              "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+              "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+              "extras/django_bash_completion"
+            ],
+            "noise_changes": [
+              "docs/ref/templates/builtins.txt",
+              "docs/releases/3.1.txt"
+            ],
+            "test_changes": [
+              "tests/template_tests/syntax_tests/test_autoescape.py",
+              "tests/template_tests/syntax_tests/test_resetcycle.py",
+              "tests/template_tests/test_nodelist.py",
+              "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+              "tests/i18n/sampleproject/manage.py",
+              "tests/i18n/sampleproject/update_catalogs.py",
+              "tests/runtests.py"
+            ],
+            "evidence_files": [
+              "tests/template_tests/syntax_tests/test_if_equal.py",
+              "django/template/defaulttags.py",
+              "tests/template_tests/test_nodelist.py",
+              "tests/template_tests/syntax_tests/i18n/test_language.py",
+              "django/templatetags/i18n.py",
+              "tests/template_tests/syntax_tests/i18n/base.py",
+              "django/core/management/templates.py",
+              "django/template/defaultfilters.py",
+              "tests/template_tests/syntax_tests/i18n/test_underscore_syntax.py",
+              "tests/template_tests/syntax_tests/i18n/test_get_current_language_bidi.py"
+            ],
+            "evidence_overlap": [
+              "django/template/defaulttags.py"
+            ],
+            "unseen_trace": [],
+            "changed_in_trace": [],
+            "failing_tests": [
+              "test_if_equal (unittest.loader._FailedTest)",
+              "(errors=1)"
+            ],
+            "p2p_regressions": [],
+            "f2p_passed": 0,
+            "f2p_total": 2,
+            "new_identifiers": [
+              "ImportError",
+              "import",
+              "module",
+              "test_if_equal",
+              "cannot",
+              "name",
+              "IfEqualNode",
+              "from"
+            ],
+            "timed_out": false,
+            "empty_patch": false,
+            "scratch_only": false,
+            "no_substantive_patch": false,
+            "f2p_regressed": true
+          }
+        }
+      },
+      {
+        "attempt": 2,
+        "label": "C-fixed-second-a2",
+        "repair_process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.repair",
+            "--qid",
+            "django__django-12851",
+            "--source-tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+            "--issue-file",
+            "/home/three/ir-work/feedback/issues/django__django-12851.md",
+            "--label",
+            "C-fixed-second-a2",
+            "--out",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-2",
+            "--timeout",
+            "600",
+            "--retrieval",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-1/retrieval_merged.json",
+            "--feedback-file",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-1/feedback.txt",
+            "--apply-patch",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-1/patch.diff"
+          ],
+          "exit_code": 0,
+          "seconds": 621.7,
+          "stdout_tail": "{\n \"qid\": \"django__django-12851\",\n \"label\": \"C-fixed-second-a2\",\n \"seconds\": 600.62,\n \"timed_out\": true,\n \"exit_code\": -9,\n \"codex_status\": \"timeout_with_patch\",\n \"patch_before_timeout\": true,\n \"usage\": {\n  \"input_tokens\": null,\n  \"cached_input_tokens\": null,\n  \"output_tokens\": null,\n  \"reasoning_output_tokens\": null,\n  \"cache_write_input_tokens\": null,\n  \"turns\": 0,\n  \"tool_calls\": 43,\n  \"turn_started\": 1,\n  \"usage_status\": \"missing_turn_completed\",\n  \"token_value_kind\": \"missing\",\n  \"last_event_type\": \"item.completed\"\n },\n \"changed_files\": [\n  \"tests/template_tests/test_nodelist.py\",\n  \"tests/template_tests/syntax_tests/test_autoescape.py\",\n  \"tests/template_tests/syntax_tests/test_resetcycle.py\",\n  \"django/bin/django-admin.py\",\n  \"django/conf/project_template/manage.py-tpl\",\n  \"django/template/defaulttags.py\",\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\",\n  \"docs/ref/templates/builtins.txt\",\n  \"docs/releases/3.1.txt\",\n  \"extras/django_bash_completion\",\n  \"tests/admin_scripts/custom_templates/project_template/manage.py-tpl\",\n  \"tests/i18n/sampleproject/manage.py\",\n  \"tests/i18n/sampleproject/update_catalogs.py\",\n  \"tests/runtests.py\"\n ],\n \"patch_paths\": [\n  \"django/template/defaulttags.py\"\n ],\n \"event_paths\": [\n  \"tests/template_tests/test_nodelist.py\",\n  \"tests/template_tes\n",
+          "stderr_tail": "",
+          "timed_out": false
+        },
+        "eval_process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.evaluate",
+            "--qid",
+            "django__django-12851",
+            "--tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-2/repo",
+            "--base-tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+            "--label",
+            "C-fixed-second-a2",
+            "--out",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-2",
+            "--timeout",
+            "900"
+          ],
+          "exit_code": 0,
+          "seconds": 28.54,
+          "stdout_tail": "{\n \"label\": \"C-fixed-second-a2\",\n \"exit_code\": 1,\n \"seconds\": 19.76,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 2,\n \"p2p_ran\": 0\n}\nf2p: {\n \"test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)\": \"not-run\",\n \"test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)\": \"not-run\"\n}\n",
+          "stderr_tail": "",
+          "timed_out": false
+        },
+        "repair": {
+          "qid": "django__django-12851",
+          "label": "C-fixed-second-a2",
+          "seconds": 600.62,
+          "timed_out": true,
+          "exit_code": -9,
+          "codex_status": "timeout_with_patch",
+          "patch_before_timeout": true,
+          "usage": {
+            "input_tokens": null,
+            "cached_input_tokens": null,
+            "output_tokens": null,
+            "reasoning_output_tokens": null,
+            "cache_write_input_tokens": null,
+            "turns": 0,
+            "tool_calls": 43,
+            "turn_started": 1,
+            "usage_status": "missing_turn_completed",
+            "token_value_kind": "missing",
+            "last_event_type": "item.completed"
+          },
+          "changed_files": [
+            "tests/template_tests/test_nodelist.py",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "django/template/defaulttags.py",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py"
+          ],
+          "patch_paths": [
+            "django/template/defaulttags.py"
+          ],
+          "event_paths": [
+            "tests/template_tests/test_nodelist.py",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            ".tmp_edit_builtins.py",
+            ".tmp_edit_relnotes.py",
+            ".tmp_smoke.py"
+          ],
+          "git_status_paths": [
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "django/template/defaulttags.py",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py",
+            "tests/template_tests/syntax_tests/test_autoescape.py",
+            "tests/template_tests/syntax_tests/test_if_equal.py",
+            "tests/template_tests/syntax_tests/test_resetcycle.py",
+            "tests/template_tests/test_nodelist.py"
+          ],
+          "events_without_git_change": [
+            ".tmp_edit_builtins.py",
+            ".tmp_edit_relnotes.py",
+            ".tmp_smoke.py"
+          ],
+          "git_changes_without_event": [
+            "django/bin/django-admin.py",
+            "django/conf/project_template/manage.py-tpl",
+            "django/template/defaulttags.py",
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png",
+            "docs/ref/templates/builtins.txt",
+            "docs/releases/3.1.txt",
+            "extras/django_bash_completion",
+            "tests/admin_scripts/custom_templates/project_template/manage.py-tpl",
+            "tests/i18n/sampleproject/manage.py",
+            "tests/i18n/sampleproject/update_catalogs.py",
+            "tests/runtests.py",
+            "tests/template_tests/syntax_tests/test_if_equal.py"
+          ],
+          "worktree_dirty": true,
+          "patch_bytes": 2831,
+          "patch_lines": 89,
+          "prompt_chars": 10533,
+          "evidence_mode": "ir",
+          "context_files": [
+            "tests/template_tests/syntax_tests/test_if_equal.py",
+            "django/template/defaulttags.py",
+            "tests/template_tests/test_nodelist.py",
+            "tests/template_tests/syntax_tests/i18n/test_language.py",
+            "django/templatetags/i18n.py",
+            "tests/template_tests/syntax_tests/i18n/base.py",
+            "django/core/management/templates.py",
+            "django/template/defaultfilters.py",
+            "tests/template_tests/syntax_tests/i18n/test_underscore_syntax.py",
+            "tests/template_tests/syntax_tests/i18n/test_get_current_language_bidi.py"
+          ],
+          "feedback_applied": true,
+          "model": "gpt-6-sol",
+          "model_requested": "gpt-6-sol",
+          "reasoning_effort": "medium",
+          "workspace": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-2/repo",
+          "patch_path": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-2/patch.diff"
+        },
+        "result": {
+          "qid": "django__django-12851",
+          "label": "C-fixed-second-a2",
+          "repo": "django/django",
+          "modules": "template_tests.syntax_tests.test_if_equal",
+          "command": [
+            "python",
+            "tests/runtests.py",
+            "--settings=test_sqlite",
+            "template_tests.syntax_tests.test_if_equal",
+            "--parallel",
+            "1",
+            "-v",
+            "2"
+          ],
+          "exit_code": 1,
+          "seconds": 19.76,
+          "timed_out": false,
+          "fail_to_pass": {
+            "test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run",
+            "test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run"
+          },
+          "pass_to_pass_ran": {},
+          "p2p_regressions": [],
+          "resolved_f2p": false,
+          "resolved": false,
+          "f2p_passed": 0,
+          "f2p_total": 2,
+          "p2p_ran": 0,
+          "log_path": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-2/tests_C-fixed-second-a2.log"
+        }
+      }
+    ],
+    "decision_log": [
+      {
+        "attempt": 1,
+        "action": "RETRIEVE_SUPPLEMENTAL_EVIDENCE",
+        "should_retrieve": true,
+        "reason": "fixed policy performs one supplemental retrieval after failure",
+        "attribution": {
+          "category": "PATCH_ERROR",
+          "confidence": 0.85,
+          "evidence": [
+            "patch changed 8 source file(s)",
+            "patch overlaps supplied evidence: django/template/defaulttags.py",
+            "ImportError: Failed to import test module: test_if_equal\nImportError: cannot import name 'IfEqualNode' from 'django.template.defaulttags' (/repo/django/template/defaulttags.py)"
+          ],
+          "suggested_action": "retain the current evidence and repair the patch; skip another retrieval"
+        },
+        "retrieval_process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.run_retrieval",
+            "--qid",
+            "django__django-12851",
+            "--query-file",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-1/query_supplemental.md",
+            "--method",
+            "fuse",
+            "--top-k",
+            "10",
+            "--expand-budget",
+            "10",
+            "--hops",
+            "1",
+            "--depth",
+            "200",
+            "--scope",
+            "version",
+            "--policy",
+            "ranked_conditioned",
+            "--label",
+            "C-fixed-second-a2",
+            "--out",
+            "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/C-fixed-second/attempt-1/retrieval_supplemental.json"
+          ],
+          "exit_code": 0,
+          "seconds": 13.11,
+          "stdout_tail": "{\n \"qid\": \"django__django-12851\",\n \"label\": \"C-fixed-second-a2\",\n \"seconds\": 10.75,\n \"strategy\": \"fixed-fusion\",\n \"files\": 2094,\n \"ranked\": [\n  \"django/template/defaulttags.py\",\n  \"tests/template_tests/test_nodelist.py\",\n  \"tests/template_tests/syntax_tests/test_include.py\",\n  \"django/template/base.py\",\n  \"tests/template_tests/syntax_tests/test_if_equal.py\",\n  \"tests/template_tests/syntax_tests/i18n/test_translate.py\",\n  \"django/template/loader_tags.py\",\n  \"django/template/engine.py\",\n  \"tests/template_tests/tests.py\",\n  \"tests/template_tests/test_custom.py\"\n ],\n \"expanded\": [\n  \"django/templatetags/i18n.py\",\n  \"django/template/context.py\",\n  \"django/template/loader.py\",\n  \"django/urls/resolvers.py\",\n  \"django/views/defaults.py\",\n  \"django/urls/base.py\"\n ]\n}\n",
+          "stderr_tail": "<All keys matched successfully>\n",
+          "timed_out": false
+        },
+        "added_paths": [
+          "tests/template_tests/syntax_tests/test_include.py",
+          "django/template/base.py",
+          "tests/template_tests/syntax_tests/i18n/test_translate.py",
+          "django/template/loader_tags.py",
+          "django/template/engine.py",
+          "tests/template_tests/tests.py",
+          "tests/template_tests/test_custom.py"
+        ]
+      },
+      {
+        "attempt": 2,
+        "decision": "STOP",
+        "reason": "maximum repair attempts reached"
+      }
+    ],
+    "budget_exhausted": false,
+    "pass_at_1": false,
+    "resolved": false,
+    "codex_calls": 2,
+    "timeout_count": 1,
+    "eval_timeout_count": 0,
+    "retrieval_calls": 2,
+    "retrieval_verification": {
+      "applied": true,
+      "requested_scope": "version",
+      "scope": "version",
+      "snapshot_files": 2094,
+      "view_source": "git",
+      "view_verified": true,
+      "dense_path_coverage": 0.996,
+      "graph_available": true,
+      "graph_path_coverage": 1.0,
+      "retrieval_seconds": 7.57,
+      "ranked_paths": 10,
+      "query_chars": 183
+    },
+    "supplemental_retrieval_verification": [
+      {
+        "applied": true,
+        "requested_scope": "version",
+        "scope": "version",
+        "snapshot_files": 2094,
+        "view_source": "git",
+        "view_verified": true,
+        "dense_path_coverage": 0.996,
+        "graph_available": true,
+        "graph_path_coverage": 1.0,
+        "retrieval_seconds": 10.75,
+        "ranked_paths": 10,
+        "query_chars": 1458
+      }
+    ],
+    "usage": [
+      {
+        "input_tokens": 771075,
+        "cached_input_tokens": 698230,
+        "output_tokens": 12592,
+        "reasoning_output_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "turns": 1,
+        "tool_calls": 29,
+        "turn_started": 1,
+        "usage_status": "complete",
+        "token_value_kind": "exact",
+        "last_event_type": "turn.completed"
+      },
+      {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "cache_write_input_tokens": null,
+        "turns": 0,
+        "tool_calls": 43,
+        "turn_started": 1,
+        "usage_status": "missing_turn_completed",
+        "token_value_kind": "missing",
+        "last_event_type": "item.completed"
+      }
+    ],
+    "artifacts": {
+      "attempt-1": {
+        "prompt.md": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-1/prompt.md",
+        "patch.diff": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-1/patch.diff",
+        "repair.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-1/repair.json",
+        "result.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-1/result.json",
+        "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-1/codex_events.jsonl",
+        "git_status.txt": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-1/git_status.txt",
+        "query_supplemental.md": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-1/query_supplemental.md",
+        "retrieval.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-1/retrieval.json",
+        "retrieval_supplemental.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-1/retrieval_supplemental.json",
+        "retrieval_merged.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-1/retrieval_merged.json",
+        "feedback.txt": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-1/feedback.txt",
+        "tests_C-fixed-second-a1.log": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-1/tests_C-fixed-second-a1.log"
+      },
+      "attempt-2": {
+        "prompt.md": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-2/prompt.md",
+        "patch.diff": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-2/patch.diff",
+        "repair.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-2/repair.json",
+        "result.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-2/result.json",
+        "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-2/codex_events.jsonl",
+        "git_status.txt": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-2/git_status.txt",
+        "retrieval.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-2/retrieval.json",
+        "tests_C-fixed-second-a2.log": "/mnt/f/IR/IR/results/repair/final_stage2_1_r3/artifacts/django__django-12851/C-fixed-second/attempt-2/tests_C-fixed-second-a2.log"
+      }
+    }
+  }
+]

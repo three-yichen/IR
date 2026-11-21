@@ -1,0 +1,105 @@
+diff --git a/_scratch_repro_13033.py b/_scratch_repro_13033.py
+new file mode 100644
+index 0000000..318ca4e
+--- /dev/null
++++ b/_scratch_repro_13033.py
+@@ -0,0 +1,81 @@
++﻿import os, sys, tempfile
++sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
++tmp = tempfile.mkdtemp()
++
++def write(path, content):
++    full = os.path.join(tmp, path)
++    os.makedirs(os.path.dirname(full), exist_ok=True)
++    open(full, "w").write(content)
++
++write("asgiref/__init__.py", "__version__ = '3.3.1'\n")
++write("asgiref/sync.py",
++      "def sync_to_async(func=None, thread_sensitive=True):\n"
++      "    if func is None:\n"
++      "        return lambda f: f\n"
++      "    return func\n"
++      "def async_to_sync(func):\n"
++      "    return func\n")
++write("asgiref/local.py",
++      "import threading\n"
++      "class Local:\n"
++      "    def __init__(self, *args, **kwargs):\n"
++      "        object.__setattr__(self, '_local', threading.local())\n"
++      "    def __getattr__(self, name):\n"
++      "        return getattr(self._local, name)\n"
++      "    def __setattr__(self, name, value):\n"
++      "        setattr(self._local, name, value)\n"
++      "    def __delattr__(self, name):\n"
++      "        delattr(self._local, name)\n")
++write("sqlparse/__init__.py", "def split(sql, **kwargs):\n    return [sql]\n")
++write("sqlparse/sql.py", "class Token:\n    pass\n")
++write("sqlparse/tokens.py", "NAME = 'NAME'\n")
++
++write("scratchapp/__init__.py", "")
++write("scratchapp/models.py", """
++from django.db import models
++
++class OneModel(models.Model):
++    class Meta:
++        ordering = ("-id",)
++    root = models.ForeignKey("OneModel", on_delete=models.CASCADE, null=True)
++    oneval = models.BigIntegerField(null=True)
++
++class TwoModel(models.Model):
++    record = models.ForeignKey(OneModel, on_delete=models.CASCADE)
++    twoval = models.BigIntegerField(null=True)
++""")
++sys.path.insert(0, tmp)
++
++import django
++from django.conf import settings
++settings.configure(
++    DEBUG=True,
++    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
++    INSTALLED_APPS=["scratchapp"],
++    USE_TZ=True,
++)
++django.setup()
++from django.db import connection
++from django.db.models import F
++from scratchapp.models import OneModel, TwoModel
++
++with connection.schema_editor() as se:
++    se.create_model(OneModel)
++    se.create_model(TwoModel)
++
++OneModel.objects.create(id=1, oneval=1)
++OneModel.objects.create(id=2, oneval=1, root_id=1)
++OneModel.objects.create(id=3, oneval=1, root_id=2)
++for pk in (1, 2, 3):
++    TwoModel.objects.create(id=pk, record_id=pk, twoval=pk)
++
++qs = TwoModel.objects.filter(record__oneval__in=[1, 2, 3])
++for name in ["record__root_id", "-record__root_id", "record__root__id", "record__root", "record", "record__root__root_id"]:
++    ordered = qs.order_by(name)
++    print(name, "->", [o.id for o in ordered])
++    print("   ", ordered.query)
++print()
++print("F():", [o.id for o in qs.order_by(F("record__root_id"))])
++print("default (no order_by):", [o.id for o in TwoModel.objects.all()])
++print("order_by() cleared:", [o.id for o in TwoModel.objects.order_by()])
++
+diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py
+index abbb1e3..686e75c 100644
+--- a/django/db/models/sql/compiler.py
++++ b/django/db/models/sql/compiler.py
+@@ -727,7 +727,12 @@ class SQLCompiler:
+         # If we get to this point and the field is a relation to another model,
+         # append the default ordering for that model unless it is the pk
+         # shortcut or the attribute name of the field that is specified.
+-        if field.is_relation and opts.ordering and getattr(field, 'attname', None) != name and name != 'pk':
++        if (
++            field.is_relation and
++            opts.ordering and
++            getattr(field, 'attname', None) != pieces[-1] and
++            name != 'pk'
++        ):
+             # Firstly, avoid infinite loops.
+             already_seen = already_seen or set()
+             join_tuple = tuple(getattr(self.query.alias_map[j], 'join_cols', None) for j in joins)

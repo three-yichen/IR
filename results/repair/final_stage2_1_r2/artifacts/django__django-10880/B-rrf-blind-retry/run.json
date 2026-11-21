@@ -1,0 +1,328 @@
+{
+  "qid": "django__django-10880",
+  "repo": "django/django",
+  "base_commit": "838e432e3e5519c5383d12018e6c78f8ec7833c1",
+  "base_tree": "1c649d7c2ff4c5b89198c8d30b3ccc34d42b3840",
+  "arm": "B-rrf-blind-retry",
+  "max_attempts": 2,
+  "codex_timeout": 600,
+  "arm_budget_seconds": 2400.0,
+  "test_timeout": 900,
+  "source_identity": {
+    "path": "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-10880",
+    "git_head": "a1c9150795820b0b8c0f93ec4618afea2c26e375",
+    "git_tree": "1c649d7c2ff4c5b89198c8d30b3ccc34d42b3840"
+  },
+  "started_at": "2026-11-21T12:26:38+0800",
+  "provenance": {
+    "code_git_sha": "b025755fa878101ccd8b562f311395e2e62fb8e3",
+    "code_diff_sha256": "4066a0e15a31ba9fb3de0fcd6e0cb7282a4907a8dfb11ce2bf355e6e8de97137",
+    "code_untracked_files": 11,
+    "config": {
+      "protocol_version": "2.1",
+      "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_stage2_1.json",
+      "tasks_sha256": "7533492e91b683d2ae542c777ec9b3b3a48fe1e15a28124140f7610f885db533",
+      "qids": [
+        "django__django-10880"
+      ],
+      "arms": [
+        "A-native",
+        "B-rrf-blind-retry",
+        "C-fixed-second",
+        "D-selective",
+        "E-feedback-retry"
+      ],
+      "arm_definitions": {
+        "A-native": "no initial IR; failure feedback retry",
+        "B-rrf-blind-retry": "initial RRF; no failure feedback; blind retry",
+        "C-fixed-second": "initial RRF; failure feedback; fixed supplemental retrieval",
+        "D-selective": "initial RRF; failure feedback; evidence-driven supplemental retrieval",
+        "E-feedback-retry": "initial RRF; failure feedback; retry without supplemental retrieval"
+      },
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "codex_timeout": 600,
+      "test_timeout": 900,
+      "arm_budget": 2400.0,
+      "max_attempts": 2,
+      "max_supplemental_retrievals": 1,
+      "retrieval_scope": "version",
+      "retrieval_method": "fuse",
+      "retrieval_top_k": 10,
+      "retrieval_expand_budget": 10,
+      "retrieval_hops": 1,
+      "retrieval_depth": 200,
+      "retrieval_app_work": "/home/three/ir-work/stage2_1_app",
+      "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_1_r2",
+      "results_dir": "/mnt/f/IR/IR/results/repair/final_stage2_1_r2"
+    },
+    "config_sha256": "3a46e17fec4236147e9844d3a4a3164e1aa3c3253014cbb8535e75acf54a121e"
+  },
+  "seconds": 324.14,
+  "attempts": [
+    {
+      "attempt": 1,
+      "label": "B-rrf-blind-retry-a1",
+      "repair_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.repair",
+          "--qid",
+          "django__django-10880",
+          "--source-tree",
+          "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-10880",
+          "--issue-file",
+          "/home/three/ir-work/feedback/issues/django__django-10880.md",
+          "--label",
+          "B-rrf-blind-retry-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_1_r2/django__django-10880/B-rrf-blind-retry/attempt-1",
+          "--timeout",
+          "600",
+          "--retrieval",
+          "/mnt/f/IR/IR/.scratch/stage2_1_r2/django__django-10880/B-rrf-blind-retry/retrieval_initial.json"
+        ],
+        "exit_code": 0,
+        "seconds": 295.82,
+        "stdout_tail": "{\n \"qid\": \"django__django-10880\",\n \"label\": \"B-rrf-blind-retry-a1\",\n \"seconds\": 276.92,\n \"timed_out\": false,\n \"exit_code\": 0,\n \"codex_status\": \"normal_exit\",\n \"patch_before_timeout\": false,\n \"usage\": {\n  \"input_tokens\": 393058,\n  \"cached_input_tokens\": 352788,\n  \"output_tokens\": 7091,\n  \"reasoning_output_tokens\": 0,\n  \"cache_write_input_tokens\": 0,\n  \"turns\": 1,\n  \"tool_calls\": 22,\n  \"turn_started\": 1,\n  \"usage_status\": \"complete\",\n  \"token_value_kind\": \"exact\",\n  \"last_event_type\": \"turn.completed\"\n },\n \"changed_files\": [\n  \"django/db/models/aggregates.py\",\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\"\n ],\n \"patch_paths\": [\n  \"django/db/models/aggregates.py\"\n ],\n \"event_paths\": [\n  \"django/db/models/aggregates.py\",\n  \".tmp_check.py\"\n ],\n \"git_status_paths\": [\n  \"django/db/models/aggregates.py\",\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\"\n ],\n \"events_without_git_change\": [\n  \".tmp_check.py\"\n ],\n \"git_changes_without_event\": [\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epu\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "eval_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.evaluate",
+          "--qid",
+          "django__django-10880",
+          "--tree",
+          "/mnt/f/IR/IR/.scratch/stage2_1_r2/django__django-10880/B-rrf-blind-retry/attempt-1/repo",
+          "--base-tree",
+          "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-10880",
+          "--label",
+          "B-rrf-blind-retry-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_1_r2/django__django-10880/B-rrf-blind-retry/attempt-1",
+          "--timeout",
+          "900"
+        ],
+        "exit_code": 0,
+        "seconds": 28.25,
+        "stdout_tail": "{\n \"label\": \"B-rrf-blind-retry-a1\",\n \"exit_code\": 0,\n \"seconds\": 20.12,\n \"resolved\": true,\n \"resolved_f2p\": true,\n \"f2p_passed\": 1,\n \"f2p_total\": 1,\n \"p2p_ran\": 48\n}\nf2p: {\n \"test_count_distinct_expression (aggregation.tests.AggregateTestCase)\": \"passed\"\n}\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "repair": {
+        "qid": "django__django-10880",
+        "label": "B-rrf-blind-retry-a1",
+        "seconds": 276.92,
+        "timed_out": false,
+        "exit_code": 0,
+        "codex_status": "normal_exit",
+        "patch_before_timeout": false,
+        "usage": {
+          "input_tokens": 393058,
+          "cached_input_tokens": 352788,
+          "output_tokens": 7091,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "turns": 1,
+          "tool_calls": 22,
+          "turn_started": 1,
+          "usage_status": "complete",
+          "token_value_kind": "exact",
+          "last_event_type": "turn.completed"
+        },
+        "changed_files": [
+          "django/db/models/aggregates.py",
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+        ],
+        "patch_paths": [
+          "django/db/models/aggregates.py"
+        ],
+        "event_paths": [
+          "django/db/models/aggregates.py",
+          ".tmp_check.py"
+        ],
+        "git_status_paths": [
+          "django/db/models/aggregates.py",
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+        ],
+        "events_without_git_change": [
+          ".tmp_check.py"
+        ],
+        "git_changes_without_event": [
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+        ],
+        "worktree_dirty": true,
+        "patch_bytes": 633,
+        "patch_lines": 13,
+        "prompt_chars": 9805,
+        "evidence_mode": "ir",
+        "context_files": [
+          "django/db/models/sql/query.py",
+          "tests/annotations/tests.py",
+          "django/db/models/aggregates.py",
+          "django/db/models/sql/compiler.py",
+          "tests/queries/test_qs_combinators.py",
+          "django/db/models/expressions.py",
+          "tests/queries/tests.py",
+          "django/db/models/query.py",
+          "tests/expressions_case/tests.py",
+          "tests/raw_query/tests.py"
+        ],
+        "feedback_applied": false,
+        "model": "gpt-6-sol",
+        "model_requested": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/IR/.scratch/stage2_1_r2/django__django-10880/B-rrf-blind-retry/attempt-1/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/stage2_1_r2/django__django-10880/B-rrf-blind-retry/attempt-1/patch.diff"
+      },
+      "result": {
+        "qid": "django__django-10880",
+        "label": "B-rrf-blind-retry-a1",
+        "repo": "django/django",
+        "modules": "aggregation.tests",
+        "command": [
+          "python",
+          "tests/runtests.py",
+          "--settings=test_sqlite",
+          "aggregation.tests",
+          "--parallel",
+          "1",
+          "-v",
+          "2"
+        ],
+        "exit_code": 0,
+        "seconds": 20.12,
+        "timed_out": false,
+        "fail_to_pass": {
+          "test_count_distinct_expression (aggregation.tests.AggregateTestCase)": "passed"
+        },
+        "pass_to_pass_ran": {
+          "test_add_implementation (aggregation.tests.AggregateTestCase)": "passed",
+          "test_aggregate_alias (aggregation.tests.AggregateTestCase)": "passed",
+          "test_aggregate_annotation (aggregation.tests.AggregateTestCase)": "passed",
+          "test_aggregate_in_order_by (aggregation.tests.AggregateTestCase)": "passed",
+          "test_aggregate_multi_join (aggregation.tests.AggregateTestCase)": "passed",
+          "test_aggregate_over_complex_annotation (aggregation.tests.AggregateTestCase)": "passed",
+          "test_aggregation_expressions (aggregation.tests.AggregateTestCase)": "passed",
+          "test_annotate_basic (aggregation.tests.AggregateTestCase)": "passed",
+          "test_annotate_defer (aggregation.tests.AggregateTestCase)": "passed",
+          "test_annotate_defer_select_related (aggregation.tests.AggregateTestCase)": "passed",
+          "test_annotate_m2m (aggregation.tests.AggregateTestCase)": "passed",
+          "test_annotate_ordering (aggregation.tests.AggregateTestCase)": "passed",
+          "test_annotate_over_annotate (aggregation.tests.AggregateTestCase)": "passed",
+          "test_annotate_values (aggregation.tests.AggregateTestCase)": "passed",
+          "test_annotate_values_aggregate (aggregation.tests.AggregateTestCase)": "passed",
+          "test_annotate_values_list (aggregation.tests.AggregateTestCase)": "passed",
+          "test_annotated_aggregate_over_annotated_aggregate (aggregation.tests.AggregateTestCase)": "passed",
+          "test_annotation (aggregation.tests.AggregateTestCase)": "passed",
+          "test_annotation_expressions (aggregation.tests.AggregateTestCase)": "passed",
+          "test_arguments_must_be_expressions (aggregation.tests.AggregateTestCase)": "passed",
+          "test_avg_decimal_field (aggregation.tests.AggregateTestCase)": "passed",
+          "test_avg_duration_field (aggregation.tests.AggregateTestCase)": "passed",
+          "test_backwards_m2m_annotate (aggregation.tests.AggregateTestCase)": "passed",
+          "test_combine_different_types (aggregation.tests.AggregateTestCase)": "passed",
+          "test_complex_aggregations_require_kwarg (aggregation.tests.AggregateTestCase)": "passed",
+          "test_complex_values_aggregation (aggregation.tests.AggregateTestCase)": "passed",
+          "test_count (aggregation.tests.AggregateTestCase)": "passed",
+          "test_count_star (aggregation.tests.AggregateTestCase)": "passed",
+          "test_decimal_max_digits_has_no_effect (aggregation.tests.AggregateTestCase)": "passed",
+          "test_empty_aggregate (aggregation.tests.AggregateTestCase)": "passed",
+          "test_even_more_aggregate (aggregation.tests.AggregateTestCase)": "passed",
+          "test_expression_on_aggregation (aggregation.tests.AggregateTestCase)": "passed",
+          "test_filter_aggregate (aggregation.tests.AggregateTestCase)": "passed",
+          "test_filtering (aggregation.tests.AggregateTestCase)": "passed",
+          "test_fkey_aggregate (aggregation.tests.AggregateTestCase)": "passed",
+          "test_missing_output_field_raises_error (aggregation.tests.AggregateTestCase)": "passed",
+          "test_more_aggregation (aggregation.tests.AggregateTestCase)": "passed",
+          "test_multi_arg_aggregate (aggregation.tests.AggregateTestCase)": "passed",
+          "test_multiple_aggregates (aggregation.tests.AggregateTestCase)": "passed",
+          "test_nonaggregate_aggregation_throws (aggregation.tests.AggregateTestCase)": "passed",
+          "test_nonfield_annotation (aggregation.tests.AggregateTestCase)": "passed",
+          "test_order_of_precedence (aggregation.tests.AggregateTestCase)": "passed",
+          "test_related_aggregate (aggregation.tests.AggregateTestCase)": "passed",
+          "test_reverse_fkey_annotate (aggregation.tests.AggregateTestCase)": "passed",
+          "test_single_aggregate (aggregation.tests.AggregateTestCase)": "passed",
+          "test_sum_duration_field (aggregation.tests.AggregateTestCase)": "passed",
+          "test_values_aggregation (aggregation.tests.AggregateTestCase)": "passed",
+          "test_values_annotation_with_expression (aggregation.tests.AggregateTestCase)": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": true,
+        "resolved": true,
+        "f2p_passed": 1,
+        "f2p_total": 1,
+        "p2p_ran": 48,
+        "log_path": "/mnt/f/IR/IR/.scratch/stage2_1_r2/django__django-10880/B-rrf-blind-retry/attempt-1/tests_B-rrf-blind-retry-a1.log"
+      }
+    }
+  ],
+  "decision_log": [
+    {
+      "attempt": 1,
+      "decision": "COMPLETE",
+      "reason": "all configured tests passed"
+    }
+  ],
+  "budget_exhausted": false,
+  "pass_at_1": true,
+  "resolved": true,
+  "codex_calls": 1,
+  "timeout_count": 0,
+  "eval_timeout_count": 0,
+  "retrieval_calls": 1,
+  "retrieval_verification": {
+    "applied": true,
+    "requested_scope": "version",
+    "scope": "version",
+    "snapshot_files": 2024,
+    "view_source": "git",
+    "view_verified": true,
+    "dense_path_coverage": 0.999,
+    "graph_available": true,
+    "graph_path_coverage": 1.0,
+    "retrieval_seconds": 12.39,
+    "ranked_paths": 10,
+    "query_chars": 278
+  },
+  "supplemental_retrieval_verification": [],
+  "usage": [
+    {
+      "input_tokens": 393058,
+      "cached_input_tokens": 352788,
+      "output_tokens": 7091,
+      "reasoning_output_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "turns": 1,
+      "tool_calls": 22,
+      "turn_started": 1,
+      "usage_status": "complete",
+      "token_value_kind": "exact",
+      "last_event_type": "turn.completed"
+    }
+  ],
+  "artifacts": {
+    "attempt-1": {
+      "prompt.md": "/mnt/f/IR/IR/results/repair/final_stage2_1_r2/artifacts/django__django-10880/B-rrf-blind-retry/attempt-1/prompt.md",
+      "patch.diff": "/mnt/f/IR/IR/results/repair/final_stage2_1_r2/artifacts/django__django-10880/B-rrf-blind-retry/attempt-1/patch.diff",
+      "repair.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r2/artifacts/django__django-10880/B-rrf-blind-retry/attempt-1/repair.json",
+      "result.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r2/artifacts/django__django-10880/B-rrf-blind-retry/attempt-1/result.json",
+      "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_stage2_1_r2/artifacts/django__django-10880/B-rrf-blind-retry/attempt-1/codex_events.jsonl",
+      "git_status.txt": "/mnt/f/IR/IR/results/repair/final_stage2_1_r2/artifacts/django__django-10880/B-rrf-blind-retry/attempt-1/git_status.txt",
+      "retrieval.json": "/mnt/f/IR/IR/results/repair/final_stage2_1_r2/artifacts/django__django-10880/B-rrf-blind-retry/attempt-1/retrieval.json",
+      "tests_B-rrf-blind-retry-a1.log": "/mnt/f/IR/IR/results/repair/final_stage2_1_r2/artifacts/django__django-10880/B-rrf-blind-retry/attempt-1/tests_B-rrf-blind-retry-a1.log"
+    }
+  }
+}

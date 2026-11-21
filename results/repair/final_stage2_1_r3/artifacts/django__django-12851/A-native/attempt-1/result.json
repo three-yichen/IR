@@ -1,0 +1,31 @@
+{
+  "qid": "django__django-12851",
+  "label": "A-native-a1",
+  "repo": "django/django",
+  "modules": "template_tests.syntax_tests.test_if_equal",
+  "command": [
+    "python",
+    "tests/runtests.py",
+    "--settings=test_sqlite",
+    "template_tests.syntax_tests.test_if_equal",
+    "--parallel",
+    "1",
+    "-v",
+    "2"
+  ],
+  "exit_code": 1,
+  "seconds": 21.61,
+  "timed_out": false,
+  "fail_to_pass": {
+    "test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run",
+    "test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run"
+  },
+  "pass_to_pass_ran": {},
+  "p2p_regressions": [],
+  "resolved_f2p": false,
+  "resolved": false,
+  "f2p_passed": 0,
+  "f2p_total": 2,
+  "p2p_ran": 0,
+  "log_path": "/mnt/f/IR/IR/.scratch/stage2_1_r3/django__django-12851/A-native/attempt-1/tests_A-native-a1.log"
+}

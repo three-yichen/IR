@@ -1,0 +1,423 @@
+{
+  "qid": "django__django-12851",
+  "label": "C-fixed-second-a2",
+  "method": "fuse",
+  "policy": "ranked_conditioned",
+  "requested_scope": "version",
+  "top_k": 10,
+  "expand_budget": 10,
+  "hops": 1,
+  "depth": 200,
+  "query": "Remove ifequal from the template language.\nDescription\n\t\nNo modern project uses ifequal. No one recommends it. I argue it is taking up valuable bytes in the project. Let's remove it.\nFailure feedback from the failing test run:\nError signals: ImportError, test_if_equal (unittest.loader._FailedTest), (errors=1)\nMessages: ImportError: Failed to import test module: test_if_equal | ImportError: cannot import name 'IfEqualNode' from 'django.template.defaulttags' (/repo/django/template/defaulttags.py)\nIdentifiers in the failure path: loadTestsFromName, ImportError, Failed, import, test, module, test_if_equal, cannot, name, IfEqualNode, from, django, template, defaulttags, repo\nAlready modified (fix was insufficient): django/template/defaulttags.py, tests/template_tests/syntax_tests/test_autoescape.py, tests/template_tests/syntax_tests/test_resetcycle.py, tests/template_tests/test_nodelist.py, docs/ref/templates/builtins.txt, docs/releases/3.1.txt, django/bin/django-admin.py, django/conf/project_template/manage.py-tpl, docs/_theme/djangodocs-epub/static/docicons-behindscenes.png, docs/_theme/djangodocs-epub/static/docicons-note.png, docs/_theme/djangodocs-epub/static/docicons-philosophy.png, docs/_theme/djangodocs-epub/static/docicons-warning.png, extras/django_bash_completion, tests/admin_scripts/custom_templates/project_template/manage.py-tpl, tests/i18n/sampleproject/manage.py, tests/i18n/sampleproject/update_catalogs.py, tests/runtests.py",
+  "query_chars": 1458,
+  "seconds": 10.75,
+  "scope": {
+    "repo": "django/django",
+    "commit": "ccb1cfb6",
+    "full_commit": "ccb1cfb64e919e163c51995ed99bff3c92d7d006",
+    "files": 2094,
+    "scope": "version"
+  },
+  "strategy": {
+    "requested": "fuse",
+    "effective_weights": {
+      "bm25": 0.5,
+      "dense": 0.5
+    },
+    "routing": {
+      "rule": "fixed",
+      "strategy": "fixed-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "fixed strategy without query-dependent routing",
+      "version": "route-v2"
+    },
+    "evidence": {
+      "chars": 1458,
+      "words": 102,
+      "backticked_spans": 0,
+      "backticked_identifiers": 0,
+      "code_identifiers": 0,
+      "mentioned_paths": [
+        "django/bin/django-admin.py",
+        "django/conf/project_template/manage.py",
+        "django/template/defaulttags.py",
+        "docs/ref/templates/builtins.txt",
+        "docs/releases/3.1.txt"
+      ],
+      "error_keywords": 5,
+      "has_traceback": false,
+      "code_fences": 0,
+      "exact_anchors": 7,
+      "anchor_density": 6.863
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": false,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 13,
+        "detail": "django/bin/django-admin.py, django/conf/project_template/manage.py"
+      },
+      {
+        "name": "code symbols",
+        "value": 0,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 5,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 102,
+        "detail": "7 exact anchors"
+      }
+    ],
+    "dense_available": true,
+    "decision": "fuse",
+    "needs_dense": true,
+    "fusion_config": null,
+    "expansion": {
+      "policy": "ranked_conditioned",
+      "status": "expanded: minimum graph support 2; minimum query overlap 1",
+      "budget": 10,
+      "hops": 1
+    }
+  },
+  "timing": {
+    "evidence_ms": 40.0,
+    "bm25_index_ms": 1887.3,
+    "bm25_ms": 18.2,
+    "dense_encoder_ms": 7474.0,
+    "dense_ms": 408.4,
+    "fuse_ms": 0.3,
+    "graph_load_ms": 734.0,
+    "expand_ms": 52.8,
+    "render_ms": 41.0,
+    "coverage_ms": 90.6,
+    "total_ms": 10746.6
+  },
+  "cost": {
+    "bm25_documents": 2094,
+    "dense_documents": 2086,
+    "ranked_candidates": 10,
+    "expanded_candidates": 10,
+    "graph_nodes_scanned": 35783
+  },
+  "coverage": {
+    "repo": "django/django",
+    "commit": "ccb1cfb6",
+    "scope": "version",
+    "view": {
+      "source": "git",
+      "verified": true,
+      "git_files": 6214,
+      "paths_in_commit": 2094,
+      "content_matched_documents": 2086,
+      "content_missing_from_archive": 8,
+      "corpus_paths_absent_from_commit": 250,
+      "corpus_documents": null,
+      "corpus_paths": 2344,
+      "resolved_paths": null,
+      "paths_at_base_commit": null,
+      "paths_inherited_from_older_commits": null,
+      "paths_only_archived_after_base": null,
+      "base_rank": null,
+      "cached": true,
+      "build_seconds": 0.22
+    },
+    "snapshot_files": 2094,
+    "corpus_docs_for_commit": 0,
+    "snapshot_corpus_alignment": 0.0,
+    "repo_distinct_paths": 2344,
+    "repo_path_coverage": 0.893,
+    "dense_embedded_docs": 2086,
+    "dense_path_coverage": 0.996,
+    "global_dense_docs": 58058,
+    "graph_available": true,
+    "graph_path_coverage": 1.0,
+    "graph_nodes": 35783,
+    "graph_edges": 146982,
+    "warnings": [
+      "8 files in this commit were missing from the archive and were read from Git; they have no dense embedding",
+      "dense embeddings cover 2086/2094 snapshot files; unembedded files are ranked after embedded files"
+    ]
+  },
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "django/template/defaulttags.py",
+      "score": 0.015045,
+      "evidence": {
+        "bm25_rank": 5,
+        "bm25_score": 71.5073,
+        "dense_rank": 8,
+        "dense_score": 0.4365,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\"\"\"Default tags used by the template system, available to all templates.\"\"\"\nimport re\nimport sys\nimport warnings\nfrom collections import namedtuple\nfrom datetime import datetime\nfrom itertools import cycle as itertools_cycle, groupby\n\nfrom django.conf import settings\nfrom django.utils import timezone\nfrom django.utils.html import conditional_escape, format_html\nfrom django.utils.lorem_ipsum import paragraphs, words\nfrom django.utils.safestring import mark_safe\n\nfrom .base import (\n    BLOCK_TAG_END, BLOCK_TAG_START, COMMENT_TAG_END, COMMENT_TAG_START,\n    FILTER_SEPARATOR, SINGLE_BRACE_END, SINGLE_BRACE_START,\n    VARIABLE_ATTRIBUTE_SEPARATOR, VARIABLE_TAG_END, VARIABLE_TAG_START, Node,\n    NodeList, TemplateSyntaxError, VariableDoesNotExist, kwarg_re,\n    render_value_in_context, token_kwargs,\n)\nfrom .context import Context",
+      "snippet_start_line": 1
+    },
+    {
+      "rank": 2,
+      "path": "tests/template_tests/test_nodelist.py",
+      "score": 0.01391,
+      "evidence": {
+        "bm25_rank": 22,
+        "bm25_score": 52.73,
+        "dense_rank": 4,
+        "dense_score": 0.4644,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        super().setUpClass()\n\n    def test_for(self):\n        template = self.engine.from_string('{% for i in 1 %}{{ a }}{% endfor %}')\n        vars = template.nodelist.get_nodes_by_type(VariableNode)\n        self.assertEqual(len(vars), 1)\n\n    def test_if(self):\n        template = self.engine.from_string('{% if x %}{{ a }}{% endif %}')\n        vars = template.nodelist.get_nodes_by_type(VariableNode)\n        self.assertEqual(len(vars), 1)\n\n    def test_ifequal(self):\n        template = self.engine.from_string('{% ifequal x y %}{{ a }}{% endifequal %}')\n        vars = template.nodelist.get_nodes_by_type(VariableNode)\n        self.assertEqual(len(vars), 1)\n\n    def test_ifchanged(self):\n        template = self.engine.from_string('{% ifchanged x %}{{ a }}{% endifchanged %}')\n        vars = template.nodelist.get_nodes_by_type(VariableNode)\n        self.assertEqual(len(vars), 1)\n",
+      "snippet_start_line": 12
+    },
+    {
+      "rank": 3,
+      "path": "tests/template_tests/syntax_tests/test_include.py",
+      "score": 0.012969,
+      "evidence": {
+        "bm25_rank": 23,
+        "bm25_score": 52.6485,
+        "dense_rank": 12,
+        "dense_score": 0.4271,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n    # Include syntax errors\n    @setup({'include-error01': '{% include \"basic-syntax01\" with %}'})\n    def test_include_error01(self):\n        with self.assertRaises(TemplateSyntaxError):\n            self.engine.get_template('include-error01')\n\n    @setup({'include-error02': '{% include \"basic-syntax01\" with \"no key\" %}'})\n    def test_include_error02(self):\n        with self.assertRaises(TemplateSyntaxError):\n            self.engine.get_template('include-error02')\n\n    @setup({'include-error03': '{% include \"basic-syntax01\" with dotted.arg=\"error\" %}'})\n    def test_include_error03(self):\n        with self.assertRaises(TemplateSyntaxError):\n            self.engine.get_template('include-error03')\n\n    @setup({'include-error04': '{% include \"basic-syntax01\" something_random %}'})\n    def test_include_error04(self):\n        with self.assertRaises(TemplateSyntaxError):\n            self.engine.get_template('include-error04')\n",
+      "snippet_start_line": 117
+    },
+    {
+      "rank": 4,
+      "path": "django/template/base.py",
+      "score": 0.012781,
+      "evidence": {
+        "bm25_rank": 14,
+        "bm25_score": 58.625,
+        "dense_rank": 23,
+        "dense_score": 0.41,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\nimport inspect\nimport logging\nimport re\nfrom enum import Enum\n\nfrom django.template.context import BaseContext\nfrom django.utils.formats import localize\nfrom django.utils.html import conditional_escape, escape\nfrom django.utils.regex_helper import _lazy_re_compile\nfrom django.utils.safestring import SafeData, mark_safe\nfrom django.utils.text import (\n    get_text_list, smart_split, unescape_string_literal,\n)\nfrom django.utils.timezone import template_localtime\nfrom django.utils.translation import gettext_lazy, pgettext_lazy\n\nfrom .exceptions import TemplateSyntaxError\n\n# template syntax constants\nFILTER_SEPARATOR = '|'\nFILTER_ARGUMENT_SEPARATOR = ':'",
+      "snippet_start_line": 52
+    },
+    {
+      "rank": 5,
+      "path": "tests/template_tests/syntax_tests/test_if_equal.py",
+      "score": 0.012583,
+      "evidence": {
+        "bm25_rank": 54,
+        "bm25_score": 41.9003,
+        "dense_rank": 1,
+        "dense_score": 0.6799,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from django.template import TemplateSyntaxError\nfrom django.template.defaulttags import IfEqualNode\nfrom django.test import SimpleTestCase\n\nfrom ..utils import setup\n\n\nclass IfEqualTagTests(SimpleTestCase):\n\n    @setup({'ifequal01': '{% ifequal a b %}yes{% endifequal %}'})\n    def test_ifequal01(self):\n        output = self.engine.render_to_string('ifequal01', {'a': 1, 'b': 2})\n        self.assertEqual(output, '')\n\n    @setup({'ifequal02': '{% ifequal a b %}yes{% endifequal %}'})\n    def test_ifequal02(self):\n        output = self.engine.render_to_string('ifequal02', {'a': 1, 'b': 1})\n        self.assertEqual(output, 'yes')\n\n    @setup({'ifequal03': '{% ifequal a b %}yes{% else %}no{% endifequal %}'})\n    def test_ifequal03(self):\n        output = self.engine.render_to_string('ifequal03', {'a': 1, 'b': 2})",
+      "snippet_start_line": 1
+    },
+    {
+      "rank": 6,
+      "path": "tests/template_tests/syntax_tests/i18n/test_translate.py",
+      "score": 0.011897,
+      "evidence": {
+        "bm25_rank": 43,
+        "bm25_score": 43.5424,
+        "dense_rank": 11,
+        "dense_score": 0.4283,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        with translation.override('de'):\n            output = self.engine.render_to_string('i18n36')\n        self.assertEqual(output, 'Page not found')\n\n    @setup({'template': '{% load i18n %}{% translate %}A}'})\n    def test_syntax_error_no_arguments(self, tag_name):\n        msg = \"'{}' takes at least one argument\".format(tag_name)\n        with self.assertRaisesMessage(TemplateSyntaxError, msg):\n            self.engine.render_to_string('template')\n\n    @setup({'template': '{% load i18n %}{% translate \"Yes\" badoption %}'})\n    def test_syntax_error_bad_option(self, tag_name):\n        msg = \"Unknown argument for '{}' tag: 'badoption'\".format(tag_name)\n        with self.assertRaisesMessage(TemplateSyntaxError, msg):\n            self.engine.render_to_string('template')\n\n    @setup({'template': '{% load i18n %}{% translate \"Yes\" as %}'})\n    def test_syntax_error_missing_assignment(self, tag_name):\n        msg = \"No argument provided to the '{}' tag for the as option.\".format(tag_name)\n        with self.assertRaisesMessage(TemplateSyntaxError, msg):\n            self.engine.render_to_string('template')\n",
+      "snippet_start_line": 110
+    },
+    {
+      "rank": 7,
+      "path": "django/template/loader_tags.py",
+      "score": 0.011569,
+      "evidence": {
+        "bm25_rank": 42,
+        "bm25_score": 43.8242,
+        "dense_rank": 15,
+        "dense_score": 0.4234,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "@register.tag('extends')\ndef do_extends(parser, token):\n    \"\"\"\n    Signal that this template extends a parent template.\n\n    This tag may be used in two ways: ``{% extends \"base\" %}`` (with quotes)\n    uses the literal value \"base\" as the name of the parent template to extend,\n    or ``{% extends variable %}`` uses the value of ``variable`` as either the\n    name of the parent template to extend (if it evaluates to a string) or as\n    the parent template itself (if it evaluates to a Template object).\n    \"\"\"\n    bits = token.split_contents()\n    if len(bits) != 2:\n        raise TemplateSyntaxError(\"'%s' takes one argument\" % bits[0])\n    bits[1] = construct_relative_path(parser.origin.template_name, bits[1])\n    parent_name = parser.compile_filter(bits[1])\n    nodelist = parser.parse()\n    if nodelist.get_nodes_by_type(ExtendsNode):\n        raise TemplateSyntaxError(\"'%s' cannot appear more than once in the same template\" % bits[0])\n    return ExtendsNode(nodelist, parent_name)\n\n",
+      "snippet_start_line": 254
+    },
+    {
+      "rank": 8,
+      "path": "django/template/engine.py",
+      "score": 0.011215,
+      "evidence": {
+        "bm25_rank": 66,
+        "bm25_score": 40.5233,
+        "dense_rank": 9,
+        "dense_score": 0.4349,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        globally available, implicitly configured engine such as:\n\n        >>> from django.template import Context, Template\n        >>> template = Template(\"Hello {{ name }}!\")\n        >>> context = Context({'name': \"world\"})\n        >>> template.render(context)\n        'Hello world!'\n        \"\"\"\n        # Since Engine is imported in django.template and since\n        # DjangoTemplates is a wrapper around this Engine class,\n        # local imports are required to avoid import loops.\n        from django.template import engines\n        from django.template.backends.django import DjangoTemplates\n        for engine in engines.all():\n            if isinstance(engine, DjangoTemplates):\n                return engine.engine\n        raise ImproperlyConfigured('No DjangoTemplates backend is configured.')\n\n    @cached_property\n    def template_context_processors(self):\n        context_processors = _builtin_context_processors\n        context_processors += tuple(self.context_processors)",
+      "snippet_start_line": 63
+    },
+    {
+      "rank": 9,
+      "path": "tests/template_tests/tests.py",
+      "score": 0.011003,
+      "evidence": {
+        "bm25_rank": 24,
+        "bm25_score": 50.1076,
+        "dense_rank": 39,
+        "dense_score": 0.3837,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "import sys\n\nfrom django.contrib.auth.models import Group\nfrom django.template import Context, Engine, TemplateSyntaxError\nfrom django.template.base import UNKNOWN_SOURCE\nfrom django.test import SimpleTestCase, override_settings\nfrom django.urls import NoReverseMatch\nfrom django.utils import translation\n\n\nclass TemplateTests(SimpleTestCase):\n\n    def test_string_origin(self):\n        template = Engine().from_string('string template')\n        self.assertEqual(template.origin.name, UNKNOWN_SOURCE)\n        self.assertIsNone(template.origin.loader_name)\n        self.assertEqual(template.source, 'string template')\n\n    @override_settings(SETTINGS_MODULE=None)\n    def test_url_reverse_no_settings_module(self):\n        \"\"\"\n        #9005 -- url tag shouldn't require settings.SETTINGS_MODULE to",
+      "snippet_start_line": 1
+    },
+    {
+      "rank": 10,
+      "path": "tests/template_tests/test_custom.py",
+      "score": 0.010417,
+      "evidence": {
+        "bm25_rank": 20,
+        "bm25_score": 53.0675,
+        "dense_rank": 60,
+        "dense_score": 0.3617,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        c = Context({'value': 42})\n\n        templates = [\n            ('{% load inclusion %}{% inclusion_no_params_from_template %}',\n                'inclusion_no_params_from_template - Expected result\\n'),\n            ('{% load inclusion %}{% inclusion_one_param_from_template 37 %}',\n                'inclusion_one_param_from_template - Expected result: 37\\n'),\n            ('{% load inclusion %}{% inclusion_explicit_no_context_from_template 37 %}',\n                'inclusion_explicit_no_context_from_template - Expected result: 37\\n'),\n            ('{% load inclusion %}{% inclusion_no_params_with_context_from_template %}',\n                'inclusion_no_params_with_context_from_template - Expected result (context value: 42)\\n'),\n            ('{% load inclusion %}{% inclusion_params_and_context_from_template 37 %}',\n                'inclusion_params_and_context_from_template - Expected result (context value: 42): 37\\n'),\n            ('{% load inclusion %}{% inclusion_two_params_from_template 37 42 %}',\n                'inclusion_two_params_from_template - Expected result: 37, 42\\n'),\n            ('{% load inclusion %}{% inclusion_one_default_from_template 37 %}',\n                'inclusion_one_default_from_template - Expected result: 37, hi\\n'),\n            ('{% load inclusion %}{% inclusion_one_default_from_template 37 42 %}',\n                'inclusion_one_default_from_template - Expected result: 37, 42\\n'),\n            ('{% load inclusion %}{% inclusion_unlimited_args_from_template 37 %}',\n                'inclusion_unlimited_args_from_template - Expected result: 37, hi\\n'",
+      "snippet_start_line": 260
+    }
+  ],
+  "ranked_paths": [
+    "django/template/defaulttags.py",
+    "tests/template_tests/test_nodelist.py",
+    "tests/template_tests/syntax_tests/test_include.py",
+    "django/template/base.py",
+    "tests/template_tests/syntax_tests/test_if_equal.py",
+    "tests/template_tests/syntax_tests/i18n/test_translate.py",
+    "django/template/loader_tags.py",
+    "django/template/engine.py",
+    "tests/template_tests/tests.py",
+    "tests/template_tests/test_custom.py"
+  ],
+  "expanded": [
+    {
+      "path": "django/templatetags/i18n.py",
+      "hops": 1,
+      "via": "imports",
+      "relation": "django/template/base.py <-[imports]- django/templatetags/i18n.py",
+      "seed": "django/template/base.py",
+      "score": 60.0,
+      "support": 4,
+      "query_overlap": 16
+    },
+    {
+      "path": "django/template/context.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/template_tests/test_custom.py -[invokes]-> django/template/context.py",
+      "seed": "tests/template_tests/test_custom.py",
+      "score": 44.0,
+      "support": 4,
+      "query_overlap": 13
+    },
+    {
+      "path": "django/template/loader.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/template/engine.py <-[invokes]- django/template/loader.py",
+      "seed": "django/template/engine.py",
+      "score": 39.0,
+      "support": 4,
+      "query_overlap": 9
+    },
+    {
+      "path": "django/urls/resolvers.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/template/base.py -[invokes]-> django/urls/resolvers.py",
+      "seed": "django/template/base.py",
+      "score": 35.0,
+      "support": 4,
+      "query_overlap": 17
+    },
+    {
+      "path": "django/views/defaults.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/template/engine.py <-[invokes]- django/views/defaults.py",
+      "seed": "django/template/engine.py",
+      "score": 18.0,
+      "support": 4,
+      "query_overlap": 13
+    },
+    {
+      "path": "django/urls/base.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/template/base.py -[invokes]-> django/urls/base.py",
+      "seed": "django/template/base.py",
+      "score": 17.0,
+      "support": 4,
+      "query_overlap": 10
+    },
+    {
+      "path": "django/views/debug.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/template/engine.py <-[invokes]- django/views/debug.py",
+      "seed": "django/template/engine.py",
+      "score": 17.0,
+      "support": 4,
+      "query_overlap": 21
+    },
+    {
+      "path": "django/template/smartif.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/template/defaulttags.py -[invokes]-> django/template/smartif.py",
+      "seed": "django/template/defaulttags.py",
+      "score": 14.0,
+      "support": 4,
+      "query_overlap": 11
+    },
+    {
+      "path": "django/template/backends/django.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/template/engine.py -[invokes]-> django/template/backends/django.py",
+      "seed": "django/template/engine.py",
+      "score": 13.0,
+      "support": 4,
+      "query_overlap": 15
+    },
+    {
+      "path": "django/utils/translation/__init__.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/template_tests/tests.py -[invokes]-> django/utils/translation/__init__.py",
+      "seed": "tests/template_tests/tests.py",
+      "score": 13.0,
+      "support": 4,
+      "query_overlap": 17
+    }
+  ],
+  "expanded_paths": [
+    "django/templatetags/i18n.py",
+    "django/template/context.py",
+    "django/template/loader.py",
+    "django/urls/resolvers.py",
+    "django/views/defaults.py",
+    "django/urls/base.py",
+    "django/views/debug.py",
+    "django/template/smartif.py",
+    "django/template/backends/django.py",
+    "django/utils/translation/__init__.py"
+  ],
+  "feedback_seeds": [],
+  "seeded_expansion": [],
+  "seeded_paths": [],
+  "snapshot_files": 2094
+}

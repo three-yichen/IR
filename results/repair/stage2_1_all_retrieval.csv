@@ -1,0 +1,13 @@
+qid,arm,round,recall_at_1,recall_at_5,recall_at_10,mrr_at_10,gold_rank,candidate_files,seconds,scope,view_source,view_verified,added_paths,added_gold_files
+django__django-13033,B-rrf-blind-retry,initial,0.0,1.0,1.0,0.5,2,10,11.06,version,git,True,,
+django__django-13033,C-fixed-second,initial,0.0,1.0,1.0,0.5,2,10,11.06,version,git,True,,
+django__django-13033,D-selective,initial,0.0,1.0,1.0,0.5,2,10,11.06,version,git,True,,
+django__django-13033,E-feedback-retry,initial,0.0,1.0,1.0,0.5,2,10,10.95,version,git,True,,
+django__django-10880,B-rrf-blind-retry,initial,0.0,1.0,1.0,0.3333333333333333,3,10,10.45,version,git,True,,
+django__django-10880,C-fixed-second,initial,0.0,1.0,1.0,0.3333333333333333,3,10,10.45,version,git,True,,
+django__django-10880,D-selective,initial,0.0,1.0,1.0,0.3333333333333333,3,10,10.45,version,git,True,,
+django__django-10880,E-feedback-retry,initial,0.0,1.0,1.0,0.3333333333333333,3,10,10.45,version,git,True,,
+django__django-12851,B-rrf-blind-retry,initial,0.0,1.0,1.0,0.5,2,10,7.57,version,git,True,,
+django__django-12851,C-fixed-second,initial,0.0,1.0,1.0,0.5,2,10,7.57,version,git,True,,
+django__django-12851,D-selective,initial,0.0,1.0,1.0,0.5,2,10,7.57,version,git,True,,
+django__django-12851,C-fixed-second,supplemental,1.0,1.0,1.0,1.0,1,10,10.75,version,git,True,tests/template_tests/syntax_tests/test_include.py|django/template/base.py|tests/template_tests/syntax_tests/i18n/test_translate.py|django/template/loader_tags.py|django/template/engine.py|tests/template_tests/tests.py|tests/template_tests/test_custom.py,
