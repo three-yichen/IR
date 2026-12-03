@@ -165,7 +165,8 @@ class SnapshotIndex:
             plan = self.plan
             files = [path for path in plan.paths if (self.root / path).is_file()]
             self.files = files
-            dense_rows = DenseStore.get().row
+            dense_store = DenseStore.get()
+            dense_rows = dense_store.row if dense_store.available else {}
             doc_ids = []
             for path in files:
                 doc_id = plan.documents.get(path)

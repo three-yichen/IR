@@ -195,6 +195,7 @@ class GitVersionTests(unittest.TestCase):
 
         class NoDense:
             available = False
+            row = {}
 
             @classmethod
             def get(cls):
