@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -40,6 +41,50 @@ def evaluate(qid: str, tree: Path, base: Path, label: str, out: Path, timeout: i
             "stderr_tail": proc.stderr[-1500:], "result": result}
 
 
+def validate_official_environment(task: dict, gold: dict, timeout: int, out: Path) -> dict:
+    """Prove the pinned image can import the mounted target repository."""
+    from scripts.feedback.evaluate import resolve_image
+
+    out.mkdir(parents=True, exist_ok=True)
+    image, resolution = resolve_image(gold)
+    package_by_repo = {
+        "astropy/astropy": "astropy", "django/django": "django",
+        "matplotlib/matplotlib": "matplotlib", "mwaskom/seaborn": "seaborn",
+        "pallets/flask": "flask", "psf/requests": "requests",
+        "pydata/xarray": "xarray", "pylint-dev/pylint": "pylint",
+        "pytest-dev/pytest": "pytest", "scikit-learn/scikit-learn": "sklearn",
+        "sphinx-doc/sphinx": "sphinx", "sympy/sympy": "sympy",
+    }
+    package = package_by_repo.get(gold["repo"])
+    if not package:
+        return {"status": "NEEDS_REVIEW", "image": image, "resolution": resolution,
+                "error": f"no import target registered for {gold['repo']}"}
+    check = (
+        "import importlib, os, sys; "
+        f"m = importlib.import_module({package!r}); "
+        "print('cwd=' + os.getcwd()); print('python=' + sys.version.replace(chr(10), ' ')); "
+        "print('module=' + getattr(m, '__file__', '<namespace>')); "
+        "assert os.path.realpath(getattr(m, '__file__', os.getcwd())).startswith('/repo')"
+    )
+    command = ["docker", "run", "--rm", "--network", "none",
+               "-v", f"{Path(task['source_tree'])}:/repo", "-w", "/repo",
+               "-e", "PYTHONPATH=/repo", image, "python", "-c", check]
+    proc = subprocess.run(command, capture_output=True, text=True, timeout=min(timeout, 300))
+    stdout_path = out / "environment.stdout.log"
+    stderr_path = out / "environment.stderr.log"
+    stdout_path.write_text(proc.stdout)
+    stderr_path.write_text(proc.stderr)
+    result = {"status": "PASS" if proc.returncode == 0 else "FAIL",
+              "image": image, "package": package, "resolution": resolution,
+              "command": command, "exit_code": proc.returncode,
+              "stdout_sha256": __import__("hashlib").sha256(proc.stdout.encode()).hexdigest(),
+              "stderr_sha256": __import__("hashlib").sha256(proc.stderr.encode()).hexdigest(),
+              "stdout_path": str(stdout_path), "stderr_path": str(stderr_path),
+              "stdout_tail": proc.stdout[-1000:], "stderr_tail": proc.stderr[-1000:]}
+    write_json(out / "environment.json", result)
+    return result
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tasks", default=str(ROOT / "scripts/repair/tasks_stage2_1.json"))
@@ -59,6 +104,18 @@ def main() -> None:
         row = gate_by_qid[qid]
         gate_root = Path(args.gate_root) / qid
         base_out = gate_root / "base"
+        gold = read_json(GOLD / f"{qid}.json")
+        environment = validate_official_environment(
+            task, gold, args.test_timeout, gate_root / "environment")
+        row["docker_environment"] = environment
+        if environment["status"] != "PASS":
+            row["docker_base"] = "NEEDS_REVIEW"
+            row["docker_gold"] = "NOT_RUN"
+            row["formal_ready"] = False
+            write_json(gates_path, [gate_by_qid[key] for key in wanted if key in gate_by_qid] +
+                       [entry for key, entry in gate_by_qid.items() if key not in wanted])
+            print(qid, "environment", "FAIL", environment, flush=True)
+            continue
         selector_problem = selector_error(qid)
         if selector_problem:
             row["docker_base"] = "FAIL"

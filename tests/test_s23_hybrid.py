@@ -1,0 +1,47 @@
+from __future__ import annotations
+
+import unittest
+
+from scripts.s23.code_index import FunctionRecord
+from scripts.s23.hybrid import HybridWeights, hybrid_rank
+
+
+def record(path: str, name: str, code: str, calls: list[str] | None = None) -> FunctionRecord:
+    return FunctionRecord(repo="r", commit="c", path=path, name=name.split(".")[-1],
+                          qualified_name=name, kind="function", signature=f"def {name}()",
+                          docstring="", start_line=1, end_line=2, parent_class=None,
+                          parent_module=path, calls=calls or [], code=code,
+                          content_sha256=str(hash(code)))
+
+
+class HybridTests(unittest.TestCase):
+    def test_symbol_and_graph_contribute_without_raw_score_addition(self):
+        records = [
+            record("pkg/parser.py", "parse_order", "def parse_order(): return normalize(x)", ["normalize"]),
+            record("pkg/normalize.py", "normalize", "def normalize(value): return value"),
+            record("pkg/unrelated.py", "render", "def render(): pass"),
+        ]
+        ranked, audit = hybrid_rank("parse_order fails", records,
+                                    dense_scores={records[2].function_id: 10.0})
+        self.assertEqual(ranked[0].qualified_name, "parse_order")
+        self.assertIn("calls normalize", ranked[0].relations)
+        self.assertEqual(audit["weights"]["rrf_k"], 60)
+        self.assertNotIn("raw", audit["weights"])
+
+    def test_deterministic_ties(self):
+        records = [record("a.py", "same", "def same(): pass"), record("b.py", "same", "def same(): pass")]
+        first, _ = hybrid_rank("same", records)
+        second, _ = hybrid_rank("same", list(reversed(records)))
+        self.assertEqual([r.function_id for r in first], [r.function_id for r in second])
+
+    def test_signal_ranks_are_retained(self):
+        records = [record("a.py", "needle", "def needle(): return helper()", ["helper"]),
+                   record("a.py", "helper", "def helper(): pass")]
+        ranked, _ = hybrid_rank("needle", records)
+        self.assertIn("bm25", ranked[0].ranks)
+        self.assertIn("graph", ranked[0].ranks)
+        self.assertEqual(ranked[0].function_id, "r@c:a.py:needle")
+
+
+if __name__ == "__main__":
+    unittest.main()

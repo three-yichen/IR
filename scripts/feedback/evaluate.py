@@ -8,7 +8,9 @@ memory / PIDs and a writable tmpfs. Test patches never enter the repair workspac
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -20,7 +22,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from scripts.feedback.common import GOLD, RUNS, read_json, windows_path, write_json  # noqa: E402
 
-IMAGES = {"django/django": "fb-django310", "sympy/sympy": "fb-sympy39", "sphinx-doc/sphinx": "fb-sphinx39"}
+LEGACY_IMAGES = {"django/django": "fb-django310", "sympy/sympy": "fb-sympy39",
+                 "sphinx-doc/sphinx": "fb-sphinx39"}
+OFFICIAL_IMAGE = "swebench/sweb.eval.x86_64.{repo}-{instance}:latest"
+IMAGE_MIRRORS = tuple(filter(None, os.environ.get(
+    "S23_IMAGE_MIRRORS", "docker.1ms.run,docker.xuanyuan.me").split(",")))
+IMAGE_AUTOPULL = os.environ.get("S23_IMAGE_AUTOPULL", "1").lower() not in ("0", "false", "no")
 RUN_ARGS = ["--rm", "--network", "none", "--cpus", "2", "--memory", "3g", "--pids-limit", "256",
             "--tmpfs", "/tmp:rw,size=512m"]
 ROBOCOPY = "/mnt/c/Windows/system32/robocopy.exe"
@@ -80,7 +87,87 @@ def command(gold: dict) -> tuple[list[str], str]:
     if repo == "sphinx-doc/sphinx":
         files = [f for f in test_files(gold) if f.startswith("tests/")]
         return ["python", "-m", "pytest", *files, "-v", "-p", "no:cacheprovider", "--tb=long"], " ".join(files)
+    if repo in ("astropy/astropy", "matplotlib/matplotlib", "mwaskom/seaborn", "pallets/flask",
+                "psf/requests", "pydata/xarray", "pylint-dev/pylint", "pytest-dev/pytest",
+                "scikit-learn/scikit-learn"):
+        files = test_files(gold)
+        if not files:
+            raise SystemExit(f"no test files in patch for {repo}")
+        return ["python", "-m", "pytest", *files, "-v", "-p", "no:cacheprovider", "--tb=long"], " ".join(files)
     raise SystemExit(f"no runner configured for {repo}")
+
+
+def official_image(gold: dict) -> str:
+    """Return the exact SWE-bench image name used by the official harness.
+
+    SWE-bench names images with the repository owner/repo encoded by ``_1776_``
+    and only the issue suffix from the instance id.  For example,
+    ``django__django-13033`` maps to
+    ``sweb.eval.x86_64.django_1776_django-13033``.
+    """
+    repo = gold["repo"].replace("/", "_1776_")
+    instance = gold.get("qid") or gold.get("instance_id")
+    if not instance or "-" not in instance:
+        raise ValueError(f"invalid SWE-bench instance id: {instance!r}")
+    issue = instance.rsplit("-", 1)[-1]
+    return OFFICIAL_IMAGE.format(repo=repo, instance=issue)
+
+
+def _inspect_image(candidate: str) -> tuple[bool, dict, str]:
+    proc = subprocess.run(
+        ["docker", "image", "inspect", candidate, "--format",
+         "{{.Id}}\n{{json .RepoDigests}}\n{{json .Config.Env}}"],
+        capture_output=True, text=True, timeout=60,
+    )
+    payload = {"available": proc.returncode == 0, "exit_code": proc.returncode}
+    if proc.returncode == 0:
+        lines = proc.stdout.splitlines()
+        payload["image_id"] = lines[0] if lines else None
+        try:
+            payload["repo_digests"] = json.loads(lines[1]) if len(lines) > 1 else []
+        except json.JSONDecodeError:
+            payload["repo_digests"] = []
+        payload["inspect_stdout_sha256"] = hashlib.sha256(proc.stdout.encode()).hexdigest()
+    else:
+        payload["stderr_tail"] = proc.stderr[-1000:]
+    return proc.returncode == 0, payload, proc.stderr
+
+
+def resolve_image(gold: dict, *, autopull: bool | None = None) -> tuple[str, dict]:
+    """Resolve and, when needed, pull the official image through audited mirrors."""
+    base = official_image(gold)
+    mirror_candidates = [(mirror, f"{mirror}/{base}") for mirror in IMAGE_MIRRORS]
+    candidates = [("official", base), *(("mirror", item) for _, item in mirror_candidates)]
+    if gold["repo"] in LEGACY_IMAGES:
+        candidates.append(("legacy", LEGACY_IMAGES[gold["repo"]]))
+    attempts = []
+    pull_enabled = IMAGE_AUTOPULL if autopull is None else autopull
+    for source, candidate in candidates:
+        available, metadata, _ = _inspect_image(candidate)
+        attempt = {"source": source, "image": candidate, "inspect": metadata}
+        attempts.append(attempt)
+        if not available and pull_enabled and source != "legacy":
+            try:
+                pulled = subprocess.run(["docker", "pull", candidate], capture_output=True,
+                                        text=True, timeout=1800)
+                attempt["pull"] = {
+                    "exit_code": pulled.returncode,
+                    "stdout_tail": pulled.stdout[-1500:],
+                    "stderr_tail": pulled.stderr[-1500:],
+                }
+            except subprocess.TimeoutExpired as exc:
+                attempt["pull"] = {"exit_code": None, "timed_out": True,
+                                   "stderr_tail": str(exc)[-1000:]}
+            available, metadata, _ = _inspect_image(candidate)
+            attempt["post_pull_inspect"] = metadata
+        if available:
+            resolved = metadata
+            return candidate, {"requested": base, "resolved": candidate,
+                               "source": source, "autopull": pull_enabled,
+                               "mirrors": list(IMAGE_MIRRORS), "attempts": attempts,
+                               "image_id": resolved.get("image_id"),
+                               "repo_digests": resolved.get("repo_digests", [])}
+    raise RuntimeError(f"no runnable image for {gold['qid']}: {attempts}")
 
 
 def parse(python_cmd: list[str], stdout: str, gold: dict) -> dict:
@@ -167,6 +254,8 @@ def main() -> None:
     ap.add_argument("--label", required=True)
     ap.add_argument("--out", required=True, help="output directory")
     ap.add_argument("--timeout", type=int, default=1800)
+    ap.add_argument("--test-command", default=None,
+                    help="JSON list overriding the repository's frozen test command")
     args = ap.parse_args()
 
     gold = read_json(GOLD / f"{args.qid}.json")
@@ -197,14 +286,19 @@ def main() -> None:
         print("TEST PATCH FAILED:", applied.stderr[:1000])
         raise SystemExit(3)
 
-    cmd, modules = command(gold)
+    if args.test_command:
+        cmd = json.loads(args.test_command)
+        modules = " ".join(cmd[3:] if cmd[:2] == ["python", "-m"] else cmd)
+    else:
+        cmd, modules = command(gold)
+    image, image_resolution = resolve_image(gold)
     started = time.time()
     container = re.sub(r"[^a-z0-9_.-]", "-", f"ir-repair-{args.qid}-{args.label}".lower())[:60]
     timed_out = False
     try:
         proc = subprocess.run(
             ["docker", "run", "--name", container, *RUN_ARGS, "-e", "PYTHONPATH=/repo",
-             "-v", f"{eval_dir}:/repo", "-w", "/repo", IMAGES[gold["repo"]], *cmd],
+             "-v", f"{eval_dir}:/repo", "-w", "/repo", image, *cmd],
             capture_output=True, text=True, timeout=args.timeout,
         )
         stdout, stderr = proc.stdout, proc.stderr
@@ -220,7 +314,8 @@ def main() -> None:
     (out / f"tests_{args.label}.log").write_text(log)
     parsed = parse(cmd, log, gold)
     result = {"qid": args.qid, "label": args.label, "repo": gold["repo"], "modules": modules,
-              "command": cmd, "exit_code": exit_code, "seconds": round(elapsed, 2),
+              "command": cmd, "image": image, "image_resolution": image_resolution,
+              "exit_code": exit_code, "seconds": round(elapsed, 2),
               "timed_out": timed_out, **parsed,
               "f2p_passed": sum(1 for v in parsed["fail_to_pass"].values() if v == "passed"),
               "f2p_total": len(parsed["fail_to_pass"]),
