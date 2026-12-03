@@ -1,0 +1,317 @@
+{
+  "qid": "django__django-14053",
+  "repo": "django/django",
+  "base_commit": "179ee13eb37348cd87169a198aec18fedccc8668",
+  "base_tree": "b7fb8bd4e824e66de1913bfbdc97c901ea6a7f52",
+  "arm": "D-selective",
+  "max_attempts": 2,
+  "codex_timeout": 600,
+  "arm_budget_seconds": 2400.0,
+  "test_timeout": 900,
+  "source_identity": {
+    "path": "/mnt/f/IR/IR/.scratch/stage2_2b_src/django__django-14053",
+    "git_head": "129e10f0530db16a09f9ab2cf287b6094ab89a1e",
+    "git_tree": "b7fb8bd4e824e66de1913bfbdc97c901ea6a7f52"
+  },
+  "started_at": "2026-11-21T22:32:18+0800",
+  "provenance": {
+    "code_git_sha": "aea7c7937278b95ac5e3aeb5d600e7784697836d",
+    "code_diff_sha256": "f4dbf886d49be1ed2bd3b2cc0fca3759564af99faec0088fb193fa03de2efbec",
+    "code_untracked_files": 394,
+    "code_untracked_source_files": 1,
+    "config": {
+      "protocol_version": "2.1",
+      "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_stage2_2b.json",
+      "tasks_sha256": "2853dad8eaa35a12a9ddc9469d634086647141bf7262dafc7ef3df5d26877fb3",
+      "qids": [
+        "django__django-14053"
+      ],
+      "arms": [
+        "A-native",
+        "B-rrf-blind-retry",
+        "C-fixed-second",
+        "D-selective",
+        "E-feedback-retry"
+      ],
+      "arm_definitions": {
+        "A-native": "no initial IR; failure feedback retry",
+        "B-rrf-blind-retry": "initial RRF; no failure feedback; blind retry",
+        "C-fixed-second": "initial RRF; failure feedback; fixed supplemental retrieval",
+        "D-selective": "initial RRF; failure feedback; evidence-driven supplemental retrieval",
+        "E-feedback-retry": "initial RRF; failure feedback; retry without supplemental retrieval"
+      },
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "codex_timeout": 600,
+      "test_timeout": 900,
+      "arm_budget": 2400.0,
+      "max_attempts": 2,
+      "max_supplemental_retrievals": 1,
+      "retrieval_scope": "version",
+      "retrieval_method": "fuse",
+      "retrieval_top_k": 10,
+      "retrieval_expand_budget": 10,
+      "retrieval_hops": 1,
+      "retrieval_depth": 200,
+      "retrieval_app_work": "/home/three/ir-work",
+      "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_2b_14053",
+      "results_dir": "/mnt/f/IR/IR/results/repair/final_stage2_2b_14053",
+      "agent_workspaces": "/mnt/f/IR/.ir_agent_workspaces/stage2_2b_14053"
+    },
+    "config_sha256": "b649ee366ae659563779a947b209664894538ad8b203b3ca0e1050ea2d04cd0d"
+  },
+  "seconds": 627.04,
+  "attempts": [
+    {
+      "attempt": 1,
+      "label": "D-selective-a1",
+      "repair_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.repair",
+          "--qid",
+          "django__django-14053",
+          "--source-tree",
+          "/mnt/f/IR/IR/.scratch/stage2_2b_src/django__django-14053",
+          "--issue-file",
+          "/home/three/ir-work/feedback/issues/django__django-14053.md",
+          "--label",
+          "D-selective-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_2b_14053/django__django-14053/D-selective/attempt-1",
+          "--timeout",
+          "600",
+          "--workspace",
+          "/mnt/f/IR/.ir_agent_workspaces/stage2_2b_14053/django__django-14053/D-selective-a1-9fa1c203b25843e5bc5671498f6bdbb9/repo",
+          "--retrieval",
+          "/mnt/f/IR/IR/.scratch/stage2_2b_14053/django__django-14053/D-selective/retrieval_initial.json"
+        ],
+        "exit_code": 0,
+        "seconds": 572.61,
+        "stdout_tail": "{\n \"qid\": \"django__django-14053\",\n \"label\": \"D-selective-a1\",\n \"seconds\": 560.26,\n \"timed_out\": false,\n \"exit_code\": 0,\n \"codex_status\": \"normal_exit\",\n \"patch_before_timeout\": false,\n \"usage\": {\n  \"input_tokens\": 965094,\n  \"cached_input_tokens\": 889134,\n  \"output_tokens\": 17391,\n  \"reasoning_output_tokens\": 0,\n  \"cache_write_input_tokens\": 0,\n  \"turns\": 1,\n  \"tool_calls\": 28,\n  \"turn_started\": 1,\n  \"usage_status\": \"complete\",\n  \"token_value_kind\": \"exact\",\n  \"last_event_type\": \"turn.completed\"\n },\n \"changed_files\": [\n  \"django/contrib/staticfiles/storage.py\",\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\"\n ],\n \"patch_paths\": [\n  \"django/contrib/staticfiles/storage.py\"\n ],\n \"event_paths\": [\n  \"django/contrib/staticfiles/storage.py\"\n ],\n \"git_status_paths\": [\n  \"django/contrib/staticfiles/storage.py\",\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\"\n ],\n \"events_without_git_change\": [],\n \"git_changes_without_event\": [\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicon\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "eval_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.evaluate",
+          "--qid",
+          "django__django-14053",
+          "--tree",
+          "/mnt/f/IR/.ir_agent_workspaces/stage2_2b_14053/django__django-14053/D-selective-a1-9fa1c203b25843e5bc5671498f6bdbb9/repo",
+          "--base-tree",
+          "/mnt/f/IR/IR/.scratch/stage2_2b_src/django__django-14053",
+          "--label",
+          "D-selective-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_2b_14053/django__django-14053/D-selective/attempt-1",
+          "--timeout",
+          "900"
+        ],
+        "exit_code": 0,
+        "seconds": 54.34,
+        "stdout_tail": "{\n \"label\": \"D-selective-a1\",\n \"exit_code\": 0,\n \"seconds\": 46.64,\n \"resolved\": true,\n \"resolved_f2p\": true,\n \"f2p_passed\": 1,\n \"f2p_total\": 1,\n \"p2p_ran\": 31\n}\nf2p: {\n \"post_processing behaves correctly.\": \"passed\"\n}\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "repair": {
+        "qid": "django__django-14053",
+        "label": "D-selective-a1",
+        "seconds": 560.26,
+        "timed_out": false,
+        "exit_code": 0,
+        "codex_status": "normal_exit",
+        "patch_before_timeout": false,
+        "usage": {
+          "input_tokens": 965094,
+          "cached_input_tokens": 889134,
+          "output_tokens": 17391,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "turns": 1,
+          "tool_calls": 28,
+          "turn_started": 1,
+          "usage_status": "complete",
+          "token_value_kind": "exact",
+          "last_event_type": "turn.completed"
+        },
+        "changed_files": [
+          "django/contrib/staticfiles/storage.py",
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+        ],
+        "patch_paths": [
+          "django/contrib/staticfiles/storage.py"
+        ],
+        "event_paths": [
+          "django/contrib/staticfiles/storage.py"
+        ],
+        "git_status_paths": [
+          "django/contrib/staticfiles/storage.py",
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+        ],
+        "events_without_git_change": [],
+        "git_changes_without_event": [
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+        ],
+        "worktree_dirty": true,
+        "patch_bytes": 1932,
+        "patch_lines": 42,
+        "prompt_chars": 14743,
+        "evidence_mode": "ir",
+        "context_files": [
+          "tests/staticfiles_tests/test_storage.py",
+          "django/contrib/staticfiles/management/commands/collectstatic.py",
+          "django/contrib/staticfiles/storage.py",
+          "tests/staticfiles_tests/test_management.py",
+          "tests/file_storage/tests.py",
+          "django/http/request.py",
+          "django/db/models/fields/files.py",
+          "django/test/testcases.py",
+          "django/core/files/storage.py",
+          "tests/test_utils/tests.py"
+        ],
+        "feedback_applied": false,
+        "model": "gpt-6-sol",
+        "model_requested": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/.ir_agent_workspaces/stage2_2b_14053/django__django-14053/D-selective-a1-9fa1c203b25843e5bc5671498f6bdbb9/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/stage2_2b_14053/django__django-14053/D-selective/attempt-1/patch.diff"
+      },
+      "result": {
+        "qid": "django__django-14053",
+        "label": "D-selective-a1",
+        "repo": "django/django",
+        "modules": "staticfiles_tests.test_storage",
+        "command": [
+          "python",
+          "tests/runtests.py",
+          "--settings=test_sqlite",
+          "staticfiles_tests.test_storage",
+          "--parallel",
+          "1",
+          "-v",
+          "2"
+        ],
+        "exit_code": 0,
+        "seconds": 46.64,
+        "timed_out": false,
+        "fail_to_pass": {
+          "post_processing behaves correctly.": "passed"
+        },
+        "pass_to_pass_ran": {
+          "test_hashed_name (staticfiles_tests.test_storage.TestCollectionNoneHashStorage)": "passed",
+          "test_collect_static_files_default_permissions (staticfiles_tests.test_storage.TestStaticFilePermissions)": "passed",
+          "test_collect_static_files_permissions (staticfiles_tests.test_storage.TestStaticFilePermissions)": "passed",
+          "test_collect_static_files_subclass_of_static_storage (staticfiles_tests.test_storage.TestStaticFilePermissions)": "passed",
+          "With storage classes having several file extension patterns, only the": "passed",
+          "test_template_tag_return (staticfiles_tests.test_storage.TestCollectionSimpleStorage)": "passed",
+          "test_template_tag_simple_content (staticfiles_tests.test_storage.TestCollectionSimpleStorage)": "passed",
+          "test_file_change_after_collectstatic (staticfiles_tests.test_storage.TestCollectionHashedFilesCache)": "passed",
+          "test_clear_empties_manifest (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_css_import_case_insensitive (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_import_loop (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "See #18050": "passed",
+          "test_intermediate_files (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_loaded_cache (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_manifest_does_not_exist (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_manifest_does_not_ignore_permission_error (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_manifest_exists (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_missing_entry (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_parse_cache (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_path_ignored_completely (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_path_with_fragment (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_path_with_querystring (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_path_with_querystring_and_fragment (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "post_processing indicates the origin of the error when it fails.": "passed",
+          "test_template_tag_absolute (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "Like test_template_tag_absolute, but for a file in STATIC_ROOT (#26249).": "passed",
+          "test_template_tag_deep_relative (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_template_tag_relative (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_template_tag_return (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_template_tag_simple_content (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed",
+          "test_template_tag_url (staticfiles_tests.test_storage.TestCollectionManifestStorage)": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": true,
+        "resolved": true,
+        "f2p_passed": 1,
+        "f2p_total": 1,
+        "p2p_ran": 31,
+        "log_path": "/mnt/f/IR/IR/.scratch/stage2_2b_14053/django__django-14053/D-selective/attempt-1/tests_D-selective-a1.log"
+      },
+      "agent_workspace": "/mnt/f/IR/.ir_agent_workspaces/stage2_2b_14053/django__django-14053/D-selective-a1-9fa1c203b25843e5bc5671498f6bdbb9/repo"
+    }
+  ],
+  "decision_log": [
+    {
+      "attempt": 1,
+      "decision": "COMPLETE",
+      "reason": "all configured tests passed"
+    }
+  ],
+  "budget_exhausted": false,
+  "pass_at_1": true,
+  "resolved": true,
+  "codex_calls": 1,
+  "timeout_count": 0,
+  "eval_timeout_count": 0,
+  "retrieval_calls": 1,
+  "retrieval_verification": {
+    "applied": true,
+    "requested_scope": "version",
+    "scope": "version",
+    "snapshot_files": 2130,
+    "view_source": "git",
+    "view_verified": true,
+    "dense_path_coverage": 0.993,
+    "graph_available": true,
+    "graph_path_coverage": 0.007,
+    "retrieval_seconds": 9.9,
+    "ranked_paths": 10,
+    "query_chars": 3108
+  },
+  "supplemental_retrieval_verification": [],
+  "usage": [
+    {
+      "input_tokens": 965094,
+      "cached_input_tokens": 889134,
+      "output_tokens": 17391,
+      "reasoning_output_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "turns": 1,
+      "tool_calls": 28,
+      "turn_started": 1,
+      "usage_status": "complete",
+      "token_value_kind": "exact",
+      "last_event_type": "turn.completed"
+    }
+  ],
+  "workspace_isolation": {
+    "root": "/mnt/f/IR/.ir_agent_workspaces/stage2_2b_14053",
+    "unique_per_attempt": true
+  },
+  "artifacts": {
+    "attempt-1": {
+      "prompt.md": "/mnt/f/IR/IR/results/repair/final_stage2_2b_14053/artifacts/django__django-14053/D-selective/attempt-1/prompt.md",
+      "patch.diff": "/mnt/f/IR/IR/results/repair/final_stage2_2b_14053/artifacts/django__django-14053/D-selective/attempt-1/patch.diff",
+      "repair.json": "/mnt/f/IR/IR/results/repair/final_stage2_2b_14053/artifacts/django__django-14053/D-selective/attempt-1/repair.json",
+      "result.json": "/mnt/f/IR/IR/results/repair/final_stage2_2b_14053/artifacts/django__django-14053/D-selective/attempt-1/result.json",
+      "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_stage2_2b_14053/artifacts/django__django-14053/D-selective/attempt-1/codex_events.jsonl",
+      "git_status.txt": "/mnt/f/IR/IR/results/repair/final_stage2_2b_14053/artifacts/django__django-14053/D-selective/attempt-1/git_status.txt",
+      "retrieval.json": "/mnt/f/IR/IR/results/repair/final_stage2_2b_14053/artifacts/django__django-14053/D-selective/attempt-1/retrieval.json",
+      "tests_D-selective-a1.log": "/mnt/f/IR/IR/results/repair/final_stage2_2b_14053/artifacts/django__django-14053/D-selective/attempt-1/tests_D-selective-a1.log"
+    }
+  }
+}

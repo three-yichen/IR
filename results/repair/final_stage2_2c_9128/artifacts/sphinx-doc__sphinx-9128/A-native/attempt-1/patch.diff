@@ -1,0 +1,27 @@
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index dbb315e..73f468b 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -1145,9 +1145,10 @@ class PythonDomain(Domain):
+         """
+         if name in self.objects:
+             other = self.objects[name]
+-            logger.warning(__('duplicate object description of %s, '
+-                              'other instance in %s, use :noindex: for one of them'),
+-                           name, other.docname, location=location)
++            if other.node_id != node_id and not other.canonical and not canonical:
++                logger.warning(__('duplicate object description of %s, '
++                                  'other instance in %s, use :noindex: for one of them'),
++                               name, other.docname, location=location)
+         self.objects[name] = ObjectEntry(self.env.docname, node_id, objtype, canonical)
+ 
+     @property
+diff --git a/tests/roots/test-apidoc-toc/mypackage/main.py b/tests/roots/test-apidoc-toc/mypackage/main.py
+old mode 100755
+new mode 100644
+diff --git a/utils/bump_docker.sh b/utils/bump_docker.sh
+old mode 100755
+new mode 100644
+diff --git a/utils/bump_version.py b/utils/bump_version.py
+old mode 100755
+new mode 100644

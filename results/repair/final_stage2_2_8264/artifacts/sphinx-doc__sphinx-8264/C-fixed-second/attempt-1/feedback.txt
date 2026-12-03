@@ -1,0 +1,5 @@
+The automated test suite was run against your patch and did not pass.
+Failing tests:
+- FAILED (tests/test_util_typing.py::test_stringify_broken_type_hints)
+
+Files your previous attempt changed: _probe.py, _probe2.py, _probe3.py, _probe4.py

@@ -1,0 +1,48 @@
+{
+  "qid": "sphinx-doc__sphinx-8264",
+  "label": "A-native-a1",
+  "seconds": 560.44,
+  "timed_out": false,
+  "exit_code": 0,
+  "codex_status": "normal_exit",
+  "patch_before_timeout": false,
+  "usage": {
+    "input_tokens": 604030,
+    "cached_input_tokens": 546745,
+    "output_tokens": 10969,
+    "reasoning_output_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "turns": 1,
+    "tool_calls": 19,
+    "turn_started": 1,
+    "usage_status": "complete",
+    "token_value_kind": "exact",
+    "last_event_type": "turn.completed"
+  },
+  "changed_files": [
+    "sphinx/util/typing.py"
+  ],
+  "patch_paths": [
+    "sphinx/util/typing.py"
+  ],
+  "event_paths": [
+    "sphinx/util/typing.py"
+  ],
+  "git_status_paths": [
+    "sphinx/util/typing.py"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [],
+  "worktree_dirty": true,
+  "patch_bytes": 702,
+  "patch_lines": 16,
+  "prompt_chars": 8826,
+  "evidence_mode": "native",
+  "context_files": [],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_2_8264/sphinx-doc__sphinx-8264/A-native/attempt-1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_2_8264/sphinx-doc__sphinx-8264/A-native/attempt-1/patch.diff"
+}

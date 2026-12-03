@@ -1,0 +1,12 @@
+ T docs/_theme/djangodocs-epub/static/docicons-behindscenes.png
+ T docs/_theme/djangodocs-epub/static/docicons-note.png
+ T docs/_theme/djangodocs-epub/static/docicons-philosophy.png
+ T docs/_theme/djangodocs-epub/static/docicons-warning.png
+?? _scratch_app/__init__.py
+?? _scratch_app/apps.py
+?? _scratch_app/models.py
+?? _scratch_asgiref/asgiref/__init__.py
+?? _scratch_asgiref/asgiref/local.py
+?? _scratch_asgiref/asgiref/sync.py
+?? _scratch_asgiref/sqlparse/__init__.py
+?? _scratch_repro.py

@@ -1,0 +1,5 @@
+ M CHANGES
+ M sphinx/domains/python.py
+ M tests/roots/test-apidoc-toc/mypackage/main.py
+ M utils/bump_docker.sh
+ M utils/bump_version.py

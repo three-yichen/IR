@@ -1,0 +1,310 @@
+{
+  "qid": "sphinx-doc__sphinx-7501",
+  "label": "shared-rrf-initial",
+  "method": "fuse",
+  "policy": "ranked_conditioned",
+  "requested_scope": "version",
+  "top_k": 10,
+  "expand_budget": 10,
+  "hops": 1,
+  "depth": 200,
+  "query": "glossary duplicate term with a different case\n**Describe the bug**\n```\nWarning, treated as error:\ndoc/glossary.rst:243:duplicate term description of mysql, other instance in glossary\n```\n\n**To Reproduce**\nSteps to reproduce the behavior:\n[.travis.yml#L168](https://github.com/phpmyadmin/phpmyadmin/blob/f7cc383674b7099190771b1db510c62bfbbf89a7/.travis.yml#L168)\n```\n$ git clone --depth 1 https://github.com/phpmyadmin/phpmyadmin.git\n$ cd doc\n$ pip install 'Sphinx'\n$ make html\n```\n\n**Expected behavior**\nMySQL != mysql term right ?\n\n**Your project**\nhttps://github.com/phpmyadmin/phpmyadmin/blame/master/doc/glossary.rst#L234\n\n\n**Environment info**\n- OS: Unix\n- Python version: 3.6\n- Sphinx version: 3.0.0\n\n**Additional context**\nDid occur some hours ago, maybe you just released the version\n\n- https://travis-ci.org/github/williamdes/phpmyadmintest/jobs/671352365#L328\n\n\n",
+  "query_chars": 872,
+  "seconds": 8.28,
+  "scope": {
+    "repo": "sphinx-doc/sphinx",
+    "commit": "50d2d289",
+    "full_commit": "50d2d289e150cb429de15770bdd48a723de8c45d",
+    "files": 458,
+    "scope": "version"
+  },
+  "strategy": {
+    "requested": "fuse",
+    "effective_weights": {
+      "bm25": 0.5,
+      "dense": 0.5
+    },
+    "routing": {
+      "rule": "fixed",
+      "strategy": "fixed-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "fixed strategy without query-dependent routing",
+      "version": "route-v2"
+    },
+    "evidence": {
+      "chars": 872,
+      "words": 90,
+      "backticked_spans": 2,
+      "backticked_identifiers": 0,
+      "code_identifiers": 0,
+      "mentioned_paths": [
+        "doc/glossary.rst",
+        "github.com/phpmyadmin/phpmyadmin/blame/master/doc/glossary.rst",
+        "github.com/phpmyadmin/phpmyadmin/blob/f7cc383674b7099190771b1db510c62bfbbf89a7/.travis.yml"
+      ],
+      "error_keywords": 1,
+      "has_traceback": false,
+      "code_fences": 2,
+      "exact_anchors": 7,
+      "anchor_density": 7.778
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": false,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 3,
+        "detail": "doc/glossary.rst, github.com/phpmyadmin/phpmyadmin/blame/master/doc/glossary.rst"
+      },
+      {
+        "name": "code symbols",
+        "value": 0,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 1,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 90,
+        "detail": "7 exact anchors"
+      }
+    ],
+    "dense_available": true,
+    "decision": "fuse",
+    "needs_dense": true,
+    "fusion_config": null,
+    "expansion": {
+      "policy": "ranked_conditioned",
+      "status": "expanded: minimum graph support 2; minimum query overlap 1",
+      "budget": 10,
+      "hops": 1
+    }
+  },
+  "timing": {
+    "evidence_ms": 24.1,
+    "bm25_index_ms": 423.4,
+    "bm25_ms": 3.8,
+    "dense_encoder_ms": 7458.5,
+    "dense_ms": 316.8,
+    "fuse_ms": 0.1,
+    "graph_load_ms": 0.6,
+    "expand_ms": 0.0,
+    "render_ms": 25.8,
+    "coverage_ms": 25.1,
+    "total_ms": 8278.1
+  },
+  "cost": {
+    "bm25_documents": 458,
+    "dense_documents": 448,
+    "ranked_candidates": 10,
+    "expanded_candidates": 0,
+    "graph_nodes_scanned": 0
+  },
+  "coverage": {
+    "repo": "sphinx-doc/sphinx",
+    "commit": "50d2d289",
+    "scope": "version",
+    "view": {
+      "source": "git",
+      "verified": true,
+      "git_files": 1398,
+      "paths_in_commit": 458,
+      "content_matched_documents": 448,
+      "content_missing_from_archive": 10,
+      "corpus_paths_absent_from_commit": 115,
+      "corpus_documents": null,
+      "corpus_paths": 573,
+      "resolved_paths": null,
+      "paths_at_base_commit": null,
+      "paths_inherited_from_older_commits": null,
+      "paths_only_archived_after_base": null,
+      "base_rank": null,
+      "cached": true,
+      "build_seconds": 0.08
+    },
+    "snapshot_files": 458,
+    "corpus_docs_for_commit": 0,
+    "snapshot_corpus_alignment": 0.0,
+    "repo_distinct_paths": 573,
+    "repo_path_coverage": 0.799,
+    "dense_embedded_docs": 448,
+    "dense_path_coverage": 0.978,
+    "global_dense_docs": 58058,
+    "graph_available": false,
+    "graph_path_coverage": 0.0,
+    "graph_nodes": 0,
+    "graph_edges": 0,
+    "warnings": [
+      "10 files in this commit were missing from the archive and were read from Git; they have no dense embedding",
+      "dense embeddings cover 448/458 snapshot files; unembedded files are ranked after embedded files",
+      "no code graph for this snapshot: structural expansion disabled"
+    ]
+  },
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "sphinx/cmd/build.py",
+      "score": 0.015873,
+      "evidence": {
+        "bm25_rank": 3,
+        "bm25_score": 52.8621,
+        "dense_rank": 3,
+        "dense_score": 0.271,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "                         'want to report the issue to the developers.') % tbpath),\n                  file=stderr)\n            print(__('Please also report this if it was a user error, so '\n                     'that a better error message can be provided next time.'),\n                  file=stderr)\n            print(__('A bug report can be filed in the tracker at '\n                     '<https://github.com/sphinx-doc/sphinx/issues>. Thanks!'),\n                  file=stderr)\n\n\ndef jobs_argument(value: str) -> int:\n    \"\"\"\n    Special type to handle 'auto' flags passed to 'sphinx-build' via -j flag. Can\n    be expanded to handle other special scaling requests, such as setting job count\n    to cpu_count.\n    \"\"\"\n    if value == 'auto':\n        return multiprocessing.cpu_count()\n    else:\n        jobs = int(value)\n        if jobs <= 0:\n            raise argparse.ArgumentTypeError(__('job number should be a positive number'))",
+      "snippet_start_line": 75
+    },
+    {
+      "rank": 2,
+      "path": "sphinx/transforms/i18n.py",
+      "score": 0.014643,
+      "evidence": {
+        "bm25_rank": 16,
+        "bm25_score": 37.0942,
+        "dense_rank": 2,
+        "dense_score": 0.2922,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from docutils.io import StringInput\nfrom docutils.nodes import Element\nfrom docutils.utils import relative_path\n\nfrom sphinx import addnodes\nfrom sphinx.config import Config\nfrom sphinx.domains.std import make_glossary_term, split_term_classifiers\nfrom sphinx.locale import __, init as init_locale\nfrom sphinx.transforms import SphinxTransform\nfrom sphinx.util import split_index_msg, logging, get_filetype\nfrom sphinx.util.i18n import docname_to_domain\nfrom sphinx.util.nodes import (\n    LITERAL_TYPE_NODES, IMAGE_TYPE_NODES, NodeMatcher,\n    extract_messages, is_pending_meta, traverse_translatable_index,\n)\n\nif False:\n    # For type annotation\n    from typing import Type  # for python3.5.1\n    from sphinx.application import Sphinx\n\n",
+      "snippet_start_line": 16
+    },
+    {
+      "rank": 3,
+      "path": "doc/conf.py",
+      "score": 0.014221,
+      "evidence": {
+        "bm25_rank": 23,
+        "bm25_score": 34.6839,
+        "dense_rank": 1,
+        "dense_score": 0.2933,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "              'sphinx.ext.intersphinx',\n              'sphinx.ext.viewcode', 'sphinx.ext.inheritance_diagram']\n\nmaster_doc = 'contents'\ntemplates_path = ['_templates']\nexclude_patterns = ['_build']\n\nproject = 'Sphinx'\ncopyright = '2007-2020, Georg Brandl and the Sphinx team'\nversion = sphinx.__display_version__\nrelease = version\nshow_authors = True\n\nhtml_theme = 'sphinx13'\nhtml_theme_path = ['_themes']\nmodindex_common_prefix = ['sphinx.']\nhtml_static_path = ['_static']\nhtml_sidebars = {'index': ['indexsidebar.html', 'searchbox.html']}\nhtml_additional_pages = {'index': 'index.html'}\nhtml_use_opensearch = 'http://sphinx-doc.org'\n\nhtmlhelp_basename = 'Sphinxdoc'",
+      "snippet_start_line": 10
+    },
+    {
+      "rank": 4,
+      "path": "sphinx/application.py",
+      "score": 0.012781,
+      "evidence": {
+        "bm25_rank": 14,
+        "bm25_score": 42.0271,
+        "dense_rank": 23,
+        "dense_score": 0.2272,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from pygments.lexer import Lexer\n\nimport sphinx\nfrom sphinx import package_dir, locale\nfrom sphinx.config import Config\nfrom sphinx.deprecation import RemovedInSphinx40Warning\nfrom sphinx.domains import Domain, Index\nfrom sphinx.environment import BuildEnvironment\nfrom sphinx.environment.collectors import EnvironmentCollector\nfrom sphinx.errors import ApplicationError, ConfigError, VersionRequirementError\nfrom sphinx.events import EventManager\nfrom sphinx.extension import Extension\nfrom sphinx.highlighting import lexer_classes, lexers\nfrom sphinx.locale import __\nfrom sphinx.project import Project\nfrom sphinx.registry import SphinxComponentRegistry\nfrom sphinx.roles import XRefRole\nfrom sphinx.theming import Theme\nfrom sphinx.util import docutils\nfrom sphinx.util import logging\nfrom sphinx.util import progress_message\nfrom sphinx.util.build_phase import BuildPhase",
+      "snippet_start_line": 27
+    },
+    {
+      "rank": 5,
+      "path": "sphinx/roles.py",
+      "score": 0.011813,
+      "evidence": {
+        "bm25_rank": 58,
+        "bm25_score": 26.3022,
+        "dense_rank": 6,
+        "dense_score": 0.2602,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from typing import Type  # for python3.5.1\n\nfrom docutils import nodes, utils\nfrom docutils.nodes import Element, Node, TextElement, system_message\nfrom docutils.parsers.rst.states import Inliner\n\nfrom sphinx import addnodes\nfrom sphinx.deprecation import RemovedInSphinx40Warning\nfrom sphinx.locale import _\nfrom sphinx.util import ws_re\nfrom sphinx.util.docutils import ReferenceRole, SphinxRole\nfrom sphinx.util.nodes import (\n    split_explicit_title, process_index_entry, set_role_source_info\n)\nfrom sphinx.util.typing import RoleFunction\n\nif False:\n    # For type annotation\n    from sphinx.application import Sphinx\n    from sphinx.environment import BuildEnvironment\n\n",
+      "snippet_start_line": 14
+    },
+    {
+      "rank": 6,
+      "path": "sphinx/cmd/quickstart.py",
+      "score": 0.011768,
+      "evidence": {
+        "bm25_rank": 1,
+        "bm25_score": 62.0472,
+        "dense_rank": 80,
+        "dense_score": 0.2007,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "    if 'version' not in d:\n        print()\n        print(__('Sphinx has the notion of a \"version\" and a \"release\" for the\\n'\n                 'software. Each version can have multiple releases. For example, for\\n'\n                 'Python the version is something like 2.5 or 3.0, while the release is\\n'\n                 'something like 2.5.1 or 3.0a1.  If you don\\'t need this dual structure,\\n'\n                 'just set both to the same value.'))\n        d['version'] = do_prompt(__('Project version'), '', allow_empty)\n    if 'release' not in d:\n        d['release'] = do_prompt(__('Project release'), d['version'], allow_empty)\n\n    if 'language' not in d:\n        print()\n        print(__('If the documents are to be written in a language other than English,\\n'\n                 'you can select a language here by its language code. Sphinx will then\\n'\n                 'translate text that it generates into that language.\\n'\n                 '\\n'\n                 'For a list of supported codes, see\\n'\n                 'https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-language.'))  # NOQA\n        d['language'] = do_prompt(__('Project language'), 'en')\n        if d['language'] == 'en':\n            d['language'] = None",
+      "snippet_start_line": 273
+    },
+    {
+      "rank": 7,
+      "path": "sphinx/util/docutils.py",
+      "score": 0.011508,
+      "evidence": {
+        "bm25_rank": 30,
+        "bm25_score": 32.2023,
+        "dense_rank": 24,
+        "dense_score": 0.2253,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "from docutils.statemachine import StateMachine, State, StringList\nfrom docutils.utils import Reporter, unescape\n\nfrom sphinx.errors import SphinxError\nfrom sphinx.util import logging\nfrom sphinx.util.typing import RoleFunction\n\nlogger = logging.getLogger(__name__)\nreport_re = re.compile('^(.+?:(?:\\\\d+)?): \\\\((DEBUG|INFO|WARNING|ERROR|SEVERE)/(\\\\d+)?\\\\) ')\n\nif False:\n    # For type annotation\n    from typing import Type  # for python3.5.1\n    from sphinx.builders import Builder\n    from sphinx.config import Config\n    from sphinx.environment import BuildEnvironment\n\n\n__version_info__ = tuple(LooseVersion(docutils.__version__).version)\nadditional_nodes = set()  # type: Set[Type[nodes.Element]]\n\n",
+      "snippet_start_line": 27
+    },
+    {
+      "rank": 8,
+      "path": "sphinx/errors.py",
+      "score": 0.01141,
+      "evidence": {
+        "bm25_rank": 79,
+        "bm25_score": 22.7635,
+        "dense_rank": 4,
+        "dense_score": 0.2674,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n\nclass ConfigError(SphinxError):\n    \"\"\"Configuration error.\"\"\"\n    category = 'Configuration error'\n\n\nclass DocumentError(SphinxError):\n    \"\"\"Document error.\"\"\"\n    category = 'Document error'\n\n\nclass ThemeError(SphinxError):\n    \"\"\"Theme error.\"\"\"\n    category = 'Theme error'\n\n\nclass VersionRequirementError(SphinxError):\n    \"\"\"Incompatible Sphinx version error.\"\"\"\n    category = 'Sphinx version error'\n\n",
+      "snippet_start_line": 73
+    },
+    {
+      "rank": 9,
+      "path": "sphinx/config.py",
+      "score": 0.011381,
+      "evidence": {
+        "bm25_rank": 21,
+        "bm25_score": 34.9976,
+        "dense_rank": 36,
+        "dense_score": 0.2189,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n\ndef check_primary_domain(app: \"Sphinx\", config: Config) -> None:\n    primary_domain = config.primary_domain\n    if primary_domain and not app.registry.has_domain(primary_domain):\n        logger.warning(__('primary_domain %r not found, ignored.'), primary_domain)\n        config.primary_domain = None  # type: ignore\n\n\ndef check_master_doc(app: \"Sphinx\", env: \"BuildEnvironment\", added: Set[str],\n                     changed: Set[str], removed: Set[str]) -> Set[str]:\n    \"\"\"Adjust master_doc to 'contents' to support an old project which does not have\n    no master_doc setting.\n    \"\"\"\n    if (app.config.master_doc == 'index' and\n            'index' not in app.project.docnames and\n            'contents' in app.project.docnames):\n        logger.warning(__('Since v2.0, Sphinx uses \"index\" as master_doc by default. '\n                          'Please add \"master_doc = \\'contents\\'\" to your conf.py.'))\n        app.config.master_doc = \"contents\"  # type: ignore\n\n    return changed",
+      "snippet_start_line": 456
+    },
+    {
+      "rank": 10,
+      "path": "tests/test_intl.py",
+      "score": 0.011309,
+      "evidence": {
+        "bm25_rank": 4,
+        "bm25_score": 51.0847,
+        "dense_rank": 83,
+        "dense_score": 0.1986,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n@sphinx_intl\n@pytest.mark.sphinx('text')\n@pytest.mark.test_params(shared_result='test_intl_basic')\ndef test_text_glossary_term_inconsistencies(app, warning):\n    app.build()\n    # --- glossary term inconsistencies: regression test for #1090\n    result = (app.outdir / 'glossary_terms_inconsistency.txt').read_text()\n    expect = (\"19. I18N WITH GLOSSARY TERMS INCONSISTENCY\"\n              \"\\n******************************************\\n\"\n              \"\\n1. LINK TO *SOME NEW TERM*.\\n\")\n    assert result == expect\n\n    warnings = getwarning(warning)\n    expected_warning_expr = (\n        '.*/glossary_terms_inconsistency.txt:\\\\d+: '\n        'WARNING: inconsistent term references in translated message.'\n        \" original: \\\\[':term:`Some term`', ':term:`Some other term`'\\\\],\"\n        \" translated: \\\\[':term:`SOME NEW TERM`'\\\\]\\n\")\n    assert_re_search(expected_warning_expr, warnings)\n\n",
+      "snippet_start_line": 261
+    }
+  ],
+  "ranked_paths": [
+    "sphinx/cmd/build.py",
+    "sphinx/transforms/i18n.py",
+    "doc/conf.py",
+    "sphinx/application.py",
+    "sphinx/roles.py",
+    "sphinx/cmd/quickstart.py",
+    "sphinx/util/docutils.py",
+    "sphinx/errors.py",
+    "sphinx/config.py",
+    "tests/test_intl.py"
+  ],
+  "expanded": [],
+  "expanded_paths": [],
+  "feedback_seeds": [],
+  "seeded_expansion": [],
+  "seeded_paths": [],
+  "snapshot_files": 458
+}

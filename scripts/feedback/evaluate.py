@@ -57,10 +57,22 @@ def test_files(gold: dict) -> list[str]:
     return sorted({ln.split(" ", 1)[1][2:] for ln in gold["test_patch"].splitlines() if ln.startswith("--- a/")})
 
 
+def django_test_patch_modules(gold: dict) -> list[str]:
+    """Derive runnable Django test modules when F2P text has no test address."""
+    modules = []
+    for path in test_files(gold):
+        if not path.startswith("tests/") or not path.endswith(".py"):
+            continue
+        module = path[len("tests/"):-len(".py")].replace("/", ".")
+        if module and module not in modules:
+            modules.append(module)
+    return modules
+
+
 def command(gold: dict) -> tuple[list[str], str]:
     repo = gold["repo"]
     if repo == "django/django":
-        mods = django_modules(gold["fail_to_pass"])
+        mods = django_modules(gold["fail_to_pass"]) or django_test_patch_modules(gold)
         return ["python", "tests/runtests.py", "--settings=test_sqlite", *mods, "--parallel", "1", "-v", "2"], " ".join(mods)
     if repo == "sympy/sympy":
         files = [f for f in test_files(gold) if f.startswith("sympy/") and "/tests/" in f]
@@ -73,10 +85,13 @@ def command(gold: dict) -> tuple[list[str], str]:
 
 def parse(python_cmd: list[str], stdout: str, gold: dict) -> dict:
     status: dict[str, str] = {}
+    description_keys: dict[str, str] = {}
     if gold["repo"] == "django/django":
         pat = re.compile(r"^(\w+) \((\S+)\) \.\.\. (ok|FAIL|ERROR|skipped.*)$")
         pat_block = re.compile(r"^(\w+) \((\S+)\) (failed|error):$")
-        for line in stdout.splitlines():
+        pat_description = re.compile(r"^(\w+) \((\S+)\)$")
+        lines = stdout.splitlines()
+        for index, line in enumerate(lines):
             m = pat.match(line.strip())
             if m:
                 status[f"{m.group(1)} ({m.group(2)})"] = "passed" if m.group(3) == "ok" else (
@@ -85,6 +100,19 @@ def parse(python_cmd: list[str], stdout: str, gold: dict) -> dict:
             m = pat_block.match(line.strip())
             if m:
                 status[f"{m.group(1)} ({m.group(2)})"] = "failed" if m.group(3) == "failed" else "error"
+                continue
+            m = pat_description.match(line.strip())
+            if not m or index + 1 >= len(lines):
+                continue
+            outcome = re.search(r"\.\.\. (ok|FAIL|ERROR|skipped.*)$", lines[index + 1].strip())
+            if outcome:
+                value = outcome.group(1)
+                key = f"{m.group(1)} ({m.group(2)})"
+                status[key] = "passed" if value == "ok" else (
+                    "skipped" if value.startswith("skipped") else value.lower())
+                description = re.sub(r" \.\.\. (?:ok|FAIL|ERROR|skipped.*)$", "",
+                                     lines[index + 1].strip())
+                description_keys[description] = key
     else:
         for line in stdout.splitlines():
             m = re.match(r"^(\S+::\S+) (PASSED|FAILED|ERROR|SKIPPED)", line.strip())
@@ -93,6 +121,8 @@ def parse(python_cmd: list[str], stdout: str, gold: dict) -> dict:
     def lookup(item: str) -> str:
         if item in status:
             return status[item]
+        if item in description_keys:
+            return status[description_keys[item]]
         m = re.match(r"^(\w+) \((.+)\)$", item)
         if m and m.group(2).endswith("." + m.group(1)):
             shortened = f"{m.group(1)} ({m.group(2)[: -len(m.group(1)) - 1]})"
@@ -101,6 +131,19 @@ def parse(python_cmd: list[str], stdout: str, gold: dict) -> dict:
         matches = [v for k, v in status.items() if k.endswith("::" + item) or k.split("::")[-1] == item]
         if matches:
             return matches[0]
+        # Some Django metadata records a test docstring rather than a test address.
+        # Recover a unique test method from a leading phrase such as
+        # "post_processing behaves correctly.". Ambiguous matches remain not-run.
+        phrase = re.sub(r"[^a-z0-9_]+", "_", item.lower()).strip("_")
+        words = [part for part in phrase.split("_") if part]
+        for end in range(len(words), 0, -1):
+            prefix = "_".join(words[:end])
+            phrase_matches = [v for k, v in status.items()
+                              if k.startswith("test_" + prefix + " (")]
+            if len(phrase_matches) == 1:
+                return phrase_matches[0]
+            if phrase_matches:
+                break
         return "not-run"
     f2p = {item: lookup(item) for item in gold["fail_to_pass"]}
     p2p = {item: lookup(item) for item in gold["pass_to_pass"]}
@@ -127,7 +170,9 @@ def main() -> None:
     args = ap.parse_args()
 
     gold = read_json(GOLD / f"{args.qid}.json")
-    out = Path(args.out)
+    # `patch -d <eval_dir>` changes directory before opening -i. Resolve the
+    # output path up front so a relative caller path cannot lose the test patch.
+    out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     eval_dir = RUNS / args.qid / f"eval_{args.label}"
     copy_tree(Path(args.tree), eval_dir)

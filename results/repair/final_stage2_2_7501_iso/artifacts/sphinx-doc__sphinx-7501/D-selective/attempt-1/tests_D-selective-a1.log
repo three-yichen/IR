@@ -1,0 +1,60 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /usr/local/bin/python
+libraries: Sphinx-3.0.2+, docutils-0.17.1
+base tempdir: /tmp/pytest-of-root/pytest-0
+rootdir: /repo
+configfile: setup.cfg
+collecting ... collected 14 items
+
+tests/test_domain_std.py::test_process_doc_handle_figure_caption PASSED  [  7%]
+tests/test_domain_std.py::test_process_doc_handle_table_title PASSED     [ 14%]
+tests/test_domain_std.py::test_get_full_qualified_name PASSED            [ 21%]
+tests/test_domain_std.py::test_glossary PASSED                           [ 28%]
+tests/test_domain_std.py::test_glossary_warning PASSED                   [ 35%]
+tests/test_domain_std.py::test_glossary_comment PASSED                   [ 42%]
+tests/test_domain_std.py::test_glossary_comment2 PASSED                  [ 50%]
+tests/test_domain_std.py::test_glossary_sorted PASSED                    [ 57%]
+tests/test_domain_std.py::test_glossary_alphanumeric PASSED              [ 64%]
+tests/test_domain_std.py::test_glossary_conflicted_labels PASSED         [ 71%]
+tests/test_domain_std.py::test_cmdoption PASSED                          [ 78%]
+tests/test_domain_std.py::test_multiple_cmdoptions PASSED                [ 85%]
+tests/test_domain_std.py::test_productionlist PASSED                     [ 92%]
+tests/test_domain_std.py::test_disabled_docref PASSED                    [100%]
+
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:45
+  /repo/sphinx/util/docutils.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/registry.py:22
+  /repo/sphinx/registry.py:22: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+  /usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+sphinx/util/rst.py:58
+  /repo/sphinx/util/rst.py:58: DeprecationWarning: 'environmentfilter' is renamed to 'pass_environment', the old name will be removed in Jinja 3.1.
+    def heading(env: Environment, text: str, level: int = 1) -> str:
+
+sphinx/jinja2glue.py:106
+  /repo/sphinx/jinja2glue.py:106: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    def warning(context: Dict, message: str, *args: Any, **kwargs: Any) -> str:
+
+tests/test_domain_std.py: 11 warnings
+  /repo/sphinx/jinja2glue.py:184: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    self.environment.globals['debug'] = contextfunction(pformat)
+
+tests/test_domain_std.py: 11 warnings
+  /repo/sphinx/jinja2glue.py:186: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    self.environment.globals['accesskey'] = contextfunction(accesskey)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 14 passed, 32 warnings in 7.14s ========================

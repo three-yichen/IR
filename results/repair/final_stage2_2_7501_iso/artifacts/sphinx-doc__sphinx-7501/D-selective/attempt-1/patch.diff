@@ -1,0 +1,131 @@
+diff --git a/check_7501.py b/check_7501.py
+new file mode 100644
+index 0000000..ab6d23d
+--- /dev/null
++++ b/check_7501.py
+@@ -0,0 +1,40 @@
++from types import SimpleNamespace
++
++from docutils import nodes
++
++from sphinx import addnodes
++from sphinx.domains.std import StandardDomain
++
++
++class Env(SimpleNamespace):
++    def __init__(self):
++        super().__init__(docname='index', domaindata={},
++                         app=SimpleNamespace(registry=SimpleNamespace(enumerable_nodes={})))
++
++
++env = Env()
++domain = StandardDomain(env)
++
++seen = []
++domain.note_object.__globals__['logger'].warning = lambda msg, *args, **kw: seen.append(msg % args)
++
++domain._note_term('MySQL', 'term-mysql')
++domain._note_term('mysql', 'term-mysql-lower')
++assert not seen, seen
++assert domain.objects['term', 'MySQL'] == ('index', 'term-mysql')
++assert domain.objects['term', 'mysql'] == ('index', 'term-mysql-lower')
++assert domain._terms['mysql'] == ('index', 'term-mysql-lower')
++
++domain._note_term('mysql', 'term-mysql-dup')
++assert len(seen) == 1, seen
++assert 'duplicate term description of mysql' in seen[0]
++
++node = addnodes.pending_xref('', refdomain='std', reftype='term',
++                             refexplicit=False, refwarn=True, refdoc='index')
++contnode = nodes.inline('', 'MySQL')
++
++ref = domain._resolve_term_xref(env, 'index', None, 'term', 'MySQL', node, contnode)
++assert ref['refid'] == 'term-mysql', ref
++ref = domain._resolve_term_xref(env, 'index', None, 'term', 'MYSQL', node, contnode)
++assert ref['refid'] == 'term-mysql-dup', ref
++print('OK')
+diff --git a/sphinx/domains/std.py b/sphinx/domains/std.py
+index 52546fb..2d99030 100644
+--- a/sphinx/domains/std.py
++++ b/sphinx/domains/std.py
+@@ -305,7 +305,7 @@ def make_glossary_term(env: "BuildEnvironment", textnodes: Iterable[Node], index
+         term['ids'].append(node_id)
+ 
+     std = cast(StandardDomain, env.get_domain('std'))
+-    std.note_object('term', termtext, node_id, location=term)
++    std._note_term(termtext, node_id, location=term)
+ 
+     # add an index entry too
+     indexnode = addnodes.index()
+@@ -658,6 +658,20 @@ class StandardDomain(Domain):
+                            objtype, name, docname, location=location)
+         self.objects[objtype, name] = (self.env.docname, labelid)
+ 
++    @property
++    def _terms(self) -> Dict[str, Tuple[str, str]]:
++        """.. note:: Will be removed soon. internal use only."""
++        return self.data.setdefault('terms', {})  # (name) -> docname, labelid
++
++    def _note_term(self, term: str, labelid: str, location: Any = None) -> None:
++        """Note a term for cross reference.
++
++        .. note:: Will be removed soon. internal use only.
++        """
++        self.note_object('term', term, labelid, location)
++
++        self._terms[term.lower()] = (self.env.docname, labelid)
++
+     def add_object(self, objtype: str, name: str, docname: str, labelid: str) -> None:
+         warnings.warn('StandardDomain.add_object() is deprecated.',
+                       RemovedInSphinx50Warning)
+@@ -683,6 +697,9 @@ class StandardDomain(Domain):
+         for key, (fn, _l) in list(self.objects.items()):
+             if fn == docname:
+                 del self.objects[key]
++        for key, (fn, _l) in list(self._terms.items()):
++            if fn == docname:
++                del self._terms[key]
+         for key, (fn, _l, _l) in list(self.labels.items()):
+             if fn == docname:
+                 del self.labels[key]
+@@ -698,6 +715,9 @@ class StandardDomain(Domain):
+         for key, data in otherdata['objects'].items():
+             if data[0] in docnames:
+                 self.objects[key] = data
++        for key, data in otherdata['terms'].items():
++            if data[0] in docnames:
++                self._terms[key] = data
+         for key, data in otherdata['labels'].items():
+             if data[0] in docnames:
+                 self.labels[key] = data
+@@ -789,6 +809,8 @@ class StandardDomain(Domain):
+                           RemovedInSphinx40Warning)
+             domain = env.get_domain('citation')
+             return domain.resolve_xref(env, fromdocname, builder, typ, target, node, contnode)
++        elif typ == 'term':
++            resolver = self._resolve_term_xref
+         else:
+             resolver = self._resolve_obj_xref
+ 
+@@ -938,6 +960,21 @@ class StandardDomain(Domain):
+         return make_refnode(builder, fromdocname, docname,
+                             labelid, contnode)
+ 
++    def _resolve_term_xref(self, env: "BuildEnvironment", fromdocname: str,
++                           builder: "Builder", typ: str, target: str,
++                           node: pending_xref, contnode: Element) -> Element:
++        result = self._resolve_obj_xref(env, fromdocname, builder, typ,
++                                        target, node, contnode)
++        if result:
++            return result
++        else:
++            # fallback to case insensitive match
++            if target.lower() in self._terms:
++                docname, labelid = self._terms[target.lower()]
++                return make_refnode(builder, fromdocname, docname, labelid, contnode)
++            else:
++                return None
++
+     def resolve_any_xref(self, env: "BuildEnvironment", fromdocname: str,
+                          builder: "Builder", target: str, node: pending_xref,
+                          contnode: Element) -> List[Tuple[str, Element]]:

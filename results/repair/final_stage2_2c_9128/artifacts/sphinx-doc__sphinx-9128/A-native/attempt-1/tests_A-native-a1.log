@@ -1,0 +1,162 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /usr/local/bin/python
+libraries: Sphinx-4.0.0+, docutils-0.17.1
+base tempdir: /tmp/pytest-of-root/pytest-0
+rootdir: /repo
+configfile: setup.cfg
+collecting ... collected 44 items
+
+tests/test_domain_py.py::test_function_signatures PASSED                 [  2%]
+tests/test_domain_py.py::test_domain_py_xrefs PASSED                     [  4%]
+tests/test_domain_py.py::test_domain_py_xrefs_abbreviations PASSED       [  6%]
+tests/test_domain_py.py::test_domain_py_objects PASSED                   [  9%]
+tests/test_domain_py.py::test_resolve_xref_for_properties PASSED         [ 11%]
+tests/test_domain_py.py::test_domain_py_find_obj PASSED                  [ 13%]
+tests/test_domain_py.py::test_get_full_qualified_name PASSED             [ 15%]
+tests/test_domain_py.py::test_parse_annotation PASSED                    [ 18%]
+tests/test_domain_py.py::test_pyfunction_signature PASSED                [ 20%]
+tests/test_domain_py.py::test_pyfunction_signature_full PASSED           [ 22%]
+tests/test_domain_py.py::test_pyfunction_signature_full_py38 PASSED      [ 25%]
+tests/test_domain_py.py::test_pyfunction_with_number_literals PASSED     [ 27%]
+tests/test_domain_py.py::test_pyfunction_with_union_type_operator PASSED [ 29%]
+tests/test_domain_py.py::test_optional_pyfunction_signature PASSED       [ 31%]
+tests/test_domain_py.py::test_pyexception_signature PASSED               [ 34%]
+tests/test_domain_py.py::test_exceptions_module_is_ignored PASSED        [ 36%]
+tests/test_domain_py.py::test_pydata_signature PASSED                    [ 38%]
+tests/test_domain_py.py::test_pydata_signature_old PASSED                [ 40%]
+tests/test_domain_py.py::test_pydata_with_union_type_operator PASSED     [ 43%]
+tests/test_domain_py.py::test_pyobject_prefix PASSED                     [ 45%]
+tests/test_domain_py.py::test_pydata PASSED                              [ 47%]
+tests/test_domain_py.py::test_pyfunction PASSED                          [ 50%]
+tests/test_domain_py.py::test_pyclass_options PASSED                     [ 52%]
+tests/test_domain_py.py::test_pymethod_options PASSED                    [ 54%]
+tests/test_domain_py.py::test_pyclassmethod PASSED                       [ 56%]
+tests/test_domain_py.py::test_pystaticmethod PASSED                      [ 59%]
+tests/test_domain_py.py::test_pyattribute PASSED                         [ 61%]
+tests/test_domain_py.py::test_pyproperty PASSED                          [ 63%]
+tests/test_domain_py.py::test_pydecorator_signature PASSED               [ 65%]
+tests/test_domain_py.py::test_pydecoratormethod_signature PASSED         [ 68%]
+tests/test_domain_py.py::test_canonical PASSED                           [ 70%]
+tests/test_domain_py.py::test_canonical_definition_overrides PASSED      [ 72%]
+tests/test_domain_py.py::test_canonical_definition_skip FAILED           [ 75%]
+tests/test_domain_py.py::test_canonical_duplicated FAILED                [ 77%]
+tests/test_domain_py.py::test_info_field_list PASSED                     [ 79%]
+tests/test_domain_py.py::test_info_field_list_var PASSED                 [ 81%]
+tests/test_domain_py.py::test_module_index PASSED                        [ 84%]
+tests/test_domain_py.py::test_module_index_submodule PASSED              [ 86%]
+tests/test_domain_py.py::test_module_index_not_collapsed PASSED          [ 88%]
+tests/test_domain_py.py::test_modindex_common_prefix PASSED              [ 90%]
+tests/test_domain_py.py::test_noindexentry PASSED                        [ 93%]
+tests/test_domain_py.py::test_python_python_use_unqualified_type_names PASSED [ 95%]
+tests/test_domain_py.py::test_python_python_use_unqualified_type_names_disabled PASSED [ 97%]
+tests/test_domain_py.py::test_warn_missing_reference PASSED              [100%]
+
+=================================== FAILURES ===================================
+________________________ test_canonical_definition_skip ________________________
+
+app = <SphinxTestApp buildername='html'>
+warning = <_io.StringIO object at 0x72ff0c091670>
+
+    def test_canonical_definition_skip(app, warning):
+        text = (".. py:class:: _io.StringIO\n"
+                ".. py:class:: io.StringIO\n"
+                "   :canonical: _io.StringIO\n")
+    
+        restructuredtext.parse(app, text)
+        assert warning.getvalue() == ""
+    
+        domain = app.env.get_domain('py')
+>       assert domain.objects['_io.StringIO'] == ('index', 'io.StringIO', 'class', False)
+E       AssertionError: assert ObjectEntry(d...anonical=True) == ('index', 'io...class', False)
+E         At index 1 diff: 'id0' != 'io.StringIO'
+E         Full diff:
+E         - ('index', 'io.StringIO', 'class', False)
+E         + ObjectEntry(docname='index', node_id='id0', objtype='class', canonical=True)
+
+tests/test_domain_py.py:893: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v4.0.0+[39;49;00m
+
+# warning: 
+
+__________________________ test_canonical_duplicated ___________________________
+
+app = <SphinxTestApp buildername='html'>
+warning = <_io.StringIO object at 0x72ff0c027670>
+
+    def test_canonical_duplicated(app, warning):
+        text = (".. py:class:: mypackage.StringIO\n"
+                "   :canonical: _io.StringIO\n"
+                ".. py:class:: io.StringIO\n"
+                "   :canonical: _io.StringIO\n")
+    
+        restructuredtext.parse(app, text)
+>       assert warning.getvalue() != ""
+E       AssertionError: assert '' != ''
+E        +  where '' = <built-in method getvalue of _io.StringIO object at 0x72ff0c027670>()
+E        +    where <built-in method getvalue of _io.StringIO object at 0x72ff0c027670> = <_io.StringIO object at 0x72ff0c027670>.getvalue
+
+tests/test_domain_py.py:903: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v4.0.0+[39;49;00m
+
+# warning: 
+
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:44
+  /repo/sphinx/util/docutils.py:44: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/highlighting.py:67
+  /repo/sphinx/highlighting.py:67: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if tuple(LooseVersion(pygmentsversion).version) <= (2, 7, 4):
+
+sphinx/registry.py:24
+  /repo/sphinx/registry.py:24: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+  /usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+sphinx/util/rst.py:55
+  /repo/sphinx/util/rst.py:55: DeprecationWarning: 'environmentfilter' is renamed to 'pass_environment', the old name will be removed in Jinja 3.1.
+    def heading(env: Environment, text: str, level: int = 1) -> str:
+
+tests/test_domain_py.py::test_domain_py_xrefs
+  /repo/sphinx/jinja2glue.py:105: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    def warning(context: Dict, message: str, *args: Any, **kwargs: Any) -> str:
+
+tests/test_domain_py.py: 38 warnings
+  /repo/sphinx/jinja2glue.py:183: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    self.environment.globals['debug'] = contextfunction(pformat)
+
+tests/test_domain_py.py: 38 warnings
+  /repo/sphinx/jinja2glue.py:185: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    self.environment.globals['accesskey'] = contextfunction(accesskey)
+
+tests/test_domain_py.py: 34 warnings
+  /repo/sphinx/ext/extlinks.py:59: RemovedInSphinx60Warning: extlinks: Sphinx-6.0 will require a caption string to contain exactly one '%s' and all other '%' need to be escaped as '%%'.
+    warnings.warn('extlinks: Sphinx-6.0 will require a caption string to '
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_domain_py.py::test_canonical_definition_skip - AssertionErr...
+FAILED tests/test_domain_py.py::test_canonical_duplicated - AssertionError: a...
+================= 2 failed, 42 passed, 121 warnings in 12.50s ==================

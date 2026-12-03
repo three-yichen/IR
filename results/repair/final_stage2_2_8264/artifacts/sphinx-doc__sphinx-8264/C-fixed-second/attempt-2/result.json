@@ -1,0 +1,40 @@
+{
+  "qid": "sphinx-doc__sphinx-8264",
+  "label": "C-fixed-second-a2",
+  "repo": "sphinx-doc/sphinx",
+  "modules": "tests/test_util_typing.py",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "tests/test_util_typing.py",
+    "-v",
+    "-p",
+    "no:cacheprovider",
+    "--tb=long"
+  ],
+  "exit_code": 1,
+  "seconds": 5.33,
+  "timed_out": false,
+  "fail_to_pass": {
+    "tests/test_util_typing.py::test_stringify_broken_type_hints": "failed"
+  },
+  "pass_to_pass_ran": {
+    "tests/test_util_typing.py::test_stringify": "passed",
+    "tests/test_util_typing.py::test_stringify_type_hints_containers": "passed",
+    "tests/test_util_typing.py::test_stringify_Annotated": "passed",
+    "tests/test_util_typing.py::test_stringify_type_hints_string": "passed",
+    "tests/test_util_typing.py::test_stringify_type_hints_Callable": "passed",
+    "tests/test_util_typing.py::test_stringify_type_hints_Union": "passed",
+    "tests/test_util_typing.py::test_stringify_type_hints_typevars": "passed",
+    "tests/test_util_typing.py::test_stringify_type_hints_custom_class": "passed",
+    "tests/test_util_typing.py::test_stringify_type_hints_alias": "passed"
+  },
+  "p2p_regressions": [],
+  "resolved_f2p": false,
+  "resolved": false,
+  "f2p_passed": 0,
+  "f2p_total": 1,
+  "p2p_ran": 9,
+  "log_path": "/mnt/f/IR/IR/.scratch/stage2_2_8264/sphinx-doc__sphinx-8264/C-fixed-second/attempt-2/tests_C-fixed-second-a2.log"
+}

@@ -1,0 +1,43 @@
+{
+  "qid": "sphinx-doc__sphinx-7501",
+  "label": "B-rrf-blind-retry-a2",
+  "repo": "sphinx-doc/sphinx",
+  "modules": "tests/test_domain_std.py",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "tests/test_domain_std.py",
+    "-v",
+    "-p",
+    "no:cacheprovider",
+    "--tb=long"
+  ],
+  "exit_code": 1,
+  "seconds": 13.01,
+  "timed_out": false,
+  "fail_to_pass": {
+    "tests/test_domain_std.py::test_glossary": "failed"
+  },
+  "pass_to_pass_ran": {
+    "tests/test_domain_std.py::test_process_doc_handle_figure_caption": "passed",
+    "tests/test_domain_std.py::test_process_doc_handle_table_title": "passed",
+    "tests/test_domain_std.py::test_get_full_qualified_name": "passed",
+    "tests/test_domain_std.py::test_glossary_warning": "passed",
+    "tests/test_domain_std.py::test_glossary_comment": "passed",
+    "tests/test_domain_std.py::test_glossary_comment2": "passed",
+    "tests/test_domain_std.py::test_glossary_sorted": "passed",
+    "tests/test_domain_std.py::test_glossary_alphanumeric": "passed",
+    "tests/test_domain_std.py::test_glossary_conflicted_labels": "passed",
+    "tests/test_domain_std.py::test_cmdoption": "passed",
+    "tests/test_domain_std.py::test_multiple_cmdoptions": "passed",
+    "tests/test_domain_std.py::test_disabled_docref": "passed"
+  },
+  "p2p_regressions": [],
+  "resolved_f2p": false,
+  "resolved": false,
+  "f2p_passed": 0,
+  "f2p_total": 1,
+  "p2p_ran": 12,
+  "log_path": "/mnt/f/IR/IR/.scratch/stage2_2_7501/sphinx-doc__sphinx-7501/B-rrf-blind-retry/attempt-2/tests_B-rrf-blind-retry-a2.log"
+}

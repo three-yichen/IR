@@ -1,0 +1,160 @@
+diff --git a/sphinx/util/typing.py b/sphinx/util/typing.py
+index 4dac3b6..6b0ffa1 100644
+--- a/sphinx/util/typing.py
++++ b/sphinx/util/typing.py
+@@ -108,7 +108,7 @@ def _stringify_py37(annotation: Any) -> str:
+         # only make them appear twice
+         return repr(annotation)
+ 
+-    if getattr(annotation, '__args__', None):
++    if getattr(annotation, '__args__', None) and isinstance(annotation.__args__, tuple):
+         if qualname == 'Union':
+             if len(annotation.__args__) > 1 and annotation.__args__[-1] is NoneType:
+                 if len(annotation.__args__) > 2:
+diff --git a/tmp_check_typing.py b/tmp_check_typing.py
+new file mode 100644
+index 0000000..40feeb2
+--- /dev/null
++++ b/tmp_check_typing.py
+@@ -0,0 +1,18 @@
++from sphinx.util.typing import stringify
++from typing import List, Dict, Tuple, Optional, Union, Callable, Generator
++
++
++class BrokenType:
++    __args__ = int
++
++
++print('broken:', stringify(BrokenType))
++print('nested:', stringify(List[BrokenType]))
++print('list:', stringify(List[int]))
++print('dict:', stringify(Dict[str, float]))
++print('tuple:', stringify(Tuple[str, ...]))
++print('opt:', stringify(Optional[int]))
++print('union:', stringify(Union[int, str]))
++print('callable:', stringify(Callable[[str], int]))
++print('gen:', stringify(Generator[None, None, None]))
++print('plain List:', stringify(List))
+diff --git a/tmp_cmp_typing.py b/tmp_cmp_typing.py
+new file mode 100644
+index 0000000..9670f3a
+--- /dev/null
++++ b/tmp_cmp_typing.py
+@@ -0,0 +1,117 @@
++import sys
++import typing
++from typing import (Any, Callable, Dict, Generic, List, Optional, Tuple, TypeVar,
++                    Union, Generator, Iterable, Mapping, Set, Type, ClassVar)
++
++import sphinx.util.typing as new
++
++NoneType = new.NoneType
++T = TypeVar('T')
++KT = TypeVar('KT')
++VT = TypeVar('VT')
++
++
++class MyClass1:
++    pass
++
++
++class MyClass2(MyClass1):
++    __qualname__ = '<MyClass2>'
++
++
++class MyList(List[T]):
++    pass
++
++
++def old_stringify(annotation):
++    if isinstance(annotation, str):
++        if annotation.startswith("'") and annotation.endswith("'"):
++            return annotation[1:-2]
++        else:
++            return annotation
++    elif isinstance(annotation, TypeVar):
++        return annotation.__name__
++    elif not annotation:
++        return repr(annotation)
++    elif annotation is NoneType:
++        return 'None'
++    elif (getattr(annotation, '__module__', None) == 'builtins' and
++          hasattr(annotation, '__qualname__')):
++        return annotation.__qualname__
++    elif annotation is Ellipsis:
++        return '...'
++    return old_stringify_py37(annotation)
++
++
++def old_stringify_py37(annotation):
++    module = getattr(annotation, '__module__', None)
++    if module == 'typing':
++        if getattr(annotation, '_name', None):
++            qualname = annotation._name
++        elif getattr(annotation, '__qualname__', None):
++            qualname = annotation.__qualname__
++        elif getattr(annotation, '__forward_arg__', None):
++            qualname = annotation.__forward_arg__
++        else:
++            qualname = old_stringify(annotation.__origin__)
++    elif hasattr(annotation, '__qualname__'):
++        qualname = '%s.%s' % (module, annotation.__qualname__)
++    elif hasattr(annotation, '__origin__'):
++        qualname = old_stringify(annotation.__origin__)
++    else:
++        return repr(annotation)
++
++    if getattr(annotation, '__args__', None):
++        if qualname == 'Union':
++            if len(annotation.__args__) > 1 and annotation.__args__[-1] is NoneType:
++                if len(annotation.__args__) > 2:
++                    args = ', '.join(old_stringify(a) for a in annotation.__args__[:-1])
++                    return 'Optional[Union[%s]]' % args
++                else:
++                    return 'Optional[%s]' % old_stringify(annotation.__args__[0])
++            else:
++                args = ', '.join(old_stringify(a) for a in annotation.__args__)
++                return 'Union[%s]' % args
++        elif qualname == 'Callable':
++            args = ', '.join(old_stringify(a) for a in annotation.__args__[:-1])
++            returns = old_stringify(annotation.__args__[-1])
++            return '%s[[%s], %s]' % (qualname, args, returns)
++        elif str(annotation).startswith('typing.Annotated'):
++            return old_stringify(annotation.__args__[0])
++        elif all(new.is_system_TypeVar(a) for a in annotation.__args__):
++            return qualname
++        else:
++            args = ', '.join(old_stringify(a) for a in annotation.__args__)
++            return '%s[%s]' % (qualname, args)
++    return qualname
++
++
++samples = [
++    int, str, None, Ellipsis, Any, T, KT, MyClass1, MyClass2, MyList,
++    List, Dict, Tuple, Set, Type, Callable, Generator, Iterable, Mapping,
++    List[int], List[str], Dict[str, float], Tuple[str, str, str], Tuple[str, ...],
++    List[Dict[str, Tuple]], MyList[Tuple[int, int]], Generator[None, None, None],
++    'int', 'Tuple[str]', 'unknown', List['int'],
++    Callable[[str], int], Callable[..., int],
++    Optional[int], Union[str, None], Union[int, str], Union[int, MyClass1, None],
++    Union[MyClass1, MyClass2], List[T], Dict[KT, VT], Type[MyClass1],
++    List[Optional[List[int]]], ClassVar[int],
++]
++
++if hasattr(typing, 'Annotated'):
++    samples.append(typing.Annotated[int, 'foo'])
++
++failures = 0
++for s in samples:
++    try:
++        o = old_stringify(s)
++    except Exception as exc:
++        o = 'OLD-ERROR: %r' % exc
++    n = new.stringify(s)
++    status = 'OK  ' if o == n else 'DIFF'
++    if o != n:
++        failures += 1
++    print('%s %-40s old=%r new=%r' % (status, str(s)[:40], o, n))
++
++print('failures:', failures)
++sys.exit(1 if failures else 0)

@@ -1,0 +1,46 @@
+diff --git a/django/contrib/staticfiles/storage.py b/django/contrib/staticfiles/storage.py
+index 494890c..b1991b5 100644
+--- a/django/contrib/staticfiles/storage.py
++++ b/django/contrib/staticfiles/storage.py
+@@ -226,22 +226,39 @@ class HashedFilesMixin:
+             path for path in paths
+             if matches_patterns(path, self._patterns)
+         ]
++        # Store the results of the processing for each file, so that each file
++        # is yielded back only once, with its final hashed name, once all the
++        # passes are done.
++        results = {}
++
++        def store_result(name, hashed_name, processed):
++            previous = results.get(name)
++            if (
++                isinstance(processed, Exception) or
++                previous is None or
++                not isinstance(previous[1], Exception)
++            ):
++                results[name] = (hashed_name, processed)
++
+         # Do a single pass first. Post-process all files once, then repeat for
+         # adjustable files.
+         for name, hashed_name, processed, _ in self._post_process(paths, adjustable_paths, hashed_files):
+-            yield name, hashed_name, processed
++            store_result(name, hashed_name, processed)
+ 
+         paths = {path: paths[path] for path in adjustable_paths}
+ 
+         for i in range(self.max_post_process_passes):
+             substitutions = False
+             for name, hashed_name, processed, subst in self._post_process(paths, adjustable_paths, hashed_files):
+-                yield name, hashed_name, processed
++                store_result(name, hashed_name, processed)
+                 substitutions = substitutions or subst
+ 
+             if not substitutions:
+                 break
+ 
++        for name, (hashed_name, processed) in results.items():
++            yield name, hashed_name, processed
++
+         if substitutions:
+             yield 'All', None, RuntimeError('Max post-process passes exceeded.')
+ 

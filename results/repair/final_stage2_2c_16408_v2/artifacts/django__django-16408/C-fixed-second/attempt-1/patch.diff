@@ -1,0 +1,414 @@
+diff --git a/_repro_16408.py b/_repro_16408.py
+new file mode 100644
+index 0000000..e907450
+--- /dev/null
++++ b/_repro_16408.py
+@@ -0,0 +1,51 @@
++﻿import types
++if not hasattr(types, "NoneType"):
++    types.NoneType = type(None)
++import django
++from django.conf import settings
++settings.configure(
++    INSTALLED_APPS=[],
++    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
++)
++django.setup()
++from django.db import models, connection
++
++class Tournament(models.Model):
++    name = models.CharField(max_length=30)
++    class Meta:
++        app_label = "repro"
++
++class Pool(models.Model):
++    name = models.CharField(max_length=30)
++    tournament = models.ForeignKey(Tournament, models.CASCADE)
++    class Meta:
++        app_label = "repro"
++
++class PoolStyle(models.Model):
++    name = models.CharField(max_length=30)
++    pool = models.OneToOneField(Pool, models.CASCADE)
++    class Meta:
++        app_label = "repro"
++
++with connection.schema_editor() as se:
++    se.create_model(Tournament)
++    se.create_model(Pool)
++    se.create_model(PoolStyle)
++
++t = Tournament.objects.create(name="t")
++p = Pool.objects.create(name="p", tournament=t)
++ps = PoolStyle.objects.create(name="ps", pool=p)
++
++from django.db.models import FilteredRelation
++qs = PoolStyle.objects.annotate(
++    tournament_pool=FilteredRelation("pool__tournament__pool"),
++).select_related("tournament_pool")
++print(qs.query)
++print("select_related:", qs.query.select_related)
++res = list(qs)
++print("root pool is p:", res[0].pool == p)
++print("pool.tournament:", res[0].pool.tournament)
++print("tournament_pool:", res[0].tournament_pool, res[0].tournament_pool._state.fields_cache)
++print("tournament_pool.tournament:", res[0].tournament_pool.tournament)
++print("tournament_pool.tournament cache:", res[0].tournament_pool._state.fields_cache)
++print("root fields_cache:", res[0]._state.fields_cache)
+diff --git a/_repro_body.py b/_repro_body.py
+new file mode 100644
+index 0000000..a4d0590
+--- /dev/null
++++ b/_repro_body.py
+@@ -0,0 +1,47 @@
++﻿from django.conf import settings
++settings.configure(
++    INSTALLED_APPS=[],
++    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
++)
++django.setup()
++from django.db import models, connection
++
++class Tournament(models.Model):
++    name = models.CharField(max_length=30)
++    class Meta:
++        app_label = "repro"
++
++class Pool(models.Model):
++    name = models.CharField(max_length=30)
++    tournament = models.ForeignKey(Tournament, models.CASCADE)
++    class Meta:
++        app_label = "repro"
++
++class PoolStyle(models.Model):
++    name = models.CharField(max_length=30)
++    pool = models.OneToOneField(Pool, models.CASCADE)
++    class Meta:
++        app_label = "repro"
++
++with connection.schema_editor() as se:
++    se.create_model(Tournament)
++    se.create_model(Pool)
++    se.create_model(PoolStyle)
++
++t = Tournament.objects.create(name="t")
++p = Pool.objects.create(name="p", tournament=t)
++ps = PoolStyle.objects.create(name="ps", pool=p)
++
++from django.db.models import FilteredRelation
++qs = PoolStyle.objects.annotate(
++    tournament_pool=FilteredRelation("pool__tournament__pool"),
++).select_related("tournament_pool")
++print(qs.query)
++print("select_related:", qs.query.select_related)
++res = list(qs)
++print("root pool is p:", res[0].pool == p)
++print("pool.tournament:", res[0].pool.tournament)
++print("tournament_pool:", res[0].tournament_pool, res[0].tournament_pool._state.fields_cache)
++print("tournament_pool.tournament:", res[0].tournament_pool.tournament)
++print("tournament_pool.tournament cache:", res[0].tournament_pool._state.fields_cache)
++print("root fields_cache:", res[0]._state.fields_cache)
+diff --git a/_repro_boot.py b/_repro_boot.py
+new file mode 100644
+index 0000000..34fd09a
+--- /dev/null
++++ b/_repro_boot.py
+@@ -0,0 +1,4 @@
++﻿import types
++if not hasattr(types, "NoneType"):
++    types.NoneType = type(None)
++import django
+diff --git a/_repro_debug.py b/_repro_debug.py
+new file mode 100644
+index 0000000..982c522
+--- /dev/null
++++ b/_repro_debug.py
+@@ -0,0 +1,38 @@
++﻿import types
++if not hasattr(types, "NoneType"):
++    types.NoneType = type(None)
++import django
++from django.conf import settings
++settings.configure(
++    INSTALLED_APPS=[],
++    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
++)
++django.setup()
++from django.db import models, connection
++
++class Tournament(models.Model):
++    name = models.CharField(max_length=30)
++    class Meta:
++        app_label = "repro"
++
++class Pool(models.Model):
++    name = models.CharField(max_length=30)
++    tournament = models.ForeignKey(Tournament, models.CASCADE)
++    class Meta:
++        app_label = "repro"
++
++class PoolStyle(models.Model):
++    name = models.CharField(max_length=30)
++    pool = models.OneToOneField(Pool, models.CASCADE)
++    class Meta:
++        app_label = "repro"
++
++from django.db.models.sql.query import Query
++q = Query(PoolStyle)
++print("field names:", [f.name for f in PoolStyle._meta.get_fields()])
++print("related query names:", [(f.name, f.related_query_name()) for f in Pool._meta.get_fields() if f.auto_created])
++for name in ["pool__tournament__pool", "pool__tournament", "pool"]:
++    try:
++        print(name, "->", q.solve_lookup_type(name))
++    except Exception as e:
++        print(name, "ERROR", e)
+diff --git a/_repro_debug2.py b/_repro_debug2.py
+new file mode 100644
+index 0000000..e3ecb6f
+--- /dev/null
++++ b/_repro_debug2.py
+@@ -0,0 +1,38 @@
++﻿import types
++if not hasattr(types, "NoneType"):
++    types.NoneType = type(None)
++import django
++from django.conf import settings
++settings.configure(
++    INSTALLED_APPS=[],
++    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
++)
++django.setup()
++from django.db import models, connection
++
++class Tournament(models.Model):
++    name = models.CharField(max_length=30)
++    class Meta:
++        app_label = "repro"
++
++class Pool(models.Model):
++    name = models.CharField(max_length=30)
++    tournament = models.ForeignKey(Tournament, models.CASCADE)
++    class Meta:
++        app_label = "repro"
++
++class PoolStyle(models.Model):
++    name = models.CharField(max_length=30)
++    pool = models.OneToOneField(Pool, models.CASCADE)
++    class Meta:
++        app_label = "repro"
++
++from django.db.models.sql.query import Query
++q = Query(PoolStyle)
++print("field names:", [f.name for f in PoolStyle._meta.get_fields()])
++print("Pool related query names:", [(f.name, f.related_query_name()) for f in Pool._meta.get_fields() if f.is_relation])
++for name in ["pool__tournament__pool", "pool__tournament", "pool"]:
++    try:
++        print(name, "->", q.solve_lookup_type(name))
++    except Exception as e:
++        print(name, "ERROR", type(e).__name__, e)
+diff --git a/_repro_debug3.py b/_repro_debug3.py
+new file mode 100644
+index 0000000..8bcd83b
+--- /dev/null
++++ b/_repro_debug3.py
+@@ -0,0 +1,31 @@
++﻿import types
++if not hasattr(types, "NoneType"):
++    types.NoneType = type(None)
++import django
++from django.conf import settings
++settings.configure(INSTALLED_APPS=[], DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}})
++django.setup()
++from django.db import models
++
++class Tournament(models.Model):
++    name = models.CharField(max_length=30)
++    class Meta:
++        app_label = "repro"
++
++class Pool(models.Model):
++    name = models.CharField(max_length=30)
++    tournament = models.ForeignKey(Tournament, models.CASCADE)
++    class Meta:
++        app_label = "repro"
++
++class PoolStyle(models.Model):
++    name = models.CharField(max_length=30)
++    pool = models.OneToOneField(Pool, models.CASCADE)
++    class Meta:
++        app_label = "repro"
++
++print("Tournament fields:", [(f.name, type(f).__name__, getattr(f, "auto_created", None)) for f in Tournament._meta.get_fields()])
++print("Pool fields:", [(f.name, type(f).__name__, getattr(f, "auto_created", None)) for f in Pool._meta.get_fields()])
++rel = Pool._meta.get_field("tournament").remote_field
++print("reverse rel:", rel, rel.name, rel.related_query_name(), rel.get_accessor_name())
++print("Tournament.get_field('pool'):", Tournament._meta.get_field("pool"))
+diff --git a/_repro_real.py b/_repro_real.py
+new file mode 100644
+index 0000000..05c0db6
+--- /dev/null
++++ b/_repro_real.py
+@@ -0,0 +1,36 @@
++﻿import types
++if not hasattr(types, "NoneType"):
++    types.NoneType = type(None)
++import sys
++import django
++from django.conf import settings
++settings.configure(
++    INSTALLED_APPS=["known_related_objects"],
++    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
++)
++django.setup()
++from django.db import connection
++from django.db.models import FilteredRelation
++from known_related_objects.models import Tournament, Pool, PoolStyle
++
++with connection.schema_editor() as se:
++    se.create_model(Tournament)
++    se.create_model(Pool)
++    se.create_model(PoolStyle)
++
++t = Tournament.objects.create(name="t")
++p = Pool.objects.create(name="p", tournament=t)
++ps = PoolStyle.objects.create(name="ps", pool=p)
++
++qs = PoolStyle.objects.annotate(
++    tournament_pool=FilteredRelation("pool__tournament__pool"),
++).select_related("tournament_pool")
++print(qs.query)
++print("select_related:", qs.query.select_related)
++res = list(qs)
++print("root pool is p:", res[0].pool == p)
++print("pool.tournament:", res[0].pool.tournament)
++print("tournament_pool:", res[0].tournament_pool)
++print("tournament_pool cache:", res[0].tournament_pool._state.fields_cache)
++print("tournament_pool.tournament:", res[0].tournament_pool.tournament)
++print("root fields_cache:", res[0]._state.fields_cache)
+diff --git a/_repro_real2.py b/_repro_real2.py
+new file mode 100644
+index 0000000..2b65bf3
+--- /dev/null
++++ b/_repro_real2.py
+@@ -0,0 +1,36 @@
++﻿import types
++if not hasattr(types, "NoneType"):
++    types.NoneType = type(None)
++import django
++from django.conf import settings
++settings.configure(
++    INSTALLED_APPS=["known_related_objects"],
++    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
++)
++django.setup()
++from django.db import connection
++from django.db.models import FilteredRelation
++from known_related_objects.models import Tournament, Organiser, Pool, PoolStyle
++
++with connection.schema_editor() as se:
++    se.create_model(Tournament)
++    se.create_model(Organiser)
++    se.create_model(Pool)
++    se.create_model(PoolStyle)
++
++t = Tournament.objects.create(name="t")
++p = Pool.objects.create(name="p", tournament=t)
++ps = PoolStyle.objects.create(name="ps", pool=p)
++
++qs = PoolStyle.objects.annotate(
++    tournament_pool=FilteredRelation("pool__tournament__pool"),
++).select_related("tournament_pool")
++print(qs.query)
++print("select_related:", qs.query.select_related)
++res = list(qs)
++print("root pool is p:", res[0].pool == p)
++print("pool.tournament:", res[0].pool.tournament)
++print("tournament_pool:", res[0].tournament_pool)
++print("tournament_pool cache:", res[0].tournament_pool._state.fields_cache)
++print("tournament_pool.tournament:", res[0].tournament_pool.tournament)
++print("root fields_cache:", res[0]._state.fields_cache)
+diff --git a/_repro_real3.py b/_repro_real3.py
+new file mode 100644
+index 0000000..09c1c20
+--- /dev/null
++++ b/_repro_real3.py
+@@ -0,0 +1,36 @@
++﻿import types
++if not hasattr(types, "NoneType"):
++    types.NoneType = type(None)
++import django
++from django.conf import settings
++settings.configure(
++    INSTALLED_APPS=["known_related_objects"],
++    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
++)
++django.setup()
++from django.db import connection
++from django.db.models import FilteredRelation
++from known_related_objects.models import Tournament, Organiser, Pool, PoolStyle
++
++with connection.schema_editor() as se:
++    se.create_model(Tournament)
++    se.create_model(Organiser)
++    se.create_model(Pool)
++    se.create_model(PoolStyle)
++
++t = Tournament.objects.create(name="t")`norg = Organiser.objects.create(name="o")
++p = Pool.objects.create(name="p", tournament=t, organiser=org)
++ps = PoolStyle.objects.create(name="ps", pool=p)
++
++qs = PoolStyle.objects.annotate(
++    tournament_pool=FilteredRelation("pool__tournament__pool"),
++).select_related("tournament_pool")
++print(qs.query)
++print("select_related:", qs.query.select_related)
++res = list(qs)
++print("root pool is p:", res[0].pool == p)
++print("pool.tournament:", res[0].pool.tournament)
++print("tournament_pool:", res[0].tournament_pool)
++print("tournament_pool cache:", res[0].tournament_pool._state.fields_cache)
++print("tournament_pool.tournament:", res[0].tournament_pool.tournament)
++print("root fields_cache:", res[0]._state.fields_cache)
+diff --git a/_repro_real4.py b/_repro_real4.py
+new file mode 100644
+index 0000000..bc0bd8a
+--- /dev/null
++++ b/_repro_real4.py
+@@ -0,0 +1,37 @@
++﻿import types
++if not hasattr(types, "NoneType"):
++    types.NoneType = type(None)
++import django
++from django.conf import settings
++settings.configure(
++    INSTALLED_APPS=["known_related_objects"],
++    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
++)
++django.setup()
++from django.db import connection
++from django.db.models import FilteredRelation
++from known_related_objects.models import Tournament, Organiser, Pool, PoolStyle
++
++with connection.schema_editor() as se:
++    se.create_model(Tournament)
++    se.create_model(Organiser)
++    se.create_model(Pool)
++    se.create_model(PoolStyle)
++
++t = Tournament.objects.create(name="t")
++org = Organiser.objects.create(name="o")
++p = Pool.objects.create(name="p", tournament=t, organiser=org)
++ps = PoolStyle.objects.create(name="ps", pool=p)
++
++qs = PoolStyle.objects.annotate(
++    tournament_pool=FilteredRelation("pool__tournament__pool"),
++).select_related("tournament_pool")
++print(qs.query)
++print("select_related:", qs.query.select_related)
++res = list(qs)
++print("root pool is p:", res[0].pool == p)
++print("pool.tournament:", res[0].pool.tournament)
++print("tournament_pool:", res[0].tournament_pool)
++print("tournament_pool cache:", res[0].tournament_pool._state.fields_cache)
++print("tournament_pool.tournament:", res[0].tournament_pool.tournament)
++print("root fields_cache:", res[0]._state.fields_cache)

@@ -1,0 +1,80 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /usr/local/bin/python
+libraries: Sphinx-4.3.0+, docutils-0.17.1
+base tempdir: /tmp/pytest-of-root/pytest-0
+rootdir: /repo
+configfile: setup.cfg
+collecting ... collected 46 items
+
+tests/test_domain_py.py::test_function_signatures PASSED                 [  2%]
+tests/test_domain_py.py::test_domain_py_xrefs PASSED                     [  4%]
+tests/test_domain_py.py::test_domain_py_xrefs_abbreviations PASSED       [  6%]
+tests/test_domain_py.py::test_domain_py_objects PASSED                   [  8%]
+tests/test_domain_py.py::test_resolve_xref_for_properties PASSED         [ 10%]
+tests/test_domain_py.py::test_domain_py_find_obj PASSED                  [ 13%]
+tests/test_domain_py.py::test_domain_py_canonical PASSED                 [ 15%]
+tests/test_domain_py.py::test_get_full_qualified_name PASSED             [ 17%]
+tests/test_domain_py.py::test_parse_annotation PASSED                    [ 19%]
+tests/test_domain_py.py::test_parse_annotation_Literal PASSED            [ 21%]
+tests/test_domain_py.py::test_pyfunction_signature PASSED                [ 23%]
+tests/test_domain_py.py::test_pyfunction_signature_full PASSED           [ 26%]
+tests/test_domain_py.py::test_pyfunction_signature_full_py38 PASSED      [ 28%]
+tests/test_domain_py.py::test_pyfunction_with_number_literals PASSED     [ 30%]
+tests/test_domain_py.py::test_pyfunction_with_union_type_operator PASSED [ 32%]
+tests/test_domain_py.py::test_optional_pyfunction_signature PASSED       [ 34%]
+tests/test_domain_py.py::test_pyexception_signature PASSED               [ 36%]
+tests/test_domain_py.py::test_pydata_signature PASSED                    [ 39%]
+tests/test_domain_py.py::test_pydata_signature_old PASSED                [ 41%]
+tests/test_domain_py.py::test_pydata_with_union_type_operator PASSED     [ 43%]
+tests/test_domain_py.py::test_pyobject_prefix PASSED                     [ 45%]
+tests/test_domain_py.py::test_pydata PASSED                              [ 47%]
+tests/test_domain_py.py::test_pyfunction PASSED                          [ 50%]
+tests/test_domain_py.py::test_pyclass_options PASSED                     [ 52%]
+tests/test_domain_py.py::test_pymethod_options PASSED                    [ 54%]
+tests/test_domain_py.py::test_pyclassmethod PASSED                       [ 56%]
+tests/test_domain_py.py::test_pystaticmethod PASSED                      [ 58%]
+tests/test_domain_py.py::test_pyattribute PASSED                         [ 60%]
+tests/test_domain_py.py::test_pyproperty PASSED                          [ 63%]
+tests/test_domain_py.py::test_pydecorator_signature PASSED               [ 65%]
+tests/test_domain_py.py::test_pydecoratormethod_signature PASSED         [ 67%]
+tests/test_domain_py.py::test_canonical PASSED                           [ 69%]
+tests/test_domain_py.py::test_canonical_definition_overrides PASSED      [ 71%]
+tests/test_domain_py.py::test_canonical_definition_skip PASSED           [ 73%]
+tests/test_domain_py.py::test_canonical_duplicated PASSED                [ 76%]
+tests/test_domain_py.py::test_info_field_list PASSED                     [ 78%]
+tests/test_domain_py.py::test_info_field_list_piped_type PASSED          [ 80%]
+tests/test_domain_py.py::test_info_field_list_var PASSED                 [ 82%]
+tests/test_domain_py.py::test_module_index PASSED                        [ 84%]
+tests/test_domain_py.py::test_module_index_submodule PASSED              [ 86%]
+tests/test_domain_py.py::test_module_index_not_collapsed PASSED          [ 89%]
+tests/test_domain_py.py::test_modindex_common_prefix PASSED              [ 91%]
+tests/test_domain_py.py::test_noindexentry PASSED                        [ 93%]
+tests/test_domain_py.py::test_python_python_use_unqualified_type_names PASSED [ 95%]
+tests/test_domain_py.py::test_python_python_use_unqualified_type_names_disabled PASSED [ 97%]
+tests/test_domain_py.py::test_warn_missing_reference PASSED              [100%]
+
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:44
+  /repo/sphinx/util/docutils.py:44: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/highlighting.py:67
+  /repo/sphinx/highlighting.py:67: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if tuple(LooseVersion(pygmentsversion).version) <= (2, 7, 4):
+
+sphinx/registry.py:24
+  /repo/sphinx/registry.py:24: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+  /usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 46 passed, 9 warnings in 13.17s ========================

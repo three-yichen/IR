@@ -77,6 +77,10 @@ def classify(
             patch_bytes=patch_bytes, p2p_regressions=p2p_regressions,
             f2p_passed=f2p_passed, f2p_total=f2p_total, timed_out=timed_out,
         )
+    # A supplied profile is the authoritative snapshot of the attempt. The
+    # keyword defaults remain for direct calls, but must not erase patch evidence
+    # already recorded in the profile.
+    effective_patch_bytes = int(profile.patch_bytes)
     changed = list(profile.changed_files)
     evidence = list(profile.evidence_files)
     trace_files = list(profile.unseen_trace) + list(profile.changed_in_trace)
@@ -156,7 +160,7 @@ def classify(
             "retain the current evidence and repair the patch; skip another retrieval",
         )
 
-    if failing and patch_bytes <= 0 and (not evidence or unseen_trace):
+    if failing and effective_patch_bytes <= 0 and (not evidence or unseen_trace):
         return Attribution(
             RETRIEVAL_GAP,
             0.82 if not evidence else 0.76,

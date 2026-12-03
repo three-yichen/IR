@@ -1,0 +1,7 @@
+qid,arm,round,recall_at_10,mrr_at_10,gold_hits_at_10,gold_files,candidate_files,seconds,scope,view_source,view_verified
+sphinx-doc__sphinx-7501,A-native,initial,0.0,0.0,0,1,10,8.28,version,git,True
+sphinx-doc__sphinx-7501,B-rrf-blind-retry,initial,0.0,0.0,0,1,10,8.28,version,git,True
+sphinx-doc__sphinx-7501,C-fixed-second,initial,0.0,0.0,0,1,10,8.28,version,git,True
+sphinx-doc__sphinx-7501,C-fixed-second,supplemental,1.0,0.125,1,1,10,7.56,version,git,True
+sphinx-doc__sphinx-7501,D-selective,initial,0.0,0.0,0,1,10,8.28,version,git,True
+sphinx-doc__sphinx-7501,E-feedback-retry,initial,0.0,0.0,0,1,10,8.28,version,git,True

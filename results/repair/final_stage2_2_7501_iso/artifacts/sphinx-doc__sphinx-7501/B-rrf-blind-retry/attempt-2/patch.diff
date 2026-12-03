@@ -1,0 +1,47 @@
+diff --git a/_repro.py b/_repro.py
+new file mode 100644
+index 0000000..ef071b8
+--- /dev/null
++++ b/_repro.py
+@@ -0,0 +1,41 @@
++
++import os, tempfile
++srcdir = tempfile.mkdtemp()
++open(os.path.join(srcdir, 'conf.py'), 'w').write('master_doc = "index"\nproject="x"\n')
++open(os.path.join(srcdir, 'index.rst'), 'w').write("""Index
++=====
++
++.. glossary::
++
++   MySQL
++       The database.
++
++   mysql
++       Another.
++
++Refs: :term:`MySQL`, :term:`mysql`.
++
++.. glossary::
++
++   boson
++      Particle.
++
++   *Fermion*
++      Particle two.
++
++Refs: :term:`*Fermion*`.
++""")
++from sphinx.application import Sphinx
++for builder in ('html', 'text'):
++    out = tempfile.mkdtemp()
++    warn = open(os.path.join(out, 'warn.txt'), 'w')
++    app = Sphinx(srcdir, srcdir, out, out, builder, status=None, warning=warn, freshenv=True)
++    app.build()
++    warn.close()
++    print('=== builder', builder)
++    print(open(os.path.join(out, 'warn.txt')).read())
++    if builder == 'html':
++        html = open(os.path.join(out, 'index.html')).read()
++        import re
++        print([m for m in re.findall(r'(id="[^"]*"|href="#[^"]*")', html) if 'term' in m])
++

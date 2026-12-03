@@ -1,0 +1,15 @@
+The automated test suite was run against your patch and did not pass.
+Failing tests:
+- test_multilevel_reverse_fk_cyclic_select_related (known_related_objects.tests.ExistingRelatedInstancesTests)
+- test_multilevel_reverse_fk_select_related (known_related_objects.tests.ExistingRelatedInstancesTests)
+- (failures=2)
+
+Failure messages:
+- AssertionError: <PoolStyle: PoolStyle object (1)> != <Tournament: Tournament object (1)>
+- AssertionError: <Tournament: Tournament object (2)> != <Pool: Pool object (3)>
+
+Relevant traceback frames (repo path:line in function):
+- tests/known_related_objects/tests.py:175 in test_multilevel_reverse_fk_cyclic_select_related
+- tests/known_related_objects/tests.py:186 in test_multilevel_reverse_fk_select_related
+
+Files your previous attempt changed: docs/_theme/djangodocs-epub/static/docicons-behindscenes.png, docs/_theme/djangodocs-epub/static/docicons-note.png, docs/_theme/djangodocs-epub/static/docicons-philosophy.png, docs/_theme/djangodocs-epub/static/docicons-warning.png, _stubs/asgiref/__init__.py, _stubs/asgiref/local.py, _stubs/asgiref/sync.py, _stubs/sqlparse/__init__.py

@@ -1,0 +1,3 @@
+The automated test suite was run against your patch and did not pass.
+Failing tests:
+- FAILED (tests/test_domain_std.py::test_glossary)

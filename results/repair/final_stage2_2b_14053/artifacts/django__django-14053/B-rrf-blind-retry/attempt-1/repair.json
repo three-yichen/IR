@@ -1,0 +1,72 @@
+{
+  "qid": "django__django-14053",
+  "label": "B-rrf-blind-retry-a1",
+  "seconds": 600.6,
+  "timed_out": true,
+  "exit_code": -9,
+  "codex_status": "timeout_with_patch",
+  "patch_before_timeout": true,
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_output_tokens": null,
+    "cache_write_input_tokens": null,
+    "turns": 0,
+    "tool_calls": 22,
+    "turn_started": 1,
+    "usage_status": "missing_turn_completed",
+    "token_value_kind": "missing",
+    "last_event_type": "item.started"
+  },
+  "changed_files": [
+    "django/contrib/staticfiles/storage.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "patch_paths": [
+    "django/contrib/staticfiles/storage.py"
+  ],
+  "event_paths": [
+    "django/contrib/staticfiles/storage.py"
+  ],
+  "git_status_paths": [
+    "django/contrib/staticfiles/storage.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "worktree_dirty": true,
+  "patch_bytes": 1957,
+  "patch_lines": 46,
+  "prompt_chars": 14743,
+  "evidence_mode": "ir",
+  "context_files": [
+    "tests/staticfiles_tests/test_storage.py",
+    "django/contrib/staticfiles/management/commands/collectstatic.py",
+    "django/contrib/staticfiles/storage.py",
+    "tests/staticfiles_tests/test_management.py",
+    "tests/file_storage/tests.py",
+    "django/http/request.py",
+    "django/db/models/fields/files.py",
+    "django/test/testcases.py",
+    "django/core/files/storage.py",
+    "tests/test_utils/tests.py"
+  ],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/.ir_agent_workspaces/stage2_2b_14053/django__django-14053/B-rrf-blind-retry-a1-870b1c6e1ca343c79b1e1515c53a5692/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_2b_14053/django__django-14053/B-rrf-blind-retry/attempt-1/patch.diff"
+}

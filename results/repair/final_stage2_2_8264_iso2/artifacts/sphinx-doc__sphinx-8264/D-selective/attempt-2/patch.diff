@@ -1,0 +1,45 @@
+diff --git a/tmp_probe.py b/tmp_probe.py
+new file mode 100644
+index 0000000..5b15d38
+--- /dev/null
++++ b/tmp_probe.py
+@@ -0,0 +1,39 @@
++import sys, typing, types, collections.abc, enum, datetime
++
++sys.path.insert(0, '.')
++from sphinx.util.typing import stringify
++
++targets = {}
++for name in dir(typing):
++    if name.startswith('_'):
++        continue
++    targets['typing.' + name] = getattr(typing, name)
++
++targets['typing.GenericAlias'] = getattr(typing, 'GenericAlias', None)
++targets['types.GenericAlias'] = types.GenericAlias
++targets['list'] = list
++targets['tuple'] = tuple
++targets['dict'] = dict
++targets['datetime.date'] = datetime.date
++targets['enum.Enum'] = enum.Enum
++
++base = dict(targets)
++for k, v in base.items():
++    for sub, expr in [('[int]', 'v[int]'), ('[int, str]', 'v[int, str]'),
++                      ('[()]', 'v[()]'), ('[...]', 'v[...]'),
++                      ('[int, ...]', 'v[int, ...]')]:
++        try:
++            obj = eval(expr, {'v': v})
++        except Exception:
++            continue
++        targets[k + sub] = obj
++
++bad = []
++for k, v in targets.items():
++    try:
++        stringify(v)
++    except Exception as e:
++        bad.append((k, type(e).__name__, str(e)))
++for b in bad:
++    print(b)
++print('total targets', len(targets), 'bad', len(bad))

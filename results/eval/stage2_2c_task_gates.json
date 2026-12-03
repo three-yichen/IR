@@ -1,0 +1,64 @@
+[
+  {
+    "order": 4,
+    "qid": "django__django-16408",
+    "repo": "django/django",
+    "base_commit": "ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96",
+    "base_tree": "7eba8f42c517b79b1654b33a6cb01f5039fefd5a",
+    "git_tree": "PASS",
+    "snapshot": "PASS",
+    "materialized_tree": "7eba8f42c517b79b1654b33a6cb01f5039fefd5a",
+    "error": "",
+    "index": "PASS",
+    "graph": "PASS",
+    "docker_base": "PASS",
+    "docker_gold": "PASS",
+    "formal_ready": true,
+    "index_result": {
+      "scope": {
+        "repo": "django/django",
+        "commit": "ef85b6bf",
+        "full_commit": "ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96",
+        "files": 2174,
+        "scope": "version"
+      },
+      "view_source": "git",
+      "view_verified": true,
+      "snapshot_files": 2174,
+      "dense_path_coverage": 0.994,
+      "graph_available": true,
+      "graph_path_coverage": 1.0,
+      "seconds": 9.96
+    },
+    "graph_result": {
+      "status": "ok",
+      "nodes": 39987,
+      "edges": 171604,
+      "seconds": null
+    },
+    "docker_base_result": {
+      "exit_code": 1,
+      "timed_out": false,
+      "resolved": false,
+      "resolved_f2p": false,
+      "f2p_passed": 0,
+      "f2p_total": 2,
+      "p2p_ran": 18,
+      "p2p_regressions": [],
+      "seconds": 23.55
+    },
+    "docker_base_error": "",
+    "docker_gold_result": {
+      "exit_code": 0,
+      "timed_out": false,
+      "resolved": true,
+      "resolved_f2p": true,
+      "f2p_passed": 2,
+      "f2p_total": 2,
+      "p2p_ran": 18,
+      "p2p_regressions": [],
+      "seconds": 19.09
+    },
+    "docker_gold_error": ""
+  }
+]

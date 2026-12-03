@@ -1,0 +1,59 @@
+{
+  "qid": "sphinx-doc__sphinx-8264",
+  "label": "E-feedback-retry-a2",
+  "seconds": 320.35,
+  "timed_out": false,
+  "exit_code": 0,
+  "codex_status": "normal_exit",
+  "patch_before_timeout": false,
+  "usage": {
+    "input_tokens": 607482,
+    "cached_input_tokens": 539040,
+    "output_tokens": 10078,
+    "reasoning_output_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "turns": 1,
+    "tool_calls": 22,
+    "turn_started": 1,
+    "usage_status": "complete",
+    "token_value_kind": "exact",
+    "last_event_type": "turn.completed"
+  },
+  "changed_files": [
+    "sphinx/util/typing.py"
+  ],
+  "patch_paths": [
+    "sphinx/util/typing.py"
+  ],
+  "event_paths": [
+    "sphinx/util/typing.py"
+  ],
+  "git_status_paths": [
+    "sphinx/util/typing.py"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [],
+  "worktree_dirty": true,
+  "patch_bytes": 590,
+  "patch_lines": 13,
+  "prompt_chars": 19803,
+  "evidence_mode": "ir",
+  "context_files": [
+    "sphinx/builders/__init__.py",
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/builders/html/__init__.py",
+    "sphinx/application.py",
+    "sphinx/environment/__init__.py",
+    "sphinx/config.py",
+    "sphinx/parsers.py",
+    "sphinx/util/__init__.py",
+    "sphinx/ext/autosummary/generate.py",
+    "sphinx/transforms/__init__.py"
+  ],
+  "feedback_applied": true,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_2_8264/sphinx-doc__sphinx-8264/E-feedback-retry/attempt-2/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_2_8264/sphinx-doc__sphinx-8264/E-feedback-retry/attempt-2/patch.diff"
+}

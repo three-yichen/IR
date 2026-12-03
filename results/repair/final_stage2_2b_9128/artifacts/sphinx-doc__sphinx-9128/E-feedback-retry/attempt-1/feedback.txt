@@ -1,0 +1,6 @@
+The automated test suite was run against your patch and did not pass.
+Failing tests:
+- FAILED (tests/test_domain_py.py::test_canonical_definition_overrides)
+- FAILED (tests/test_domain_py.py::test_canonical_definition_skip)
+
+Files your previous attempt changed: sphinx/ext/autodoc/__init__.py, .repro_check.py, tests/test_ext_autodoc.py, CHANGES, .repro_check2.py, .repro_check3.py, .repro_check4.py, tests/roots/test-apidoc-toc/mypackage/main.py, utils/bump_docker.sh, utils/bump_version.py

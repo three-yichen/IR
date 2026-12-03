@@ -1,0 +1,11 @@
+batch,qid,arm,attempt,action,should_retrieve,reason,failure_category,confidence,added_paths
+stage2.2c-16408,django__django-16408,A-native,1,REVISE_PATCH,False,native Codex retry without injected IR evidence,PATCH_ERROR,0.7,
+stage2.2c-16408,django__django-16408,A-native,2,STOP,,maximum repair attempts reached,,,
+stage2.2c-16408,django__django-16408,B-rrf-blind-retry,1,REVISE_PATCH,False,blind retry with initial RRF and no failure feedback,RETRIEVAL_GAP,0.62,
+stage2.2c-16408,django__django-16408,B-rrf-blind-retry,2,STOP,,maximum repair attempts reached,,,
+stage2.2c-16408,django__django-16408,C-fixed-second,1,RETRIEVE_SUPPLEMENTAL_EVIDENCE,True,fixed policy performs one supplemental retrieval after failure,RETRIEVAL_GAP,0.62,django/db/models/fields/related_descriptors.py;tests/multiple_database/tests.py
+stage2.2c-16408,django__django-16408,C-fixed-second,2,STOP,,maximum repair attempts reached,,,
+stage2.2c-16408,django__django-16408,D-selective,1,RETRIEVE_SUPPLEMENTAL_EVIDENCE,True,failure evidence supports one bounded supplemental retrieval,RETRIEVAL_GAP,0.62,django/db/models/fields/related.py;django/db/models/fields/related_descriptors.py
+stage2.2c-16408,django__django-16408,D-selective,2,STOP,,maximum repair attempts reached,,,
+stage2.2c-16408,django__django-16408,E-feedback-retry,1,REVISE_PATCH,False,matched feedback-only retry; keep the initial RRF evidence,RETRIEVAL_GAP,0.62,
+stage2.2c-16408,django__django-16408,E-feedback-retry,2,STOP,,maximum repair attempts reached,,,

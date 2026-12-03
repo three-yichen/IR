@@ -1,0 +1,62 @@
+{
+  "tasks": 1,
+  "arms": [
+    "A-native",
+    "B-rrf-blind-retry",
+    "C-fixed-second",
+    "D-selective",
+    "E-feedback-retry"
+  ],
+  "codex_timeout": 600,
+  "test_timeout": 900,
+  "arm_budget": 2400.0,
+  "max_attempts": 2,
+  "started_at": 1795255244.574083,
+  "seconds": 5715.81,
+  "rows": 5,
+  "provenance": {
+    "code_git_sha": "aea7c7937278b95ac5e3aeb5d600e7784697836d",
+    "code_diff_sha256": "d72ce98c9c3189a46c3748793299a0d2c54265195110b0394773d5266065ce79",
+    "code_untracked_files": 206,
+    "config": {
+      "protocol_version": "2.1",
+      "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_stage2_1.json",
+      "tasks_sha256": "79591bc1d956eb71c9fffd2748408e4fda95bca8bcae61a0afe5ae4a7b710faf",
+      "qids": [
+        "sphinx-doc__sphinx-7501"
+      ],
+      "arms": [
+        "A-native",
+        "B-rrf-blind-retry",
+        "C-fixed-second",
+        "D-selective",
+        "E-feedback-retry"
+      ],
+      "arm_definitions": {
+        "A-native": "no initial IR; failure feedback retry",
+        "B-rrf-blind-retry": "initial RRF; no failure feedback; blind retry",
+        "C-fixed-second": "initial RRF; failure feedback; fixed supplemental retrieval",
+        "D-selective": "initial RRF; failure feedback; evidence-driven supplemental retrieval",
+        "E-feedback-retry": "initial RRF; failure feedback; retry without supplemental retrieval"
+      },
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "codex_timeout": 600,
+      "test_timeout": 900,
+      "arm_budget": 2400.0,
+      "max_attempts": 2,
+      "max_supplemental_retrievals": 1,
+      "retrieval_scope": "version",
+      "retrieval_method": "fuse",
+      "retrieval_top_k": 10,
+      "retrieval_expand_budget": 10,
+      "retrieval_hops": 1,
+      "retrieval_depth": 200,
+      "retrieval_app_work": "/home/three/ir-work",
+      "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_2_7501_iso",
+      "results_dir": "/mnt/f/IR/IR/results/repair/final_stage2_2_7501_iso",
+      "agent_workspaces": "/mnt/f/IR/.ir_agent_workspaces/stage2_2_7501_iso"
+    },
+    "config_sha256": "ca8c545e235aca954832f890e78e121d01bc3f830871b1eccc65d89fa0bd6e2e"
+  }
+}

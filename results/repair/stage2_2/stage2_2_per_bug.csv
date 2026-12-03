@@ -1,0 +1,9 @@
+qid,repo,base_commit,complete_five_arm_pair,A-native,A-native_first,A-native_codex_status,B-rrf-blind-retry,B-rrf-blind-retry_first,B-rrf-blind-retry_codex_status,C-fixed-second,C-fixed-second_first,C-fixed-second_codex_status,D-selective,D-selective_first,D-selective_codex_status,E-feedback-retry,E-feedback-retry_first,E-feedback-retry_codex_status
+django__django-10880,django/django,838e432e3e5519c5383d12018e6c78f8ec7833c1,True,PASS,True,normal,PASS,True,normal,PASS,True,normal,PASS,True,normal,PASS,True,normal
+django__django-12851,django/django,ccb1cfb64e919e163c51995ed99bff3c92d7d006,True,FAIL,False,timeout,FAIL,False,timeout,FAIL,False,timeout,PASS,True,normal,PASS,True,timeout
+django__django-13033,django/django,a59de6e89e8dc1f3e71c9a5a5bbceb373ea5247e,True,PASS,True,normal,PASS,True,timeout,PASS,True,timeout,PASS,True,normal,PASS,True,timeout
+django__django-14053,django/django,179ee13eb37348cd87169a198aec18fedccc8668,True,PASS,True,normal,PASS,True,timeout,PASS,True,normal,PASS,True,normal,PASS,True,normal
+sphinx-doc__sphinx-7501,sphinx-doc/sphinx,50d2d289e150cb429de15770bdd48a723de8c45d,True,FAIL,False,timeout,FAIL,False,timeout,FAIL,False,timeout,PASS,True,timeout,FAIL,False,timeout
+sphinx-doc__sphinx-8264,sphinx-doc/sphinx,d1f8dddeff742ca09dca6ab829410248b919a5c5,True,FAIL,False,timeout,FAIL,False,timeout,PASS,False,timeout,FAIL,False,timeout,PASS,False,timeout
+sphinx-doc__sphinx-9128,sphinx-doc/sphinx,dfdc7626b5dd06bff3d326e6efddc492ef00c471,True,FAIL,False,timeout,FAIL,False,timeout,FAIL,False,timeout,FAIL,False,timeout,FAIL,False,timeout
+sphinx-doc__sphinx-9698,sphinx-doc/sphinx,f050a7775dfc9000f55d023d36d925a8d02ccfa8,True,PASS,True,normal,PASS,True,normal,PASS,True,normal,PASS,True,normal,PASS,True,normal

@@ -1,0 +1,6 @@
+arm,tasks,first_success,final_success,codex_calls,codex_normal_exits,codex_timeouts,timeout_with_patch,retrieval_calls,supplemental_triggered_tasks,mean_wall_seconds,mean_success_wall_seconds,token_exact_tasks,token_lower_bound_tasks,token_missing_tasks,exact_input_tokens,exact_cached_input_tokens,exact_output_tokens,input_tokens,cached_input_tokens,output_tokens,token_status,trace_audit
+A-native,1,0,0,2,0,2,2,0,0,1285.81,,0,0,1,0,0,0,,,,missing,PASS
+B-rrf-blind-retry,1,0,0,2,0,2,2,1,0,1333.92,,0,0,1,0,0,0,,,,missing,PASS
+C-fixed-second,1,0,0,2,0,2,2,2,1,1350.36,,0,0,1,0,0,0,,,,missing,PASS
+D-selective,1,0,0,2,0,2,2,2,1,1360.46,,0,0,1,0,0,0,,,,missing,PASS
+E-feedback-retry,1,0,0,2,0,2,0,1,0,1329.86,,0,0,1,0,0,0,,,,missing,PASS

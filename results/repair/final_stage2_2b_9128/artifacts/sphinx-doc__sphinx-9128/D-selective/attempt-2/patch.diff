@@ -1,0 +1,68 @@
+diff --git a/CHANGES b/CHANGES
+index 5edc80e..6b9ef8a 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -28,6 +28,8 @@ Features added
+ Bugs fixed
+ ----------
+ 
++* #9128: autodoc: Duplicate object description warning is emitted on
++  documenting an aliased object
+ * C, C++, fix ``KeyError`` when an ``alias`` directive is the first C/C++
+   directive in a file with another C/C++ directive later.
+ 
+diff --git a/scratch_repro.py b/scratch_repro.py
+new file mode 100644
+index 0000000..db5604b
+--- /dev/null
++++ b/scratch_repro.py
+@@ -0,0 +1,19 @@
++﻿import os, tempfile, shutil, io as _io, sys
++from sphinx.application import Sphinx
++
++tmp = tempfile.mkdtemp()
++src = os.path.join(tmp, 'src'); os.makedirs(src)
++sys.path.insert(0, src)
++open(os.path.join(src, 'conf.py'), 'w').write("extensions=['sphinx.ext.autodoc']\n")
++open(os.path.join(src, 'index.rst'), 'w').write(".. autoclass:: example.StringIO\n.. autoclass:: io.StringIO\n")
++open(os.path.join(src, 'example.py'), 'w').write("from io import StringIO\n")
++out = os.path.join(tmp, 'out'); doctree = os.path.join(tmp, 'dt')
++warn = _io.StringIO()
++app = Sphinx(src, src, out, doctree, 'html', status=None, warning=warn, freshenv=True)
++app.build()
++print('WARNINGS:')
++print(warn.getvalue())
++print('OBJECTS:')
++for k, v in app.env.get_domain('py').objects.items():
++    print(k, v)
++shutil.rmtree(tmp)
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index dbb315e..5878375 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -1145,9 +1145,13 @@ class PythonDomain(Domain):
+         """
+         if name in self.objects:
+             other = self.objects[name]
+-            logger.warning(__('duplicate object description of %s, '
+-                              'other instance in %s, use :noindex: for one of them'),
+-                           name, other.docname, location=location)
++            if other.canonical and canonical:
++                # ignore a duplicated object which is registered as canonical
++                pass
++            else:
++                logger.warning(__('duplicate object description of %s, '
++                                  'other instance in %s, use :noindex: for one of them'),
++                               name, other.docname, location=location)
+         self.objects[name] = ObjectEntry(self.env.docname, node_id, objtype, canonical)
+ 
+     @property
+diff --git a/tests/roots/test-apidoc-toc/mypackage/main.py b/tests/roots/test-apidoc-toc/mypackage/main.py
+old mode 100755
+new mode 100644
+diff --git a/utils/bump_docker.sh b/utils/bump_docker.sh
+old mode 100755
+new mode 100644
+diff --git a/utils/bump_version.py b/utils/bump_version.py
+old mode 100755
+new mode 100644

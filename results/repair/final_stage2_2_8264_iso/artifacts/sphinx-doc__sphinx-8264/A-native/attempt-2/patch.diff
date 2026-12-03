@@ -1,0 +1,23 @@
+diff --git a/probe_tmp.py b/probe_tmp.py
+new file mode 100644
+index 0000000..385e333
+--- /dev/null
++++ b/probe_tmp.py
+@@ -0,0 +1,17 @@
++import typing
++from typing import List, Tuple, Generic, TypeVar, Callable, Optional, Union
++
++T = TypeVar("T")
++
++
++class MyList(List[T]):
++    pass
++
++
++for obj in [MyList, MyList[int], List, Tuple, Callable, Optional, Union,
++            List[int], Callable[[str], int]]:
++    print(obj, "args:", getattr(obj, "__args__", "NA"),
++          "qualname:", getattr(obj, "__qualname__", None),
++          "module:", getattr(obj, "__module__", None))
++
++print("tuple empty args:", getattr(Tuple[()], "__args__", "NA"))

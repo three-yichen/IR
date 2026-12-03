@@ -1,0 +1,58 @@
+diff --git a/tmp_probe.py b/tmp_probe.py
+new file mode 100644
+index 0000000..280206c
+--- /dev/null
++++ b/tmp_probe.py
+@@ -0,0 +1,52 @@
++import typing, sys, itertools, collections.abc, enum
++from sphinx.util.typing import stringify
++
++cands = []
++def add(label, obj):
++    cands.append((label, obj))
++
++for name in ['List', 'Dict', 'Tuple', 'Set', 'FrozenSet', 'Type', 'Callable',
++             'Generator', 'Iterable', 'Iterator', 'Mapping', 'Sequence', 'Optional',
++             'Union', 'ClassVar', 'Literal', 'Final', 'Deque', 'DefaultDict',
++             'OrderedDict', 'Counter', 'ChainMap', 'Match', 'Pattern', 'IO',
++             'AsyncGenerator', 'Awaitable', 'Coroutine', 'AsyncIterable', 'Any',
++             'AnyStr', 'NoReturn', 'Text', 'Hashable', 'Sized', 'Reversible',
++             'Container', 'Collection', 'SupportsInt', 'SupportsFloat',
++             'SupportsIndex', 'SupportsAbs', 'SupportsRound', 'SupportsBytes',
++             'SupportsComplex', 'Generic', 'Protocol', 'NamedTuple', 'Tuple',
++             'cast', 'NewType', 'TYPE_CHECKING', 'get_type_hints']:
++    if hasattr(typing, name):
++        add('typing.' + name, getattr(typing, name))
++
++subs = []
++for label, obj in list(cands):
++    if label in ('typing.Optional', 'typing.Union', 'typing.ClassVar', 'typing.Final',
++                 'typing.Literal', 'typing.Callable', 'typing.Tuple'):
++        continue
++    try:
++        subs.append((label + '[int]', obj[int]))
++    except Exception:
++        pass
++    try:
++        subs.append((label + '[str, int]', obj[str, int]))
++    except Exception:
++        pass
++
++import dataclasses, numbers, os, re
++add('dataclasses.InitVar[int]', dataclasses.InitVar[int])
++add('collections.abc.Callable[[int], str]', collections.abc.Callable[[int], str])
++add('collections.abc.Iterable[int]', collections.abc.Iterable[int])
++add('os.PathLike[str]', os.PathLike[str])
++add('re.Pattern[str]', re.Pattern[str])
++add('list[int]', list[int])
++add('dict[str, int]', dict[str, int])
++add('tuple[int, ...]', tuple[int, ...])
++
++for label, obj in cands + subs:
++    try:
++        out = stringify(obj)
++    except Exception as e:
++        print('CRASH', label, type(e).__name__, e)
++
++
++

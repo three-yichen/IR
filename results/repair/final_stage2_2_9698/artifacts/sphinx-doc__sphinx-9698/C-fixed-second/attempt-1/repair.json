@@ -1,0 +1,73 @@
+{
+  "qid": "sphinx-doc__sphinx-9698",
+  "label": "C-fixed-second-a1",
+  "seconds": 187.05,
+  "timed_out": false,
+  "exit_code": 0,
+  "codex_status": "normal_exit",
+  "patch_before_timeout": false,
+  "usage": {
+    "input_tokens": 325607,
+    "cached_input_tokens": 294430,
+    "output_tokens": 3746,
+    "reasoning_output_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "turns": 1,
+    "tool_calls": 13,
+    "turn_started": 1,
+    "usage_status": "complete",
+    "token_value_kind": "exact",
+    "last_event_type": "turn.completed"
+  },
+  "changed_files": [
+    "tests/test_domain_py.py",
+    "sphinx/domains/python.py",
+    "tests/roots/test-apidoc-toc/mypackage/main.py",
+    "utils/bump_docker.sh",
+    "utils/bump_version.py"
+  ],
+  "patch_paths": [
+    "sphinx/domains/python.py",
+    "tests/test_domain_py.py"
+  ],
+  "event_paths": [
+    "tests/test_domain_py.py",
+    "sphinx/domains/python.py"
+  ],
+  "git_status_paths": [
+    "sphinx/domains/python.py",
+    "tests/roots/test-apidoc-toc/mypackage/main.py",
+    "tests/test_domain_py.py",
+    "utils/bump_docker.sh",
+    "utils/bump_version.py"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    "tests/roots/test-apidoc-toc/mypackage/main.py",
+    "utils/bump_docker.sh",
+    "utils/bump_version.py"
+  ],
+  "worktree_dirty": true,
+  "patch_bytes": 2244,
+  "patch_lines": 51,
+  "prompt_chars": 10283,
+  "evidence_mode": "ir",
+  "context_files": [
+    "tests/test_directive_code.py",
+    "sphinx/directives/__init__.py",
+    "sphinx/registry.py",
+    "doc/conf.py",
+    "tests/test_directive_patch.py",
+    "tests/test_directive_other.py",
+    "sphinx/domains/python.py",
+    "sphinx/util/__init__.py",
+    "tests/test_build_linkcheck.py",
+    "sphinx/directives/patches.py"
+  ],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/IR/.scratch/stage2_2_9698/sphinx-doc__sphinx-9698/C-fixed-second/attempt-1/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_2_9698/sphinx-doc__sphinx-9698/C-fixed-second/attempt-1/patch.diff"
+}

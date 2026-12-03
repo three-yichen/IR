@@ -1,0 +1,70 @@
+diff --git a/.tmpcheck/out/.doctrees/environment.pickle b/.tmpcheck/out/.doctrees/environment.pickle
+new file mode 100644
+index 0000000..bc59b95
+Binary files /dev/null and b/.tmpcheck/out/.doctrees/environment.pickle differ
+diff --git a/.tmpcheck/out/.doctrees/index.doctree b/.tmpcheck/out/.doctrees/index.doctree
+new file mode 100644
+index 0000000..e076eff
+Binary files /dev/null and b/.tmpcheck/out/.doctrees/index.doctree differ
+diff --git a/.tmpcheck/out/index.txt b/.tmpcheck/out/index.txt
+new file mode 100644
+index 0000000..23945f7
+--- /dev/null
++++ b/.tmpcheck/out/index.txt
+@@ -0,0 +1,8 @@
++Title
++*****
++
++MySQL
++   lower
++
++mysql
++   upper
+diff --git a/.tmpcheck/out2/.doctrees/environment.pickle b/.tmpcheck/out2/.doctrees/environment.pickle
+new file mode 100644
+index 0000000..6e8b33f
+Binary files /dev/null and b/.tmpcheck/out2/.doctrees/environment.pickle differ
+diff --git a/.tmpcheck/out2/.doctrees/index.doctree b/.tmpcheck/out2/.doctrees/index.doctree
+new file mode 100644
+index 0000000..e076eff
+Binary files /dev/null and b/.tmpcheck/out2/.doctrees/index.doctree differ
+diff --git a/.tmpcheck/out2/index.txt b/.tmpcheck/out2/index.txt
+new file mode 100644
+index 0000000..23945f7
+--- /dev/null
++++ b/.tmpcheck/out2/index.txt
+@@ -0,0 +1,8 @@
++Title
++*****
++
++MySQL
++   lower
++
++mysql
++   upper
+diff --git a/.tmpcheck/src/conf.py b/.tmpcheck/src/conf.py
+new file mode 100644
+index 0000000..07ceae9
+--- /dev/null
++++ b/.tmpcheck/src/conf.py
+@@ -0,0 +1,3 @@
++project='x'
++master_doc='index'
++
+diff --git a/.tmpcheck/src/index.rst b/.tmpcheck/src/index.rst
+new file mode 100644
+index 0000000..c138114
+--- /dev/null
++++ b/.tmpcheck/src/index.rst
+@@ -0,0 +1,11 @@
++Title
++=====
++
++.. glossary::
++
++   MySQL
++       lower
++
++   mysql
++       upper
++

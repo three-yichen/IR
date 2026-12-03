@@ -1,0 +1,130 @@
+diff --git a/CHANGES b/CHANGES
+index 5edc80e..c8ccac1 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -28,6 +28,8 @@ Features added
+ Bugs fixed
+ ----------
+ 
++* #9128: autodoc: A duplicated object warning is emitted when documenting an
++  aliased object
+ * C, C++, fix ``KeyError`` when an ``alias`` directive is the first C/C++
+   directive in a file with another C/C++ directive later.
+ 
+diff --git a/_probe9128.py b/_probe9128.py
+new file mode 100644
+index 0000000..645e62a
+--- /dev/null
++++ b/_probe9128.py
+@@ -0,0 +1,20 @@
++import os
++import subprocess
++import sys
++import tempfile
++
++d = os.path.join(tempfile.gettempdir(), 'sphinx9128probe')
++os.makedirs(d, exist_ok=True)
++with open(os.path.join(d, 'conf.py'), 'w') as f:
++    f.write("extensions = ['sphinx.ext.autodoc']\nmaster_doc = 'index'\n")
++with open(os.path.join(d, 'example.py'), 'w') as f:
++    f.write('from io import StringIO\n')
++with open(os.path.join(d, 'index.rst'), 'w') as f:
++    f.write('.. autoclass:: example.StringIO\n.. autoclass:: io.StringIO\n')
++
++p = subprocess.run([sys.executable, '-m', 'sphinx', '-b', 'html', d,
++                    os.path.join(d, '_build'), '-q'],
++                   capture_output=True, text=True, cwd=d)
++print('RC', p.returncode)
++print(p.stdout)
++print(p.stderr)
+diff --git a/_probe_domain.py b/_probe_domain.py
+new file mode 100644
+index 0000000..0f576b4
+--- /dev/null
++++ b/_probe_domain.py
+@@ -0,0 +1,52 @@
++import io as _io
++import os
++import shutil
++import sys
++import tempfile
++
++from sphinx.application import Sphinx
++
++CASES = {
++    'A_canonical_then_real': (
++        '.. py:class:: io.StringIO\n'
++        '   :canonical: _io.StringIO\n'
++        '\n'
++        '.. py:class:: _io.StringIO\n'
++    ),
++    'B_two_canonical_same_name': (
++        '.. py:class:: io.BytesIO\n'
++        '   :canonical: _io.BytesIO\n'
++        '\n'
++        '.. py:class:: io.StringIO\n'
++        '   :canonical: _io.BytesIO\n'
++    ),
++    'C_real_then_canonical': (
++        '.. py:class:: _io.StringIO\n'
++        '\n'
++        '.. py:class:: io.StringIO\n'
++        '   :canonical: _io.StringIO\n'
++    ),
++    'D_two_real': (
++        '.. py:class:: io.StringIO\n'
++        '\n'
++        '.. py:class:: io.StringIO\n'
++    ),
++}
++
++for name, text in CASES.items():
++    d = os.path.join(tempfile.gettempdir(), 'probe_domain_' + name)
++    shutil.rmtree(d, ignore_errors=True)
++    os.makedirs(d)
++    with open(os.path.join(d, 'conf.py'), 'w') as f:
++        f.write("master_doc = 'index'\n")
++    with open(os.path.join(d, 'index.rst'), 'w') as f:
++        f.write(text)
++    status = _io.StringIO()
++    warning = _io.StringIO()
++    app = Sphinx(d, d, os.path.join(d, '_out'), os.path.join(d, '_doctree'),
++                 'dummy', status=status, warning=warning, freshenv=True)
++    app.build()
++    domain = app.env.get_domain('py')
++    print('===', name)
++    print('warnings:', repr(warning.getvalue()))
++    print('objects:', dict(domain.objects))
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index dbb315e..5eedc66 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -1145,9 +1145,16 @@ class PythonDomain(Domain):
+         """
+         if name in self.objects:
+             other = self.objects[name]
+-            logger.warning(__('duplicate object description of %s, '
+-                              'other instance in %s, use :noindex: for one of them'),
+-                           name, other.docname, location=location)
++            if other.node_id == node_id:
++                # ignore duplicated directive if it has same node_id
++                pass
++            elif canonical or other.canonical:
++                # the object is an alias of another object; not a duplicate
++                pass
++            else:
++                logger.warning(__('duplicate object description of %s, '
++                                  'other instance in %s, use :noindex: for one of them'),
++                               name, other.docname, location=location)
+         self.objects[name] = ObjectEntry(self.env.docname, node_id, objtype, canonical)
+ 
+     @property
+diff --git a/tests/roots/test-apidoc-toc/mypackage/main.py b/tests/roots/test-apidoc-toc/mypackage/main.py
+old mode 100755
+new mode 100644
+diff --git a/utils/bump_docker.sh b/utils/bump_docker.sh
+old mode 100755
+new mode 100644
+diff --git a/utils/bump_version.py b/utils/bump_version.py
+old mode 100755
+new mode 100644

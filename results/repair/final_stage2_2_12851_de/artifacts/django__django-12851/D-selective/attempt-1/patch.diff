@@ -1,0 +1,40 @@
+diff --git a/django/bin/django-admin.py b/django/bin/django-admin.py
+old mode 100755
+new mode 100644
+diff --git a/django/conf/project_template/manage.py-tpl b/django/conf/project_template/manage.py-tpl
+old mode 100755
+new mode 100644
+diff --git a/django/template/defaulttags.py b/django/template/defaulttags.py
+index 8501330..785992c 100644
+--- a/django/template/defaulttags.py
++++ b/django/template/defaulttags.py
+@@ -8,6 +8,7 @@ from itertools import cycle as itertools_cycle, groupby
+ 
+ from django.conf import settings
+ from django.utils import timezone
++from django.utils.deprecation import RemovedInDjango40Warning
+ from django.utils.html import conditional_escape, format_html
+ from django.utils.lorem_ipsum import paragraphs, words
+ from django.utils.safestring import mark_safe
+@@ -853,6 +854,10 @@ def ifequal(parser, token):
+             ...
+         {% endifnotequal %}
+     """
++    warnings.warn(
++        'The {% ifequal %} template tag is deprecated in favor of {% if %}.',
++        RemovedInDjango40Warning,
++    )
+     return do_ifequal(parser, token, False)
+ 
+ 
+@@ -862,6 +867,10 @@ def ifnotequal(parser, token):
+     Output the contents of the block if the two arguments are not equal.
+     See ifequal.
+     """
++    warnings.warn(
++        'The {% ifnotequal %} template tag is deprecated in favor of {% if %}.',
++        RemovedInDjango40Warning,
++    )
+     return do_ifequal(parser, token, True)
+ 
+ 

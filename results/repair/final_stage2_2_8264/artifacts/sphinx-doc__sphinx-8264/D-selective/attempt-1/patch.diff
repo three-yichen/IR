@@ -1,0 +1,36 @@
+diff --git a/_probe_typing.py b/_probe_typing.py
+new file mode 100644
+index 0000000..c557e48
+--- /dev/null
++++ b/_probe_typing.py
+@@ -0,0 +1,30 @@
++import sys
++import typing
++
++sys.path.insert(0, '.')
++
++from sphinx.util.typing import stringify
++
++cands = {
++    'List': typing.List, 'Type': typing.Type, 'Callable': typing.Callable,
++    'Tuple': typing.Tuple, 'Dict': typing.Dict, 'Any': typing.Any,
++    'List[int]': typing.List[int], 'Type[int]': typing.Type[int],
++    'Type[Any]': typing.Type[typing.Any],
++    'Callable[..., int]': typing.Callable[..., int],
++    'Tuple[int, ...]': typing.Tuple[int, ...],
++    'Tuple[()]': typing.Tuple[()],
++    'Dict[str, int]': typing.Dict[str, int],
++    'Optional[int]': typing.Optional[int],
++    'Union[int, str]': typing.Union[int, str],
++    'Iterable[int]': typing.Iterable[int],
++    'Generator[int, None, None]': typing.Generator[int, None, None],
++    'ClassVar': typing.ClassVar,
++    'List[Type[int]]': typing.List[typing.Type[int]],
++}
++
++for key, value in cands.items():
++    try:
++        print(key, '->', repr(stringify(value)))
++    except Exception as exc:
++        print(key, '-> ERROR', type(exc).__name__, exc,
++              '| args=', repr(getattr(value, '__args__', '<none>')))

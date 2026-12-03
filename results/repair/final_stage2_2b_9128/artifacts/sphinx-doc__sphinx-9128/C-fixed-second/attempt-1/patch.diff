@@ -1,0 +1,46 @@
+diff --git a/CHANGES b/CHANGES
+index 5edc80e..c8ccac1 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -28,6 +28,8 @@ Features added
+ Bugs fixed
+ ----------
+ 
++* #9128: autodoc: A duplicated object warning is emitted when documenting an
++  aliased object
+ * C, C++, fix ``KeyError`` when an ``alias`` directive is the first C/C++
+   directive in a file with another C/C++ directive later.
+ 
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index dbb315e..5eedc66 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -1145,9 +1145,16 @@ class PythonDomain(Domain):
+         """
+         if name in self.objects:
+             other = self.objects[name]
+-            logger.warning(__('duplicate object description of %s, '
+-                              'other instance in %s, use :noindex: for one of them'),
+-                           name, other.docname, location=location)
++            if other.node_id == node_id:
++                # ignore duplicated directive if it has same node_id
++                pass
++            elif canonical or other.canonical:
++                # the object is an alias of another object; not a duplicate
++                pass
++            else:
++                logger.warning(__('duplicate object description of %s, '
++                                  'other instance in %s, use :noindex: for one of them'),
++                               name, other.docname, location=location)
+         self.objects[name] = ObjectEntry(self.env.docname, node_id, objtype, canonical)
+ 
+     @property
+diff --git a/tests/roots/test-apidoc-toc/mypackage/main.py b/tests/roots/test-apidoc-toc/mypackage/main.py
+old mode 100755
+new mode 100644
+diff --git a/utils/bump_docker.sh b/utils/bump_docker.sh
+old mode 100755
+new mode 100644
+diff --git a/utils/bump_version.py b/utils/bump_version.py
+old mode 100755
+new mode 100644

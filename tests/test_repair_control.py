@@ -15,12 +15,82 @@ from scripts.repair.control import (
     DIAGNOSE, RETRIEVE, REVISE, STOP, decide_action, decide_fixed, decide_selective,
 )
 from scripts.repair.profile import build_profile
-from scripts.repair.run_experiment import classify_attempt, merge_retrievals
+from scripts.repair.run_experiment import (
+    classify_attempt,
+    is_provenance_source_path,
+    merge_retrievals,
+)
 from scripts.repair.summarize import token_pair
-from scripts.feedback.repair import changed_paths_from_events, codex_usage, prompt
+from scripts.feedback.repair import changed_paths_from_events, codex_usage, prompt, render_context
+from scripts.feedback.evaluate import command as evaluation_command
+from scripts.feedback.evaluate import parse as evaluation_parse
 
 
 class AttributionTests(unittest.TestCase):
+    def test_profile_patch_bytes_are_not_erased_by_default_arguments(self):
+        failure = {
+            "exception_types": ["ImportError"],
+            "messages": ["cannot import name 'RequiredNode'"],
+            "failing_tests": ["test_import (unittest.loader._FailedTest)"],
+        }
+        profile = build_profile(
+            failure,
+            changed_files=["pkg/source.py"],
+            evidence_files=["pkg/source.py"],
+            patch_bytes=300,
+            timed_out=True,
+        )
+        result = classify(failure, profile=profile)
+        self.assertEqual(result.category, PATCH_ERROR)
+        self.assertNotIn("no source patch was produced", result.evidence)
+
+    def test_django_docstring_f2p_uses_test_patch_selector_and_unique_method(self):
+        gold = {
+            "repo": "django/django",
+            "fail_to_pass": ["post_processing behaves correctly."],
+            "pass_to_pass": [],
+            "test_patch": (
+                "diff --git a/tests/staticfiles_tests/test_storage.py "
+                "b/tests/staticfiles_tests/test_storage.py\n"
+                "--- a/tests/staticfiles_tests/test_storage.py\n"
+                "+++ b/tests/staticfiles_tests/test_storage.py\n"
+                "@@ -203,2 +203,3 @@ def test_post_processing(self):\n"
+            ),
+        }
+        cmd, selector = evaluation_command(gold)
+        self.assertEqual(selector, "staticfiles_tests.test_storage")
+        self.assertIn(selector, cmd)
+        parsed = evaluation_parse(
+            cmd,
+            "test_post_processing (staticfiles_tests.test_storage.StorageTests)\n"
+            "post_processing behaves correctly. ... ok\n",
+            gold,
+        )
+        self.assertTrue(parsed["resolved"])
+
+    def test_django_docstrings_do_not_cross_match_similar_tests(self):
+        gold = {
+            "repo": "django/django",
+            "fail_to_pass": ["post_processing behaves correctly."],
+            "pass_to_pass": ["post_processing indicates the origin of the error when it fails."],
+            "test_patch": "--- a/tests/staticfiles_tests/test_storage.py\n",
+        }
+        stdout = (
+            "test_post_processing (staticfiles_tests.test_storage.StorageTests)\n"
+            "post_processing behaves correctly. ... FAIL\n"
+            "test_post_processing_failure (staticfiles_tests.test_storage.StorageTests)\n"
+            "post_processing indicates the origin of the error when it fails. ... ok\n"
+        )
+        parsed = evaluation_parse(["python"], stdout, gold)
+        self.assertIn(parsed["fail_to_pass"][gold["fail_to_pass"][0]], ("fail", "failed"))
+        self.assertTrue(all(value == "passed" for value in parsed["pass_to_pass_ran"].values()))
+
+    def test_provenance_excludes_generated_results_but_keeps_source(self):
+        self.assertFalse(is_provenance_source_path("results/repair/run.json"))
+        self.assertFalse(is_provenance_source_path("reports/stage2.md"))
+        self.assertFalse(is_provenance_source_path(".scratch/run/state.json"))
+        self.assertTrue(is_provenance_source_path("scripts/repair/new_runner.py"))
+
     def test_scratch_only_patch_is_not_reported_as_a_source_edit(self):
         for changed in (["_tmp_proj/repro.py"], [".pytest_cache/v/cache/nodeids"]):
             result = classify(
@@ -189,6 +259,21 @@ class AttributionTests(unittest.TestCase):
         merged = merge_retrievals(first, second)
         self.assertEqual(merged["ranked_paths"], ["pkg/a.py", "pkg/b.py"])
         self.assertEqual(merged["added_supplemental_paths"], ["pkg/b.py"])
+
+    def test_supplemental_rank_eleven_reaches_second_context(self):
+        first = {"ranked": [{"rank": i, "path": f"pkg/initial_{i}.py",
+                              "score": 1, "snippet": f"initial {i}"}
+                            for i in range(1, 11)],
+                 "ranked_paths": [f"pkg/initial_{i}.py" for i in range(1, 11)],
+                 "expanded": [], "expanded_paths": []}
+        second = {"label": "supplemental", "ranked": [
+                      {"rank": 1, "path": "pkg/new.py", "score": 0.5,
+                       "snippet": "new evidence"}],
+                  "ranked_paths": ["pkg/new.py"], "expanded": [], "expanded_paths": []}
+        merged = merge_retrievals(first, second)
+        self.assertEqual(merged["ranked_paths"][10], "pkg/new.py")
+        self.assertNotIn("pkg/new.py", render_context(merged, 10))
+        self.assertIn("pkg/new.py", render_context(merged, 20))
 
     def test_native_prompt_preserves_codex_search_and_hides_ir_context(self):
         text = prompt("bug", "", None, evidence_mode="native")

@@ -1,0 +1,248 @@
+{
+  "qid": "sphinx-doc__sphinx-8264",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "d1f8dddeff742ca09dca6ab829410248b919a5c5",
+  "base_tree": "b5dda0a299962cf7fb02b249f1f8c621ec2d8499",
+  "arm": "A-native",
+  "max_attempts": 2,
+  "codex_timeout": 600,
+  "arm_budget_seconds": 2400.0,
+  "test_timeout": 900,
+  "source_identity": {
+    "path": "/mnt/f/IR/IR/.scratch/stage2_1_src/sphinx-doc__sphinx-8264",
+    "git_head": "c52cb0c25a18bb84182e35caf9cd8fc88b95d21b",
+    "git_tree": "b5dda0a299962cf7fb02b249f1f8c621ec2d8499"
+  },
+  "started_at": "2026-11-21T15:17:52+0800",
+  "provenance": {
+    "code_git_sha": "aea7c7937278b95ac5e3aeb5d600e7784697836d",
+    "code_diff_sha256": "0d80358a8eb5b5b473fc73822044d10ac7e33b37a7442d840cdc802c1cabf5fd",
+    "code_untracked_files": 71,
+    "config": {
+      "protocol_version": "2.1",
+      "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_stage2_1.json",
+      "tasks_sha256": "79591bc1d956eb71c9fffd2748408e4fda95bca8bcae61a0afe5ae4a7b710faf",
+      "qids": [
+        "sphinx-doc__sphinx-8264"
+      ],
+      "arms": [
+        "A-native",
+        "B-rrf-blind-retry",
+        "C-fixed-second",
+        "D-selective",
+        "E-feedback-retry"
+      ],
+      "arm_definitions": {
+        "A-native": "no initial IR; failure feedback retry",
+        "B-rrf-blind-retry": "initial RRF; no failure feedback; blind retry",
+        "C-fixed-second": "initial RRF; failure feedback; fixed supplemental retrieval",
+        "D-selective": "initial RRF; failure feedback; evidence-driven supplemental retrieval",
+        "E-feedback-retry": "initial RRF; failure feedback; retry without supplemental retrieval"
+      },
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "codex_timeout": 600,
+      "test_timeout": 900,
+      "arm_budget": 2400.0,
+      "max_attempts": 2,
+      "max_supplemental_retrievals": 1,
+      "retrieval_scope": "version",
+      "retrieval_method": "fuse",
+      "retrieval_top_k": 10,
+      "retrieval_expand_budget": 10,
+      "retrieval_hops": 1,
+      "retrieval_depth": 200,
+      "retrieval_app_work": "/home/three/ir-work",
+      "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_2_8264",
+      "results_dir": "/mnt/f/IR/IR/results/repair/final_stage2_2_8264"
+    },
+    "config_sha256": "d672bdebcaddd983924388939c3e22f811c4c81862e4464024e5e1c99ba521fe"
+  },
+  "seconds": 569.08,
+  "attempts": [
+    {
+      "attempt": 1,
+      "label": "A-native-a1",
+      "repair_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.repair",
+          "--qid",
+          "sphinx-doc__sphinx-8264",
+          "--source-tree",
+          "/mnt/f/IR/IR/.scratch/stage2_1_src/sphinx-doc__sphinx-8264",
+          "--issue-file",
+          "/home/three/ir-work/feedback/issues/sphinx-doc__sphinx-8264.md",
+          "--label",
+          "A-native-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_2_8264/sphinx-doc__sphinx-8264/A-native/attempt-1",
+          "--timeout",
+          "600"
+        ],
+        "exit_code": 0,
+        "seconds": 562.96,
+        "stdout_tail": "{\n \"qid\": \"sphinx-doc__sphinx-8264\",\n \"label\": \"A-native-a1\",\n \"seconds\": 560.44,\n \"timed_out\": false,\n \"exit_code\": 0,\n \"codex_status\": \"normal_exit\",\n \"patch_before_timeout\": false,\n \"usage\": {\n  \"input_tokens\": 604030,\n  \"cached_input_tokens\": 546745,\n  \"output_tokens\": 10969,\n  \"reasoning_output_tokens\": 0,\n  \"cache_write_input_tokens\": 0,\n  \"turns\": 1,\n  \"tool_calls\": 19,\n  \"turn_started\": 1,\n  \"usage_status\": \"complete\",\n  \"token_value_kind\": \"exact\",\n  \"last_event_type\": \"turn.completed\"\n },\n \"changed_files\": [\n  \"sphinx/util/typing.py\"\n ],\n \"patch_paths\": [\n  \"sphinx/util/typing.py\"\n ],\n \"event_paths\": [\n  \"sphinx/util/typing.py\"\n ],\n \"git_status_paths\": [\n  \"sphinx/util/typing.py\"\n ],\n \"events_without_git_change\": [],\n \"git_changes_without_event\": [],\n \"worktree_dirty\": true,\n \"patch_bytes\": 702,\n \"patch_lines\": 16,\n \"prompt_chars\": 8826,\n \"evidence_mode\": \"native\",\n \"context_files\": [],\n \"feedback_applied\": false,\n \"model\": \"gpt-6-sol\",\n \"model_requested\": \"gpt-6-sol\",\n \"reasoning_effort\": \"medium\",\n \"workspace\": \"/mnt/f/IR/IR/.scratch/stage2_2_8264/sphinx-doc__sphinx-8264/A-native/attempt-1/repo\",\n \"patch_path\": \"/mnt/f/IR/IR/.scratch/stage2_2_8264/sphinx-doc__sphinx-8264/A-native/attempt-1/patch.diff\"\n}\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "eval_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.evaluate",
+          "--qid",
+          "sphinx-doc__sphinx-8264",
+          "--tree",
+          "/mnt/f/IR/IR/.scratch/stage2_2_8264/sphinx-doc__sphinx-8264/A-native/attempt-1/repo",
+          "--base-tree",
+          "/mnt/f/IR/IR/.scratch/stage2_1_src/sphinx-doc__sphinx-8264",
+          "--label",
+          "A-native-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_2_8264/sphinx-doc__sphinx-8264/A-native/attempt-1",
+          "--timeout",
+          "900"
+        ],
+        "exit_code": 0,
+        "seconds": 6.09,
+        "stdout_tail": "{\n \"label\": \"A-native-a1\",\n \"exit_code\": 0,\n \"seconds\": 5.1,\n \"resolved\": true,\n \"resolved_f2p\": true,\n \"f2p_passed\": 1,\n \"f2p_total\": 1,\n \"p2p_ran\": 9\n}\nf2p: {\n \"tests/test_util_typing.py::test_stringify_broken_type_hints\": \"passed\"\n}\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "repair": {
+        "qid": "sphinx-doc__sphinx-8264",
+        "label": "A-native-a1",
+        "seconds": 560.44,
+        "timed_out": false,
+        "exit_code": 0,
+        "codex_status": "normal_exit",
+        "patch_before_timeout": false,
+        "usage": {
+          "input_tokens": 604030,
+          "cached_input_tokens": 546745,
+          "output_tokens": 10969,
+          "reasoning_output_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "turns": 1,
+          "tool_calls": 19,
+          "turn_started": 1,
+          "usage_status": "complete",
+          "token_value_kind": "exact",
+          "last_event_type": "turn.completed"
+        },
+        "changed_files": [
+          "sphinx/util/typing.py"
+        ],
+        "patch_paths": [
+          "sphinx/util/typing.py"
+        ],
+        "event_paths": [
+          "sphinx/util/typing.py"
+        ],
+        "git_status_paths": [
+          "sphinx/util/typing.py"
+        ],
+        "events_without_git_change": [],
+        "git_changes_without_event": [],
+        "worktree_dirty": true,
+        "patch_bytes": 702,
+        "patch_lines": 16,
+        "prompt_chars": 8826,
+        "evidence_mode": "native",
+        "context_files": [],
+        "feedback_applied": false,
+        "model": "gpt-6-sol",
+        "model_requested": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/IR/.scratch/stage2_2_8264/sphinx-doc__sphinx-8264/A-native/attempt-1/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/stage2_2_8264/sphinx-doc__sphinx-8264/A-native/attempt-1/patch.diff"
+      },
+      "result": {
+        "qid": "sphinx-doc__sphinx-8264",
+        "label": "A-native-a1",
+        "repo": "sphinx-doc/sphinx",
+        "modules": "tests/test_util_typing.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_util_typing.py",
+          "-v",
+          "-p",
+          "no:cacheprovider",
+          "--tb=long"
+        ],
+        "exit_code": 0,
+        "seconds": 5.1,
+        "timed_out": false,
+        "fail_to_pass": {
+          "tests/test_util_typing.py::test_stringify_broken_type_hints": "passed"
+        },
+        "pass_to_pass_ran": {
+          "tests/test_util_typing.py::test_stringify": "passed",
+          "tests/test_util_typing.py::test_stringify_type_hints_containers": "passed",
+          "tests/test_util_typing.py::test_stringify_Annotated": "passed",
+          "tests/test_util_typing.py::test_stringify_type_hints_string": "passed",
+          "tests/test_util_typing.py::test_stringify_type_hints_Callable": "passed",
+          "tests/test_util_typing.py::test_stringify_type_hints_Union": "passed",
+          "tests/test_util_typing.py::test_stringify_type_hints_typevars": "passed",
+          "tests/test_util_typing.py::test_stringify_type_hints_custom_class": "passed",
+          "tests/test_util_typing.py::test_stringify_type_hints_alias": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": true,
+        "resolved": true,
+        "f2p_passed": 1,
+        "f2p_total": 1,
+        "p2p_ran": 9,
+        "log_path": "/mnt/f/IR/IR/.scratch/stage2_2_8264/sphinx-doc__sphinx-8264/A-native/attempt-1/tests_A-native-a1.log"
+      }
+    }
+  ],
+  "decision_log": [
+    {
+      "attempt": 1,
+      "decision": "COMPLETE",
+      "reason": "all configured tests passed"
+    }
+  ],
+  "budget_exhausted": false,
+  "pass_at_1": true,
+  "resolved": true,
+  "codex_calls": 1,
+  "timeout_count": 0,
+  "eval_timeout_count": 0,
+  "retrieval_calls": 0,
+  "retrieval_verification": {
+    "applied": false
+  },
+  "supplemental_retrieval_verification": [],
+  "usage": [
+    {
+      "input_tokens": 604030,
+      "cached_input_tokens": 546745,
+      "output_tokens": 10969,
+      "reasoning_output_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "turns": 1,
+      "tool_calls": 19,
+      "turn_started": 1,
+      "usage_status": "complete",
+      "token_value_kind": "exact",
+      "last_event_type": "turn.completed"
+    }
+  ],
+  "artifacts": {
+    "attempt-1": {
+      "prompt.md": "/mnt/f/IR/IR/results/repair/final_stage2_2_8264/artifacts/sphinx-doc__sphinx-8264/A-native/attempt-1/prompt.md",
+      "patch.diff": "/mnt/f/IR/IR/results/repair/final_stage2_2_8264/artifacts/sphinx-doc__sphinx-8264/A-native/attempt-1/patch.diff",
+      "repair.json": "/mnt/f/IR/IR/results/repair/final_stage2_2_8264/artifacts/sphinx-doc__sphinx-8264/A-native/attempt-1/repair.json",
+      "result.json": "/mnt/f/IR/IR/results/repair/final_stage2_2_8264/artifacts/sphinx-doc__sphinx-8264/A-native/attempt-1/result.json",
+      "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_stage2_2_8264/artifacts/sphinx-doc__sphinx-8264/A-native/attempt-1/codex_events.jsonl",
+      "git_status.txt": "/mnt/f/IR/IR/results/repair/final_stage2_2_8264/artifacts/sphinx-doc__sphinx-8264/A-native/attempt-1/git_status.txt",
+      "tests_A-native-a1.log": "/mnt/f/IR/IR/results/repair/final_stage2_2_8264/artifacts/sphinx-doc__sphinx-8264/A-native/attempt-1/tests_A-native-a1.log"
+    }
+  }
+}

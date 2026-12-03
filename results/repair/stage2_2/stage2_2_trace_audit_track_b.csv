@@ -1,0 +1,6 @@
+qid,batch,arm,isolation,status,event_files,command_events,file_change_events,violations
+django__django-16408,stage2.2c-16408,A-native,enforced_unique_workspace,PASS,2,94,9,0
+django__django-16408,stage2.2c-16408,B-rrf-blind-retry,enforced_unique_workspace,PASS,2,67,15,0
+django__django-16408,stage2.2c-16408,C-fixed-second,enforced_unique_workspace,PASS,2,74,0,0
+django__django-16408,stage2.2c-16408,D-selective,enforced_unique_workspace,PASS,2,73,12,0
+django__django-16408,stage2.2c-16408,E-feedback-retry,enforced_unique_workspace,PASS,2,74,0,0

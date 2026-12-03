@@ -1,0 +1,79 @@
+diff --git a/_probe2.py b/_probe2.py
+new file mode 100644
+index 0000000..6a5dcb0
+--- /dev/null
++++ b/_probe2.py
+@@ -0,0 +1,37 @@
++import typing, collections.abc, sys
++sys.path.insert(0, '.')
++from sphinx.util.typing import stringify
++
++bad = []
++for mod in (typing, collections.abc):
++    for name in dir(mod):
++        obj = getattr(mod, name)
++        try:
++            args = getattr(obj, '__args__', '<none>')
++        except Exception:
++            args = '<err>'
++        if args != '<none>' and not isinstance(args, tuple):
++            bad.append((name, type(obj).__name__, repr(args)))
++print('non-tuple args objects:', bad)
++
++for name in dir(typing):
++    obj = getattr(typing, name)
++    try:
++        stringify(obj)
++    except Exception as e:
++        print('FAIL', name, type(e).__name__, e, '| args=', repr(getattr(obj, '__args__', '<none>')))
++
++# typical broken annotation scenarios
++def probe(key, value):
++    try:
++        print(key, '->', repr(stringify(value)))
++    except Exception as e:
++        print(key, '-> ERROR', type(e).__name__, e, '| args=', repr(getattr(value, '__args__', '<none>')))
++
++class Ghost:
++    pass
++
++probe('List[Ghost]', typing.List[Ghost])
++probe('Type[Ghost]', typing.Type[Ghost])
++probe('Callable[Ghost]', typing.Callable[Ghost])
++
+diff --git a/_probe_typing.py b/_probe_typing.py
+new file mode 100644
+index 0000000..c557e48
+--- /dev/null
++++ b/_probe_typing.py
+@@ -0,0 +1,30 @@
++import sys
++import typing
++
++sys.path.insert(0, '.')
++
++from sphinx.util.typing import stringify
++
++cands = {
++    'List': typing.List, 'Type': typing.Type, 'Callable': typing.Callable,
++    'Tuple': typing.Tuple, 'Dict': typing.Dict, 'Any': typing.Any,
++    'List[int]': typing.List[int], 'Type[int]': typing.Type[int],
++    'Type[Any]': typing.Type[typing.Any],
++    'Callable[..., int]': typing.Callable[..., int],
++    'Tuple[int, ...]': typing.Tuple[int, ...],
++    'Tuple[()]': typing.Tuple[()],
++    'Dict[str, int]': typing.Dict[str, int],
++    'Optional[int]': typing.Optional[int],
++    'Union[int, str]': typing.Union[int, str],
++    'Iterable[int]': typing.Iterable[int],
++    'Generator[int, None, None]': typing.Generator[int, None, None],
++    'ClassVar': typing.ClassVar,
++    'List[Type[int]]': typing.List[typing.Type[int]],
++}
++
++for key, value in cands.items():
++    try:
++        print(key, '->', repr(stringify(value)))
++    except Exception as exc:
++        print(key, '-> ERROR', type(exc).__name__, exc,
++              '| args=', repr(getattr(value, '__args__', '<none>')))

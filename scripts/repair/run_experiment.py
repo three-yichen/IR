@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import time
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,7 +24,7 @@ from scripts.repair.control import RETRIEVE, decide_action, decide_fixed  # noqa
 from scripts.repair.profile import build_profile  # noqa: E402
 
 PY = sys.executable
-PROTOCOL_VERSION = "2.1"
+PROTOCOL_VERSION = "2.2-context-injection"
 B_BLIND_ARM = "B-rrf-blind-retry"
 E_ARM = "E-feedback-retry"
 ARMS = ("A-native", B_BLIND_ARM, "C-fixed-second", "D-selective", E_ARM)
@@ -31,11 +32,21 @@ LEGACY_ARMS = ("B-rrf-once",)
 SUPPORTED_ARMS = (*ARMS, *LEGACY_ARMS)
 MAX_ATTEMPTS = 2
 MAX_SUPPLEMENTAL = 1
+INITIAL_CONTEXT_FILES = 10
+SUPPLEMENTAL_CONTEXT_FILES = 20
+AGENT_WORKSPACES = ROOT.parent / ".ir_agent_workspaces"
+PROVENANCE_EXCLUDED_ROOTS = {".scratch", "results", "reports"}
 
 
 def _git(args: list[str]) -> str:
     proc = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
     return proc.stdout
+
+
+def is_provenance_source_path(relative: str) -> bool:
+    """Return whether an untracked path can affect experiment execution."""
+    parts = Path(relative).parts
+    return bool(parts) and parts[0] not in PROVENANCE_EXCLUDED_ROOTS
 
 
 def code_provenance(config: dict) -> dict:
@@ -48,8 +59,9 @@ def code_provenance(config: dict) -> dict:
     head = _git(["rev-parse", "HEAD"]).strip()
     diff = _git(["diff", "HEAD"])
     digest = hashlib.sha256(diff.encode("utf-8", "surrogateescape"))
-    untracked = [line for line in _git(["ls-files", "--others", "--exclude-standard"]).splitlines()
-                 if line.strip()]
+    all_untracked = [line for line in _git(["ls-files", "--others", "--exclude-standard"]).splitlines()
+                     if line.strip()]
+    untracked = [rel for rel in all_untracked if is_provenance_source_path(rel)]
     for rel in sorted(untracked):
         path = ROOT / rel
         if not path.is_file():
@@ -60,7 +72,8 @@ def code_provenance(config: dict) -> dict:
     return {
         "code_git_sha": head,
         "code_diff_sha256": digest.hexdigest(),
-        "code_untracked_files": len(untracked),
+        "code_untracked_files": len(all_untracked),
+        "code_untracked_source_files": len(untracked),
         "config": config,
         "config_sha256": hashlib.sha256(config_bytes).hexdigest(),
     }
@@ -119,10 +132,15 @@ def invoke_retrieval(task: dict, query_file: Path, label: str, out: Path) -> dic
 
 def invoke_repair(task: dict, source: Path, issue: Path, attempt_dir: Path, label: str,
                   retrieval: Path | None, feedback: Path | None,
-                  previous_patch: Path | None, timeout: int) -> dict:
+                  previous_patch: Path | None, timeout: int,
+                  workspace: Path | None = None,
+                  context_files: int = INITIAL_CONTEXT_FILES) -> dict:
     args = [PY, "-m", "scripts.feedback.repair", "--qid", task["qid"],
             "--source-tree", str(source), "--issue-file", str(issue),
-            "--label", label, "--out", str(attempt_dir), "--timeout", str(timeout)]
+            "--label", label, "--out", str(attempt_dir), "--timeout", str(timeout),
+            "--context-files", str(context_files)]
+    if workspace is not None:
+        args += ["--workspace", str(workspace)]
     if retrieval is not None:
         args += ["--retrieval", str(retrieval)]
     if feedback is not None:
@@ -135,9 +153,10 @@ def invoke_repair(task: dict, source: Path, issue: Path, attempt_dir: Path, labe
     return result
 
 
-def invoke_eval(task: dict, attempt_dir: Path, label: str, timeout: int, base_tree: Path) -> dict:
+def invoke_eval(task: dict, attempt_dir: Path, label: str, timeout: int, base_tree: Path,
+                tree: Path | None = None) -> dict:
     args = [PY, "-m", "scripts.feedback.evaluate", "--qid", task["qid"],
-            "--tree", str(attempt_dir / "repo"), "--base-tree", str(base_tree), "--label", label,
+            "--tree", str(tree or attempt_dir / "repo"), "--base-tree", str(base_tree), "--label", label,
             "--out", str(attempt_dir), "--timeout", str(timeout)]
     result = command(args, timeout=timeout + 120)
     if not (attempt_dir / "result.json").exists():
@@ -252,7 +271,8 @@ def scope_verification(retrieval_path: Path | None) -> dict:
 
 def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: Path,
             codex_timeout: int, test_timeout: int, arm_budget: float = 2400.0,
-            max_attempts: int = MAX_ATTEMPTS, provenance: dict | None = None) -> dict:
+            max_attempts: int = MAX_ATTEMPTS, provenance: dict | None = None,
+            agent_workspaces: Path | None = None) -> dict:
     qid = task["qid"]
     arm_dir = runs / qid / arm
     out_dir = results / "artifacts" / qid / arm
@@ -260,6 +280,7 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
     out_dir.mkdir(parents=True, exist_ok=True)
     source = Path(task["source_tree"])
     issue = WORK / "issues" / task["issue"]
+    agent_workspaces = (agent_workspaces or AGENT_WORKSPACES).resolve()
     initial = None
     if arm != "A-native":
         initial = arm_dir / "retrieval_initial.json"
@@ -288,6 +309,14 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
             break
         attempt_dir = arm_dir / f"attempt-{attempt_no}"
         attempt_dir.mkdir(parents=True, exist_ok=True)
+        workspace = (agent_workspaces / qid / f"{arm}-a{attempt_no}-{uuid.uuid4().hex}" /
+                     "repo").resolve()
+        try:
+            workspace.relative_to(runs.resolve())
+        except ValueError:
+            pass
+        else:
+            raise RuntimeError("agent workspace must not be nested under run metadata")
         if current_retrieval is not None and not (attempt_dir / "retrieval.json").exists():
             shutil.copy2(current_retrieval, attempt_dir / "retrieval.json")
         label = f"{arm}-a{attempt_no}".replace("/", "-")
@@ -296,10 +325,13 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
         # E uses the same initial evidence and receives that report. The legacy
         # B-rrf-once label keeps its historical Stage-2 behavior (feedback retry).
         feedback_for_attempt = feedback_path if attempt_no > 1 and arm != B_BLIND_ARM else None
+        context_files = (SUPPLEMENTAL_CONTEXT_FILES if attempt_no > 1 and current_retrieval is not None
+                         and current_retrieval != initial else INITIAL_CONTEXT_FILES)
         repair_process = invoke_repair(task, source, issue, attempt_dir, label,
                                        current_retrieval, None if attempt_no == 1 else feedback_for_attempt,
-                                       None if attempt_no == 1 else previous_patch, codex_timeout)
-        eval_process = invoke_eval(task, attempt_dir, label, test_timeout, source)
+                                       None if attempt_no == 1 else previous_patch, codex_timeout,
+                                       workspace=workspace, context_files=context_files)
+        eval_process = invoke_eval(task, attempt_dir, label, test_timeout, source, tree=workspace)
         result = read_result(attempt_dir, label)
         repair = read_json(attempt_dir / "repair.json") if (attempt_dir / "repair.json").exists() else {}
         attempt = {
@@ -309,6 +341,8 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
             "eval_process": eval_process,
             "repair": repair,
             "result": result,
+            "agent_workspace": str(workspace),
+            "context_file_limit": context_files,
         }
         attempts.append(attempt)
         if result.get("resolved"):
@@ -385,6 +419,7 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
             for item in attempts
             if (arm_dir / f"attempt-{item['attempt']}" / "retrieval_supplemental.json").exists()],
         "usage": [item.get("repair", {}).get("usage") for item in attempts],
+        "workspace_isolation": {"root": str(agent_workspaces), "unique_per_attempt": True},
     })
     overview["artifacts"] = {f"attempt-{item['attempt']}": artifact(
         arm_dir / f"attempt-{item['attempt']}", out_dir / f"attempt-{item['attempt']}"
@@ -395,7 +430,8 @@ def run_arm(task: dict, arm: str, shared_retrieval: Path, runs: Path, results: P
 
 def run_task(task: dict, runs: Path, results: Path, codex_timeout: int, test_timeout: int,
              arm_budget: float = 2400.0, max_attempts: int = MAX_ATTEMPTS,
-             provenance: dict | None = None, arms: tuple[str, ...] = ARMS) -> list[dict]:
+             provenance: dict | None = None, arms: tuple[str, ...] = ARMS,
+             agent_workspaces: Path | None = None) -> list[dict]:
     qid = task["qid"]
     source = Path(task["source_tree"])
     issue = WORK / "issues" / task["issue"]
@@ -411,7 +447,7 @@ def run_task(task: dict, runs: Path, results: Path, codex_timeout: int, test_tim
     # Write after every arm so an interrupted batch still leaves readable rows.
     for arm in arms:
         rows.append(run_arm(task, arm, shared, runs, results, codex_timeout, test_timeout,
-                            arm_budget, max_attempts, provenance))
+                            arm_budget, max_attempts, provenance, agent_workspaces))
         run_path = results / "runs" / f"{qid}.json"
         previous = read_json(run_path) if run_path.exists() else []
         current = {row["arm"] for row in rows}
@@ -426,6 +462,8 @@ def main() -> None:
     ap.add_argument("--qids", nargs="*")
     ap.add_argument("--runs-dir", default=str(ROOT / ".scratch/stage2_runs"))
     ap.add_argument("--results-dir", default=str(ROOT / "results/repair"))
+    ap.add_argument("--agent-workspaces", default=str(AGENT_WORKSPACES),
+                    help="unique agent-visible worktrees; must remain outside run metadata")
     ap.add_argument("--codex-timeout", type=int, default=600)
     ap.add_argument("--test-timeout", type=int, default=900)
     ap.add_argument("--arm-budget", type=float, default=2400.0,
@@ -444,9 +482,12 @@ def main() -> None:
         tasks = [task for task in tasks if task["qid"] in set(args.qids)]
     if not tasks:
         raise SystemExit("no tasks selected")
-    runs, results = Path(args.runs_dir), Path(args.results_dir)
+    runs = Path(args.runs_dir).resolve()
+    results = Path(args.results_dir).resolve()
+    agent_workspaces = Path(args.agent_workspaces).resolve()
     runs.mkdir(parents=True, exist_ok=True)
     results.mkdir(parents=True, exist_ok=True)
+    agent_workspaces.mkdir(parents=True, exist_ok=True)
     started = time.time()
     tasks_file = ROOT / args.tasks
     config = {
@@ -469,6 +510,8 @@ def main() -> None:
         "arm_budget": args.arm_budget,
         "max_attempts": args.max_attempts,
         "max_supplemental_retrievals": MAX_SUPPLEMENTAL,
+        "initial_context_files": INITIAL_CONTEXT_FILES,
+        "supplemental_context_files": SUPPLEMENTAL_CONTEXT_FILES,
         "retrieval_scope": "version",
         "retrieval_method": "fuse",
         "retrieval_top_k": 10,
@@ -478,6 +521,7 @@ def main() -> None:
         "retrieval_app_work": os.environ.get("IR_APP_WORK", "/home/three/ir-work"),
         "runs_dir": str(runs),
         "results_dir": str(results),
+        "agent_workspaces": str(agent_workspaces),
     }
     provenance = code_provenance(config)
     write_json(results / "provenance.json", provenance)
@@ -488,7 +532,7 @@ def main() -> None:
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
         future_map = {pool.submit(run_task, task, runs, results, args.codex_timeout,
                                   args.test_timeout, args.arm_budget,
-                                  args.max_attempts, provenance, arms): task for task in tasks}
+                                  args.max_attempts, provenance, arms, agent_workspaces): task for task in tasks}
         for future in concurrent.futures.as_completed(future_map):
             task = future_map[future]
             try:

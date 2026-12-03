@@ -1,0 +1,63 @@
+{
+  "tasks": 1,
+  "arms": [
+    "A-native",
+    "B-rrf-blind-retry",
+    "C-fixed-second",
+    "D-selective",
+    "E-feedback-retry"
+  ],
+  "codex_timeout": 600,
+  "test_timeout": 900,
+  "arm_budget": 2400.0,
+  "max_attempts": 2,
+  "started_at": 1795269743.357654,
+  "seconds": 2817.79,
+  "rows": 5,
+  "provenance": {
+    "code_git_sha": "aea7c7937278b95ac5e3aeb5d600e7784697836d",
+    "code_diff_sha256": "f4dbf886d49be1ed2bd3b2cc0fca3759564af99faec0088fb193fa03de2efbec",
+    "code_untracked_files": 394,
+    "code_untracked_source_files": 1,
+    "config": {
+      "protocol_version": "2.1",
+      "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_stage2_2b.json",
+      "tasks_sha256": "2853dad8eaa35a12a9ddc9469d634086647141bf7262dafc7ef3df5d26877fb3",
+      "qids": [
+        "django__django-14053"
+      ],
+      "arms": [
+        "A-native",
+        "B-rrf-blind-retry",
+        "C-fixed-second",
+        "D-selective",
+        "E-feedback-retry"
+      ],
+      "arm_definitions": {
+        "A-native": "no initial IR; failure feedback retry",
+        "B-rrf-blind-retry": "initial RRF; no failure feedback; blind retry",
+        "C-fixed-second": "initial RRF; failure feedback; fixed supplemental retrieval",
+        "D-selective": "initial RRF; failure feedback; evidence-driven supplemental retrieval",
+        "E-feedback-retry": "initial RRF; failure feedback; retry without supplemental retrieval"
+      },
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "codex_timeout": 600,
+      "test_timeout": 900,
+      "arm_budget": 2400.0,
+      "max_attempts": 2,
+      "max_supplemental_retrievals": 1,
+      "retrieval_scope": "version",
+      "retrieval_method": "fuse",
+      "retrieval_top_k": 10,
+      "retrieval_expand_budget": 10,
+      "retrieval_hops": 1,
+      "retrieval_depth": 200,
+      "retrieval_app_work": "/home/three/ir-work",
+      "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_2b_14053",
+      "results_dir": "/mnt/f/IR/IR/results/repair/final_stage2_2b_14053",
+      "agent_workspaces": "/mnt/f/IR/.ir_agent_workspaces/stage2_2b_14053"
+    },
+    "config_sha256": "b649ee366ae659563779a947b209664894538ad8b203b3ca0e1050ea2d04cd0d"
+  }
+}

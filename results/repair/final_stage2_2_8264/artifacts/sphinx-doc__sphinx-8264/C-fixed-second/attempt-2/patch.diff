@@ -1,0 +1,221 @@
+diff --git a/_probe.py b/_probe.py
+new file mode 100644
+index 0000000..ea54166
+--- /dev/null
++++ b/_probe.py
+@@ -0,0 +1,83 @@
++import typing, sys
++
++from typing import Any, Callable, Dict, Generator, List, Tuple, TypeVar, Union, Type
++
++T = TypeVar('T')
++T_co = TypeVar('T_co', covariant=True)
++KT = TypeVar('KT')
++VT = TypeVar('VT')
++
++
++class MyList(List[T]):
++    pass
++
++
++class MyGeneric(typing.Generic[T]):
++    pass
++
++
++def check(name, obj):
++    has = hasattr(obj, '__args__')
++    args = getattr(obj, '__args__', None)
++    try:
++        iter(args)
++        it = True
++    except TypeError:
++        it = False
++    if has and not it:
++        print('BAD', name, type(obj).__name__, repr(args)[:80])
++
++
++exprs = [
++    ('type', void := Type[int]),
++    ('typevar_t', Type[T]),
++    ('listt', List[T]),
++    ('dict_kt', Dict[KT, VT]),
++    ('dict_str', Dict[str, VT]),
++    ('mylist', MyList[Tuple[int, int]]),
++    ('mygeneric', MyGeneric[int]),
++    ('tuple_ellipsis', Tuple[int, ...]),
++    ('tuple_empty', Tuple[()]),
++    ('callable_any', Callable[..., int]),
++    ('union_forward', Union['A', 'B']),
++    ('gen', Generator[int, None, None]),
++    ('io', typing.IO[int]),
++    ('pattern', typing.Pattern[str]),
++    ('iterable', typing.Iterable[int]),
++    ('iterator', typing.Iterator[int]),
++    ('sequence', typing.Sequence[int]),
++    ('mapping', typing.Mapping[str, int]),
++    ('type_generic', typing.Type[MyList]),
++    ('dict_any', Dict[str, Any]),
++]
++for n, o in exprs:
++    check(n, o)
++
++print(sys.version)
++cands = {
++    'Generic': typing.Generic,
++    'List': typing.List,
++    'Dict': typing.Dict,
++    'Tuple': typing.Tuple,
++    'Callable': typing.Callable,
++    'Union': typing.Union,
++    'Any': typing.Any,
++    'Type': typing.Type,
++    'ByteString': typing.ByteString,
++    'AnyStr': typing.AnyStr,
++    'IO': typing.IO,
++    'BinaryIO': typing.BinaryIO,
++    'TextIO': typing.TextIO,
++    'Match': typing.Match,
++    'ContextManager': typing.ContextManager,
++    'Optional': typing.Optional,
++    'NoReturn': typing.NoReturn,
++}
++for name, obj in cands.items():
++    args = getattr(obj, '__args__', '<none>')
++    try:
++        iter(args)
++        it = True
++    except TypeError:
++        it = False
++    print(name, type(obj).__name__, repr(args)[:60], 'iterable:', it)
+diff --git a/_probe2.py b/_probe2.py
+new file mode 100644
+index 0000000..5650442
+--- /dev/null
++++ b/_probe2.py
+@@ -0,0 +1,42 @@
++import typing, sys, itertools
++sys.path.insert(0, '.')
++from sphinx.util.typing import stringify
++from typing import *
++
++base = [int, str, None, Any, List, Dict, Tuple, Optional, Union, Callable, Type, Generator, Sequence, IO, Pattern, Match, TypeVar('T'), Ellipsis]
++
++vals = list(base)
++for b in base:
++    for a in base:
++        try:
++            vals.append(b[a])
++        except Exception:
++            pass
++for b in base:
++    try:
++        vals.append(b[[str]])
++    except Exception:
++        pass
++    try:
++        vals.append(b[..., int])
++    except Exception:
++        pass
++    try:
++        vals.append(b[()]
++    )
++    except Exception:
++        pass
++
++class MyGen(Generic[TypeVar('U')]):
++    pass
++vals.append(MyGen[int])
++vals.append(MyGen)
++
++fails = 0
++for v in vals:
++    try:
++        stringify(v)
++    except Exception as e:
++        fails += 1
++        print("FAIL", repr(v)[:70], type(e).__name__, e)
++print("tested", len(vals), "fails", fails)
+diff --git a/_probe3.py b/_probe3.py
+new file mode 100644
+index 0000000..5af2025
+--- /dev/null
++++ b/_probe3.py
+@@ -0,0 +1,48 @@
++import typing, sys
++sys.path.insert(0, '.')
++from sphinx.util.typing import stringify
++
++objs = []
++shapes = [
++    ('int', int), ('str,int', (str,int)), ('int,str', (int,str)), ('[int]', [int]),
++    ('[]', []), ('...', ...), ('...int', (..., int)), ('()', ()), ('str', [str]),
++]
++for name in dir(typing):
++    obj = getattr(typing, name)
++    for label, key in shapes:
++        try:
++            objs.append((name + '[' + label + ']', obj[key]))
++        except Exception:
++            pass
++
++print("checking args types")
++for label, o in objs:
++    a = getattr(o, '__args__', None)
++    if a is not None and not isinstance(a, tuple):
++        print('NONTUPLE', label, type(a), repr(a)[:60])
++    if callable(a) and isinstance(a, type):
++        print('TYPEARGS', label, a)
++
++print("calling stringify")
++for label, o in objs:
++    try:
++        stringify(o)
++    except Exception as e:
++        print('FAIL', label, type(e).__name__, e)
++
++# nesting
++nest = []
++for label, o in objs[:200]:
++    for name in ('Optional', 'Union', 'List', 'Tuple'):
++        t = getattr(typing, name)
++        try:
++            if name in ('Optional', 'Union', 'List'):
++                nest.append((name + '[' + label + ']', t[o]))
++        except Exception:
++            pass
++for label, o in nest:
++    try:
++        stringify(o)
++    except Exception as e:
++        print('NESTFAIL', label[:60], type(e).__name__, e)
++print('done', len(objs), len(nest))
+diff --git a/_probe4.py b/_probe4.py
+new file mode 100644
+index 0000000..1e92a04
+--- /dev/null
++++ b/_probe4.py
+@@ -0,0 +1,24 @@
++import typing, sys, itertools
++sys.path.insert(0, '.')
++from sphinx.util.typing import stringify
++
++atoms = [int, str, None, type(None), typing.Any, typing.List, typing.Callable, typing.Tuple,
++         typing.Union, typing.Optional, typing.Type, typing.TypeVar('T'), Ellipsis, [int], (int, str), ()]
++
++found = []
++for name in dir(typing):
++    obj = getattr(typing, name)
++    for atom in atoms:
++        try:
++            o = obj[atom]
++        except Exception:
++            continue
++        a = getattr(o, '__args__', None)
++        if a is not None and not isinstance(a, tuple):
++            found.append((name, atom, o, a))
++            print('NONTUPLE', name, repr(atom)[:20], type(a), repr(a)[:50])
++        try:
++            stringify(o)
++        except Exception as e:
++            print('FAIL', name, repr(atom)[:20], type(e).__name__, e)
++print('found', len(found))

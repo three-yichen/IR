@@ -165,7 +165,15 @@ class SnapshotIndex:
             plan = self.plan
             files = [path for path in plan.paths if (self.root / path).is_file()]
             self.files = files
-            self.doc_ids = [plan.documents.get(path) for path in files]
+            dense_rows = DenseStore.get().row
+            doc_ids = []
+            for path in files:
+                doc_id = plan.documents.get(path)
+                if doc_id is None:
+                    exact = f"{self.repo}:{self.commit}:{path}"
+                    doc_id = exact if exact in dense_rows else None
+                doc_ids.append(doc_id)
+            self.doc_ids = doc_ids
             return
         files = sorted(
             str(p.relative_to(self.root)).replace("\\", "/")

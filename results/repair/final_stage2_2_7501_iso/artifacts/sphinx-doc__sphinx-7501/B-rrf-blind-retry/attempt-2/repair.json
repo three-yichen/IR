@@ -1,0 +1,59 @@
+{
+  "qid": "sphinx-doc__sphinx-7501",
+  "label": "B-rrf-blind-retry-a2",
+  "seconds": 611.3,
+  "timed_out": true,
+  "exit_code": -9,
+  "codex_status": "timeout_with_patch",
+  "patch_before_timeout": true,
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_output_tokens": null,
+    "cache_write_input_tokens": null,
+    "turns": 0,
+    "tool_calls": 34,
+    "turn_started": 1,
+    "usage_status": "missing_turn_completed",
+    "token_value_kind": "missing",
+    "last_event_type": "item.completed"
+  },
+  "changed_files": [
+    "_repro.py"
+  ],
+  "patch_paths": [
+    "_repro.py"
+  ],
+  "event_paths": [],
+  "git_status_paths": [
+    "_repro.py"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    "_repro.py"
+  ],
+  "worktree_dirty": true,
+  "patch_bytes": 1149,
+  "patch_lines": 47,
+  "prompt_chars": 10323,
+  "evidence_mode": "ir",
+  "context_files": [
+    "sphinx/cmd/build.py",
+    "sphinx/transforms/i18n.py",
+    "doc/conf.py",
+    "sphinx/application.py",
+    "sphinx/roles.py",
+    "sphinx/cmd/quickstart.py",
+    "sphinx/util/docutils.py",
+    "sphinx/errors.py",
+    "sphinx/config.py",
+    "tests/test_intl.py"
+  ],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/.ir_agent_workspaces/stage2_2_7501_iso/sphinx-doc__sphinx-7501/B-rrf-blind-retry-a2-85d025d6ecc142cfbcefeeed8dd1f3c0/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_2_7501_iso/sphinx-doc__sphinx-7501/B-rrf-blind-retry/attempt-2/patch.diff"
+}

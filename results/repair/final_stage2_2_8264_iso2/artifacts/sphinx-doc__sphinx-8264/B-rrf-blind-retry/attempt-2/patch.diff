@@ -1,0 +1,41 @@
+diff --git a/_scan_typing.py b/_scan_typing.py
+new file mode 100644
+index 0000000..eda1ecd
+--- /dev/null
++++ b/_scan_typing.py
+@@ -0,0 +1,35 @@
++
++import typing, types, itertools, sys
++from sphinx.util.typing import stringify
++
++base_names = [n for n in dir(typing) if not n.startswith('_')]
++params = [int, str, None, type(None), typing.Any, Ellipsis, (), typing.Tuple, typing.List, typing.Dict, typing.Callable, typing.IO, typing.Pattern, typing.Match]
++
++level1 = []
++for n in base_names:
++    o = getattr(typing, n)
++    level1.append((n, o))
++    for p in params:
++        try:
++            if isinstance(p, tuple):
++                continue
++            level1.append((n + '[' + getattr(p, '__name__', repr(p)) + ']', o[p]))
++        except Exception:
++            pass
++    for a in (int, str):
++        for b in (int, str):
++            try:
++                level1.append((n + '[...]', o[a, b]))
++            except Exception:
++                pass
++
++bad = []
++for name, x in level1:
++    try:
++        stringify(x)
++    except Exception as e:
++        bad.append((name, type(x).__name__, repr(e)[:70]))
++for b in bad:
++    print(b)
++print('level1 count', len(level1), 'bad', len(bad))
++

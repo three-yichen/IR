@@ -1,0 +1,175 @@
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-7.4.4, pluggy-1.6.0 -- /usr/local/bin/python
+libraries: Sphinx-3.0.2+, docutils-0.17.1
+base tempdir: /tmp/pytest-of-root/pytest-0
+rootdir: /repo
+configfile: setup.cfg
+collecting ... collected 14 items
+
+tests/test_domain_std.py::test_process_doc_handle_figure_caption PASSED  [  7%]
+tests/test_domain_std.py::test_process_doc_handle_table_title PASSED     [ 14%]
+tests/test_domain_std.py::test_get_full_qualified_name PASSED            [ 21%]
+tests/test_domain_std.py::test_glossary FAILED                           [ 28%]
+tests/test_domain_std.py::test_glossary_warning PASSED                   [ 35%]
+tests/test_domain_std.py::test_glossary_comment PASSED                   [ 42%]
+tests/test_domain_std.py::test_glossary_comment2 PASSED                  [ 50%]
+tests/test_domain_std.py::test_glossary_sorted PASSED                    [ 57%]
+tests/test_domain_std.py::test_glossary_alphanumeric PASSED              [ 64%]
+tests/test_domain_std.py::test_glossary_conflicted_labels PASSED         [ 71%]
+tests/test_domain_std.py::test_cmdoption PASSED                          [ 78%]
+tests/test_domain_std.py::test_multiple_cmdoptions PASSED                [ 85%]
+tests/test_domain_std.py::test_productionlist PASSED                     [ 92%]
+tests/test_domain_std.py::test_disabled_docref PASSED                    [100%]
+
+=================================== FAILURES ===================================
+________________________________ test_glossary _________________________________
+
+app = <SphinxTestApp buildername='html'>
+
+    def test_glossary(app):
+        text = (".. glossary::\n"
+                "\n"
+                "   term1\n"
+                "   TERM2\n"
+                "       description\n"
+                "\n"
+                "   term3 : classifier\n"
+                "       description\n"
+                "       description\n"
+                "\n"
+                "   term4 : class1 : class2\n"
+                "       description\n")
+    
+        # doctree
+        doctree = restructuredtext.parse(app, text)
+        assert_node(doctree, (
+            [glossary, definition_list, ([definition_list_item, ([term, ("term1",
+                                                                         index)],
+                                                                 [term, ("TERM2",
+                                                                         index)],
+                                                                 definition)],
+                                         [definition_list_item, ([term, ("term3",
+                                                                         index)],
+                                                                 definition)],
+                                         [definition_list_item, ([term, ("term4",
+                                                                         index)],
+                                                                 definition)])],
+        ))
+        assert_node(doctree[0][0][0][0][1],
+                    entries=[("single", "term1", "term-term1", "main", None)])
+        assert_node(doctree[0][0][0][1][1],
+                    entries=[("single", "TERM2", "term-TERM2", "main", None)])
+        assert_node(doctree[0][0][0][2],
+                    [definition, nodes.paragraph, "description"])
+        assert_node(doctree[0][0][1][0][1],
+                    entries=[("single", "term3", "term-term3", "main", "classifier")])
+        assert_node(doctree[0][0][1][1],
+                    [definition, nodes.paragraph, ("description\n"
+                                                   "description")])
+        assert_node(doctree[0][0][2][0][1],
+                    entries=[("single", "term4", "term-term4", "main", "class1")])
+        assert_node(doctree[0][0][2][1],
+                    [nodes.definition, nodes.paragraph, "description"])
+    
+        # index
+        domain = app.env.get_domain("std")
+        objects = list(domain.get_objects())
+        assert ("term1", "term1", "term", "index", "term-term1", -1) in objects
+        assert ("TERM2", "TERM2", "term", "index", "term-TERM2", -1) in objects
+        assert ("term3", "term3", "term", "index", "term-term3", -1) in objects
+        assert ("term4", "term4", "term", "index", "term-term4", -1) in objects
+    
+        # term reference (case sensitive)
+        refnode = domain.resolve_xref(app.env, 'index', app.builder, 'term', 'term1',
+                                      pending_xref(), nodes.paragraph())
+        assert_node(refnode, nodes.reference, refid="term-term1")
+    
+        # term reference (case insensitive)
+        refnode = domain.resolve_xref(app.env, 'index', app.builder, 'term', 'term2',
+                                      pending_xref(), nodes.paragraph())
+>       assert_node(refnode, nodes.reference, refid="term-TERM2")
+
+tests/test_domain_std.py:159: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+node = None, cls = <class 'docutils.nodes.reference'>, xpath = ''
+kwargs = {'refid': 'term-TERM2'}
+
+    def assert_node(node: Node, cls: Any = None, xpath: str = "", **kwargs: Any) -> None:
+        if cls:
+            if isinstance(cls, list):
+                assert_node(node, cls[0], xpath=xpath, **kwargs)
+                if cls[1:]:
+                    if isinstance(cls[1], tuple):
+                        assert_node(node, cls[1], xpath=xpath, **kwargs)
+                    else:
+                        assert isinstance(node, nodes.Element), \
+                            'The node%s does not have any children' % xpath
+                        assert len(node) == 1, \
+                            'The node%s has %d child nodes, not one' % (xpath, len(node))
+                        assert_node(node[0], cls[1:], xpath=xpath + "[0]", **kwargs)
+            elif isinstance(cls, tuple):
+                assert isinstance(node, (list, nodes.Element)), \
+                    'The node%s does not have any items' % xpath
+                assert len(node) == len(cls), \
+                    'The node%s has %d child nodes, not %r' % (xpath, len(node), len(cls))
+                for i, nodecls in enumerate(cls):
+                    path = xpath + "[%d]" % i
+                    assert_node(node[i], nodecls, xpath=path, **kwargs)
+            elif isinstance(cls, str):
+                assert node == cls, 'The node %r is not %r: %r' % (xpath, cls, node)
+            else:
+>               assert isinstance(node, cls), \
+                    'The node%s is not subclass of %r: %r' % (xpath, cls, node)
+E               AssertionError: The node is not subclass of <class 'docutils.nodes.reference'>: None
+
+sphinx/testing/util.py:76: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+# testroot: root
+# builder: html
+# srcdir: /tmp/pytest-of-root/pytest-0/root
+# outdir: /tmp/pytest-of-root/pytest-0/root/_build/html
+# status: 
+[01mRunning Sphinx v3.0.2+[39;49;00m
+
+# warning: 
+
+=============================== warnings summary ===============================
+sphinx/util/docutils.py:45
+  /repo/sphinx/util/docutils.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    __version_info__ = tuple(LooseVersion(docutils.__version__).version)
+
+sphinx/registry.py:22
+  /repo/sphinx/registry.py:22: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+    from pkg_resources import iter_entry_points
+
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+../usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147
+  /usr/local/lib/python3.9/site-packages/pkg_resources/__init__.py:3147: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('sphinxcontrib')`.
+  Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+    declare_namespace(pkg)
+
+sphinx/util/rst.py:58
+  /repo/sphinx/util/rst.py:58: DeprecationWarning: 'environmentfilter' is renamed to 'pass_environment', the old name will be removed in Jinja 3.1.
+    def heading(env: Environment, text: str, level: int = 1) -> str:
+
+sphinx/jinja2glue.py:106
+  /repo/sphinx/jinja2glue.py:106: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    def warning(context: Dict, message: str, *args: Any, **kwargs: Any) -> str:
+
+tests/test_domain_std.py: 11 warnings
+  /repo/sphinx/jinja2glue.py:184: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    self.environment.globals['debug'] = contextfunction(pformat)
+
+tests/test_domain_std.py: 11 warnings
+  /repo/sphinx/jinja2glue.py:186: DeprecationWarning: 'contextfunction' is renamed to 'pass_context', the old name will be removed in Jinja 3.1.
+    self.environment.globals['accesskey'] = contextfunction(accesskey)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_domain_std.py::test_glossary - AssertionError: The node is ...
+================== 1 failed, 13 passed, 32 warnings in 7.95s ===================

@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts.feedback.common import CODEX, read_json, windows_path, write_json  # noqa: E402
 
 MAX_CONTEXT_FILES = 10
+MAX_SUPPLEMENTAL_CONTEXT_FILES = 20
 EXPERIMENT_MODEL = os.environ.get("REPAIR_CODEX_MODEL", "gpt-6-sol")
 
 CMD = "/mnt/c/Windows/system32/cmd.exe"
@@ -51,11 +52,11 @@ def copy_tree(src: Path, dst: Path) -> None:
                     "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/R:1", "/W:1"], capture_output=True)
 
 
-def render_context(retrieval: dict | None) -> str:
+def render_context(retrieval: dict | None, max_files: int = MAX_CONTEXT_FILES) -> str:
     if retrieval is None:
         return ""
     lines = []
-    for item in retrieval["ranked"][:MAX_CONTEXT_FILES]:
+    for item in retrieval["ranked"][:max_files]:
         snippet = item.get("snippet") or ""
         lines.append("### %d. %s  (score %s)" % (item["rank"], item["path"], item["score"]))
         if snippet:
@@ -91,6 +92,8 @@ def prompt(issue: str, context: str, feedback: str | None, evidence_mode: str = 
     parts += [
         "## Task",
         "Edit the repository source so the reported bug is fixed. Work only inside this directory.",
+        "Treat the current repository as the entire available experiment. Do not inspect parent",
+        "directories, other run artifacts, test patches, or results from another arm.",
         "You may read any file in the repository. Do not use the network, do not look for an upstream fix,",
         "and do not run the project test suite (its dependencies are not installed here).",
         "Keep the change minimal and do not reformat unrelated code. When you are done, stop.",
@@ -168,12 +171,19 @@ def changed_paths_from_events(events_path: Path, workspace: Path) -> list[str]:
             continue
         for change in item.get("changes") or []:
             raw = str(change.get("path") or "")
-            if len(raw) >= 3 and raw[1] == ":":
-                raw = f"/mnt/{raw[0].lower()}/{raw[3:].replace(chr(92), '/')}"
-            candidate = Path(raw)
-            try:
-                relative = candidate.resolve().relative_to(root).as_posix()
-            except (OSError, ValueError):
+            candidates = [Path(raw)]
+            if raw.startswith("/mnt/") and len(raw) > 6:
+                candidates.append(Path(f"{raw[5].upper()}:\\{raw[7:].replace('/', chr(92))}"))
+            relative = None
+            candidate = candidates[0]
+            for option in candidates:
+                try:
+                    relative = option.resolve().relative_to(root).as_posix()
+                    candidate = option
+                    break
+                except (OSError, ValueError):
+                    continue
+            if relative is None:
                 continue
             if any(part.startswith(".scratch") for part in relative.split("/")):
                 continue
@@ -259,12 +269,17 @@ def main() -> None:
     ap.add_argument("--feedback-file", default=None)
     ap.add_argument("--label", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--workspace", default=None,
+                    help="agent-visible work tree; keep this separate from run metadata")
+    ap.add_argument("--context-files", type=int, default=MAX_CONTEXT_FILES,
+                    help="maximum ranked evidence files injected into this attempt")
     ap.add_argument("--timeout", type=int, default=600)
     args = ap.parse_args()
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    workspace = out / "repo"
+    workspace = Path(args.workspace) if args.workspace else out / "repo"
+    workspace.parent.mkdir(parents=True, exist_ok=True)
     copy_tree(Path(args.source_tree), workspace)
     if args.apply_patch:
         applied = subprocess.run(["patch", "-p1", "--batch", "--forward", "-i", args.apply_patch,
@@ -276,7 +291,9 @@ def main() -> None:
     retrieval = read_json(Path(args.retrieval)) if args.retrieval else None
     issue = Path(args.issue_file).read_text()
     feedback = Path(args.feedback_file).read_text() if args.feedback_file else None
-    text = prompt(issue, render_context(retrieval), feedback, evidence_mode="ir" if retrieval else "native")
+    context_limit = max(0, args.context_files)
+    text = prompt(issue, render_context(retrieval, context_limit), feedback,
+                  evidence_mode="ir" if retrieval else "native")
     (out / "prompt.md").write_text(text)
 
     events = out / "codex_events.jsonl"
@@ -325,7 +342,8 @@ def main() -> None:
               "worktree_dirty": bool(capture["git_status_paths"]),
               "patch_bytes": len(diff), "patch_lines": diff.count("\n"), "prompt_chars": len(text),
               "evidence_mode": "ir" if retrieval else "native",
-              "context_files": ([item["path"] for item in retrieval["ranked"][:MAX_CONTEXT_FILES]]
+              "context_file_limit": context_limit,
+              "context_files": ([item["path"] for item in retrieval["ranked"][:context_limit]]
                                 if retrieval else []),
               "feedback_applied": bool(feedback), "model": EXPERIMENT_MODEL,
               "model_requested": EXPERIMENT_MODEL,

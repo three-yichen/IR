@@ -1,0 +1,617 @@
+[
+  {
+    "order": 2,
+    "qid": "django__django-14053",
+    "repo": "django/django",
+    "base_commit": "179ee13eb37348cd87169a198aec18fedccc8668",
+    "base_tree": "b7fb8bd4e824e66de1913bfbdc97c901ea6a7f52",
+    "git_tree": "PASS",
+    "snapshot": "PASS",
+    "index": "PASS",
+    "graph": "PASS",
+    "docker_base": "PASS",
+    "docker_gold": "PASS",
+    "formal_ready": true,
+    "error": "",
+    "materialized_tree": "b7fb8bd4e824e66de1913bfbdc97c901ea6a7f52",
+    "index_result": {
+      "scope": {
+        "repo": "django/django",
+        "commit": "179ee13e",
+        "full_commit": "179ee13eb37348cd87169a198aec18fedccc8668",
+        "files": 2130,
+        "scope": "version"
+      },
+      "view_source": "git",
+      "view_verified": true,
+      "snapshot_files": 2130,
+      "dense_path_coverage": 0.993,
+      "graph_available": true,
+      "graph_path_coverage": 1.0,
+      "seconds": 11.13
+    },
+    "graph_result": {
+      "status": "ok",
+      "nodes": 37226,
+      "edges": 156010,
+      "seconds": null
+    },
+    "docker_base_error": "",
+    "docker_base_result": {
+      "exit_code": 1,
+      "timed_out": false,
+      "resolved": false,
+      "resolved_f2p": false,
+      "f2p_passed": 0,
+      "f2p_total": 1,
+      "p2p_ran": 31,
+      "p2p_regressions": [],
+      "seconds": 40.24
+    },
+    "docker_gold_result": {
+      "exit_code": 0,
+      "timed_out": false,
+      "resolved": true,
+      "resolved_f2p": true,
+      "f2p_passed": 1,
+      "f2p_total": 1,
+      "p2p_ran": 31,
+      "p2p_regressions": [],
+      "seconds": 39.47
+    },
+    "docker_gold_error": ""
+  },
+  {
+    "order": 1,
+    "qid": "django__django-13033",
+    "repo": "django/django",
+    "base_commit": "a59de6e89e8dc1f3e71c9a5a5bbceb373ea5247e",
+    "base_tree": "4af5159c39ab39b8659a946f3bd6a1cab3ae5e6a",
+    "git_tree": "PASS",
+    "snapshot": "PASS",
+    "index": "PASS",
+    "graph": "PASS",
+    "docker_base": "PASS",
+    "docker_gold": "PASS",
+    "formal_ready": true,
+    "error": "",
+    "docker_base_result": {
+      "exit_code": 1,
+      "timed_out": false,
+      "resolved": false,
+      "resolved_f2p": false,
+      "f2p_passed": 0,
+      "f2p_total": 1,
+      "p2p_ran": 12,
+      "p2p_regressions": [],
+      "seconds": 22.56
+    },
+    "docker_base_error": "",
+    "docker_gold_result": {
+      "exit_code": 0,
+      "timed_out": false,
+      "resolved": true,
+      "resolved_f2p": true,
+      "f2p_passed": 1,
+      "f2p_total": 1,
+      "p2p_ran": 12,
+      "p2p_regressions": [],
+      "seconds": 26.54
+    },
+    "docker_gold_error": "",
+    "materialized_tree": "4af5159c39ab39b8659a946f3bd6a1cab3ae5e6a",
+    "index_result": {
+      "scope": {
+        "repo": "django/django",
+        "commit": "a59de6e8",
+        "full_commit": "a59de6e89e8dc1f3e71c9a5a5bbceb373ea5247e",
+        "files": 2099,
+        "scope": "version"
+      },
+      "view_source": "git",
+      "view_verified": true,
+      "snapshot_files": 2099,
+      "dense_path_coverage": 0.999,
+      "graph_available": true,
+      "graph_path_coverage": 1.0,
+      "seconds": 9.85
+    },
+    "graph_result": {
+      "status": "ok",
+      "nodes": 36040,
+      "edges": 148707,
+      "seconds": 91.4
+    }
+  },
+  {
+    "order": 3,
+    "qid": "django__django-10880",
+    "repo": "django/django",
+    "base_commit": "838e432e3e5519c5383d12018e6c78f8ec7833c1",
+    "base_tree": "1c649d7c2ff4c5b89198c8d30b3ccc34d42b3840",
+    "git_tree": "PASS",
+    "snapshot": "PASS",
+    "materialized_tree": "1c649d7c2ff4c5b89198c8d30b3ccc34d42b3840",
+    "error": "",
+    "index": "PASS",
+    "graph": "PASS",
+    "docker_base": "PASS",
+    "docker_gold": "PASS",
+    "formal_ready": true,
+    "docker_base_result": {
+      "exit_code": 1,
+      "timed_out": false,
+      "resolved": false,
+      "resolved_f2p": false,
+      "f2p_passed": 0,
+      "f2p_total": 1,
+      "p2p_ran": 48,
+      "p2p_regressions": [],
+      "seconds": 21.47
+    },
+    "docker_base_error": "",
+    "docker_gold_result": {
+      "exit_code": 0,
+      "timed_out": false,
+      "resolved": true,
+      "resolved_f2p": true,
+      "f2p_passed": 1,
+      "f2p_total": 1,
+      "p2p_ran": 48,
+      "p2p_regressions": [],
+      "seconds": 17.57
+    },
+    "docker_gold_error": "",
+    "index_result": {
+      "scope": {
+        "repo": "django/django",
+        "commit": "838e432e",
+        "full_commit": "838e432e3e5519c5383d12018e6c78f8ec7833c1",
+        "files": 2024,
+        "scope": "version"
+      },
+      "view_source": "git",
+      "view_verified": true,
+      "snapshot_files": 2024,
+      "dense_path_coverage": 0.999,
+      "graph_available": true,
+      "graph_path_coverage": 1.0,
+      "seconds": 10.45
+    },
+    "graph_result": {
+      "status": "ok",
+      "nodes": 34000,
+      "edges": 55272,
+      "seconds": null
+    }
+  },
+  {
+    "order": 4,
+    "qid": "django__django-16408",
+    "repo": "django/django",
+    "base_commit": "ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96",
+    "base_tree": "7eba8f42c517b79b1654b33a6cb01f5039fefd5a",
+    "git_tree": "FAIL",
+    "snapshot": "FAIL",
+    "materialized_tree": "a45dd5c6cb0071414c025b407662883dff15d307",
+    "error": "",
+    "index": "NOT_RUN",
+    "graph": "FAIL",
+    "docker_base": "NOT_RUN",
+    "docker_gold": "NOT_RUN",
+    "formal_ready": false,
+    "graph_result": {
+      "status": null,
+      "nodes": null,
+      "edges": null,
+      "seconds": null
+    }
+  },
+  {
+    "order": 5,
+    "qid": "django__django-12851",
+    "repo": "django/django",
+    "base_commit": "ccb1cfb64e919e163c51995ed99bff3c92d7d006",
+    "base_tree": "b2ef3d7a2941fcaecc7ad70af79467be349b9756",
+    "git_tree": "PASS",
+    "snapshot": "PASS",
+    "materialized_tree": "b2ef3d7a2941fcaecc7ad70af79467be349b9756",
+    "error": "",
+    "index": "PASS",
+    "graph": "PASS",
+    "docker_base": "PASS",
+    "docker_gold": "PASS",
+    "formal_ready": true,
+    "graph_result": {
+      "status": "ok",
+      "nodes": 35783,
+      "edges": 146982,
+      "seconds": null
+    },
+    "index_result": {
+      "scope": {
+        "repo": "django/django",
+        "commit": "ccb1cfb6",
+        "full_commit": "ccb1cfb64e919e163c51995ed99bff3c92d7d006",
+        "files": 2094,
+        "scope": "version"
+      },
+      "view_source": "git",
+      "view_verified": true,
+      "snapshot_files": 2094,
+      "dense_path_coverage": 0.996,
+      "graph_available": true,
+      "graph_path_coverage": 1.0,
+      "seconds": 8.23
+    },
+    "docker_base_result": {
+      "exit_code": 1,
+      "timed_out": false,
+      "resolved": false,
+      "resolved_f2p": false,
+      "f2p_passed": 0,
+      "f2p_total": 2,
+      "p2p_ran": 43,
+      "p2p_regressions": [],
+      "seconds": 19.22
+    },
+    "docker_base_error": "",
+    "docker_gold_result": {
+      "exit_code": 0,
+      "timed_out": false,
+      "resolved": true,
+      "resolved_f2p": true,
+      "f2p_passed": 2,
+      "f2p_total": 2,
+      "p2p_ran": 43,
+      "p2p_regressions": [],
+      "seconds": 18.11
+    },
+    "docker_gold_error": ""
+  },
+  {
+    "order": 6,
+    "qid": "sphinx-doc__sphinx-9698",
+    "repo": "sphinx-doc/sphinx",
+    "base_commit": "f050a7775dfc9000f55d023d36d925a8d02ccfa8",
+    "base_tree": "478617fd44906cee267cdd738bc114571d8561ee",
+    "git_tree": "PASS",
+    "snapshot": "PASS",
+    "materialized_tree": "478617fd44906cee267cdd738bc114571d8561ee",
+    "error": "",
+    "index": "PASS",
+    "graph": "PASS",
+    "docker_base": "PASS",
+    "docker_gold": "PASS",
+    "formal_ready": true,
+    "graph_result": {
+      "status": "ok",
+      "nodes": 7467,
+      "edges": 31843,
+      "seconds": null
+    },
+    "index_result": {
+      "scope": {
+        "repo": "sphinx-doc/sphinx",
+        "commit": "f050a777",
+        "full_commit": "f050a7775dfc9000f55d023d36d925a8d02ccfa8",
+        "files": 511,
+        "scope": "version"
+      },
+      "view_source": "git",
+      "view_verified": true,
+      "snapshot_files": 511,
+      "dense_path_coverage": 0.998,
+      "graph_available": true,
+      "graph_path_coverage": 0.998,
+      "seconds": 7.41
+    },
+    "docker_base_result": {
+      "exit_code": 1,
+      "timed_out": false,
+      "resolved": false,
+      "resolved_f2p": false,
+      "f2p_passed": 0,
+      "f2p_total": 1,
+      "p2p_ran": 45,
+      "p2p_regressions": [],
+      "seconds": 20.06
+    },
+    "docker_base_error": "",
+    "docker_gold_result": {
+      "exit_code": 0,
+      "timed_out": false,
+      "resolved": true,
+      "resolved_f2p": true,
+      "f2p_passed": 1,
+      "f2p_total": 1,
+      "p2p_ran": 45,
+      "p2p_regressions": [],
+      "seconds": 16.84
+    },
+    "docker_gold_error": ""
+  },
+  {
+    "order": 7,
+    "qid": "sphinx-doc__sphinx-9128",
+    "repo": "sphinx-doc/sphinx",
+    "base_commit": "dfdc7626b5dd06bff3d326e6efddc492ef00c471",
+    "base_tree": "784b35f5072f229b8e0c47d6894432ee2b78689d",
+    "git_tree": "PASS",
+    "snapshot": "PASS",
+    "materialized_tree": "784b35f5072f229b8e0c47d6894432ee2b78689d",
+    "error": "",
+    "index": "PASS",
+    "graph": "PASS",
+    "docker_base": "PASS",
+    "docker_gold": "PASS",
+    "formal_ready": true,
+    "graph_result": {
+      "status": "ok",
+      "nodes": 7333,
+      "edges": 31224,
+      "seconds": null
+    },
+    "index_result": {
+      "scope": {
+        "repo": "sphinx-doc/sphinx",
+        "commit": "dfdc7626",
+        "full_commit": "dfdc7626b5dd06bff3d326e6efddc492ef00c471",
+        "files": 502,
+        "scope": "version"
+      },
+      "view_source": "git",
+      "view_verified": true,
+      "snapshot_files": 502,
+      "dense_path_coverage": 1.0,
+      "graph_available": true,
+      "graph_path_coverage": 0.998,
+      "seconds": 8.49
+    },
+    "docker_base_result": {
+      "exit_code": 1,
+      "timed_out": false,
+      "resolved": false,
+      "resolved_f2p": false,
+      "f2p_passed": 0,
+      "f2p_total": 2,
+      "p2p_ran": 42,
+      "p2p_regressions": [],
+      "seconds": 17.87
+    },
+    "docker_base_error": "",
+    "docker_gold_result": {
+      "exit_code": 0,
+      "timed_out": false,
+      "resolved": true,
+      "resolved_f2p": true,
+      "f2p_passed": 2,
+      "f2p_total": 2,
+      "p2p_ran": 42,
+      "p2p_regressions": [],
+      "seconds": 16.01
+    },
+    "docker_gold_error": ""
+  },
+  {
+    "order": 8,
+    "qid": "sphinx-doc__sphinx-8264",
+    "repo": "sphinx-doc/sphinx",
+    "base_commit": "d1f8dddeff742ca09dca6ab829410248b919a5c5",
+    "base_tree": "b5dda0a299962cf7fb02b249f1f8c621ec2d8499",
+    "git_tree": "PASS",
+    "snapshot": "PASS",
+    "materialized_tree": "b5dda0a299962cf7fb02b249f1f8c621ec2d8499",
+    "error": "",
+    "index": "PASS",
+    "graph": "PASS",
+    "docker_base": "PASS",
+    "docker_gold": "PASS",
+    "formal_ready": true,
+    "docker_base_result": {
+      "exit_code": 1,
+      "timed_out": false,
+      "resolved": false,
+      "resolved_f2p": false,
+      "f2p_passed": 0,
+      "f2p_total": 1,
+      "p2p_ran": 9,
+      "p2p_regressions": [],
+      "seconds": 5.3
+    },
+    "docker_base_error": "",
+    "docker_gold_result": {
+      "exit_code": 0,
+      "timed_out": false,
+      "resolved": true,
+      "resolved_f2p": true,
+      "f2p_passed": 1,
+      "f2p_total": 1,
+      "p2p_ran": 9,
+      "p2p_regressions": [],
+      "seconds": 4.31
+    },
+    "docker_gold_error": "",
+    "index_result": {
+      "scope": {
+        "repo": "sphinx-doc/sphinx",
+        "commit": "d1f8ddde",
+        "full_commit": "d1f8dddeff742ca09dca6ab829410248b919a5c5",
+        "files": 482,
+        "scope": "version"
+      },
+      "view_source": "git",
+      "view_verified": true,
+      "snapshot_files": 482,
+      "dense_path_coverage": 0.998,
+      "graph_available": true,
+      "graph_path_coverage": 0.998,
+      "seconds": 7.64
+    },
+    "graph_result": {
+      "status": "ok",
+      "nodes": 7046,
+      "edges": 30076,
+      "seconds": null
+    }
+  },
+  {
+    "order": 9,
+    "qid": "sphinx-doc__sphinx-10323",
+    "repo": "sphinx-doc/sphinx",
+    "base_commit": "31eba1a76dd485dc633cae48227b46879eda5df4",
+    "base_tree": "221989e45dffcf98538e72da2ced67bbad548cd6",
+    "git_tree": "PASS",
+    "snapshot": "PASS",
+    "materialized_tree": "221989e45dffcf98538e72da2ced67bbad548cd6",
+    "error": "",
+    "index": "PASS",
+    "graph": "PASS",
+    "docker_base": "FAIL",
+    "docker_gold": "NOT_RUN",
+    "formal_ready": false,
+    "docker_base_result": {
+      "exit_code": 1,
+      "timed_out": false,
+      "resolved": false,
+      "resolved_f2p": false,
+      "f2p_passed": 0,
+      "f2p_total": 1,
+      "p2p_ran": 40,
+      "p2p_regressions": [
+        "tests/test_directive_code.py::test_linenothreshold",
+        "tests/test_directive_code.py::test_literal_include_linenos"
+      ],
+      "seconds": 17.62
+    },
+    "docker_base_error": "{\n \"label\": \"stage2_1_gate_base\",\n \"exit_code\": 1,\n \"seconds\": 17.62,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 1,\n \"p2p_ran\": 40\n}\nf2p: {\n \"tests/test_directive_code.py::test_LiteralIncludeReader_dedent_and_append_and_prepend\": \"failed\"\n}\n",
+    "index_result": {
+      "scope": {
+        "repo": "sphinx-doc/sphinx",
+        "commit": "31eba1a7",
+        "full_commit": "31eba1a76dd485dc633cae48227b46879eda5df4",
+        "files": 514,
+        "scope": "version"
+      },
+      "view_source": "git",
+      "view_verified": true,
+      "snapshot_files": 514,
+      "dense_path_coverage": 0.998,
+      "graph_available": true,
+      "graph_path_coverage": 0.998,
+      "seconds": 7.08
+    },
+    "graph_result": {
+      "status": "ok",
+      "nodes": 7542,
+      "edges": 32155,
+      "seconds": null
+    }
+  },
+  {
+    "order": 10,
+    "qid": "sphinx-doc__sphinx-7501",
+    "repo": "sphinx-doc/sphinx",
+    "base_commit": "50d2d289e150cb429de15770bdd48a723de8c45d",
+    "base_tree": "4bc721672a2a95ec179bcc6a647bce8276ac1f0c",
+    "git_tree": "PASS",
+    "snapshot": "PASS",
+    "materialized_tree": "4bc721672a2a95ec179bcc6a647bce8276ac1f0c",
+    "error": "",
+    "index": "PASS",
+    "graph": "PASS",
+    "docker_base": "PASS",
+    "docker_gold": "PASS",
+    "formal_ready": true,
+    "docker_base_result": {
+      "exit_code": 1,
+      "timed_out": false,
+      "resolved": false,
+      "resolved_f2p": false,
+      "f2p_passed": 0,
+      "f2p_total": 1,
+      "p2p_ran": 12,
+      "p2p_regressions": [],
+      "seconds": 13.62
+    },
+    "docker_base_error": "",
+    "docker_gold_result": {
+      "exit_code": 0,
+      "timed_out": false,
+      "resolved": true,
+      "resolved_f2p": true,
+      "f2p_passed": 1,
+      "f2p_total": 1,
+      "p2p_ran": 12,
+      "p2p_regressions": [],
+      "seconds": 11.33
+    },
+    "docker_gold_error": "",
+    "index_result": {
+      "scope": {
+        "repo": "sphinx-doc/sphinx",
+        "commit": "50d2d289",
+        "full_commit": "50d2d289e150cb429de15770bdd48a723de8c45d",
+        "files": 458,
+        "scope": "version"
+      },
+      "view_source": "git",
+      "view_verified": true,
+      "snapshot_files": 458,
+      "dense_path_coverage": 0.978,
+      "graph_available": true,
+      "graph_path_coverage": 0.998,
+      "seconds": 7.16
+    },
+    "graph_result": {
+      "status": "ok",
+      "nodes": 6650,
+      "edges": 28277,
+      "seconds": null
+    }
+  },
+  {
+    "order": 11,
+    "qid": "sympy__sympy-23534",
+    "repo": "sympy/sympy",
+    "base_commit": "832c24fec1046eaa544a4cab4c69e3af3e651759",
+    "base_tree": "1ff23de82d74c15a3809c4b9caa40549135113c3",
+    "git_tree": "PASS",
+    "snapshot": "PASS",
+    "materialized_tree": "1ff23de82d74c15a3809c4b9caa40549135113c3",
+    "error": "",
+    "index": "NOT_RUN",
+    "graph": "FAIL",
+    "docker_base": "NOT_RUN",
+    "docker_gold": "NOT_RUN",
+    "formal_ready": false,
+    "graph_result": {
+      "status": null,
+      "nodes": null,
+      "edges": null,
+      "seconds": null
+    }
+  },
+  {
+    "order": 12,
+    "qid": "sympy__sympy-20049",
+    "repo": "sympy/sympy",
+    "base_commit": "d57aaf064041fe52c0fa357639b069100f8b28e1",
+    "base_tree": "479269d1df3a7678fe31caf04ae6eca4f5a9e3ff",
+    "git_tree": "PASS",
+    "snapshot": "PASS",
+    "materialized_tree": "479269d1df3a7678fe31caf04ae6eca4f5a9e3ff",
+    "error": "",
+    "index": "NOT_RUN",
+    "graph": "FAIL",
+    "docker_base": "NOT_RUN",
+    "docker_gold": "NOT_RUN",
+    "formal_ready": false,
+    "graph_result": {
+      "status": null,
+      "nodes": null,
+      "edges": null,
+      "seconds": null
+    }
+  }
+]

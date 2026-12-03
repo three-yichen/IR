@@ -1,0 +1,64 @@
+diff --git a/CHANGES b/CHANGES
+index d2d8b09..2049ddd 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -59,6 +59,8 @@ Bugs fixed
+ * #9649: HTML search: when objects have the same name but in different domains,
+   return all of them as result instead of just one.
+ * #9678: linkcheck: file extension was shown twice in warnings
++* #9698: py domain: An index entry with parens was registered for
++  ``py:method`` directive with ``:property:`` option
+ 
+ Testing
+ --------
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index cd02eaa..8e900f0 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -788,15 +788,19 @@ class PyMethod(PyObject):
+             if modname and self.env.config.add_module_names:
+                 clsname = '.'.join([modname, clsname])
+         except ValueError:
++            if 'property' in self.options:
++                methname = name
++            else:
++                methname = '%s()' % name
+             if modname:
+-                return _('%s() (in module %s)') % (name, modname)
++                return _('%s (in module %s)') % (methname, modname)
+             else:
+-                return '%s()' % name
++                return methname
+ 
+-        if 'classmethod' in self.options:
++        if 'property' in self.options:
++            return _('%s (%s property)') % (methname, clsname)
++        elif 'classmethod' in self.options:
+             return _('%s() (%s class method)') % (methname, clsname)
+-        elif 'property' in self.options:
+-            return _('%s() (%s property)') % (methname, clsname)
+         elif 'staticmethod' in self.options:
+             return _('%s() (%s static method)') % (methname, clsname)
+         else:
+diff --git a/tests/roots/test-apidoc-toc/mypackage/main.py b/tests/roots/test-apidoc-toc/mypackage/main.py
+old mode 100755
+new mode 100644
+diff --git a/tests/test_domain_py.py b/tests/test_domain_py.py
+index 682ea76..5ba63d0 100644
+--- a/tests/test_domain_py.py
++++ b/tests/test_domain_py.py
+@@ -756,7 +756,7 @@ def test_pymethod_options(app):
+ 
+     # :property:
+     assert_node(doctree[1][1][8], addnodes.index,
+-                entries=[('single', 'meth5() (Class property)', 'Class.meth5', '', None)])
++                entries=[('single', 'meth5 (Class property)', 'Class.meth5', '', None)])
+     assert_node(doctree[1][1][9], ([desc_signature, ([desc_annotation, ("property", desc_sig_space)],
+                                                      [desc_name, "meth5"])],
+                                    [desc_content, ()]))
+diff --git a/utils/bump_docker.sh b/utils/bump_docker.sh
+old mode 100755
+new mode 100644
+diff --git a/utils/bump_version.py b/utils/bump_version.py
+old mode 100755
+new mode 100644

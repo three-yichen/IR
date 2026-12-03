@@ -1,0 +1,48 @@
+{
+  "code_git_sha": "aea7c7937278b95ac5e3aeb5d600e7784697836d",
+  "code_diff_sha256": "797f4b8cb9b2950f4ac0a541a8aba27aa2101455bb3d9473eef4bf039c2ed6cd",
+  "code_untracked_files": 663,
+  "code_untracked_source_files": 4,
+  "config": {
+    "protocol_version": "2.2-context-injection",
+    "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_stage2_2b.json",
+    "tasks_sha256": "2853dad8eaa35a12a9ddc9469d634086647141bf7262dafc7ef3df5d26877fb3",
+    "qids": [
+      "sphinx-doc__sphinx-9128"
+    ],
+    "arms": [
+      "A-native",
+      "B-rrf-blind-retry",
+      "C-fixed-second",
+      "D-selective",
+      "E-feedback-retry"
+    ],
+    "arm_definitions": {
+      "A-native": "no initial IR; failure feedback retry",
+      "B-rrf-blind-retry": "initial RRF; no failure feedback; blind retry",
+      "C-fixed-second": "initial RRF; failure feedback; fixed supplemental retrieval",
+      "D-selective": "initial RRF; failure feedback; evidence-driven supplemental retrieval",
+      "E-feedback-retry": "initial RRF; failure feedback; retry without supplemental retrieval"
+    },
+    "model": "gpt-6-sol",
+    "reasoning_effort": "medium",
+    "codex_timeout": 600,
+    "test_timeout": 900,
+    "arm_budget": 2400.0,
+    "max_attempts": 2,
+    "max_supplemental_retrievals": 1,
+    "initial_context_files": 10,
+    "supplemental_context_files": 20,
+    "retrieval_scope": "version",
+    "retrieval_method": "fuse",
+    "retrieval_top_k": 10,
+    "retrieval_expand_budget": 10,
+    "retrieval_hops": 1,
+    "retrieval_depth": 200,
+    "retrieval_app_work": "/home/three/ir-work/stage2_1_app",
+    "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_2c_9128",
+    "results_dir": "/mnt/f/IR/IR/results/repair/final_stage2_2c_9128",
+    "agent_workspaces": "/mnt/f/IR/.ir_agent_workspaces/stage2_2c_9128"
+  },
+  "config_sha256": "279aa9a71d8f9238d0da43afbfedb744a400fdbe54f4fb52941ff4a45a682ef9"
+}

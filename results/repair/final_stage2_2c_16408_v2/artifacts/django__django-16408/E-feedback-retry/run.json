@@ -1,0 +1,619 @@
+{
+  "qid": "django__django-16408",
+  "repo": "django/django",
+  "base_commit": "ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96",
+  "base_tree": "7eba8f42c517b79b1654b33a6cb01f5039fefd5a",
+  "arm": "E-feedback-retry",
+  "max_attempts": 2,
+  "codex_timeout": 600,
+  "arm_budget_seconds": 2400.0,
+  "test_timeout": 900,
+  "source_identity": {
+    "path": "/mnt/f/IR/IR/.scratch/stage2_2c_src/django__django-16408",
+    "git_head": "b67f1fd29c150dd6c1740134461123a72a3db7a2",
+    "git_tree": "7eba8f42c517b79b1654b33a6cb01f5039fefd5a"
+  },
+  "started_at": "2026-11-22T02:25:19+0800",
+  "provenance": {
+    "code_git_sha": "aea7c7937278b95ac5e3aeb5d600e7784697836d",
+    "code_diff_sha256": "200666f17939da53917a641804839a93b76c14717026b52c988bf48d2fcf526e",
+    "code_untracked_files": 566,
+    "code_untracked_source_files": 4,
+    "config": {
+      "protocol_version": "2.2-context-injection",
+      "tasks_file": "/mnt/f/IR/IR/scripts/repair/tasks_stage2_2c.json",
+      "tasks_sha256": "b1732d7fc9c398ef8ec49b864cc984724ea1b7b088a730a4e50428afc5950319",
+      "qids": [
+        "django__django-16408"
+      ],
+      "arms": [
+        "A-native",
+        "B-rrf-blind-retry",
+        "C-fixed-second",
+        "D-selective",
+        "E-feedback-retry"
+      ],
+      "arm_definitions": {
+        "A-native": "no initial IR; failure feedback retry",
+        "B-rrf-blind-retry": "initial RRF; no failure feedback; blind retry",
+        "C-fixed-second": "initial RRF; failure feedback; fixed supplemental retrieval",
+        "D-selective": "initial RRF; failure feedback; evidence-driven supplemental retrieval",
+        "E-feedback-retry": "initial RRF; failure feedback; retry without supplemental retrieval"
+      },
+      "model": "gpt-6-sol",
+      "reasoning_effort": "medium",
+      "codex_timeout": 600,
+      "test_timeout": 900,
+      "arm_budget": 2400.0,
+      "max_attempts": 2,
+      "max_supplemental_retrievals": 1,
+      "initial_context_files": 10,
+      "supplemental_context_files": 20,
+      "retrieval_scope": "version",
+      "retrieval_method": "fuse",
+      "retrieval_top_k": 10,
+      "retrieval_expand_budget": 10,
+      "retrieval_hops": 1,
+      "retrieval_depth": 200,
+      "retrieval_app_work": "/home/three/ir-work/stage2_1_app",
+      "runs_dir": "/mnt/f/IR/IR/.scratch/stage2_2c_16408_v2",
+      "results_dir": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2",
+      "agent_workspaces": "/mnt/f/IR/.ir_agent_workspaces/stage2_2c_16408_v2"
+    },
+    "config_sha256": "188dd95713e2bcf845805f0bfc9cba8a6f0f0fd41038f2138f9540a4f362fac0"
+  },
+  "seconds": 1329.86,
+  "attempts": [
+    {
+      "attempt": 1,
+      "label": "E-feedback-retry-a1",
+      "repair_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.repair",
+          "--qid",
+          "django__django-16408",
+          "--source-tree",
+          "/mnt/f/IR/IR/.scratch/stage2_2c_src/django__django-16408",
+          "--issue-file",
+          "/home/three/ir-work/feedback/issues/django__django-16408.md",
+          "--label",
+          "E-feedback-retry-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_2c_16408_v2/django__django-16408/E-feedback-retry/attempt-1",
+          "--timeout",
+          "600",
+          "--context-files",
+          "10",
+          "--workspace",
+          "/mnt/f/IR/.ir_agent_workspaces/stage2_2c_16408_v2/django__django-16408/E-feedback-retry-a1-0d6e494e799843349d041b25350e9a05/repo",
+          "--retrieval",
+          "/mnt/f/IR/IR/.scratch/stage2_2c_16408_v2/django__django-16408/E-feedback-retry/retrieval_initial.json"
+        ],
+        "exit_code": 0,
+        "seconds": 648.26,
+        "stdout_tail": "{\n \"qid\": \"django__django-16408\",\n \"label\": \"E-feedback-retry-a1\",\n \"seconds\": 612.79,\n \"timed_out\": true,\n \"exit_code\": -9,\n \"codex_status\": \"timeout_without_patch\",\n \"patch_before_timeout\": false,\n \"usage\": {\n  \"input_tokens\": null,\n  \"cached_input_tokens\": null,\n  \"output_tokens\": null,\n  \"reasoning_output_tokens\": null,\n  \"cache_write_input_tokens\": null,\n  \"turns\": 0,\n  \"tool_calls\": 30,\n  \"turn_started\": 1,\n  \"usage_status\": \"missing_turn_completed\",\n  \"token_value_kind\": \"missing\",\n  \"last_event_type\": \"item.completed\"\n },\n \"changed_files\": [\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\"\n ],\n \"patch_paths\": [],\n \"event_paths\": [],\n \"git_status_paths\": [\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\"\n ],\n \"events_without_git_change\": [],\n \"git_changes_without_event\": [\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\"\n ],\n \"worktree_dirty\": true,\n \"patch_bytes\": 0,\n \"patch_lines\":\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "eval_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.evaluate",
+          "--qid",
+          "django__django-16408",
+          "--tree",
+          "/mnt/f/IR/.ir_agent_workspaces/stage2_2c_16408_v2/django__django-16408/E-feedback-retry-a1-0d6e494e799843349d041b25350e9a05/repo",
+          "--base-tree",
+          "/mnt/f/IR/IR/.scratch/stage2_2c_src/django__django-16408",
+          "--label",
+          "E-feedback-retry-a1",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_2c_16408_v2/django__django-16408/E-feedback-retry/attempt-1",
+          "--timeout",
+          "900"
+        ],
+        "exit_code": 0,
+        "seconds": 28.63,
+        "stdout_tail": "{\n \"label\": \"E-feedback-retry-a1\",\n \"exit_code\": 1,\n \"seconds\": 21.13,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 2,\n \"p2p_ran\": 18\n}\nf2p: {\n \"test_multilevel_reverse_fk_cyclic_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_multilevel_reverse_fk_cyclic_select_related)\": \"fail\",\n \"test_multilevel_reverse_fk_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_multilevel_reverse_fk_select_related)\": \"fail\"\n}\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "repair": {
+        "qid": "django__django-16408",
+        "label": "E-feedback-retry-a1",
+        "seconds": 612.79,
+        "timed_out": true,
+        "exit_code": -9,
+        "codex_status": "timeout_without_patch",
+        "patch_before_timeout": false,
+        "usage": {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "reasoning_output_tokens": null,
+          "cache_write_input_tokens": null,
+          "turns": 0,
+          "tool_calls": 30,
+          "turn_started": 1,
+          "usage_status": "missing_turn_completed",
+          "token_value_kind": "missing",
+          "last_event_type": "item.completed"
+        },
+        "changed_files": [
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+        ],
+        "patch_paths": [],
+        "event_paths": [],
+        "git_status_paths": [
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+        ],
+        "events_without_git_change": [],
+        "git_changes_without_event": [
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+        ],
+        "worktree_dirty": true,
+        "patch_bytes": 0,
+        "patch_lines": 0,
+        "prompt_chars": 11507,
+        "evidence_mode": "ir",
+        "context_file_limit": 10,
+        "context_files": [
+          "tests/known_related_objects/tests.py",
+          "tests/known_related_objects/models.py",
+          "tests/filtered_relation/tests.py",
+          "tests/select_related_onetoone/tests.py",
+          "tests/select_related/tests.py",
+          "tests/prefetch_related/tests.py",
+          "tests/select_related_regress/tests.py",
+          "tests/gis_tests/relatedapp/tests.py",
+          "tests/queries/test_explain.py",
+          "tests/queries/test_qs_combinators.py"
+        ],
+        "feedback_applied": false,
+        "model": "gpt-6-sol",
+        "model_requested": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/.ir_agent_workspaces/stage2_2c_16408_v2/django__django-16408/E-feedback-retry-a1-0d6e494e799843349d041b25350e9a05/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/stage2_2c_16408_v2/django__django-16408/E-feedback-retry/attempt-1/patch.diff"
+      },
+      "result": {
+        "qid": "django__django-16408",
+        "label": "E-feedback-retry-a1",
+        "repo": "django/django",
+        "modules": "known_related_objects.tests.ExistingRelatedInstancesTests",
+        "command": [
+          "python",
+          "tests/runtests.py",
+          "--settings=test_sqlite",
+          "known_related_objects.tests.ExistingRelatedInstancesTests",
+          "--parallel",
+          "1",
+          "-v",
+          "2"
+        ],
+        "exit_code": 1,
+        "seconds": 21.13,
+        "timed_out": false,
+        "fail_to_pass": {
+          "test_multilevel_reverse_fk_cyclic_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_multilevel_reverse_fk_cyclic_select_related)": "fail",
+          "test_multilevel_reverse_fk_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_multilevel_reverse_fk_select_related)": "fail"
+        },
+        "pass_to_pass_ran": {
+          "test_foreign_key (known_related_objects.tests.ExistingRelatedInstancesTests.test_foreign_key)": "passed",
+          "test_foreign_key_multiple_prefetch (known_related_objects.tests.ExistingRelatedInstancesTests.test_foreign_key_multiple_prefetch)": "passed",
+          "test_foreign_key_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_foreign_key_prefetch_related)": "passed",
+          "test_one_to_one (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one)": "passed",
+          "test_one_to_one_multi_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_multi_prefetch_related)": "passed",
+          "test_one_to_one_multi_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_multi_select_related)": "passed",
+          "test_one_to_one_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_prefetch_related)": "passed",
+          "test_one_to_one_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_select_related)": "passed",
+          "test_queryset_and (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_and)": "passed",
+          "test_queryset_or (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_or)": "passed",
+          "test_queryset_or_different_cached_items (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_or_different_cached_items)": "passed",
+          "test_queryset_or_only_one_with_precache (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_or_only_one_with_precache)": "passed",
+          "test_reverse_fk_select_related_multiple (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_fk_select_related_multiple)": "passed",
+          "test_reverse_one_to_one (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one)": "passed",
+          "test_reverse_one_to_one_multi_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_multi_prefetch_related)": "passed",
+          "test_reverse_one_to_one_multi_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_multi_select_related)": "passed",
+          "test_reverse_one_to_one_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_prefetch_related)": "passed",
+          "test_reverse_one_to_one_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_select_related)": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": false,
+        "resolved": false,
+        "f2p_passed": 0,
+        "f2p_total": 2,
+        "p2p_ran": 18,
+        "log_path": "/mnt/f/IR/IR/.scratch/stage2_2c_16408_v2/django__django-16408/E-feedback-retry/attempt-1/tests_E-feedback-retry-a1.log"
+      },
+      "agent_workspace": "/mnt/f/IR/.ir_agent_workspaces/stage2_2c_16408_v2/django__django-16408/E-feedback-retry-a1-0d6e494e799843349d041b25350e9a05/repo",
+      "context_file_limit": 10,
+      "attribution": {
+        "signals": {
+          "repo": "django/django",
+          "failing_tests": [
+            "test_multilevel_reverse_fk_cyclic_select_related (known_related_objects.tests.ExistingRelatedInstancesTests)",
+            "test_multilevel_reverse_fk_select_related (known_related_objects.tests.ExistingRelatedInstancesTests)",
+            "(failures=2)"
+          ],
+          "exception_types": [
+            "AssertionError"
+          ],
+          "messages": [
+            "AssertionError: <PoolStyle: PoolStyle object (1)> != <Tournament: Tournament object (1)>",
+            "AssertionError: <Tournament: Tournament object (2)> != <Pool: Pool object (3)>"
+          ],
+          "traceback_frames": [
+            {
+              "file": "tests/known_related_objects/tests.py",
+              "line": 175,
+              "function": "test_multilevel_reverse_fk_cyclic_select_related"
+            },
+            {
+              "file": "tests/known_related_objects/tests.py",
+              "line": 186,
+              "function": "test_multilevel_reverse_fk_select_related"
+            }
+          ],
+          "traceback_files": [],
+          "has_feedback": true
+        },
+        "attribution": {
+          "category": "RETRIEVAL_GAP",
+          "confidence": 0.62,
+          "evidence": [
+            "source patch does not overlap supplied retrieval evidence",
+            "changed: docs/_theme/djangodocs-epub/static/docicons-behindscenes.png, docs/_theme/djangodocs-epub/static/docicons-note.png, docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "retrieved: tests/known_related_objects/tests.py, tests/known_related_objects/models.py, tests/filtered_relation/tests.py",
+            "AssertionError: <PoolStyle: PoolStyle object (1)> != <Tournament: Tournament object (1)>\nAssertionError: <Tournament: Tournament object (2)> != <Pool: Pool object (3)>"
+          ],
+          "suggested_action": "consider one bounded supplemental retrieval"
+        },
+        "profile": {
+          "patch_bytes": 0,
+          "changed_files": [
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+          ],
+          "substantive_changes": [
+            "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+            "docs/_theme/djangodocs-epub/static/docicons-note.png",
+            "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+            "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+          ],
+          "noise_changes": [],
+          "test_changes": [],
+          "evidence_files": [
+            "tests/known_related_objects/tests.py",
+            "tests/known_related_objects/models.py",
+            "tests/filtered_relation/tests.py",
+            "tests/select_related_onetoone/tests.py",
+            "tests/select_related/tests.py",
+            "tests/prefetch_related/tests.py",
+            "tests/select_related_regress/tests.py",
+            "tests/gis_tests/relatedapp/tests.py",
+            "tests/queries/test_explain.py",
+            "tests/queries/test_qs_combinators.py"
+          ],
+          "evidence_overlap": [],
+          "unseen_trace": [],
+          "changed_in_trace": [],
+          "failing_tests": [
+            "test_multilevel_reverse_fk_cyclic_select_related (known_related_objects.tests.ExistingRelatedInstancesTests)",
+            "test_multilevel_reverse_fk_select_related (known_related_objects.tests.ExistingRelatedInstancesTests)",
+            "(failures=2)"
+          ],
+          "p2p_regressions": [],
+          "f2p_passed": 0,
+          "f2p_total": 2,
+          "new_identifiers": [
+            "AssertionError",
+            "PoolStyle",
+            "object",
+            "Tournament",
+            "Pool"
+          ],
+          "timed_out": true,
+          "empty_patch": false,
+          "scratch_only": false,
+          "no_substantive_patch": false,
+          "f2p_regressed": true
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "label": "E-feedback-retry-a2",
+      "repair_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.repair",
+          "--qid",
+          "django__django-16408",
+          "--source-tree",
+          "/mnt/f/IR/IR/.scratch/stage2_2c_src/django__django-16408",
+          "--issue-file",
+          "/home/three/ir-work/feedback/issues/django__django-16408.md",
+          "--label",
+          "E-feedback-retry-a2",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_2c_16408_v2/django__django-16408/E-feedback-retry/attempt-2",
+          "--timeout",
+          "600",
+          "--context-files",
+          "10",
+          "--workspace",
+          "/mnt/f/IR/.ir_agent_workspaces/stage2_2c_16408_v2/django__django-16408/E-feedback-retry-a2-0fefba60b5fb4031b8d328a557c08552/repo",
+          "--retrieval",
+          "/mnt/f/IR/IR/.scratch/stage2_2c_16408_v2/django__django-16408/E-feedback-retry/retrieval_initial.json",
+          "--feedback-file",
+          "/mnt/f/IR/IR/.scratch/stage2_2c_16408_v2/django__django-16408/E-feedback-retry/attempt-1/feedback.txt"
+        ],
+        "exit_code": 0,
+        "seconds": 625.1,
+        "stdout_tail": "{\n \"qid\": \"django__django-16408\",\n \"label\": \"E-feedback-retry-a2\",\n \"seconds\": 613.49,\n \"timed_out\": true,\n \"exit_code\": -9,\n \"codex_status\": \"timeout_without_patch\",\n \"patch_before_timeout\": false,\n \"usage\": {\n  \"input_tokens\": null,\n  \"cached_input_tokens\": null,\n  \"output_tokens\": null,\n  \"reasoning_output_tokens\": null,\n  \"cache_write_input_tokens\": null,\n  \"turns\": 0,\n  \"tool_calls\": 44,\n  \"turn_started\": 1,\n  \"usage_status\": \"missing_turn_completed\",\n  \"token_value_kind\": \"missing\",\n  \"last_event_type\": \"item.completed\"\n },\n \"changed_files\": [\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\"\n ],\n \"patch_paths\": [],\n \"event_paths\": [],\n \"git_status_paths\": [\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\"\n ],\n \"events_without_git_change\": [],\n \"git_changes_without_event\": [\n  \"docs/_theme/djangodocs-epub/static/docicons-behindscenes.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-note.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-philosophy.png\",\n  \"docs/_theme/djangodocs-epub/static/docicons-warning.png\"\n ],\n \"worktree_dirty\": true,\n \"patch_bytes\": 0,\n \"patch_lines\":\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "eval_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.evaluate",
+          "--qid",
+          "django__django-16408",
+          "--tree",
+          "/mnt/f/IR/.ir_agent_workspaces/stage2_2c_16408_v2/django__django-16408/E-feedback-retry-a2-0fefba60b5fb4031b8d328a557c08552/repo",
+          "--base-tree",
+          "/mnt/f/IR/IR/.scratch/stage2_2c_src/django__django-16408",
+          "--label",
+          "E-feedback-retry-a2",
+          "--out",
+          "/mnt/f/IR/IR/.scratch/stage2_2c_16408_v2/django__django-16408/E-feedback-retry/attempt-2",
+          "--timeout",
+          "900"
+        ],
+        "exit_code": 0,
+        "seconds": 27.61,
+        "stdout_tail": "{\n \"label\": \"E-feedback-retry-a2\",\n \"exit_code\": 1,\n \"seconds\": 19.95,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 2,\n \"p2p_ran\": 18\n}\nf2p: {\n \"test_multilevel_reverse_fk_cyclic_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_multilevel_reverse_fk_cyclic_select_related)\": \"fail\",\n \"test_multilevel_reverse_fk_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_multilevel_reverse_fk_select_related)\": \"fail\"\n}\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "repair": {
+        "qid": "django__django-16408",
+        "label": "E-feedback-retry-a2",
+        "seconds": 613.49,
+        "timed_out": true,
+        "exit_code": -9,
+        "codex_status": "timeout_without_patch",
+        "patch_before_timeout": false,
+        "usage": {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "output_tokens": null,
+          "reasoning_output_tokens": null,
+          "cache_write_input_tokens": null,
+          "turns": 0,
+          "tool_calls": 44,
+          "turn_started": 1,
+          "usage_status": "missing_turn_completed",
+          "token_value_kind": "missing",
+          "last_event_type": "item.completed"
+        },
+        "changed_files": [
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+        ],
+        "patch_paths": [],
+        "event_paths": [],
+        "git_status_paths": [
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+        ],
+        "events_without_git_change": [],
+        "git_changes_without_event": [
+          "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+          "docs/_theme/djangodocs-epub/static/docicons-note.png",
+          "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+        ],
+        "worktree_dirty": true,
+        "patch_bytes": 0,
+        "patch_lines": 0,
+        "prompt_chars": 12575,
+        "evidence_mode": "ir",
+        "context_file_limit": 10,
+        "context_files": [
+          "tests/known_related_objects/tests.py",
+          "tests/known_related_objects/models.py",
+          "tests/filtered_relation/tests.py",
+          "tests/select_related_onetoone/tests.py",
+          "tests/select_related/tests.py",
+          "tests/prefetch_related/tests.py",
+          "tests/select_related_regress/tests.py",
+          "tests/gis_tests/relatedapp/tests.py",
+          "tests/queries/test_explain.py",
+          "tests/queries/test_qs_combinators.py"
+        ],
+        "feedback_applied": true,
+        "model": "gpt-6-sol",
+        "model_requested": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/.ir_agent_workspaces/stage2_2c_16408_v2/django__django-16408/E-feedback-retry-a2-0fefba60b5fb4031b8d328a557c08552/repo",
+        "patch_path": "/mnt/f/IR/IR/.scratch/stage2_2c_16408_v2/django__django-16408/E-feedback-retry/attempt-2/patch.diff"
+      },
+      "result": {
+        "qid": "django__django-16408",
+        "label": "E-feedback-retry-a2",
+        "repo": "django/django",
+        "modules": "known_related_objects.tests.ExistingRelatedInstancesTests",
+        "command": [
+          "python",
+          "tests/runtests.py",
+          "--settings=test_sqlite",
+          "known_related_objects.tests.ExistingRelatedInstancesTests",
+          "--parallel",
+          "1",
+          "-v",
+          "2"
+        ],
+        "exit_code": 1,
+        "seconds": 19.95,
+        "timed_out": false,
+        "fail_to_pass": {
+          "test_multilevel_reverse_fk_cyclic_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_multilevel_reverse_fk_cyclic_select_related)": "fail",
+          "test_multilevel_reverse_fk_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_multilevel_reverse_fk_select_related)": "fail"
+        },
+        "pass_to_pass_ran": {
+          "test_foreign_key (known_related_objects.tests.ExistingRelatedInstancesTests.test_foreign_key)": "passed",
+          "test_foreign_key_multiple_prefetch (known_related_objects.tests.ExistingRelatedInstancesTests.test_foreign_key_multiple_prefetch)": "passed",
+          "test_foreign_key_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_foreign_key_prefetch_related)": "passed",
+          "test_one_to_one (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one)": "passed",
+          "test_one_to_one_multi_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_multi_prefetch_related)": "passed",
+          "test_one_to_one_multi_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_multi_select_related)": "passed",
+          "test_one_to_one_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_prefetch_related)": "passed",
+          "test_one_to_one_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_select_related)": "passed",
+          "test_queryset_and (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_and)": "passed",
+          "test_queryset_or (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_or)": "passed",
+          "test_queryset_or_different_cached_items (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_or_different_cached_items)": "passed",
+          "test_queryset_or_only_one_with_precache (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_or_only_one_with_precache)": "passed",
+          "test_reverse_fk_select_related_multiple (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_fk_select_related_multiple)": "passed",
+          "test_reverse_one_to_one (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one)": "passed",
+          "test_reverse_one_to_one_multi_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_multi_prefetch_related)": "passed",
+          "test_reverse_one_to_one_multi_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_multi_select_related)": "passed",
+          "test_reverse_one_to_one_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_prefetch_related)": "passed",
+          "test_reverse_one_to_one_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_select_related)": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": false,
+        "resolved": false,
+        "f2p_passed": 0,
+        "f2p_total": 2,
+        "p2p_ran": 18,
+        "log_path": "/mnt/f/IR/IR/.scratch/stage2_2c_16408_v2/django__django-16408/E-feedback-retry/attempt-2/tests_E-feedback-retry-a2.log"
+      },
+      "agent_workspace": "/mnt/f/IR/.ir_agent_workspaces/stage2_2c_16408_v2/django__django-16408/E-feedback-retry-a2-0fefba60b5fb4031b8d328a557c08552/repo",
+      "context_file_limit": 10
+    }
+  ],
+  "decision_log": [
+    {
+      "attempt": 1,
+      "action": "REVISE_PATCH",
+      "should_retrieve": false,
+      "reason": "matched feedback-only retry; keep the initial RRF evidence",
+      "attribution": {
+        "category": "RETRIEVAL_GAP",
+        "confidence": 0.62,
+        "evidence": [
+          "source patch does not overlap supplied retrieval evidence",
+          "changed: docs/_theme/djangodocs-epub/static/docicons-behindscenes.png, docs/_theme/djangodocs-epub/static/docicons-note.png, docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+          "retrieved: tests/known_related_objects/tests.py, tests/known_related_objects/models.py, tests/filtered_relation/tests.py",
+          "AssertionError: <PoolStyle: PoolStyle object (1)> != <Tournament: Tournament object (1)>\nAssertionError: <Tournament: Tournament object (2)> != <Pool: Pool object (3)>"
+        ],
+        "suggested_action": "consider one bounded supplemental retrieval"
+      }
+    },
+    {
+      "attempt": 2,
+      "decision": "STOP",
+      "reason": "maximum repair attempts reached"
+    }
+  ],
+  "budget_exhausted": false,
+  "pass_at_1": false,
+  "resolved": false,
+  "codex_calls": 2,
+  "timeout_count": 2,
+  "eval_timeout_count": 0,
+  "retrieval_calls": 1,
+  "retrieval_verification": {
+    "applied": true,
+    "requested_scope": "version",
+    "scope": "version",
+    "snapshot_files": 2174,
+    "view_source": "git",
+    "view_verified": true,
+    "dense_path_coverage": 0.994,
+    "graph_available": true,
+    "graph_path_coverage": 1.0,
+    "retrieval_seconds": 10.0,
+    "ranked_paths": 10,
+    "query_chars": 1100
+  },
+  "supplemental_retrieval_verification": [],
+  "usage": [
+    {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "cache_write_input_tokens": null,
+      "turns": 0,
+      "tool_calls": 30,
+      "turn_started": 1,
+      "usage_status": "missing_turn_completed",
+      "token_value_kind": "missing",
+      "last_event_type": "item.completed"
+    },
+    {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_output_tokens": null,
+      "cache_write_input_tokens": null,
+      "turns": 0,
+      "tool_calls": 44,
+      "turn_started": 1,
+      "usage_status": "missing_turn_completed",
+      "token_value_kind": "missing",
+      "last_event_type": "item.completed"
+    }
+  ],
+  "workspace_isolation": {
+    "root": "/mnt/f/IR/.ir_agent_workspaces/stage2_2c_16408_v2",
+    "unique_per_attempt": true
+  },
+  "artifacts": {
+    "attempt-1": {
+      "prompt.md": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-1/prompt.md",
+      "patch.diff": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-1/patch.diff",
+      "repair.json": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-1/repair.json",
+      "result.json": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-1/result.json",
+      "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-1/codex_events.jsonl",
+      "git_status.txt": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-1/git_status.txt",
+      "retrieval.json": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-1/retrieval.json",
+      "feedback.txt": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-1/feedback.txt",
+      "tests_E-feedback-retry-a1.log": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-1/tests_E-feedback-retry-a1.log"
+    },
+    "attempt-2": {
+      "prompt.md": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-2/prompt.md",
+      "patch.diff": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-2/patch.diff",
+      "repair.json": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-2/repair.json",
+      "result.json": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-2/result.json",
+      "codex_events.jsonl": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-2/codex_events.jsonl",
+      "git_status.txt": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-2/git_status.txt",
+      "retrieval.json": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-2/retrieval.json",
+      "tests_E-feedback-retry-a2.log": "/mnt/f/IR/IR/results/repair/final_stage2_2c_16408_v2/artifacts/django__django-16408/E-feedback-retry/attempt-2/tests_E-feedback-retry-a2.log"
+    }
+  }
+}

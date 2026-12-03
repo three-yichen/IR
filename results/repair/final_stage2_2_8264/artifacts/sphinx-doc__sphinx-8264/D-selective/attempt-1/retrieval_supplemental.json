@@ -1,0 +1,312 @@
+{
+  "qid": "sphinx-doc__sphinx-8264",
+  "label": "D-selective-a2",
+  "method": "fuse",
+  "policy": "ranked_conditioned",
+  "requested_scope": "version",
+  "top_k": 10,
+  "expand_budget": 10,
+  "hops": 1,
+  "depth": 200,
+  "query": "TypeError: 'type' object is not iterable\nHi All,\nthis is the first time I try to create a documentation using Sphinx.\nvenv is a virutal environment created with miniconda.\nUsing the Miniconda3 prompt, I activated the environment and tried\nto create the documentation.\nAs suggested in the error, please find below the error log.\nThanks a lot for your help!\nPS: for privacy, I hide my absolute path calling it PATH.\n\n```\n Sphinx version: 3.2.1\n Python version: 3.8.5 (CPython)\n Docutils version: 0.16 release\n Jinja2 version: 2.11.2\n Last messages:\n   Running Sphinx v3.2.1\n   building [mo]: targets for 0 po files that are out of date\n   building [html]: targets for 22 source files that are out of date\n   updating environment:\n   [new config]\n   22 added, 0 changed, 0 removed\n   reading sources... [  4%] eopack\n Loaded extensions:\n   sphinx.ext.mathjax (3.2.1) from PATH\\venv\\lib\\site-packages\\sphinx\\ext\\mathjax.py\n   sphinxcontrib.applehelp (1.0.2) from PATH\\venv\\lib\\site-packages\\sphinxcontrib\\applehelp\\__init__.py\n   sphinxcontrib.devhelp (1.0.2) from PATH\\venv\\lib\\site-packages\\sphinxcontrib\\devhelp\\__init__.py\n   sphinxcontrib.htmlhelp (1.0.3) from PATH\\venv\\lib\\site-packages\\sphinxcontrib\\htmlhelp\\__init__.py\n   sphinxcontrib.serializinghtml (1.1.4) from PATH\\venv\\lib\\site-packages\\sphinxcontrib\\serializinghtml\\__init__.py\n   sphinxcontrib.qthelp (1.0.3) from PATH\\venv\\lib\\site-packages\\sphinxcontrib\\qthelp\\__init__.py\n   alabaster (0.7.12) from PATH\\venv\\lib\\site-packages\\alabaster\\__init__.py\n   sphinx.ext.autodoc.type_comment (3.2.1) from PATH\\venv\\lib\\site-packages\\sphinx\\ext\\autodoc\\type_comment.py\n   sphinx.ext.autodoc (3.2.1) from PATH\\venv\\lib\\site-packages\\sphinx\\ext\\autodoc\\__init__.py\n   sphinxcontrib.napoleon (0.7) from PATH\\venv\\lib\\site-packages\\sphinxcontrib\\napoleon\\__init__.py\nTraceback (most recent call last):\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\cmd\\build.py\", line 280, in build_main\n    app.build(args.force_all, filenames)\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\application.py\", line 348, in build\n    self.builder.build_update()\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\builders\\__init__.py\", line 297, in build_update\n    self.build(to_build,\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\builders\\__init__.py\", line 311, in build\n    updated_docnames = set(self.read())\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\builders\\__init__.py\", line 418, in read\n    self._read_serial(docnames)\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\builders\\__init__.py\", line 439, in _read_serial\n    self.read_doc(docname)\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\builders\\__init__.py\", line 479, in read_doc\n    doctree = read_doc(self.app, self.env, self.env.doc2path(docname))\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\io.py\", line 223, in read_doc\n    pub.publish()\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\core.py\", line 217, in publish\n    self.document = self.reader.read(self.source, self.parser,\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\io.py\", line 128, in read\n    self.parse()\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\readers\\__init__.py\", line 77, in parse\n    self.parser.parse(self.input, document)\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\parsers.py\", line 102, in parse\n    self.statemachine.run(inputlines, document, inliner=self.inliner)\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 170, in run\n    results = StateMachineWS.run(self, input_lines, input_offset,\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\statemachine.py\", line 241, in run\n    context, next_state, result = self.check_line(\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\statemachine.py\", line 459, in check_line\n    return method(match, context, next_state)\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 2769, in underline\n    self.section(title, source, style, lineno - 1, messages)\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 327, in section\n    self.new_subsection(title, lineno, messages)\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 393, in new_subsection\n    newabsoffset = self.nested_parse(\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 281, in nested_parse\n    state_machine.run(block, input_offset, memo=self.memo,\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 196, in run\n    results = StateMachineWS.run(self, input_lines, input_offset)\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\statemachine.py\", line 241, in run\n    context, next_state, result = self.check_line(\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\statemachine.py\", line 459, in check_line\n    return method(match, context, next_state)\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 2769, in underline\n    self.section(title, source, style, lineno - 1, messages)\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 327, in section\n    self.new_subsection(title, lineno, messages)\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 393, in new_subsection\n    newabsoffset = self.nested_parse(\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 281, in nested_parse\n    state_machine.run(block, input_offset, memo=self.memo,\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 196, in run\n    results = StateMachineWS.run(self, input_lines, input_offset)\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\statemachine.py\", line 241, in run\n    context, next_state, result = self.check_line(\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\statemachine.py\", line 459, in check_line\n    return method(match, context, next_state)\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 2342, in explicit_markup\n    nodelist, blank_finish = self.explicit_construct(match)\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 2354, in explicit_construct\n    return method(self, expmatch)\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 2096, in directive\n    return self.run_directive(\n  File \"PATH\\venv\\lib\\site-packages\\docutils\\parsers\\rst\\states.py\", line 2146, in run_directive\n    result = directive_instance.run()\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\ext\\autodoc\\directive.py\", line 146, in run\n    documenter.generate(more_content=self.content)\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\ext\\autodoc\\__init__.py\", line 894, in generate\n    self.document_members(all_members)\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\ext\\autodoc\\__init__.py\", line 775, in document_members\n    documenter.generate(\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\ext\\autodoc\\__init__.py\", line 1568, in generate\n    return super().generate(more_content=more_content,\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\ext\\autodoc\\__init__.py\", line 894, in generate\n    self.document_members(all_members)\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\ext\\autodoc\\__init__.py\", line 1559, in document_members\n    super().document_members(all_members)\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\ext\\autodoc\\__init__.py\", line 775, in document_members\n    documenter.generate(\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\ext\\autodoc\\__init__.py\", line 884, in generate\n    self.add_directive_header(sig)\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\ext\\autodoc\\__init__.py\", line 2003, in add_directive_header\n    objrepr = stringify_typehint(annotations.get(self.objpath[-1]))\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\util\\typing.py\", line 80, in stringify\n    return _stringify_py37(annotation)\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\util\\typing.py\", line 116, in _stringify_py37\n    args = ', '.join(stringify(a) for a in annotation.__args__)\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\util\\typing.py\", line 116, in <genexpr>\n    args = ', '.join(stringify(a) for a in annotation.__args__)\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\util\\typing.py\", line 80, in stringify\n    return _stringify_py37(annotation)\n  File \"PATH\\venv\\lib\\site-packages\\sphinx\\util\\typing.py\", line 124, in _stringify_py37\n    elif all(is_system_TypeVar(a) for a in annotation.__args__):\nTypeError: 'type' object is not iterable\n```\nFailure feedback from the failing test run:\nError signals: FAILED (tests/test_util_typing.py::test_stringify_broken_type_hints)\nAlready modified (fix was insufficient): _probe_typing.py",
+  "query_chars": 8441,
+  "seconds": 7.47,
+  "scope": {
+    "repo": "sphinx-doc/sphinx",
+    "commit": "d1f8ddde",
+    "full_commit": "d1f8dddeff742ca09dca6ab829410248b919a5c5",
+    "files": 482,
+    "scope": "version"
+  },
+  "strategy": {
+    "requested": "fuse",
+    "effective_weights": {
+      "bm25": 0.5,
+      "dense": 0.5
+    },
+    "routing": {
+      "rule": "fixed",
+      "strategy": "fixed-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "fixed strategy without query-dependent routing",
+      "version": "route-v2"
+    },
+    "evidence": {
+      "chars": 8441,
+      "words": 632,
+      "backticked_spans": 0,
+      "backticked_identifiers": 0,
+      "code_identifiers": 0,
+      "mentioned_paths": [
+        "__init__.py",
+        "_probe_typing.py",
+        "application.py",
+        "build.py",
+        "core.py"
+      ],
+      "error_keywords": 4,
+      "has_traceback": true,
+      "code_fences": 1,
+      "exact_anchors": 9,
+      "anchor_density": 1.424
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": true,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 14,
+        "detail": "__init__.py, _probe_typing.py"
+      },
+      {
+        "name": "code symbols",
+        "value": 0,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 4,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 632,
+        "detail": "9 exact anchors"
+      }
+    ],
+    "dense_available": true,
+    "decision": "fuse",
+    "needs_dense": true,
+    "fusion_config": null,
+    "expansion": {
+      "policy": "ranked_conditioned",
+      "status": "expanded: minimum graph support 2; minimum query overlap 1",
+      "budget": 10,
+      "hops": 1
+    }
+  },
+  "timing": {
+    "evidence_ms": 23.8,
+    "bm25_index_ms": 398.6,
+    "bm25_ms": 5.7,
+    "dense_encoder_ms": 6630.1,
+    "dense_ms": 359.0,
+    "fuse_ms": 0.1,
+    "graph_load_ms": 0.1,
+    "expand_ms": 0.1,
+    "render_ms": 31.3,
+    "coverage_ms": 24.1,
+    "total_ms": 7472.9
+  },
+  "cost": {
+    "bm25_documents": 482,
+    "dense_documents": 481,
+    "ranked_candidates": 10,
+    "expanded_candidates": 0,
+    "graph_nodes_scanned": 0
+  },
+  "coverage": {
+    "repo": "sphinx-doc/sphinx",
+    "commit": "d1f8ddde",
+    "scope": "version",
+    "view": {
+      "source": "git",
+      "verified": true,
+      "git_files": 1442,
+      "paths_in_commit": 482,
+      "content_matched_documents": 481,
+      "content_missing_from_archive": 1,
+      "corpus_paths_absent_from_commit": 91,
+      "corpus_documents": null,
+      "corpus_paths": 573,
+      "resolved_paths": null,
+      "paths_at_base_commit": null,
+      "paths_inherited_from_older_commits": null,
+      "paths_only_archived_after_base": null,
+      "base_rank": null,
+      "cached": true,
+      "build_seconds": 0.08
+    },
+    "snapshot_files": 482,
+    "corpus_docs_for_commit": 0,
+    "snapshot_corpus_alignment": 0.0,
+    "repo_distinct_paths": 573,
+    "repo_path_coverage": 0.841,
+    "dense_embedded_docs": 481,
+    "dense_path_coverage": 0.998,
+    "global_dense_docs": 58058,
+    "graph_available": false,
+    "graph_path_coverage": 0.0,
+    "graph_nodes": 0,
+    "graph_edges": 0,
+    "warnings": [
+      "1 files in this commit were missing from the archive and were read from Git; they have no dense embedding",
+      "dense embeddings cover 481/482 snapshot files; unembedded files are ranked after embedded files",
+      "no code graph for this snapshot: structural expansion disabled"
+    ]
+  },
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "sphinx/builders/__init__.py",
+      "score": 0.015505,
+      "evidence": {
+        "bm25_rank": 4,
+        "bm25_score": 186.5984,
+        "dense_rank": 5,
+        "dense_score": 0.4141,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        \"\"\"\n        logger.info(bold(__('updating environment: ')), nonl=True)\n\n        self.env.find_files(self.config, self)\n        updated = (self.env.config_status != CONFIG_OK)\n        added, changed, removed = self.env.get_outdated_files(updated)\n\n        # allow user intervention as well\n        for docs in self.events.emit('env-get-outdated', self.env, added, changed, removed):\n            changed.update(set(docs) & self.env.found_docs)\n\n        # if files were added or removed, all documents with globbed toctrees\n        # must be reread\n        if added or removed:\n            # ... but not those that already were removed\n            changed.update(self.env.glob_toctrees & self.env.found_docs)\n\n        if updated:  # explain the change iff build config status was not ok\n            reason = (CONFIG_CHANGED_REASON.get(self.env.config_status, '') +\n                      (self.env.config_status_extra or ''))\n            logger.info('[%s] ', reason, nonl=True)\n",
+      "snippet_start_line": 374
+    },
+    {
+      "rank": 2,
+      "path": "sphinx/ext/autodoc/__init__.py",
+      "score": 0.015289,
+      "evidence": {
+        "bm25_rank": 3,
+        "bm25_score": 188.1017,
+        "dense_rank": 8,
+        "dense_score": 0.3968,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "    app.add_autodocumenter(ExceptionDocumenter)\n    app.add_autodocumenter(DataDocumenter)\n    app.add_autodocumenter(DataDeclarationDocumenter)\n    app.add_autodocumenter(GenericAliasDocumenter)\n    app.add_autodocumenter(TypeVarDocumenter)\n    app.add_autodocumenter(FunctionDocumenter)\n    app.add_autodocumenter(DecoratorDocumenter)\n    app.add_autodocumenter(MethodDocumenter)\n    app.add_autodocumenter(AttributeDocumenter)\n    app.add_autodocumenter(PropertyDocumenter)\n    app.add_autodocumenter(InstanceAttributeDocumenter)\n    app.add_autodocumenter(SlotsAttributeDocumenter)\n\n    app.add_config_value('autoclass_content', 'class', True, ENUM('both', 'class', 'init'))\n    app.add_config_value('autodoc_member_order', 'alphabetical', True,\n                         ENUM('alphabetic', 'alphabetical', 'bysource', 'groupwise'))\n    app.add_config_value('autodoc_default_options', {}, True)\n    app.add_config_value('autodoc_docstring_signature', True, True)\n    app.add_config_value('autodoc_mock_imports', [], True)\n    app.add_config_value('autodoc_typehints', \"signature\", True,\n                         ENUM(\"signature\", \"description\", \"none\"))\n    app.add_config_value('autodoc_type_aliases', {}, True)",
+      "snippet_start_line": 2231
+    },
+    {
+      "rank": 3,
+      "path": "sphinx/builders/html/__init__.py",
+      "score": 0.015059,
+      "evidence": {
+        "bm25_rank": 9,
+        "bm25_score": 161.7537,
+        "dense_rank": 4,
+        "dense_score": 0.4176,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "                         lambda self: _('%s %s documentation') % (self.project, self.release),\n                         'html', [str])\n    app.add_config_value('html_short_title', lambda self: self.html_title, 'html')\n    app.add_config_value('html_style', None, 'html', [str])\n    app.add_config_value('html_logo', None, 'html', [str])\n    app.add_config_value('html_favicon', None, 'html', [str])\n    app.add_config_value('html_css_files', [], 'html')\n    app.add_config_value('html_js_files', [], 'html')\n    app.add_config_value('html_static_path', [], 'html')\n    app.add_config_value('html_extra_path', [], 'html')\n    app.add_config_value('html_last_updated_fmt', None, 'html', [str])\n    app.add_config_value('html_sidebars', {}, 'html')\n    app.add_config_value('html_additional_pages', {}, 'html')\n    app.add_config_value('html_domain_indices', True, 'html', [list])\n    app.add_config_value('html_add_permalinks', '¶', 'html')\n    app.add_config_value('html_use_index', True, 'html')\n    app.add_config_value('html_split_index', False, 'html')\n    app.add_config_value('html_copy_source', True, 'html')\n    app.add_config_value('html_show_sourcelink', True, 'html')\n    app.add_config_value('html_sourcelink_suffix', '.txt', 'html')\n    app.add_config_value('html_use_opensearch', '', 'html')\n    app.add_config_value('html_file_suffix', None, 'html', [str])",
+      "snippet_start_line": 1207
+    },
+    {
+      "rank": 4,
+      "path": "sphinx/application.py",
+      "score": 0.014607,
+      "evidence": {
+        "bm25_rank": 1,
+        "bm25_score": 202.5264,
+        "dense_rank": 18,
+        "dense_score": 0.382,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "            name = 'html'\n\n        return self.registry.create_builder(self, name)\n\n    def _init_builder(self) -> None:\n        self.builder.set_environment(self.env)\n        self.builder.init()\n        self.events.emit('builder-inited')\n\n    # ---- main \"build\" method -------------------------------------------------\n\n    def build(self, force_all: bool = False, filenames: List[str] = None) -> None:\n        self.phase = BuildPhase.READING\n        try:\n            if force_all:\n                self.builder.compile_all_catalogs()\n                self.builder.build_all()\n            elif filenames:\n                self.builder.compile_specific_catalogs(filenames)\n                self.builder.build_specific(filenames)\n            else:\n                self.builder.compile_update_catalogs()",
+      "snippet_start_line": 326
+    },
+    {
+      "rank": 5,
+      "path": "sphinx/environment/__init__.py",
+      "score": 0.014042,
+      "evidence": {
+        "bm25_rank": 7,
+        "bm25_score": 166.2221,
+        "dense_rank": 16,
+        "dense_score": 0.3847,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "            # phase.Therefore, in order to apply the updated message catalog, it is\n            # necessary to re-process from the reading phase. Here, if dependency\n            # is set for the doc source and the mo file, it is processed again from\n            # the reading phase when mo is updated. In the future, we would like to\n            # move i18n process into the writing phase, and remove these lines.\n            if builder.use_message_catalog:\n                # add catalog mo file dependency\n                repo = CatalogRepository(self.srcdir, self.config.locale_dirs,\n                                         self.config.language, self.config.source_encoding)\n                mo_paths = {c.domain: c.mo_path for c in repo.catalogs}\n                for docname in self.found_docs:\n                    domain = docname_to_domain(docname, self.config.gettext_compact)\n                    if domain in mo_paths:\n                        self.dependencies[docname].add(mo_paths[domain])\n        except OSError as exc:\n            raise DocumentError(__('Failed to scan documents in %s: %r') %\n                                (self.srcdir, exc)) from exc\n\n    def get_outdated_files(self, config_changed: bool) -> Tuple[Set[str], Set[str], Set[str]]:\n        \"\"\"Return (added, changed, removed) sets.\"\"\"\n        # clear all files no longer present\n        removed = set(self.all_docs) - self.found_docs",
+      "snippet_start_line": 381
+    },
+    {
+      "rank": 6,
+      "path": "sphinx/config.py",
+      "score": 0.013682,
+      "evidence": {
+        "bm25_rank": 29,
+        "bm25_score": 126.3831,
+        "dense_rank": 2,
+        "dense_score": 0.4347,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n\ndef check_master_doc(app: \"Sphinx\", env: \"BuildEnvironment\", added: Set[str],\n                     changed: Set[str], removed: Set[str]) -> Set[str]:\n    \"\"\"Adjust master_doc to 'contents' to support an old project which does not have\n    no master_doc setting.\n    \"\"\"\n    if (app.config.master_doc == 'index' and\n            'index' not in app.project.docnames and\n            'contents' in app.project.docnames):\n        logger.warning(__('Since v2.0, Sphinx uses \"index\" as master_doc by default. '\n                          'Please add \"master_doc = \\'contents\\'\" to your conf.py.'))\n        app.config.master_doc = \"contents\"  # type: ignore\n\n    return changed\n\n\ndef setup(app: \"Sphinx\") -> Dict[str, Any]:\n    app.connect('config-inited', convert_source_suffix, priority=800)\n    app.connect('config-inited', init_numfig_format, priority=800)\n    app.connect('config-inited', correct_copyright_year, priority=800)\n    app.connect('config-inited', check_confval_types, priority=800)",
+      "snippet_start_line": 463
+    },
+    {
+      "rank": 7,
+      "path": "sphinx/parsers.py",
+      "score": 0.012854,
+      "evidence": {
+        "bm25_rank": 22,
+        "bm25_score": 130.7435,
+        "dense_rank": 14,
+        "dense_score": 0.3864,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "       parser.app is deprecated.\n    \"\"\"\n\n    def set_application(self, app: \"Sphinx\") -> None:\n        \"\"\"set_application will be called from Sphinx to set app and other instance variables\n\n        :param sphinx.application.Sphinx app: Sphinx application object\n        \"\"\"\n        self._app = app\n        self.config = app.config\n        self.env = app.env\n\n    @property\n    def app(self) -> \"Sphinx\":\n        warnings.warn('parser.app is deprecated.', RemovedInSphinx50Warning, stacklevel=2)\n        return self._app\n\n\nclass RSTParser(docutils.parsers.rst.Parser, Parser):\n    \"\"\"A reST parser for Sphinx.\"\"\"\n\n    def get_transforms(self) -> List[\"Type[Transform]\"]:",
+      "snippet_start_line": 53
+    },
+    {
+      "rank": 8,
+      "path": "sphinx/util/__init__.py",
+      "score": 0.012724,
+      "evidence": {
+        "bm25_rank": 11,
+        "bm25_score": 160.4514,
+        "dense_rank": 28,
+        "dense_score": 0.3727,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n\nclass UnicodeDecodeErrorHandler:\n    \"\"\"Custom error handler for open() that warns and replaces.\"\"\"\n\n    def __init__(self, docname: str) -> None:\n        self.docname = docname\n\n    def __call__(self, error: UnicodeDecodeError) -> Tuple[str, int]:\n        linestart = error.object.rfind(b'\\n', 0, error.start)\n        lineend = error.object.find(b'\\n', error.start)\n        if lineend == -1:\n            lineend = len(error.object)\n        lineno = error.object.count(b'\\n', 0, error.start) + 1\n        logger.warning(__('undecodable source characters, replacing with \"?\": %r'),\n                       (error.object[linestart + 1:error.start] + b'>>>' +\n                        error.object[error.start:error.end] + b'<<<' +\n                        error.object[error.end:lineend]),\n                       location=(self.docname, lineno))\n        return ('?', error.end)\n\n",
+      "snippet_start_line": 395
+    },
+    {
+      "rank": 9,
+      "path": "sphinx/ext/autosummary/generate.py",
+      "score": 0.012643,
+      "evidence": {
+        "bm25_rank": 5,
+        "bm25_score": 175.4279,
+        "dense_rank": 41,
+        "dense_score": 0.3513,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "            warnings.warn('template_dir argument for AutosummaryRenderer is deprecated.',\n                          RemovedInSphinx50Warning, stacklevel=2)\n\n        system_templates_path = [os.path.join(package_dir, 'ext', 'autosummary', 'templates')]\n        loader = SphinxTemplateLoader(app.srcdir, app.config.templates_path,\n                                      system_templates_path)\n\n        self.env = SandboxedEnvironment(loader=loader)\n        self.env.filters['escape'] = rst.escape\n        self.env.filters['e'] = rst.escape\n        self.env.filters['underline'] = _underline\n\n        if isinstance(app, (Sphinx, DummyApplication)):\n            if app.translator:\n                self.env.add_extension(\"jinja2.ext.i18n\")\n                self.env.install_gettext_translations(app.translator)\n        elif isinstance(app, Builder):\n            if app.app.translator:\n                self.env.add_extension(\"jinja2.ext.i18n\")\n                self.env.install_gettext_translations(app.app.translator)\n\n    def exists(self, template_name: str) -> bool:",
+      "snippet_start_line": 132
+    },
+    {
+      "rank": 10,
+      "path": "sphinx/builders/_epub_base.py",
+      "score": 0.012406,
+      "evidence": {
+        "bm25_rank": 35,
+        "bm25_score": 121.0001,
+        "dense_rank": 10,
+        "dense_score": 0.3904,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\n        logger.info(__('writing %s file...'), outname)\n        filename = path.join(outdir, outname)\n        ensuredir(path.dirname(filename))\n        copy_asset_file(path.join(self.template_dir, 'container.xml'), filename)\n\n    def content_metadata(self) -> Dict[str, Any]:\n        \"\"\"Create a dictionary with all metadata for the content.opf\n        file properly escaped.\n        \"\"\"\n        metadata = {}  # type: Dict[str, Any]\n        metadata['title'] = html.escape(self.config.epub_title)\n        metadata['author'] = html.escape(self.config.epub_author)\n        metadata['uid'] = html.escape(self.config.epub_uid)\n        metadata['lang'] = html.escape(self.config.epub_language)\n        metadata['publisher'] = html.escape(self.config.epub_publisher)\n        metadata['copyright'] = html.escape(self.config.epub_copyright)\n        metadata['scheme'] = html.escape(self.config.epub_scheme)\n        metadata['id'] = html.escape(self.config.epub_identifier)\n        metadata['date'] = html.escape(format_date(\"%Y-%m-%d\"))\n        metadata['manifest_items'] = []\n        metadata['spines'] = []",
+      "snippet_start_line": 479
+    }
+  ],
+  "ranked_paths": [
+    "sphinx/builders/__init__.py",
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/builders/html/__init__.py",
+    "sphinx/application.py",
+    "sphinx/environment/__init__.py",
+    "sphinx/config.py",
+    "sphinx/parsers.py",
+    "sphinx/util/__init__.py",
+    "sphinx/ext/autosummary/generate.py",
+    "sphinx/builders/_epub_base.py"
+  ],
+  "expanded": [],
+  "expanded_paths": [],
+  "feedback_seeds": [],
+  "seeded_expansion": [],
+  "seeded_paths": [],
+  "snapshot_files": 482
+}

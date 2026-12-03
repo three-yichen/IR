@@ -1,0 +1,58 @@
+diff --git a/probe_tmp.py b/probe_tmp.py
+new file mode 100644
+index 0000000..003223d
+--- /dev/null
++++ b/probe_tmp.py
+@@ -0,0 +1,52 @@
++﻿
++import typing, itertools, traceback
++from sphinx.util.typing import stringify
++
++T = typing.TypeVar('T')
++class MyClass:
++    pass
++class MyList(typing.List[T]):
++    pass
++class MyGeneric(typing.Generic[T]):
++    pass
++
++pool = {
++ 'int': int, 'str': str, 'none': type(None), 'Any': typing.Any, 'AnyStr': typing.AnyStr,
++ 'T': T, 'Tuple': typing.Tuple, 'List': typing.List, 'Dict': typing.Dict,
++ 'Callable': typing.Callable, 'Type': typing.Type, 'Union': typing.Union,
++ 'Optional': typing.Optional, 'Iterator': typing.Iterator, 'Generator': typing.Generator,
++ 'IO': typing.IO, 'MyClass': MyClass, 'MyList': MyList, 'MyGeneric': MyGeneric,
++ 'List[int]': typing.List[int], 'Tuple[int, ...]': typing.Tuple[int, ...],
++ 'MyList[int]': MyList[int], 'MyGeneric[int]': MyGeneric[int],
++ 'Ellipsis': Ellipsis, 'empty': (),
++}
++
++fails = []
++def probe(label, obj):
++    try:
++        stringify(obj)
++    except Exception as e:
++        fails.append((label, type(e).__name__, str(e)))
++    a = getattr(obj, '__args__', None)
++    if a is not None and not isinstance(a, (tuple, list)) and type(a) is type:
++        fails.append((label + ' [ARGS-IS-CLASS]', 'INFO', repr(a)))
++
++subs = ['Tuple', 'List', 'Dict', 'Callable', 'Type', 'Union', 'Optional', 'Iterator', 'Generator', 'IO']
++for s in subs:
++    for k, v in pool.items():
++        try:
++            o = pool[s][v]
++        except Exception:
++            continue
++        probe('%s[%s]' % (s, k), o)
++    for a, b in itertools.product(['int', 'none', 'Any', 'T', 'MyClass', 'empty', 'Ellipsis', 'List[int]'], repeat=2):
++        try:
++            o = pool[s][pool[a], pool[b]]
++        except Exception:
++            continue
++        probe('%s[%s, %s]' % (s, a, b), o)
++
++for f in fails:
++    print(f)
++print('total fails:', len(fails))
++

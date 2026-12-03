@@ -1,0 +1,5 @@
+The automated test suite was run against your patch and did not pass.
+Failing tests:
+- FAILED (tests/test_domain_std.py::test_glossary)
+
+Files your previous attempt changed: .tmpcheck/out/.doctrees/environment.pickle, .tmpcheck/out/.doctrees/index.doctree, .tmpcheck/out/index.txt, .tmpcheck/out2/.doctrees/environment.pickle, .tmpcheck/out2/.doctrees/index.doctree, .tmpcheck/out2/index.txt, .tmpcheck/src/conf.py, .tmpcheck/src/index.rst

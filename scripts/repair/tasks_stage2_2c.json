@@ -1,0 +1,10 @@
+[
+  {
+    "qid": "django__django-16408",
+    "repo": "django/django",
+    "base_commit": "ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96",
+    "base_tree": "7eba8f42c517b79b1654b33a6cb01f5039fefd5a",
+    "issue": "django__django-16408.md",
+    "source_tree": "/mnt/f/IR/IR/.scratch/stage2_2c_src/django__django-16408"
+  }
+]

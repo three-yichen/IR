@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from scripts.feedback.repair import capture_patch
+from scripts.feedback.repair import capture_patch, prompt
 from scripts.repair import run_env_gates, run_experiment
 from scripts.repair.build_source_trees import blob_sha, build_task, repair_path
 
@@ -37,7 +37,10 @@ class SourceTreeBuildTests(unittest.TestCase):
             (upstream / "pkg" / "a.py").write_bytes(b"value = 1\n")
             (upstream / "crlf.txt").write_bytes(b"first\r\nsecond\r\n")
             (upstream / "notes.md").write_text("docs\n")
+        try:
             (upstream / "link.py").symlink_to("pkg/a.py")
+        except OSError:
+            self.skipTest("symbolic links are unavailable on this Windows host")
             run_git("add", "-A", "-f", cwd=upstream)
             run_git("commit", "-q", "-m", "base", cwd=upstream)
             commit = run_git("rev-parse", "HEAD", cwd=upstream).strip()
@@ -81,6 +84,11 @@ class TaskSelectorTests(unittest.TestCase):
 
 
 class PatchCaptureTests(unittest.TestCase):
+    def test_prompt_requires_single_repository_isolation(self):
+        text = prompt("broken", "candidate", None, evidence_mode="native")
+        self.assertIn("Do not inspect parent", text)
+        self.assertIn("test patches, or results from another arm", text)
+
     def test_non_utf8_candidate_file_does_not_break_capture(self):
         with tempfile.TemporaryDirectory() as temp:
             workspace = Path(temp) / "ws"
@@ -118,6 +126,56 @@ class PatchCaptureTests(unittest.TestCase):
 
 
 class ArmBudgetTests(unittest.TestCase):
+    def test_each_attempt_uses_a_unique_workspace_outside_run_metadata(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "source"
+            source.mkdir()
+            (root / "issues").mkdir()
+            (root / "issues" / "demo.md").write_text("something is broken\n")
+            initial = root / "retrieval_initial.json"
+            initial.write_text(json.dumps({"ranked": [], "ranked_paths": []}))
+            task = {"qid": "demo__pkg-1", "repo": "demo/pkg", "base_commit": "0" * 40,
+                    "source_tree": str(source), "issue": "demo.md"}
+            seen = []
+
+            def fake_repair(task, source_tree, issue, attempt_dir, label, retrieval, feedback,
+                            previous_patch, timeout, workspace=None, context_files=10):
+                attempt_dir.mkdir(parents=True, exist_ok=True)
+                seen.append(workspace)
+                (attempt_dir / "repair.json").write_text(json.dumps({"changed_files": ["a.py"]}))
+                (attempt_dir / "patch.diff").write_text("--- a/a.py\n+++ b/a.py\n")
+                return {"exit_code": 0}
+
+            def fake_eval(task, attempt_dir, label, timeout, base_tree, tree=None):
+                (attempt_dir / "result.json").write_text(json.dumps(
+                    {"label": label, "resolved": False, "p2p_regressions": [],
+                     "f2p_passed": 0, "f2p_total": 1}))
+                return {"exit_code": 1}
+
+            classification = {"signals": {"repo": "demo/pkg", "failing_tests": ["t1"],
+                                           "exception_types": [], "messages": [],
+                                           "traceback_frames": [], "traceback_files": [],
+                                           "has_feedback": True},
+                              "attribution": {"category": "PATCH_ERROR", "confidence": 0.8,
+                                              "evidence": [], "suggested_action": ""},
+                              "profile": {"no_substantive_patch": False, "test_changes": []}}
+            isolated = root / "agent_workspaces"
+            with mock.patch.object(run_experiment, "invoke_repair", fake_repair), \
+                    mock.patch.object(run_experiment, "invoke_eval", fake_eval), \
+                    mock.patch.object(run_experiment, "WORK", root), \
+                    mock.patch.object(run_experiment, "classify_attempt", lambda *a, **k: classification):
+                overview = run_experiment.run_arm(
+                    task, run_experiment.E_ARM, initial, root / "runs", root / "results",
+                    codex_timeout=10, test_timeout=10, arm_budget=2400.0, max_attempts=2,
+                    agent_workspaces=isolated)
+
+            self.assertEqual(len(seen), 2)
+            self.assertEqual(len(set(seen)), 2)
+            self.assertTrue(all(path.is_relative_to(isolated) for path in seen))
+            self.assertTrue(all(not path.is_relative_to(root / "runs") for path in seen))
+            self.assertTrue(overview["workspace_isolation"]["unique_per_attempt"])
+
     def test_blind_retry_arm_does_not_receive_failure_feedback(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -132,14 +190,14 @@ class ArmBudgetTests(unittest.TestCase):
             feedback_seen = []
 
             def fake_repair(task, source_tree, issue_path, attempt_dir, label, retrieval, feedback,
-                            previous_patch, timeout):
+                            previous_patch, timeout, workspace=None, context_files=10):
                 attempt_dir.mkdir(parents=True, exist_ok=True)
                 feedback_seen.append(feedback)
                 (attempt_dir / "repair.json").write_text(json.dumps({"changed_files": ["a.py"]}))
                 (attempt_dir / "patch.diff").write_text("--- a/a.py\n+++ b/a.py\n")
                 return {"exit_code": 0, "seconds": 1.0}
 
-            def fake_eval(task, attempt_dir, label, timeout, base_tree):
+            def fake_eval(task, attempt_dir, label, timeout, base_tree, tree=None):
                 (attempt_dir / "result.json").write_text(json.dumps(
                     {"label": label, "resolved": False, "p2p_regressions": [],
                      "f2p_passed": 0, "f2p_total": 1}))
@@ -178,14 +236,14 @@ class ArmBudgetTests(unittest.TestCase):
             retrieval_calls = []
 
             def fake_repair(task, source_tree, issue_path, attempt_dir, label, retrieval, feedback,
-                            previous_patch, timeout):
+                            previous_patch, timeout, workspace=None, context_files=10):
                 attempt_dir.mkdir(parents=True, exist_ok=True)
                 feedback_seen.append(feedback)
                 (attempt_dir / "repair.json").write_text(json.dumps({"changed_files": ["a.py"]}))
                 (attempt_dir / "patch.diff").write_text("--- a/a.py\n+++ b/a.py\n")
                 return {"exit_code": 0, "seconds": 1.0}
 
-            def fake_eval(task, attempt_dir, label, timeout, base_tree):
+            def fake_eval(task, attempt_dir, label, timeout, base_tree, tree=None):
                 resolved = label.endswith("a2")
                 (attempt_dir / "result.json").write_text(json.dumps(
                     {"label": label, "resolved": resolved, "p2p_regressions": [],
@@ -234,13 +292,13 @@ class ArmBudgetTests(unittest.TestCase):
                     "source_tree": str(source), "issue": "demo.md"}
 
             def fake_repair(task, source_tree, issue_path, attempt_dir, label, retrieval, feedback,
-                            previous_patch, timeout):
+                            previous_patch, timeout, workspace=None, context_files=10):
                 attempt_dir.mkdir(parents=True, exist_ok=True)
                 (attempt_dir / "repair.json").write_text(json.dumps({"changed_files": ["a.py"]}))
                 (attempt_dir / "patch.diff").write_text("--- a/a.py\n+++ b/a.py\n")
                 return {"exit_code": 0, "seconds": 1.0}
 
-            def fake_eval(task, attempt_dir, label, timeout, base_tree):
+            def fake_eval(task, attempt_dir, label, timeout, base_tree, tree=None):
                 resolved = label.endswith("a2")
                 (attempt_dir / "result.json").write_text(json.dumps(
                     {"label": label, "resolved": resolved, "fail_to_pass": {}, "p2p_regressions": []}))
@@ -282,12 +340,12 @@ class ArmBudgetTests(unittest.TestCase):
                     "source_tree": str(source), "issue": "demo.md"}
 
             def fake_repair(task, source_tree, issue, attempt_dir, label, retrieval, feedback,
-                            previous_patch, timeout):
+                            previous_patch, timeout, workspace=None, context_files=10):
                 attempt_dir.mkdir(parents=True, exist_ok=True)
                 (attempt_dir / "repair.json").write_text(json.dumps({"changed_files": ["a.py"]}))
                 return {"exit_code": 0}
 
-            def fake_eval(task, attempt_dir, label, timeout, base_tree):
+            def fake_eval(task, attempt_dir, label, timeout, base_tree, tree=None):
                 (attempt_dir / "result.json").write_text(json.dumps(
                     {"label": label, "resolved": False, "status": "failed", "f1": 0}))
                 return {"exit_code": 1}

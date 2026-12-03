@@ -1,0 +1,56 @@
+Testing against Django installed in '/repo/django'
+Importing application template_tests
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+--- stderr ---
+test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests) ... ok
+test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests) ... ok
+test_repr (template_tests.syntax_tests.test_if_equal.DeprecationTests) ... ok
+test_ifequal01 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal02 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal03 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal04 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal05 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal06 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal07 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal08 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal09 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal10 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_filter01 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_filter02 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_filter03 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_filter04 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_filter05 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_numeric01 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_numeric02 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_numeric03 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_numeric04 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_numeric05 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_numeric06 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_numeric07 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_numeric08 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_numeric09 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_numeric10 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_numeric11 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_numeric12 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_split01 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_split02 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_split03 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_split04 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_split05 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_split06 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_split07 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_split08 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_split09 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifequal_split10 (template_tests.syntax_tests.test_if_equal.IfEqualTagTests) ... ok
+test_ifnotequal01 (template_tests.syntax_tests.test_if_equal.IfNotEqualTagTests) ... ok
+test_ifnotequal02 (template_tests.syntax_tests.test_if_equal.IfNotEqualTagTests) ... ok
+test_ifnotequal03 (template_tests.syntax_tests.test_if_equal.IfNotEqualTagTests) ... ok
+test_ifnotequal04 (template_tests.syntax_tests.test_if_equal.IfNotEqualTagTests) ... ok
+test_one_var (template_tests.syntax_tests.test_if_equal.IfNotEqualTagTests) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.069s
+
+OK

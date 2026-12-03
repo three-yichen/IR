@@ -1,0 +1,50 @@
+{
+  "qid": "django__django-16408",
+  "label": "B-rrf-blind-retry-a1",
+  "repo": "django/django",
+  "modules": "known_related_objects.tests.ExistingRelatedInstancesTests",
+  "command": [
+    "python",
+    "tests/runtests.py",
+    "--settings=test_sqlite",
+    "known_related_objects.tests.ExistingRelatedInstancesTests",
+    "--parallel",
+    "1",
+    "-v",
+    "2"
+  ],
+  "exit_code": 1,
+  "seconds": 20.77,
+  "timed_out": false,
+  "fail_to_pass": {
+    "test_multilevel_reverse_fk_cyclic_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_multilevel_reverse_fk_cyclic_select_related)": "fail",
+    "test_multilevel_reverse_fk_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_multilevel_reverse_fk_select_related)": "fail"
+  },
+  "pass_to_pass_ran": {
+    "test_foreign_key (known_related_objects.tests.ExistingRelatedInstancesTests.test_foreign_key)": "passed",
+    "test_foreign_key_multiple_prefetch (known_related_objects.tests.ExistingRelatedInstancesTests.test_foreign_key_multiple_prefetch)": "passed",
+    "test_foreign_key_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_foreign_key_prefetch_related)": "passed",
+    "test_one_to_one (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one)": "passed",
+    "test_one_to_one_multi_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_multi_prefetch_related)": "passed",
+    "test_one_to_one_multi_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_multi_select_related)": "passed",
+    "test_one_to_one_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_prefetch_related)": "passed",
+    "test_one_to_one_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_one_to_one_select_related)": "passed",
+    "test_queryset_and (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_and)": "passed",
+    "test_queryset_or (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_or)": "passed",
+    "test_queryset_or_different_cached_items (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_or_different_cached_items)": "passed",
+    "test_queryset_or_only_one_with_precache (known_related_objects.tests.ExistingRelatedInstancesTests.test_queryset_or_only_one_with_precache)": "passed",
+    "test_reverse_fk_select_related_multiple (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_fk_select_related_multiple)": "passed",
+    "test_reverse_one_to_one (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one)": "passed",
+    "test_reverse_one_to_one_multi_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_multi_prefetch_related)": "passed",
+    "test_reverse_one_to_one_multi_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_multi_select_related)": "passed",
+    "test_reverse_one_to_one_prefetch_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_prefetch_related)": "passed",
+    "test_reverse_one_to_one_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_reverse_one_to_one_select_related)": "passed"
+  },
+  "p2p_regressions": [],
+  "resolved_f2p": false,
+  "resolved": false,
+  "f2p_passed": 0,
+  "f2p_total": 2,
+  "p2p_ran": 18,
+  "log_path": "/mnt/f/IR/IR/.scratch/stage2_2c_16408_v2/django__django-16408/B-rrf-blind-retry/attempt-1/tests_B-rrf-blind-retry-a1.log"
+}

@@ -1,0 +1,27 @@
+{
+  "ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96": {
+    "repo": "django/django",
+    "query_ids": [
+      "django__django-16408"
+    ],
+    "snapshot_files": 6644,
+    "snapshot_py_files": 2745,
+    "status": "ok",
+    "nodes": 39987,
+    "edges": 171604,
+    "node_types": {
+      "directory": 645,
+      "file": 2745,
+      "function": 26735,
+      "class": 9862
+    },
+    "edge_types": {
+      "contains": 40090,
+      "imports": 14236,
+      "invokes": 108589,
+      "inherits": 8689
+    },
+    "graph_build_seconds": 122.54238725300002,
+    "graph_path": "/home/three/ir-work/stage2_1_app/graphs/ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96.pkl"
+  }
+}

@@ -1,0 +1,5 @@
+ M django/contrib/staticfiles/storage.py
+ T docs/_theme/djangodocs-epub/static/docicons-behindscenes.png
+ T docs/_theme/djangodocs-epub/static/docicons-note.png
+ T docs/_theme/djangodocs-epub/static/docicons-philosophy.png
+ T docs/_theme/djangodocs-epub/static/docicons-warning.png

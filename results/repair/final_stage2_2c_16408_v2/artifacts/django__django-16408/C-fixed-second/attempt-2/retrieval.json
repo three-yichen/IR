@@ -1,0 +1,558 @@
+{
+  "qid": "django__django-16408",
+  "label": "shared-rrf-initial",
+  "method": "fuse",
+  "policy": "ranked_conditioned",
+  "requested_scope": "version",
+  "top_k": 10,
+  "expand_budget": 10,
+  "hops": 1,
+  "depth": 200,
+  "query": "Multi-level FilteredRelation with select_related() may set wrong related object.\nDescription\n\t\ntest case:\n# add to known_related_objects.tests.ExistingRelatedInstancesTests\n\tdef test_wrong_select_related(self):\n\t\twith self.assertNumQueries(3):\n\t\t\tp = list(PoolStyle.objects.annotate(\n\t\t\t\ttournament_pool=FilteredRelation('pool__tournament__pool'),\n\t\t\t\t).select_related('tournament_pool'))\n\t\t\tself.assertEqual(p[0].pool.tournament, p[0].tournament_pool.tournament)\nresult:\n======================================================================\nFAIL: test_wrong_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_wrong_select_related)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n File \"D:\\Work\\django\\tests\\known_related_objects\\tests.py\", line 171, in test_wrong_select_related\n\tself.assertEqual(p[0].pool.tournament, p[0].tournament_pool.tournament)\nAssertionError: <Tournament: Tournament object (1)> != <PoolStyle: PoolStyle object (1)>\n----------------------------------------------------------------------\n",
+  "query_chars": 1100,
+  "seconds": 10.0,
+  "scope": {
+    "repo": "django/django",
+    "commit": "ef85b6bf",
+    "full_commit": "ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96",
+    "files": 2174,
+    "scope": "version"
+  },
+  "strategy": {
+    "requested": "fuse",
+    "effective_weights": {
+      "bm25": 0.5,
+      "dense": 0.5
+    },
+    "routing": {
+      "rule": "fixed",
+      "strategy": "fixed-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "fixed strategy without query-dependent routing",
+      "version": "route-v2"
+    },
+    "evidence": {
+      "chars": 1100,
+      "words": 57,
+      "backticked_spans": 0,
+      "backticked_identifiers": 0,
+      "code_identifiers": 0,
+      "mentioned_paths": [
+        "tests.py"
+      ],
+      "error_keywords": 2,
+      "has_traceback": true,
+      "code_fences": 0,
+      "exact_anchors": 5,
+      "anchor_density": 8.772
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": true,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 1,
+        "detail": "tests.py"
+      },
+      {
+        "name": "code symbols",
+        "value": 0,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 2,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 57,
+        "detail": "5 exact anchors"
+      }
+    ],
+    "dense_available": true,
+    "decision": "fuse",
+    "needs_dense": true,
+    "fusion_config": null,
+    "expansion": {
+      "policy": "ranked_conditioned",
+      "status": "expanded: minimum graph support 2; minimum query overlap 1",
+      "budget": 10,
+      "hops": 1
+    }
+  },
+  "timing": {
+    "evidence_ms": 0.1,
+    "bm25_index_ms": 1775.4,
+    "bm25_ms": 16.4,
+    "dense_encoder_ms": 6993.6,
+    "dense_ms": 341.0,
+    "fuse_ms": 0.2,
+    "graph_load_ms": 681.4,
+    "expand_ms": 60.8,
+    "render_ms": 60.3,
+    "coverage_ms": 72.1,
+    "total_ms": 10001.3
+  },
+  "cost": {
+    "bm25_documents": 2174,
+    "dense_documents": 2161,
+    "ranked_candidates": 10,
+    "expanded_candidates": 10,
+    "graph_nodes_scanned": 39987
+  },
+  "coverage": {
+    "repo": "django/django",
+    "commit": "ef85b6bf",
+    "scope": "version",
+    "view": {
+      "source": "git",
+      "verified": true,
+      "git_files": 6640,
+      "paths_in_commit": 2174,
+      "content_matched_documents": 2161,
+      "content_missing_from_archive": 13,
+      "corpus_paths_absent_from_commit": 170,
+      "corpus_documents": null,
+      "corpus_paths": 2344,
+      "resolved_paths": null,
+      "paths_at_base_commit": null,
+      "paths_inherited_from_older_commits": null,
+      "paths_only_archived_after_base": null,
+      "base_rank": null,
+      "cached": true,
+      "build_seconds": 0.25
+    },
+    "snapshot_files": 2174,
+    "corpus_docs_for_commit": 0,
+    "snapshot_corpus_alignment": 0.0,
+    "repo_distinct_paths": 2344,
+    "repo_path_coverage": 0.927,
+    "dense_embedded_docs": 2161,
+    "dense_path_coverage": 0.994,
+    "global_dense_docs": 58117,
+    "graph_available": true,
+    "graph_path_coverage": 1.0,
+    "graph_nodes": 39987,
+    "graph_edges": 171604,
+    "warnings": [
+      "13 files in this commit were missing from the archive and were read from Git; they have no dense embedding",
+      "dense embeddings cover 2161/2174 snapshot files; unembedded files are ranked after embedded files"
+    ]
+  },
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "tests/known_related_objects/tests.py",
+      "score": 0.016393,
+      "evidence": {
+        "bm25_rank": 1,
+        "bm25_score": 96.6361,
+        "dense_rank": 1,
+        "dense_score": 0.5356,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        with self.assertNumQueries(2):\n            style = PoolStyle.objects.get(pk=self.ps1.pk)\n            pool = style.pool\n            self.assertIs(style, pool.poolstyle)\n\n    def test_one_to_one_select_related(self):\n        with self.assertNumQueries(1):\n            style = PoolStyle.objects.select_related(\"pool\").get(pk=self.ps1.pk)\n            pool = style.pool\n            self.assertIs(style, pool.poolstyle)\n\n    def test_one_to_one_multi_select_related(self):\n        with self.assertNumQueries(1):\n            poolstyles = list(PoolStyle.objects.select_related(\"pool\").order_by(\"pk\"))\n            self.assertIs(poolstyles[0], poolstyles[0].pool.poolstyle)\n            self.assertIs(poolstyles[1], poolstyles[1].pool.poolstyle)\n\n    def test_one_to_one_prefetch_related(self):\n        with self.assertNumQueries(2):\n            style = PoolStyle.objects.prefetch_related(\"pool\").get(pk=self.ps1.pk)\n            pool = style.pool\n            self.assertIs(style, pool.poolstyle)",
+      "snippet_start_line": 96
+    },
+    {
+      "rank": 2,
+      "path": "tests/known_related_objects/models.py",
+      "score": 0.015417,
+      "evidence": {
+        "bm25_rank": 8,
+        "bm25_score": 55.2401,
+        "dense_rank": 2,
+        "dense_score": 0.4147,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "\nclass Tournament(models.Model):\n    name = models.CharField(max_length=30)\n\n\nclass Organiser(models.Model):\n    name = models.CharField(max_length=30)\n\n\nclass Pool(models.Model):\n    name = models.CharField(max_length=30)\n    tournament = models.ForeignKey(Tournament, models.CASCADE)\n    organiser = models.ForeignKey(Organiser, models.CASCADE)\n\n\nclass PoolStyle(models.Model):\n    name = models.CharField(max_length=30)\n    pool = models.OneToOneField(Pool, models.CASCADE)\n    another_pool = models.OneToOneField(\n        Pool, models.CASCADE, null=True, related_name=\"another_style\"\n    )",
+      "snippet_start_line": 9
+    },
+    {
+      "rank": 3,
+      "path": "tests/filtered_relation/tests.py",
+      "score": 0.014955,
+      "evidence": {
+        "bm25_rank": 4,
+        "bm25_score": 63.7254,
+        "dense_rank": 10,
+        "dense_score": 0.3327,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "                ),\n            )\n\n    def test_with_empty_relation_name_error(self):\n        with self.assertRaisesMessage(ValueError, \"relation_name cannot be empty.\"):\n            FilteredRelation(\"\", condition=Q(blank=\"\"))\n\n    def test_with_condition_as_expression_error(self):\n        msg = \"condition argument must be a Q() instance.\"\n        expression = Case(\n            When(book__title__iexact=\"poem by alice\", then=True),\n            default=False,\n        )\n        with self.assertRaisesMessage(ValueError, msg):\n            FilteredRelation(\"book\", condition=expression)\n\n    def test_with_prefetch_related(self):\n        msg = \"prefetch_related() is not supported with FilteredRelation.\"\n        qs = Author.objects.annotate(\n            book_title_contains_b=FilteredRelation(\n                \"book\", condition=Q(book__title__icontains=\"b\")\n            ),",
+      "snippet_start_line": 643
+    },
+    {
+      "rank": 4,
+      "path": "tests/select_related_onetoone/tests.py",
+      "score": 0.014939,
+      "evidence": {
+        "bm25_rank": 5,
+        "bm25_score": 56.4807,
+        "dense_rank": 9,
+        "dense_score": 0.3407,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        c2.save()\n\n    def test_basic(self):\n        with self.assertNumQueries(1):\n            u = User.objects.select_related(\"userprofile\").get(username=\"test\")\n            self.assertEqual(u.userprofile.state, \"KS\")\n\n    def test_follow_next_level(self):\n        with self.assertNumQueries(1):\n            u = User.objects.select_related(\"userstat__results\").get(username=\"test\")\n            self.assertEqual(u.userstat.posts, 150)\n            self.assertEqual(u.userstat.results.results, \"first results\")\n\n    def test_follow_two(self):\n        with self.assertNumQueries(1):\n            u = User.objects.select_related(\"userprofile\", \"userstat\").get(\n                username=\"test\"\n            )\n            self.assertEqual(u.userprofile.state, \"KS\")\n            self.assertEqual(u.userstat.posts, 150)\n\n    def test_follow_two_next_level(self):",
+      "snippet_start_line": 46
+    },
+    {
+      "rank": 5,
+      "path": "tests/select_related/tests.py",
+      "score": 0.01379,
+      "evidence": {
+        "bm25_rank": 22,
+        "bm25_score": 48.5206,
+        "dense_rank": 5,
+        "dense_score": 0.3771,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "            Species.objects.select_related(\"genus\").filter(name=\"melanogaster\").first()\n        )\n        with self.assertNumQueries(0):\n            self.assertEqual(species.genus.name, \"Drosophila\")\n        # The species_set reverse relation isn't cached.\n        self.assertEqual(species.genus._state.fields_cache, {})\n        with self.assertNumQueries(1):\n            self.assertEqual(species.genus.species_set.first().name, \"melanogaster\")\n\n    def test_select_related_after_values(self):\n        \"\"\"\n        Running select_related() after calling values() raises a TypeError\n        \"\"\"\n        message = \"Cannot call select_related() after .values() or .values_list()\"\n        with self.assertRaisesMessage(TypeError, message):\n            list(Species.objects.values(\"name\").select_related(\"genus\"))\n\n    def test_select_related_after_values_list(self):\n        \"\"\"\n        Running select_related() after calling values_list() raises a TypeError\n        \"\"\"\n        message = \"Cannot call select_related() after .values() or .values_list()\"",
+      "snippet_start_line": 188
+    },
+    {
+      "rank": 6,
+      "path": "tests/prefetch_related/tests.py",
+      "score": 0.012143,
+      "evidence": {
+        "bm25_rank": 19,
+        "bm25_score": 50.4044,
+        "dense_rank": 26,
+        "dense_score": 0.2717,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "            )\n\n    def test_prefetch_reverse_foreign_key(self):\n        with self.assertNumQueries(2):\n            (bookwithyear1,) = BookWithYear.objects.prefetch_related(\"bookreview_set\")\n        with self.assertNumQueries(0):\n            self.assertCountEqual(\n                bookwithyear1.bookreview_set.all(), [self.bookreview1]\n            )\n        with self.assertNumQueries(0):\n            prefetch_related_objects([bookwithyear1], \"bookreview_set\")\n\n    def test_add_clears_prefetched_objects(self):\n        bookwithyear = BookWithYear.objects.get(pk=self.bookwithyear1.pk)\n        prefetch_related_objects([bookwithyear], \"bookreview_set\")\n        self.assertCountEqual(bookwithyear.bookreview_set.all(), [self.bookreview1])\n        new_review = BookReview.objects.create()\n        bookwithyear.bookreview_set.add(new_review)\n        self.assertCountEqual(\n            bookwithyear.bookreview_set.all(), [self.bookreview1, new_review]\n        )\n",
+      "snippet_start_line": 1799
+    },
+    {
+      "rank": 7,
+      "path": "tests/select_related_regress/tests.py",
+      "score": 0.011878,
+      "evidence": {
+        "bm25_rank": 63,
+        "bm25_score": 40.4895,
+        "dense_rank": 4,
+        "dense_score": 0.404,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        client = Client.objects.create(name=\"client\", status=active)\n\n        self.assertEqual(client.status, active)\n        self.assertEqual(Client.objects.select_related()[0].status, active)\n        self.assertEqual(Client.objects.select_related(\"state\")[0].status, active)\n        self.assertEqual(\n            Client.objects.select_related(\"state\", \"status\")[0].status, active\n        )\n        self.assertEqual(\n            Client.objects.select_related(\"state__country\")[0].status, active\n        )\n        self.assertEqual(\n            Client.objects.select_related(\"state__country\", \"status\")[0].status, active\n        )\n        self.assertEqual(Client.objects.select_related(\"status\")[0].status, active)\n\n    def test_multi_table_inheritance(self):\n        \"\"\"Exercising select_related() with multi-table model inheritance.\"\"\"\n        c1 = Child.objects.create(name=\"child1\", value=42)\n        i1 = Item.objects.create(name=\"item1\", child=c1)\n        i2 = Item.objects.create(name=\"item2\")\n",
+      "snippet_start_line": 111
+    },
+    {
+      "rank": 8,
+      "path": "tests/gis_tests/relatedapp/tests.py",
+      "score": 0.011734,
+      "evidence": {
+        "bm25_rank": 37,
+        "bm25_score": 45.3629,
+        "dense_rank": 16,
+        "dense_score": 0.3147,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "            .filter(num_books__gt=1)\n        )\n        self.assertEqual(1, len(qs))\n        self.assertEqual(3, qs[0].num_books)\n        self.assertEqual(1, len(vqs))\n        self.assertEqual(3, vqs[0][\"num_books\"])\n\n    @skipUnlessDBFeature(\"allows_group_by_lob\")\n    def test13c_count(self):\n        \"Testing `Count` aggregate with `.values()`.  See #15305.\"\n        qs = (\n            Location.objects.filter(id=5)\n            .annotate(num_cities=Count(\"city\"))\n            .values(\"id\", \"point\", \"num_cities\")\n        )\n        self.assertEqual(1, len(qs))\n        self.assertEqual(2, qs[0][\"num_cities\"])\n        self.assertIsInstance(qs[0][\"point\"], GEOSGeometry)\n\n    def test13_select_related_null_fk(self):\n        \"Testing `select_related` on a nullable ForeignKey.\"\n        Book.objects.create(title=\"Without Author\")",
+      "snippet_start_line": 255
+    },
+    {
+      "rank": 9,
+      "path": "tests/queries/test_explain.py",
+      "score": 0.011296,
+      "evidence": {
+        "bm25_rank": 48,
+        "bm25_score": 42.5879,
+        "dense_rank": 15,
+        "dense_score": 0.3173,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "import xml.etree.ElementTree\n\nfrom django.db import NotSupportedError, connection, transaction\nfrom django.db.models import Count\nfrom django.test import TestCase, skipIfDBFeature, skipUnlessDBFeature\nfrom django.test.utils import CaptureQueriesContext\n\nfrom .models import Tag\n\n\n@skipUnlessDBFeature(\"supports_explaining_query_execution\")\nclass ExplainTests(TestCase):\n    def test_basic(self):\n        querysets = [\n            Tag.objects.filter(name=\"test\"),\n            Tag.objects.filter(name=\"test\").select_related(\"parent\"),\n            Tag.objects.filter(name=\"test\").prefetch_related(\"children\"),\n            Tag.objects.filter(name=\"test\").annotate(Count(\"children\")),\n            Tag.objects.filter(name=\"test\").values_list(\"name\"),\n            Tag.objects.order_by().union(Tag.objects.order_by().filter(name=\"test\")),\n        ]\n        if connection.features.has_select_for_update:",
+      "snippet_start_line": 3
+    },
+    {
+      "rank": 10,
+      "path": "tests/queries/test_qs_combinators.py",
+      "score": 0.010025,
+      "evidence": {
+        "bm25_rank": 45,
+        "bm25_score": 43.3892,
+        "dense_rank": 35,
+        "dense_score": 0.2647,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        qs2 = Number.objects.none()\n        qs3 = Number.objects.filter(pk__in=[])\n        self.assertEqual(len(qs1.union(qs2)), 10)\n        self.assertEqual(len(qs2.union(qs1)), 10)\n        self.assertEqual(len(qs1.union(qs3)), 10)\n        self.assertEqual(len(qs3.union(qs1)), 10)\n        self.assertEqual(len(qs2.union(qs1, qs1, qs1)), 10)\n        self.assertEqual(len(qs2.union(qs1, qs1, all=True)), 20)\n        self.assertEqual(len(qs2.union(qs2)), 0)\n        self.assertEqual(len(qs3.union(qs3)), 0)\n\n    def test_empty_qs_union_with_ordered_qs(self):\n        qs1 = Number.objects.order_by(\"num\")\n        qs2 = Number.objects.none().union(qs1).order_by(\"num\")\n        self.assertEqual(list(qs1), list(qs2))\n\n    def test_limits(self):\n        qs1 = Number.objects.all()\n        qs2 = Number.objects.all()\n        self.assertEqual(len(list(qs1.union(qs2)[:2])), 2)\n\n    def test_ordering(self):",
+      "snippet_start_line": 154
+    },
+    {
+      "rank": 11,
+      "path": "django/db/models/fields/related_descriptors.py",
+      "score": 0.009708,
+      "evidence": {
+        "bm25_rank": 32,
+        "bm25_score": 58.7165,
+        "dense_rank": 57,
+        "dense_score": 0.2486,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "            related_pk = tuple(\n                getattr(instance, field.attname)\n                for field in self.related.field.foreign_related_fields\n            )\n            # Set the value of the related field to the value of the related\n            # object's related field.\n            for index, field in enumerate(self.related.field.local_related_fields):\n                setattr(value, field.attname, related_pk[index])\n\n            # Set the related instance cache used by __get__ to avoid an SQL query\n            # when accessing the attribute we just set.\n            self.related.set_cached_value(instance, value)\n\n            # Set the forward accessor cache on the related object to the current\n            # instance to avoid an extra SQL query if it's accessed later on.\n            self.related.field.set_cached_value(value, instance)\n\n    def __reduce__(self):\n        # Same purpose as ForwardManyToOneDescriptor.__reduce__().\n        return getattr, (self.related.model, self.related.name)\n\n",
+      "snippet_start_line": 553,
+      "source_round": "C-fixed-second-a2"
+    },
+    {
+      "rank": 12,
+      "path": "tests/multiple_database/tests.py",
+      "score": 0.009673,
+      "evidence": {
+        "bm25_rank": 52,
+        "bm25_score": 52.962,
+        "dense_rank": 36,
+        "dense_score": 0.2619,
+        "matched_by": "bm25+dense"
+      },
+      "snippet": "        dive.authors.set([mark])\n\n        # Check the initial state\n        self.assertEqual(Person.objects.using(\"default\").count(), 0)\n        self.assertEqual(Book.objects.using(\"default\").count(), 0)\n        self.assertEqual(Book.authors.through.objects.using(\"default\").count(), 0)\n\n        self.assertEqual(Person.objects.using(\"other\").count(), 1)\n        self.assertEqual(Book.objects.using(\"other\").count(), 1)\n        self.assertEqual(Book.authors.through.objects.using(\"other\").count(), 1)\n\n        # Delete the object on the other database\n        dive.delete(using=\"other\")\n\n        self.assertEqual(Person.objects.using(\"default\").count(), 0)\n        self.assertEqual(Book.objects.using(\"default\").count(), 0)\n        self.assertEqual(Book.authors.through.objects.using(\"default\").count(), 0)\n\n        # The person still exists ...\n        self.assertEqual(Person.objects.using(\"other\").count(), 1)\n        # ... but the book has been deleted\n        self.assertEqual(Book.objects.using(\"other\").count(), 0)",
+      "snippet_start_line": 480,
+      "source_round": "C-fixed-second-a2"
+    }
+  ],
+  "ranked_paths": [
+    "tests/known_related_objects/tests.py",
+    "tests/known_related_objects/models.py",
+    "tests/filtered_relation/tests.py",
+    "tests/select_related_onetoone/tests.py",
+    "tests/select_related/tests.py",
+    "tests/prefetch_related/tests.py",
+    "tests/select_related_regress/tests.py",
+    "tests/gis_tests/relatedapp/tests.py",
+    "tests/queries/test_explain.py",
+    "tests/queries/test_qs_combinators.py",
+    "django/db/models/fields/related_descriptors.py",
+    "tests/multiple_database/tests.py"
+  ],
+  "expanded": [
+    {
+      "path": "django/db/models/query.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/queries/test_qs_combinators.py -[invokes]-> django/db/models/query.py",
+      "seed": "tests/queries/test_qs_combinators.py",
+      "score": 761.0,
+      "support": 4,
+      "query_overlap": 28
+    },
+    {
+      "path": "django/db/models/query_utils.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/select_related_onetoone/tests.py -[invokes]-> django/db/models/query_utils.py",
+      "seed": "tests/select_related_onetoone/tests.py",
+      "score": 83.0,
+      "support": 4,
+      "query_overlap": 18
+    },
+    {
+      "path": "django/apps/config.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/queries/test_qs_combinators.py -[invokes]-> django/apps/config.py",
+      "seed": "tests/queries/test_qs_combinators.py",
+      "score": 59.0,
+      "support": 4,
+      "query_overlap": 12
+    },
+    {
+      "path": "django/utils/translation/trans_real.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/queries/test_qs_combinators.py -[invokes]-> django/utils/translation/trans_real.py",
+      "seed": "tests/queries/test_qs_combinators.py",
+      "score": 46.0,
+      "support": 4,
+      "query_overlap": 15
+    },
+    {
+      "path": "django/db/models/expressions.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/queries/test_qs_combinators.py -[invokes]-> django/db/models/expressions.py",
+      "seed": "tests/queries/test_qs_combinators.py",
+      "score": 34.0,
+      "support": 4,
+      "query_overlap": 20
+    },
+    {
+      "path": "django/db/models/enums.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/queries/test_qs_combinators.py -[invokes]-> django/db/models/enums.py",
+      "seed": "tests/queries/test_qs_combinators.py",
+      "score": 26.0,
+      "support": 4,
+      "query_overlap": 8
+    },
+    {
+      "path": "django/forms/models.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/prefetch_related/tests.py -[invokes]-> django/forms/models.py",
+      "seed": "tests/prefetch_related/tests.py",
+      "score": 12.0,
+      "support": 4,
+      "query_overlap": 24
+    },
+    {
+      "path": "django/db/models/sql/query.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/prefetch_related/tests.py -[invokes]-> django/db/models/sql/query.py",
+      "seed": "tests/prefetch_related/tests.py",
+      "score": 8.0,
+      "support": 4,
+      "query_overlap": 32
+    },
+    {
+      "path": "django/db/models/aggregates.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/queries/test_explain.py -[invokes]-> django/db/models/aggregates.py",
+      "seed": "tests/queries/test_explain.py",
+      "score": 7.0,
+      "support": 4,
+      "query_overlap": 10
+    },
+    {
+      "path": "django/db/models/base.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/prefetch_related/tests.py -[invokes]-> django/db/models/base.py",
+      "seed": "tests/prefetch_related/tests.py",
+      "score": 7.0,
+      "support": 4,
+      "query_overlap": 22
+    },
+    {
+      "path": "django/db/models/query.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/db/models/fields/related_descriptors.py -[invokes]-> django/db/models/query.py",
+      "seed": "django/db/models/fields/related_descriptors.py",
+      "score": 560.0,
+      "support": 4,
+      "query_overlap": 34
+    },
+    {
+      "path": "django/apps/config.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/multiple_database/tests.py -[invokes]-> django/apps/config.py",
+      "seed": "tests/multiple_database/tests.py",
+      "score": 109.0,
+      "support": 4,
+      "query_overlap": 14
+    },
+    {
+      "path": "django/db/models/query_utils.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/db/models/fields/related_descriptors.py -[invokes]-> django/db/models/query_utils.py",
+      "seed": "django/db/models/fields/related_descriptors.py",
+      "score": 84.0,
+      "support": 4,
+      "query_overlap": 23
+    },
+    {
+      "path": "django/utils/translation/trans_real.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/db/models/fields/related_descriptors.py -[invokes]-> django/utils/translation/trans_real.py",
+      "seed": "django/db/models/fields/related_descriptors.py",
+      "score": 42.0,
+      "support": 4,
+      "query_overlap": 23
+    },
+    {
+      "path": "django/db/models/fields/__init__.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/db/models/fields/related_descriptors.py -[invokes]-> django/db/models/fields/__init__.py",
+      "seed": "django/db/models/fields/related_descriptors.py",
+      "score": 40.0,
+      "support": 4,
+      "query_overlap": 32
+    },
+    {
+      "path": "django/db/models/fields/related.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/db/models/fields/related_descriptors.py -[invokes]-> django/db/models/fields/related.py",
+      "seed": "django/db/models/fields/related_descriptors.py",
+      "score": 27.0,
+      "support": 4,
+      "query_overlap": 31
+    },
+    {
+      "path": "django/forms/models.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/db/models/fields/related_descriptors.py -[invokes]-> django/forms/models.py",
+      "seed": "django/db/models/fields/related_descriptors.py",
+      "score": 26.0,
+      "support": 4,
+      "query_overlap": 31
+    },
+    {
+      "path": "django/db/models/enums.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/gis_tests/relatedapp/tests.py -[invokes]-> django/db/models/enums.py",
+      "seed": "tests/gis_tests/relatedapp/tests.py",
+      "score": 13.0,
+      "support": 4,
+      "query_overlap": 8
+    },
+    {
+      "path": "django/db/models/base.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "django/db/models/fields/related_descriptors.py -[invokes]-> django/db/models/base.py",
+      "seed": "django/db/models/fields/related_descriptors.py",
+      "score": 12.0,
+      "support": 4,
+      "query_overlap": 31
+    },
+    {
+      "path": "django/db/transaction.py",
+      "hops": 1,
+      "via": "invokes",
+      "relation": "tests/multiple_database/tests.py -[invokes]-> django/db/transaction.py",
+      "seed": "tests/multiple_database/tests.py",
+      "score": 12.0,
+      "support": 4,
+      "query_overlap": 18
+    }
+  ],
+  "expanded_paths": [
+    "django/db/models/query.py",
+    "django/db/models/query_utils.py",
+    "django/apps/config.py",
+    "django/utils/translation/trans_real.py",
+    "django/db/models/expressions.py",
+    "django/db/models/enums.py",
+    "django/forms/models.py",
+    "django/db/models/sql/query.py",
+    "django/db/models/aggregates.py",
+    "django/db/models/base.py",
+    "django/db/models/fields/__init__.py",
+    "django/db/models/fields/related.py",
+    "django/db/transaction.py"
+  ],
+  "feedback_seeds": [],
+  "seeded_expansion": [],
+  "seeded_paths": [],
+  "snapshot_files": 2174,
+  "added_supplemental_paths": [
+    "django/db/models/fields/related_descriptors.py",
+    "tests/multiple_database/tests.py"
+  ]
+}

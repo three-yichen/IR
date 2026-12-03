@@ -1,0 +1,245 @@
+diff --git a/_repro_16408.py b/_repro_16408.py
+new file mode 100644
+index 0000000..90e9362
+--- /dev/null
++++ b/_repro_16408.py
+@@ -0,0 +1,109 @@
++import types
++
++if not hasattr(types, "NoneType"):
++    types.NoneType = type(None)
++
++import django
++from django.conf import settings
++
++settings.configure(
++    INSTALLED_APPS=["django.contrib.contenttypes", "__main__"],
++    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
++    USE_TZ=False,
++)
++django.setup()
++
++from django.db import connection, models
++from django.db.models import FilteredRelation
++
++
++class Tournament(models.Model):
++    name = models.CharField(max_length=30)
++
++    class Meta:
++        app_label = "__main__"
++
++
++class Organiser(models.Model):
++    name = models.CharField(max_length=30)
++
++    class Meta:
++        app_label = "__main__"
++
++
++class Pool(models.Model):
++    name = models.CharField(max_length=30)
++    tournament = models.ForeignKey(Tournament, models.CASCADE)
++    organiser = models.ForeignKey(Organiser, models.CASCADE)
++
++    class Meta:
++        app_label = "__main__"
++
++
++class PoolStyle(models.Model):
++    name = models.CharField(max_length=30)
++    pool = models.OneToOneField(Pool, models.CASCADE)
++    another_pool = models.OneToOneField(
++        Pool, models.CASCADE, null=True, related_name="another_style"
++    )
++
++    class Meta:
++        app_label = "__main__"
++
++
++with connection.schema_editor() as editor:
++    for model in (Tournament, Organiser, Pool, PoolStyle):
++        editor.create_model(model)
++
++t1 = Tournament.objects.create(name="Tourney 1")
++t2 = Tournament.objects.create(name="Tourney 2")
++o1 = Organiser.objects.create(name="Organiser 1")
++p1 = Pool.objects.create(name="T1 Pool 1", tournament=t1, organiser=o1)
++p2 = Pool.objects.create(name="T1 Pool 2", tournament=t1, organiser=o1)
++p3 = Pool.objects.create(name="T2 Pool 1", tournament=t2, organiser=o1)
++p4 = Pool.objects.create(name="T2 Pool 2", tournament=t2, organiser=o1)
++ps1 = PoolStyle.objects.create(name="T1 Pool 2 Style", pool=p2)
++ps2 = PoolStyle.objects.create(name="T2 Pool 1 Style", pool=p3)
++ps3 = PoolStyle.objects.create(name="T1 Pool 1/3 Style", pool=p1, another_pool=p3)
++
++qs = PoolStyle.objects.annotate(
++    tournament_pool=FilteredRelation("pool__tournament__pool"),
++).select_related("tournament_pool")
++print(qs.query)
++p = list(qs)
++obj = p[0]
++from django.db.models.sql.query import Query
++
++q = qs.query
++root_alias = q.get_initial_alias()
++final_field, targets, join_opts, joins, path, trans = q.setup_joins(
++    ["tournament_pool"], q.get_meta(), root_alias
++)
++print("final_field:", final_field, type(final_field))
++print("final_field.remote_field:", final_field.remote_field, type(final_field.remote_field))
++print("join_opts:", join_opts, "joins:", joins)
++print("path:", [(p.join_field, p.direct, p.m2m, p.to_opts) for p in path])
++
++
++def dump(ki, depth=0):
++    print("  " * depth, ki["model"], sorted(ki), ki.get("reverse"), ki.get("field"))
++    for child in ki.get("related_klass_infos", []):
++        dump(child, depth + 1)
++
++
++from django.db.models.sql.compiler import SQLCompiler
++
++compiler = qs.query.get_compiler(qs.db)
++compiler.as_sql()
++dump(compiler.klass_info)
++print("root fields_cache:", obj._state.fields_cache)
++print("tournament_pool:", obj.tournament_pool, obj.tournament_pool._state.fields_cache)
++print("tournament_pool.tournament:", obj.tournament_pool.tournament)
++print("obj.pool.tournament:", obj.pool.tournament)
++print("equal:", obj.pool.tournament == obj.tournament_pool.tournament)
++
++# Second scenario from hidden tests: multilevel reverse fk select_related.
++for expr, sr in [
++    (FilteredRelation("pool__tournament__pool__poolstyle"), "tp"),
++]:
++    pass
+diff --git a/_stubs/asgiref/__init__.py b/_stubs/asgiref/__init__.py
+new file mode 100644
+index 0000000..b12b4d1
+--- /dev/null
++++ b/_stubs/asgiref/__init__.py
+@@ -0,0 +1,3 @@
++"""Minimal local stub of asgiref for running a repro script offline."""
++
++__version__ = "0.0.0"
+diff --git a/_stubs/asgiref/local.py b/_stubs/asgiref/local.py
+new file mode 100644
+index 0000000..eb2fa76
+--- /dev/null
++++ b/_stubs/asgiref/local.py
+@@ -0,0 +1,32 @@
++import threading
++
++
++class Local:
++    def __init__(self, thread_critical=False):
++        object.__setattr__(self, "_local", threading.local())
++        object.__setattr__(self, "_thread_critical", thread_critical)
++
++    def _get_storage(self):
++        try:
++            return self._local.storage
++        except AttributeError:
++            self._local.storage = {}
++            return self._local.storage
++
++    def __getattr__(self, name):
++        try:
++            return self._get_storage()[name]
++        except KeyError:
++            raise AttributeError(name)
++
++    def __setattr__(self, name, value):
++        if name in ("_local", "_thread_critical"):
++            object.__setattr__(self, name, value)
++        else:
++            self._get_storage()[name] = value
++
++    def __delattr__(self, name):
++        try:
++            del self._get_storage()[name]
++        except KeyError:
++            raise AttributeError(name)
+diff --git a/_stubs/asgiref/sync.py b/_stubs/asgiref/sync.py
+new file mode 100644
+index 0000000..e923729
+--- /dev/null
++++ b/_stubs/asgiref/sync.py
+@@ -0,0 +1,43 @@
++import functools
++import inspect
++
++
++def iscoroutinefunction(func):
++    return inspect.iscoroutinefunction(func)
++
++
++def markcoroutinefunction(func):
++    func._is_coroutine = True
++    return func
++
++
++def sync_to_async(func=None, *, thread_sensitive=True):
++    def wrapper(f):
++        @functools.wraps(f)
++        def inner(*args, **kwargs):
++            return f(*args, **kwargs)
++
++        return inner
++
++    if func is None:
++        return wrapper
++    return wrapper(func)
++
++
++def async_to_sync(func):
++    @functools.wraps(func)
++    def inner(*args, **kwargs):
++        return func(*args, **kwargs)
++
++    return inner
++
++
++class ThreadSensitiveContext:
++    def __init__(self, *args, **kwargs):
++        pass
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *args):
++        return False
+diff --git a/_stubs/sqlparse/__init__.py b/_stubs/sqlparse/__init__.py
+new file mode 100644
+index 0000000..3b2f075
+--- /dev/null
++++ b/_stubs/sqlparse/__init__.py
+@@ -0,0 +1,28 @@
++"""Minimal local stub of sqlparse for running a repro script offline."""
++
++from types import SimpleNamespace
++
++
++def format(sql, **kwargs):
++    return sql
++
++
++def split(sql, **kwargs):
++    return [sql]
++
++
++def parse(sql, **kwargs):
++    return []
++
++
++class _TokenType:
++    def __init__(self, name):
++        self.name = name
++
++    def __getattr__(self, item):
++        return _TokenType(f"{self.name}.{item}")
++
++
++tokens = _TokenType("Token")
++
++sql = SimpleNamespace(Parenthesis=object)

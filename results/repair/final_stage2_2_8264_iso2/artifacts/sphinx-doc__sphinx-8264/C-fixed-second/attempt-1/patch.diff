@@ -1,0 +1,110 @@
+diff --git a/_probe_typing.py b/_probe_typing.py
+new file mode 100644
+index 0000000..65a68aa
+--- /dev/null
++++ b/_probe_typing.py
+@@ -0,0 +1,51 @@
++import importlib
++import types
++import typing
++
++from sphinx.util.typing import stringify
++
++sphinx_mock = importlib.import_module('sphinx.ext.autodoc.mock')
++
++M = sphinx_mock._MockModule('m')
++
++cands = {
++    "List": typing.List,
++    "Dict": typing.Dict,
++    "Tuple": typing.Tuple,
++    "Callable": typing.Callable,
++    "Type": typing.Type,
++    "Union": typing.Union,
++    "Optional": typing.Optional,
++    "Any": typing.Any,
++    "Generic": typing.Generic,
++    "List[int]": typing.List[int],
++    "Tuple[int, ...]": typing.Tuple[int, ...],
++    "Callable[[int], str]": typing.Callable[[int], str],
++    "Optional[int]": typing.Optional[int],
++    "Union[int, str]": typing.Union[int, str],
++    "List[Optional[int]]": typing.List[typing.Optional[int]],
++    "mock instance": M.foo,
++    "mock instance attr": M.foo.bar,
++    "List[mock]": typing.List[M.foo],
++    "Union[mock, int]": typing.Union[M.foo, int],
++    "list[int]": list[int],
++    "GenericAlias": types.GenericAlias(dict, (str, int)),
++    "mock class": type(M.foo),
++    "NewType": typing.NewType("NT", int),
++    "TypeVar": typing.TypeVar("T"),
++    "bound TypeVar": typing.TypeVar("TB", bound=int),
++    "ClassVar": typing.ClassVar,
++    "ClassVar[int]": typing.ClassVar[int],
++    "Literal": getattr(typing, "Literal", None),
++    "Literal[1]": getattr(typing, "Literal")[1],
++    "Annotated": getattr(typing, "Annotated", None),
++    "Annotated[int, 1]": getattr(typing, "Annotated")[int, 1],
++    "Final": getattr(typing, "Final", None),
++    "Final[int]": getattr(typing, "Final")[int],
++}
++
++for k, v in cands.items():
++    try:
++        print("OK  ", k, "->", repr(stringify(v)))
++    except Exception as e:
++        print("FAIL", k, "->", type(e).__name__, e)
+diff --git a/_probe_typing2.py b/_probe_typing2.py
+new file mode 100644
+index 0000000..e8621cd
+--- /dev/null
++++ b/_probe_typing2.py
+@@ -0,0 +1,47 @@
++import typing
++
++from sphinx.util.typing import stringify
++
++
++class Meta(type):
++    def __getattr__(cls, name):
++        return int
++
++
++class WithMeta(metaclass=Meta):
++    pass
++
++
++class Plain:
++    pass
++
++
++class HasArgs:
++    __args__ = int
++
++
++cases = {
++    "metaclass class": WithMeta,
++    "Optional[metaclass class]": typing.Optional[WithMeta],
++    "Union[metaclass class, int]": typing.Union[WithMeta, int],
++    "List[metaclass class]": typing.List[WithMeta],
++    "HasArgs class": HasArgs,
++    "HasArgs instance": HasArgs(),
++    "Optional[HasArgs]": typing.Optional[HasArgs],
++    "Dict[HasArgs, int]": typing.Dict[HasArgs, int],
++    "Tuple[WithMeta]": typing.Tuple[WithMeta],
++    "Callable[[WithMeta], int]": typing.Callable[[WithMeta], int],
++    "Type[WithMeta]": typing.Type[WithMeta],
++}
++
++for name in dir(typing):
++    obj = getattr(typing, name)
++    if name.startswith('_'):
++        continue
++    cases.setdefault('typing.' + name, obj)
++
++for k, v in cases.items():
++    try:
++        print("OK  ", k, "->", repr(stringify(v)))
++    except Exception as e:
++        print("FAIL", k, "->", type(e).__name__, e)

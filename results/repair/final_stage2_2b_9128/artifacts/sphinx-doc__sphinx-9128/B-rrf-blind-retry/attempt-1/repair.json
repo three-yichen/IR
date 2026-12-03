@@ -1,0 +1,69 @@
+{
+  "qid": "sphinx-doc__sphinx-9128",
+  "label": "B-rrf-blind-retry-a1",
+  "seconds": 444.45,
+  "timed_out": false,
+  "exit_code": 0,
+  "codex_status": "normal_exit",
+  "patch_before_timeout": false,
+  "usage": {
+    "input_tokens": 855325,
+    "cached_input_tokens": 780274,
+    "output_tokens": 12818,
+    "reasoning_output_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "turns": 1,
+    "tool_calls": 31,
+    "turn_started": 1,
+    "usage_status": "complete",
+    "token_value_kind": "exact",
+    "last_event_type": "turn.completed"
+  },
+  "changed_files": [
+    "sphinx/domains/python.py",
+    "tests/roots/test-apidoc-toc/mypackage/main.py",
+    "utils/bump_docker.sh",
+    "utils/bump_version.py"
+  ],
+  "patch_paths": [
+    "sphinx/domains/python.py"
+  ],
+  "event_paths": [
+    "sphinx/domains/python.py"
+  ],
+  "git_status_paths": [
+    "sphinx/domains/python.py",
+    "tests/roots/test-apidoc-toc/mypackage/main.py",
+    "utils/bump_docker.sh",
+    "utils/bump_version.py"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    "tests/roots/test-apidoc-toc/mypackage/main.py",
+    "utils/bump_docker.sh",
+    "utils/bump_version.py"
+  ],
+  "worktree_dirty": true,
+  "patch_bytes": 1427,
+  "patch_lines": 30,
+  "prompt_chars": 11342,
+  "evidence_mode": "ir",
+  "context_files": [
+    "sphinx/ext/autosummary/generate.py",
+    "doc/conf.py",
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/builders/html/__init__.py",
+    "sphinx/ext/viewcode.py",
+    "sphinx/builders/singlehtml.py",
+    "sphinx/builders/__init__.py",
+    "sphinx/ext/intersphinx.py",
+    "sphinx/builders/_epub_base.py",
+    "tests/test_ext_autosummary.py"
+  ],
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/.ir_agent_workspaces/stage2_2b_9128/sphinx-doc__sphinx-9128/B-rrf-blind-retry-a1-931b87eaa6d74ffa87c6216536a2b70b/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_2b_9128/sphinx-doc__sphinx-9128/B-rrf-blind-retry/attempt-1/patch.diff"
+}

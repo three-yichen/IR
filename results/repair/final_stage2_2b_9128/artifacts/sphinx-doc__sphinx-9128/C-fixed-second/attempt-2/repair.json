@@ -1,0 +1,81 @@
+{
+  "qid": "sphinx-doc__sphinx-9128",
+  "label": "C-fixed-second-a2",
+  "seconds": 600.6,
+  "timed_out": true,
+  "exit_code": -9,
+  "codex_status": "timeout_with_patch",
+  "patch_before_timeout": true,
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_output_tokens": null,
+    "cache_write_input_tokens": null,
+    "turns": 0,
+    "tool_calls": 24,
+    "turn_started": 1,
+    "usage_status": "missing_turn_completed",
+    "token_value_kind": "missing",
+    "last_event_type": "item.completed"
+  },
+  "changed_files": [
+    "_probe9128.py",
+    "_probe_domain.py",
+    "CHANGES",
+    "sphinx/domains/python.py",
+    "tests/roots/test-apidoc-toc/mypackage/main.py",
+    "utils/bump_docker.sh",
+    "utils/bump_version.py"
+  ],
+  "patch_paths": [
+    "CHANGES",
+    "_probe9128.py",
+    "_probe_domain.py",
+    "sphinx/domains/python.py"
+  ],
+  "event_paths": [
+    "_probe9128.py",
+    "_probe_domain.py"
+  ],
+  "git_status_paths": [
+    "CHANGES",
+    "sphinx/domains/python.py",
+    "tests/roots/test-apidoc-toc/mypackage/main.py",
+    "utils/bump_docker.sh",
+    "utils/bump_version.py",
+    "_probe9128.py",
+    "_probe_domain.py"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    "CHANGES",
+    "sphinx/domains/python.py",
+    "tests/roots/test-apidoc-toc/mypackage/main.py",
+    "utils/bump_docker.sh",
+    "utils/bump_version.py"
+  ],
+  "worktree_dirty": true,
+  "patch_bytes": 4440,
+  "patch_lines": 130,
+  "prompt_chars": 11772,
+  "evidence_mode": "ir",
+  "context_files": [
+    "sphinx/ext/autosummary/generate.py",
+    "doc/conf.py",
+    "sphinx/ext/autodoc/__init__.py",
+    "sphinx/builders/html/__init__.py",
+    "sphinx/ext/viewcode.py",
+    "sphinx/builders/singlehtml.py",
+    "sphinx/builders/__init__.py",
+    "sphinx/ext/intersphinx.py",
+    "sphinx/builders/_epub_base.py",
+    "tests/test_ext_autosummary.py"
+  ],
+  "feedback_applied": true,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/.ir_agent_workspaces/stage2_2b_9128/sphinx-doc__sphinx-9128/C-fixed-second-a2-41ba06de1629474599f7388168022b98/repo",
+  "patch_path": "/mnt/f/IR/IR/.scratch/stage2_2b_9128/sphinx-doc__sphinx-9128/C-fixed-second/attempt-2/patch.diff"
+}

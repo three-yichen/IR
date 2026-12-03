@@ -1,0 +1,5 @@
+?? .scratch_build/out/.doctrees/environment.pickle
+?? .scratch_build/out/.doctrees/index.doctree
+?? .scratch_build/out/index.txt
+?? .scratch_build/src/conf.py
+?? .scratch_build/src/index.rst

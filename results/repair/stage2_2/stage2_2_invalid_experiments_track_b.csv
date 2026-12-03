@@ -1,0 +1,8 @@
+batch,path,status,reason
+stage2.2-sphinx,results/repair/final_stage2_2_7501,INVALID_EXPERIMENT,C could inspect a sibling arm and the batch was stopped
+stage2.2-sphinx,results/repair/final_stage2_2_8264,INVALID_EXPERIMENT,E read hidden test_patch.diff
+stage2.2-sphinx,results/repair/final_stage2_2_8264_iso,ENVIRONMENT_ERROR,relative --out path broke test-patch application
+stage2.2-django,results/repair/final_stage2_2_12851_de (D-selective),INVALID_EXPERIMENT,D listed .scratch metadata and read shared retrieval verification outside its repository workspace
+stage2-original,results/repair/final_aborted_commit_scope,INVALID_EXPERIMENT,used legacy commit scope; retained only as history
+stage2.2c-16408,results/repair/final_stage2_2c_16408,ENVIRONMENT_ERROR,system Python lacked retrieval dependencies; stopped before any arm
+stage2.2c-16408,results/repair/final_stage2_2c_16408_v2,RUNNING,corrected context-injection protocol batch; status is derived from run files in the batch report

@@ -1,0 +1,190 @@
+diff --git a/.repro_check.py b/.repro_check.py
+new file mode 100644
+index 0000000..5777d5c
+--- /dev/null
++++ b/.repro_check.py
+@@ -0,0 +1,95 @@
++import os
++import shutil
++import sys
++import tempfile
++import io
++
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++
++from sphinx.application import Sphinx
++
++
++AUTODOC_PROJECT = {
++    'conf.py': "extensions = ['sphinx.ext.autodoc']\n"
++               "master_doc = 'index'\n"
++               "exclude_patterns = ['_build']\n",
++    'example.py': "from io import StringIO\n",
++    'index.rst': ".. autoclass:: example.StringIO\n"
++                 ".. autoclass:: io.StringIO\n",
++}
++
++
++def build(files, srcdir):
++    for name, content in files.items():
++        with open(os.path.join(srcdir, name), 'w', encoding='utf-8') as f:
++            f.write(content)
++    sys.path.insert(0, srcdir)
++    outdir = os.path.join(srcdir, '_build')
++    doctreedir = os.path.join(srcdir, '_doctrees')
++    warnings = io.StringIO()
++    app = Sphinx(srcdir, srcdir, outdir, doctreedir, 'html', freshenv=True,
++                 status=None, warning=warnings, warningiserror=False)
++    app.build()
++    objects = dict(app.env.get_domain('py').objects)
++    sys.path.remove(srcdir)
++    return objects, warnings.getvalue()
++
++
++def check(objects, name, docname, objtype, aliased):
++    entry = objects[name]
++    assert (entry.docname, entry.objtype, entry.aliased) == (docname, objtype, aliased), entry
++
++
++def test_autodoc_aliases():
++    srcdir = tempfile.mkdtemp()
++    try:
++        objects, warnings = build(AUTODOC_PROJECT, srcdir)
++        assert 'duplicate object description' not in warnings, warnings
++        check(objects, 'example.StringIO', 'index', 'class', False)
++        check(objects, 'io.StringIO', 'index', 'class', False)
++        check(objects, '_io.StringIO', 'index', 'class', True)
++    finally:
++        shutil.rmtree(srcdir, ignore_errors=True)
++
++
++def test_canonical_definition_overrides():
++    srcdir = tempfile.mkdtemp()
++    try:
++        objects, warnings = build({
++            'conf.py': "master_doc = 'index'\n",
++            'index.rst': ".. py:class:: io.StringIO\n"
++                         "   :canonical: _io.StringIO\n"
++                         "\n"
++                         ".. py:class:: _io.StringIO\n",
++        }, srcdir)
++        assert 'duplicate object description' not in warnings, warnings
++        check(objects, 'io.StringIO', 'index', 'class', False)
++        check(objects, '_io.StringIO', 'index', 'class', False)
++    finally:
++        shutil.rmtree(srcdir, ignore_errors=True)
++
++
++def test_canonical_definition_skip():
++    srcdir = tempfile.mkdtemp()
++    try:
++        objects, warnings = build({
++            'conf.py': "master_doc = 'index'\n",
++            'index.rst': ".. py:class:: _io.StringIO\n"
++                         "\n"
++                         ".. py:class:: io.StringIO\n"
++                         "   :canonical: _io.StringIO\n",
++        }, srcdir)
++        assert 'duplicate object description' not in warnings, warnings
++        check(objects, 'io.StringIO', 'index', 'class', False)
++        check(objects, '_io.StringIO', 'index', 'class', False)
++    finally:
++        shutil.rmtree(srcdir, ignore_errors=True)
++
++
++if __name__ == '__main__':
++    test_autodoc_aliases()
++    print('alias duplicate check: ok')
++    test_canonical_definition_overrides()
++    print('canonical definition overrides: ok')
++    test_canonical_definition_skip()
++    print('canonical definition skip: ok')
+diff --git a/CHANGES b/CHANGES
+index 5edc80e..e381344 100644
+--- a/CHANGES
++++ b/CHANGES
+@@ -30,6 +30,8 @@ Bugs fixed
+ 
+ * C, C++, fix ``KeyError`` when an ``alias`` directive is the first C/C++
+   directive in a file with another C/C++ directive later.
++* #9128: autodoc: Duplicate object description warning is emitted when
++  documenting an aliased object
+ 
+ Testing
+ --------
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index dbb315e..a3ff0a7 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -68,7 +68,7 @@ class ObjectEntry(NamedTuple):
+     docname: str
+     node_id: str
+     objtype: str
+-    canonical: bool
++    aliased: bool
+ 
+ 
+ class ModuleEntry(NamedTuple):
+@@ -505,7 +505,7 @@ class PyObject(ObjectDescription[Tuple[str, str]]):
+ 
+         canonical_name = self.options.get('canonical')
+         if canonical_name:
+-            domain.note_object(canonical_name, self.objtype, node_id, canonical=True,
++            domain.note_object(canonical_name, self.objtype, node_id, aliased=True,
+                                location=signode)
+ 
+         if 'noindexentry' not in self.options:
+@@ -1138,17 +1138,28 @@ class PythonDomain(Domain):
+         return self.data.setdefault('objects', {})  # fullname -> ObjectEntry
+ 
+     def note_object(self, name: str, objtype: str, node_id: str,
+-                    canonical: bool = False, location: Any = None) -> None:
++                    aliased: bool = False, location: Any = None) -> None:
+         """Note a python object for cross reference.
+ 
+         .. versionadded:: 2.1
+         """
+         if name in self.objects:
+             other = self.objects[name]
+-            logger.warning(__('duplicate object description of %s, '
+-                              'other instance in %s, use :noindex: for one of them'),
+-                           name, other.docname, location=location)
+-        self.objects[name] = ObjectEntry(self.env.docname, node_id, objtype, canonical)
++            if other.aliased and aliased:
++                # both are aliases; keep the first one to avoid a duplicate warning
++                return
++            elif other.aliased:
++                # the existing one is an alias; the canonical definition overrides it
++                pass
++            elif aliased:
++                # a canonical definition is already noted; skip this alias
++                return
++            else:
++                logger.warning(__('duplicate object description of %s, '
++                                  'other instance in %s, use :noindex: for one of them'),
++                               name, other.docname, location=location)
++
++        self.objects[name] = ObjectEntry(self.env.docname, node_id, objtype, aliased)
+ 
+     @property
+     def modules(self) -> Dict[str, ModuleEntry]:
+@@ -1326,8 +1337,8 @@ class PythonDomain(Domain):
+             yield (modname, modname, 'module', mod.docname, mod.node_id, 0)
+         for refname, obj in self.objects.items():
+             if obj.objtype != 'module':  # modules are already handled
+-                if obj.canonical:
+-                    # canonical names are not full-text searchable.
++                if obj.aliased:
++                    # aliased names are not full-text searchable.
+                     yield (refname, refname, obj.objtype, obj.docname, obj.node_id, -1)
+                 else:
+                     yield (refname, refname, obj.objtype, obj.docname, obj.node_id, 1)
+diff --git a/tests/roots/test-apidoc-toc/mypackage/main.py b/tests/roots/test-apidoc-toc/mypackage/main.py
+old mode 100755
+new mode 100644
+diff --git a/utils/bump_docker.sh b/utils/bump_docker.sh
+old mode 100755
+new mode 100644
+diff --git a/utils/bump_version.py b/utils/bump_version.py
+old mode 100755
+new mode 100644

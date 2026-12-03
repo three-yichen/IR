@@ -1,0 +1,74 @@
+diff --git a/_repro_16408.py b/_repro_16408.py
+new file mode 100644
+index 0000000..60dd3b0
+--- /dev/null
++++ b/_repro_16408.py
+@@ -0,0 +1,68 @@
++import types
++
++types.NoneType = type(None)
++
++import django
++from django.conf import settings
++
++settings.configure(
++    DATABASES={"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}},
++    INSTALLED_APPS=["django.contrib.contenttypes", "django.contrib.auth"],
++    USE_TZ=True,
++)
++django.setup()
++
++from django.db import connection, models
++from django.db.models import FilteredRelation
++
++
++class Tournament(models.Model):
++    name = models.CharField(max_length=30)
++
++    class Meta:
++        app_label = "repro"
++
++
++class Pool(models.Model):
++    name = models.CharField(max_length=30)
++    tournament = models.ForeignKey(Tournament, models.CASCADE)
++
++    class Meta:
++        app_label = "repro"
++
++
++class PoolStyle(models.Model):
++    name = models.CharField(max_length=30)
++    pool = models.OneToOneField(Pool, models.CASCADE)
++
++    class Meta:
++        app_label = "repro"
++
++
++with connection.schema_editor() as editor:
++    editor.create_model(Tournament)
++    editor.create_model(Pool)
++    editor.create_model(PoolStyle)
++
++t = Tournament.objects.create(name="t")
++p1 = Pool.objects.create(name="p1", tournament=t)
++p2 = Pool.objects.create(name="p2", tournament=t)
++PoolStyle.objects.create(name="s1", pool=p1)
++
++q = PoolStyle.objects.all().query
++print("related_query_name", Pool.tournament.field.related_query_name())
++print("tournament fields", [f.name for f in Tournament._meta.get_fields()])
++print(q.solve_lookup_type("pool__tournament__pool"))
++print(q.names_to_path("pool__tournament__pool".split("__"), PoolStyle._meta))
++
++p = list(
++    PoolStyle.objects.annotate(
++        tournament_pool=FilteredRelation("pool__tournament__pool"),
++    ).select_related("tournament_pool")
++)
++print("pool:", p[0].pool, p[0].pool.__dict__.get("_state"))
++print("pool cache:", p[0].pool._state.fields_cache)
++print("trn pool:", p[0].tournament_pool)
++print("trn pool cache:", p[0].tournament_pool._state.fields_cache)
++print("equal:", p[0].pool.tournament == p[0].tournament_pool.tournament)
++print("poolstyle cache:", p[0]._state.fields_cache)
