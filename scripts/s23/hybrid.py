@@ -1,4 +1,4 @@
-"""Function-aware hybrid retrieval over file, symbol and structural signals."""
+﻿"""Function-aware hybrid retrieval over file, symbol and structural signals."""
 
 from __future__ import annotations
 
@@ -173,6 +173,13 @@ def normalize_ranking(ranking: list[tuple[str, float]], limit: int) -> list[tupl
     return [(key, (score - bottom) / span) for key, score in ranked]
 
 
+def function_path(function_id: str, record_map: dict[str, FunctionRecord]) -> str:
+    record = record_map.get(function_id)
+    if record is None:
+        raise KeyError(f"unknown function id: {function_id}")
+    return record.path
+
+
 def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict[str, float] | None = None,
                 weights: HybridWeights | None = None) -> tuple[list[EvidenceRecord], dict]:
     weights = weights or HybridWeights()
@@ -184,10 +191,11 @@ def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict
         "symbol": symbol_ranking(query, records),
         "path": path_ranking(query, records),
     }
+    record_map = {record.function_id: record for record in records}
     file_scores: dict[str, float] = defaultdict(float)
     for name, ranking in rankings.items():
         for rank, (item, _score) in enumerate(ranking, start=1):
-            path = item.rsplit(":", 1)[0] if "@" in item else item
+            path = item if name == "path" else function_path(item, record_map)
             file_scores[path] += 0.25 / (RRF_K + rank)
     file_order = sorted(file_scores.items(), key=lambda item: (-item[1], item[0]))
     # A file must never crowd out every function from another file merely because
@@ -197,7 +205,7 @@ def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict
     function_seed = [item for item, _ in rankings["symbol"][:weights.function_candidates]]
     function_seed += [item for item, _ in rankings["bm25"][:weights.function_candidates]]
     for function_id in function_seed:
-        path = function_id.rsplit(":", 1)[0] if "@" in function_id else function_id
+        path = function_path(function_id, record_map)
         if path not in file_top:
             file_top.append(path)
     eligible = [record for record in records if record.path in set(file_top)]
@@ -211,7 +219,6 @@ def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict
          weights.path),
         ("graph", rankings["graph"], weights.graph),
     ], k=weights.rrf_k, limit=weights.function_candidates)
-    record_map = {record.function_id: record for record in records}
     output = []
     rank_maps = {name: {item: rank for rank, (item, _) in enumerate(values, 1)}
                  for name, values in rankings.items()}
