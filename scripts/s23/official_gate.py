@@ -77,7 +77,12 @@ def marker_diagnostics(log: str) -> dict:
 def resolve_image(gold: dict, gate: Path, autopull: bool) -> tuple[str, dict]:
     base = image_name(gold)
     attempts = []
-    for source, candidate in [("official", base), *(("mirror", f"{mirror}/{base}") for mirror in MIRRORS)]:
+    # The native Docker Hub endpoint is blocked in this environment and Docker's
+    # automatic pull may spend its entire timeout there before trying a mirror.
+    # Existing local images are inspected first; pulls then use the audited mirrors.
+    candidates = [(f"local-{mirror}", f"{mirror}/{base}") for mirror in MIRRORS]
+    candidates += [("official", base)]
+    for source, candidate in candidates:
         inspect = docker("image", "inspect", candidate, "--format", "{{.Id}}\n{{json .RepoDigests}}", timeout=60)
         attempt = {"source": source, "image": candidate, "inspect_exit_code": inspect.returncode}
         attempts.append(attempt)
@@ -130,7 +135,7 @@ def eval_script(gold: dict) -> str:
 
 
 def run_control(qid: str, image: str, script: str, label: str, gate: Path,
-                gold: dict, timeout: int) -> dict:
+                gold: dict, timeout: int, network: bool = False) -> dict:
     label_dir = gate / label
     attempt = 1
     while (label_dir / "result.json").exists():
@@ -141,7 +146,17 @@ def run_control(qid: str, image: str, script: str, label: str, gate: Path,
     eval_path.write_text(script)
     gold_path = label_dir / "gold.patch"
     gold_path.write_text(gold["patch"])
+    image_path = label_dir / "image.txt"
+    image_path.write_text(image + "\n")
     mount_name = label_dir.name
+    command = (f"cd /testbed; git checkout -q {gold['base_commit']}; git clean -fdq; "
+               f"git reset -q --hard {gold['base_commit']}; "
+               + (f"git apply -v /gate/{mount_name}/gold.patch; " if label == "gold" else "")
+               + f"bash /gate/{mount_name}/eval.sh")
+    # Pin the runtime selected above inside the mounted attempt directory. This
+    # permits exact, read-only reproduction without relying on a later image pull.
+    # Docker's outer command is evaluated after the read-only mount exists, while
+    # eval.sh's marker output remains in a single chronological stream.
     command = (f"cd /testbed; git checkout -q {gold['base_commit']}; git clean -fdq; "
                f"git reset -q --hard {gold['base_commit']}; "
                + (f"git apply -v /gate/{mount_name}/gold.patch; " if label == "gold" else "")
@@ -150,7 +165,8 @@ def run_control(qid: str, image: str, script: str, label: str, gate: Path,
     docker("rm", "-f", container, timeout=60)
     started = time.time()
     try:
-        proc = docker_stream("run", "--name", container, "--network", "none",
+        network_args = [] if network else ["--network", "none"]
+        proc = docker_stream("run", "--name", container, *network_args,
                              "--cpus", "2", "--memory", "4g", "--pids-limit", "512",
                              "-v", f"{gate}:/gate:ro", image, "bash", "-c", command,
                              timeout=timeout)
@@ -185,12 +201,14 @@ def run_control(qid: str, image: str, script: str, label: str, gate: Path,
                       "parser_error": "official marker/status validation failed"}
     except Exception as exc:  # noqa: BLE001
         report = {"resolved": False, "parser_error": f"{type(exc).__name__}: {exc}"}
-    result = {"label": label, "command": command, "exit_code": exit_code,
+    result = {"label": label, "command": command, "network": "enabled" if network else "none",
+              "exit_code": exit_code,
               "timed_out": timed_out, "seconds": elapsed, "report": report,
               "cleanup_exit_code": cleanup.returncode,
               "log_path": str(log_path), "log_sha256": sha256(log_path),
               "eval_script_sha256": sha256(eval_path),
-              "gold_patch_sha256": sha256(gold_path), "markers": diagnostics,
+              "gold_patch_sha256": sha256(gold_path), "image_sha256": sha256(image_path),
+              "markers": diagnostics,
               "parsed_statuses": len(status_map) if "status_map" in locals() else None}
     write_json(label_dir / "result.json", result)
     return result
@@ -202,6 +220,8 @@ def main() -> None:
     ap.add_argument("--work-root", default="/home/three/ir-work/s23")
     ap.add_argument("--timeout", type=int, default=1800)
     ap.add_argument("--no-pull", action="store_true")
+    ap.add_argument("--network", action="store_true",
+                    help="allow tests to contact the fixture services required by the official suite")
     args = ap.parse_args()
     work = Path(args.work_root)
     results_path = work / "gates" / "official_results.json"
@@ -212,8 +232,10 @@ def main() -> None:
         image, resolution = resolve_image(gold, gate, not args.no_pull)
         script = eval_script(gold)
         (gate / "official_eval.sh").write_text(script)
-        base = run_control(qid, image, script, "base", gate, gold, args.timeout)
-        gold_result = run_control(qid, image, script, "gold", gate, gold, args.timeout)
+        base = run_control(qid, image, script, "base", gate, gold, args.timeout,
+                           network=args.network)
+        gold_result = run_control(qid, image, script, "gold", gate, gold, args.timeout,
+                                  network=args.network)
         base_tests = base["report"].get("tests_status", {})
         base_status = "PASS" if base["report"].get("patch_successfully_applied") is True and \
             base_tests.get("FAIL_TO_PASS", {}).get("failure") and \

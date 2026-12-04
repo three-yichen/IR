@@ -1,0 +1,23 @@
+kind,resource,size_bytes,disposition,reason
+git_mirror,/home/three/ir-work/gitmirror,448087301,keep,authoritative repository objects
+dataset,/home/three/ir-work/datasets,454556800,keep,authoritative SWE-bench data
+model,/home/three/ir-work/models,274484270,keep,embedding model
+cache,/home/three/ir-work/cache,1460768057,review,shared document and embedding cache
+s23,/home/three/ir-work/s23,1074991334,keep,Stage 2.3 inputs and results
+s23_child,/home/three/ir-work/s23/corpus-matplotlib,5929644,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/dataset,45900104,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/dense,14428678,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/extract-astropy,95373398,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/extract-test,143023172,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/gates,3860774,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/gold,182672,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/image-git,202510493,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/image-pull-logs,8139,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/indexes,370847272,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/issues,21044,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/official-harness,28852,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/retrieval,206303,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/src,191813029,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/tasks.json,857601,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/test-matplotlib.err,159,keep,Stage 2.3 subtree
+s23_child,/home/three/ir-work/s23/test-matplotlib.tar,0,keep,Stage 2.3 subtree

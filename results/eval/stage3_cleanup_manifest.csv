@@ -1,0 +1,7 @@
+kind,resource,action,reason,status
+docker_container,compassionate_banach,rm,exited hello-world test residue,done
+docker_container,cranky_elbakyan,rm,exited hello-world test residue,done
+docker_image,hello-world:latest,rmi,only referenced by the two test containers,done
+docker_build_cache,builder-cache,builder-prune,regenerable cache; no build is currently running,done
+file,/home/three/ir-work/s23/test-matplotlib.tar,unlink,zero-byte failed download,done
+file,/home/three/ir-work/s23/test-matplotlib.err,unlink,log for failed download; no experiment result,done
