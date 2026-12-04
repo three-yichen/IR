@@ -8,7 +8,7 @@ import stat
 from pathlib import Path
 from unittest import mock
 
-from scripts.s23.prepare_tasks import ensure_source, gold_record
+from scripts.s23.prepare_tasks import ensure_source, ensure_source_from_image_git, gold_record
 
 
 def run(*args: str, cwd: Path | None = None) -> str:
@@ -32,6 +32,63 @@ class PrepareTaskTests(unittest.TestCase):
         self.assertEqual(gold["gold_files"], ["a.py"])
         self.assertEqual(len(gold["gold_patch_sha256"]), 64)
         self.assertEqual(len(gold["metadata_instance_sha256"]), 64)
+
+    def test_ensure_source_from_image_git_reuses_exact_tree_and_rebuilds_corruption(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            seed = root / "seed"
+            seed.mkdir()
+            run("init", "-q", cwd=seed)
+            run("config", "user.name", "test", cwd=seed)
+            run("config", "user.email", "test@example.com", cwd=seed)
+            (seed / "pkg").mkdir()
+            (seed / "pkg" / "module.py").write_text("def target():\n    return 1\n")
+            (seed / "run.sh").write_text("#!/bin/sh\nexit 0\n")
+            (seed / "run.sh").chmod(0o755)
+            try:
+                (seed / "module-link").symlink_to("pkg/module.py")
+                has_symlink = True
+            except (OSError, NotImplementedError):
+                has_symlink = False
+            run("add", ".", cwd=seed)
+            run("commit", "-q", "-m", "base", cwd=seed)
+            commit = run("rev-parse", "HEAD", cwd=seed)
+            qid = "owner__repo-1"
+            # An official image may supply objects from a different case in the
+            # same repository. The extractor reuses that store when the base
+            # commit exists and never assumes a case-id directory.
+            store = root / "image-git" / "owner__repo-image"
+            run("clone", "-q", "--mirror", str(seed), str(store))
+            task = {"qid": qid, "repo": "owner/repo", "base_commit": commit}
+            work = root / "work"
+            historical = work / "results" / "historical.json"
+            historical.parent.mkdir(parents=True)
+            historical.write_text("preserve")
+
+            first = ensure_source_from_image_git(task, root / "image-git", work)
+            self.assertTrue(first["exact"])
+            self.assertTrue(first["worktree_clean"])
+            self.assertFalse(first["reused"])
+            self.assertEqual(first["source_objects"], "official_swebench_image_git")
+            self.assertEqual(first["materialized_tree"],
+                             run("-C", str(store), "rev-parse", f"{commit}^{{tree}}"))
+            self.assertEqual(run("status", "--porcelain", cwd=Path(first["source_tree"])), "")
+            if has_symlink:
+                self.assertTrue((Path(first["source_tree"]) / "module-link").is_symlink())
+
+            second = ensure_source_from_image_git(task, root / "image-git", work)
+            self.assertTrue(second["reused"])
+            self.assertTrue(second["exact"])
+
+            source = Path(second["source_tree"])
+            (source / "pkg" / "module.py").write_text("corrupt\n")
+            rebuilt = ensure_source_from_image_git(task, root / "image-git", work)
+            self.assertFalse(rebuilt["reused"])
+            self.assertTrue(rebuilt["exact"])
+            self.assertTrue(rebuilt["worktree_clean"])
+            self.assertEqual((source / "pkg" / "module.py").read_text(),
+                             "def target():\n    return 1\n")
+            self.assertEqual(historical.read_text(), "preserve")
 
     def test_ensure_source_materializes_and_repairs_a_complete_commit_tree(self):
         with tempfile.TemporaryDirectory() as temporary:

@@ -101,6 +101,136 @@ def ensure_source(task: dict, mirror_root: Path, work: Path) -> dict:
     return result
 
 
+def image_git_store(object_store: Path, qid: str, repo: str,
+                    commit: str) -> Path:
+    """Find a complete per-case store, then reuse a same-repository store."""
+    stores = [Path(object_store) / qid, *sorted(Path(object_store).glob("*"))]
+    failures: list[str] = []
+    for store in dict.fromkeys(stores):
+        if not (store / ".git").is_dir() and not (store / "objects").is_dir():
+            continue
+        check = subprocess.run(
+            ["git", "-C", str(store), "cat-file", "-e", f"{commit}^{{commit}}"],
+            capture_output=True, text=True,
+        )
+        if check.returncode == 0:
+            return store
+        failures.append(f"{store.name}: {check.stderr.strip()[-200:]}")
+    raise RuntimeError(
+        f"no audited image Git store contains {repo} commit {commit}; "
+        f"checked={len(stores)} details={failures[-3:]}"
+    )
+
+
+def ensure_source_from_image_git(task: dict, object_store: Path, work: Path) -> dict:
+    """Materialize a base tree from an audited official-image Git object store."""
+    qid = task["qid"]
+    commit = task["base_commit"]
+    store = image_git_store(Path(object_store), qid, task["repo"], commit)
+    expected = git("-C", str(store), "rev-parse", f"{commit}^{{tree}}")
+    expected_entries = {}
+    raw = subprocess.run(["git", "-C", str(store), "ls-tree", "-r", "-z", commit],
+                         capture_output=True, timeout=300)
+    if raw.returncode != 0:
+        raise RuntimeError(f"cannot read official image tree for {qid}: {raw.stderr[-800:]!r}")
+    for record in raw.stdout.split(b"\0"):
+        if not record:
+            continue
+        header, path = record.split(b"\t", 1)
+        mode, kind, sha = header.decode().split()
+        if kind == "blob":
+            expected_entries[path.decode("utf-8", "surrogateescape")] = (mode, sha)
+    dst = work / "src" / qid
+    if dst.exists():
+        actual = subprocess.run(["git", "-C", str(dst), "rev-parse", "HEAD^{tree}"],
+                                capture_output=True, text=True)
+        status = subprocess.run(["git", "-C", str(dst), "status", "--porcelain"],
+                                capture_output=True, text=True)
+        if actual.returncode == 0 and status.returncode == 0 and actual.stdout.strip() == expected \
+                and not status.stdout.strip() and tree_entries(dst, "HEAD") == expected_entries:
+            return {
+                "qid": qid, "repo": task["repo"], "base_commit": commit,
+                "source_tree": str(dst), "expected_tree": expected,
+                "materialized_tree": expected, "exact": True,
+                "tracked_paths": len(expected_entries), "materialized_paths": len(expected_entries),
+                "symlinks": sum(mode == "120000" for mode, _ in expected_entries.values()),
+                "repaired_paths": 0, "differing_paths": 0, "diff_sample": "",
+                "worktree_clean": True, "git_status": "", "seconds": 0.0,
+                "reused": True, "verification": "version_scope_git_blob_hash_exact",
+                "source_objects": "official_swebench_image_git",
+            }
+    if dst.exists():
+        # This destination is a case-scoped partial/derived tree; historical results
+        # are stored separately and are never touched by this controlled rebuild.
+        for path in sorted(dst.rglob("*"), reverse=True):
+            if path.is_symlink() or path.is_file():
+                if not path.is_symlink():
+                    path.chmod(0o644)
+                path.unlink(missing_ok=True)
+            elif path.is_dir():
+                path.rmdir()
+        dst.rmdir()
+    dst.mkdir(parents=True)
+    archive_path = dst.parent / f".{qid}.base.tar"
+    try:
+        created = subprocess.run(
+            ["git", "-C", str(store), "archive", "--format=tar",
+             f"--output={archive_path}", commit],
+            capture_output=True, timeout=1800,
+        )
+        if created.returncode != 0:
+            detail = created.stderr[-800:].decode("utf-8", "replace")
+            raise RuntimeError(f"official image archive failed for {qid}: {detail}")
+        archive = subprocess.run(
+            ["tar", "-xf", str(archive_path), "-C", str(dst)],
+            capture_output=True, timeout=1800,
+        )
+        if archive.returncode != 0:
+            detail = archive.stderr[-800:].decode("utf-8", "replace")
+            raise RuntimeError(f"official image tree extraction failed for {qid}: {detail}")
+    finally:
+        archive_path.unlink(missing_ok=True)
+    from scripts.repair.build_source_trees import commit_tree, repair_path
+    commit_tree(dst, qid, commit)
+    actual_entries = tree_entries(dst, "HEAD")
+    differing = sorted(
+        path for path in set(expected_entries) | set(actual_entries)
+        if expected_entries.get(path) != actual_entries.get(path)
+    )
+    for path in differing:
+        if path not in expected_entries:
+            target = dst / path
+            if target.is_symlink() or target.is_file():
+                target.unlink()
+            continue
+        mode, sha = expected_entries[path]
+        repair_path(store, dst, path, mode, sha, None)
+    if differing:
+        git("-C", str(dst), "add", "-A", "-f")
+        git("-C", str(dst), "commit", "-q", "--amend", "--no-verify", "-m",
+            f"Stage 2 base tree for {qid} @ {commit}")
+    actual = git("-C", str(dst), "rev-parse", "HEAD^{tree}")
+    status = git("-C", str(dst), "status", "--porcelain")
+    actual_entries = tree_entries(dst, "HEAD")
+    exact = actual == expected and actual_entries == expected_entries and not status
+    result = {
+        "qid": qid, "repo": task["repo"], "base_commit": commit,
+        "source_tree": str(dst), "expected_tree": expected,
+        "materialized_tree": actual, "exact": exact,
+        "tracked_paths": len(expected_entries), "materialized_paths": len(actual_entries),
+        "symlinks": sum(mode == "120000" for mode, _ in expected_entries.values()),
+        "repaired_paths": len(expected_entries), "differing_paths": 0 if exact else -1,
+        "diff_sample": "", "worktree_clean": not status,
+        "git_status": status[:500], "seconds": 0.0, "reused": False,
+        "verification": "version_scope_git_blob_hash_exact",
+        "source_objects": "official_swebench_image_git",
+    }
+    if not exact:
+        raise RuntimeError(f"official image tree failed exact validation for {qid}: "
+                           f"expected={expected} actual={actual}")
+    return result
+
+
 def selected_cases(sample: dict, groups: set[str], qids: set[str]) -> list[tuple[str, int, dict]]:
     rows: list[tuple[str, int, dict]] = []
     for group in GROUPS:
@@ -215,6 +345,8 @@ def main() -> None:
     ap.add_argument("--skip-spec", action="store_true")
     ap.add_argument("--prepare-only", action="store_true",
                     help="materialize source, metadata and TestSpec without writing tasks.json")
+    ap.add_argument("--image-git-root", default=None,
+                    help="use extracted official image Git stores under this root")
     args = ap.parse_args()
 
     sample = json.loads((ROOT / args.sample).read_text())
@@ -226,7 +358,8 @@ def main() -> None:
         qid = candidate["case_id"]
         row = metadata[qid]
         task = {"qid": qid, "repo": candidate["repo"], "base_commit": candidate["base_commit"]}
-        source = ensure_source(task, Path(args.mirror), work)
+        source = (ensure_source_from_image_git(task, Path(args.image_git_root), work)
+                  if args.image_git_root else ensure_source(task, Path(args.mirror), work))
         if not source["exact"] or not source["worktree_clean"]:
             raise RuntimeError(f"source tree failed exact validation: {qid}")
         source.update({"group": group, "order": order})
