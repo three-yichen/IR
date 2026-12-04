@@ -213,6 +213,8 @@ def main() -> None:
     ap.add_argument("--qids", nargs="*")
     ap.add_argument("--skip-index", action="store_true")
     ap.add_argument("--skip-spec", action="store_true")
+    ap.add_argument("--prepare-only", action="store_true",
+                    help="materialize source, metadata and TestSpec without writing tasks.json")
     args = ap.parse_args()
 
     sample = json.loads((ROOT / args.sample).read_text())
@@ -267,6 +269,11 @@ def main() -> None:
             result.update({"index_path": str(index_dir), "index_manifest": manifest,
                            "dense": coverage})
             write_json(gate / "index.json", {"index": manifest, "dense": coverage})
+        if args.prepare_only:
+            print(json.dumps({"qid": qid, "exact": source["exact"],
+                              "tracked_paths": source["tracked_paths"],
+                              "spec": spec is not None}, ensure_ascii=False), flush=True)
+            continue
         tasks.append(result)
         tasks_path = work / "tasks.json"
         merged = {item["qid"]: item for item in (
