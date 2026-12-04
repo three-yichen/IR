@@ -75,13 +75,19 @@ def extract_archive(mirror: Path, commit: str, dst: Path) -> Path | None:
     dst.mkdir(parents=True, exist_ok=True)
     git_error = ""
     if os.environ.get("IR_PREFER_CODELOAD") != "1":
-        pipeline = "git -C %s archive %s | tar -x -C %s" % (
+        # A partial clone may try to fetch a missing object from its remote for
+        # every path. Disable lazy fetching and use a bounded local attempt so an
+        # unavailable object store falls through to the pinned codeload archive.
+        pipeline = "GIT_NO_LAZY_FETCH=1 git -C %s archive %s | tar -x -C %s" % (
             shlex.quote(str(mirror)), shlex.quote(commit), shlex.quote(str(dst)))
-        proc = subprocess.run(["bash", "-lc", pipeline], capture_output=True, text=True,
-                              timeout=3600)
-        if proc.returncode == 0:
-            return None
-        git_error = proc.stderr[-800:]
+        try:
+            proc = subprocess.run(["bash", "-lc", pipeline], capture_output=True, text=True,
+                                  timeout=180)
+            if proc.returncode == 0:
+                return None
+            git_error = proc.stderr[-800:]
+        except subprocess.TimeoutExpired:
+            git_error = "local git archive timed out; partial mirror cannot supply all blobs"
     # Partial mirrors deliberately omit blobs. GitHub's lazy object endpoint can
     # fail independently of the repository, so use the pinned codeload archive as
     # a byte source. build_task still proves the result against the mirror tree and

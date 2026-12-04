@@ -39,9 +39,10 @@ def load_functions(path: Path) -> list[FunctionRecord]:
         row = json.loads(line)
         row.pop("function_id", None)
         rows.append(FunctionRecord(**row))
-    if not rows:
-        raise RuntimeError(f"function index is empty: {path}")
-    return rows
+    callable_rows = [row for row in rows if row.kind in ("function", "method", "nested_function")]
+    if not callable_rows:
+        raise RuntimeError(f"function index has no callable records: {path}")
+    return callable_rows
 
 
 def file_dense_scores(work: Path, qid: str, query_vector: np.ndarray) -> dict[str, float]:

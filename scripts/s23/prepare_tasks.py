@@ -160,8 +160,9 @@ def ensure_source_from_image_git(task: dict, object_store: Path, work: Path) -> 
                 "source_objects": "official_swebench_image_git",
             }
     if dst.exists():
-        # This destination is a case-scoped partial/derived tree; historical results
-        # are stored separately and are never touched by this controlled rebuild.
+        # A verified tree is reused above. A partial tree, including a sibling
+        # process interrupted midway through extraction, is rebuilt in place from
+        # the audited object store without touching historical result directories.
         for path in sorted(dst.rglob("*"), reverse=True):
             if path.is_symlink() or path.is_file():
                 if not path.is_symlink():

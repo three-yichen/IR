@@ -33,6 +33,23 @@ class CodeIndexTests(unittest.TestCase):
         self.assertIn("validate", by_name["Runner.execute.helper"].calls)
         self.assertEqual(by_name["Runner.execute"].start_line, 5)
 
+    def test_retrieve_loads_callable_records_without_class_candidates(self):
+        from scripts.s23.retrieve import load_functions
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "functions.jsonl"
+            path.write_text(
+                '{"repo":"r","commit":"c","path":"a.py","name":"Thing","qualified_name":"Thing",'
+                '"kind":"class","signature":"class Thing:","docstring":"","start_line":1,'
+                '"end_line":3,"parent_class":null,"parent_module":"a","imports":[],'
+                '"calls":[],"code":"class Thing: pass","content_sha256":"x"}\n'
+                '{"repo":"r","commit":"c","path":"a.py","name":"run","qualified_name":"Thing.run",'
+                '"kind":"method","signature":"def run(self):","docstring":"","start_line":2,'
+                '"end_line":3,"parent_class":"Thing","parent_module":"a","imports":[],'
+                '"calls":[],"code":"def run(self): pass","content_sha256":"y"}\n'
+            )
+            records = load_functions(path)
+        self.assertEqual([row.kind for row in records], ["method"])
+
     def test_parse_failure_keeps_file_fallback_and_graph(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

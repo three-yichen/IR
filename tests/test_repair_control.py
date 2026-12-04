@@ -21,7 +21,9 @@ from scripts.repair.run_experiment import (
     merge_retrievals,
 )
 from scripts.repair.summarize import token_pair
-from scripts.feedback.repair import changed_paths_from_events, codex_usage, prompt, render_context
+from scripts.feedback.repair import (
+    changed_paths_from_events, codex_usage, prompt, render_context, verify_context_delivery,
+)
 from scripts.feedback.evaluate import command as evaluation_command
 from scripts.feedback.evaluate import parse as evaluation_parse
 
@@ -279,6 +281,14 @@ class AttributionTests(unittest.TestCase):
         text = prompt("bug", "", None, evidence_mode="native")
         self.assertIn("normal repository search", text)
         self.assertNotIn("Retrieved candidate files", text)
+
+    def test_s23_context_delivery_checks_keys_are_actually_in_prompt(self):
+        injected, error = verify_context_delivery(
+            "evidence for r@c:pkg/a.py:target",
+            {"delivered_keys": ["r@c:pkg/a.py:target", "r@c:pkg/b.py:missing"]},
+        )
+        self.assertEqual(injected, ["r@c:pkg/a.py:target"])
+        self.assertTrue(error)
 
     def test_s23_rendered_prompt_is_injected_without_file_limit_truncation(self):
         retrieval = {

@@ -73,6 +73,13 @@ def render_context(retrieval: dict | None, max_files: int = MAX_CONTEXT_FILES) -
     return "\n".join(lines)
 
 
+def verify_context_delivery(text: str, ledger: dict | None) -> tuple[list[str], bool]:
+    """Return only evidence whose stable key is present in the final prompt."""
+    delivered = list((ledger or {}).get("delivered_keys") or [])
+    injected = [str(key) for key in delivered if str(key) in text]
+    return injected, len(injected) != len(delivered)
+
+
 def prompt(issue: str, context: str, feedback: str | None, evidence_mode: str = "ir") -> str:
     parts = [
         "You are fixing a real bug in the Python repository at the current working directory.",
@@ -255,8 +262,8 @@ def main() -> None:
         text = str(retrieval["prompt"])
         if feedback:
             text += "\n\n## Result of your previous attempt (real test run)\n" + feedback.strip()
-        injected = list((retrieval.get("context_ledger") or {}).get("delivered_keys") or [])
-        delivery_error = bool(retrieval.get("context_ledger", {}).get("delivered_keys")) and not injected
+        injected, delivery_error = verify_context_delivery(
+            text, retrieval.get("context_ledger"))
     else:
         injected = ([item["path"] for item in retrieval["ranked"][:context_limit]]
                     if retrieval else [])
