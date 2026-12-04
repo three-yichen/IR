@@ -87,6 +87,17 @@ def path_tokens(path: str) -> list[str]:
     return tokenize(" ".join(PATH_PARTS.findall(path)))
 
 
+def _balanced_path_score(query: str, path: str) -> float:
+    """Score a whole file path so one generic basename cannot hide the module."""
+    q = set(query_symbols(query))
+    whole = set(tokenize(path.replace("/", " ").replace("_", " "), keep_stopwords=True))
+    parts = set(path_tokens(path))
+    basename = path.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    basename_tokens = set(tokenize(basename, keep_stopwords=True))
+    return (3.0 * len(q & whole) + 1.5 * len(q & parts)
+            + 0.5 * len(q & basename_tokens))
+
+
 def query_symbols(query: str) -> list[str]:
     tokens = tokenize(query, keep_stopwords=True)
     out = []
@@ -111,11 +122,11 @@ def symbol_ranking(query: str, records: list[FunctionRecord]) -> list[tuple[str,
 
 
 def path_ranking(query: str, records: list[FunctionRecord]) -> list[tuple[str, float]]:
-    q = set(query_symbols(query))
     files: dict[str, float] = defaultdict(float)
     for record in records:
-        overlap = len(q & set(path_tokens(record.path)))
-        files[record.path] = max(files[record.path], float(overlap))
+        files[record.path] = _balanced_path_score(query, record.path)
+    if not any(files.values()):
+        return []
     return sorted(((path, score) for path, score in files.items() if score > 0),
                   key=lambda item: (-item[1], item[0]))
 

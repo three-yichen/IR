@@ -22,6 +22,43 @@ def write_json(path: Path, value: object) -> None:
     os.replace(temporary, path)
 
 
+def load_documents(root: Path, task: dict) -> list[tuple[str, str]]:
+    """Return every regular source file, or fail instead of caching an empty corpus."""
+    if not root.is_dir():
+        raise RuntimeError(f"source tree does not exist for {task['qid']}: {root}")
+    docs = []
+    for path in sorted(root.rglob("*")):
+        if not path.is_file() or ".git" in path.parts:
+            continue
+        rel = path.relative_to(root).as_posix()
+        text = path.read_text(encoding="utf-8", errors="replace")
+        docs.append((f"{task['repo']}:{task['base_commit']}:{rel}",
+                     f"# file: {rel}\n{text}"))
+    docs.sort()
+    if not docs:
+        raise RuntimeError(f"source tree has no regular files for {task['qid']}: {root}")
+    return docs
+
+
+def reusable_manifest(path: Path, task: dict, expected_documents: int | None = None) -> bool:
+    if not path.is_file():
+        return False
+    try:
+        manifest = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return False
+    if manifest.get("qid") != task["qid"] or manifest.get("repo") != task["repo"] \
+            or manifest.get("commit") != task["base_commit"]:
+        return False
+    documents = manifest.get("documents")
+    shape = manifest.get("shape")
+    if not isinstance(documents, int) or documents <= 0:
+        return False
+    if expected_documents is not None and documents != expected_documents:
+        return False
+    return isinstance(shape, list) and len(shape) == 2 and shape[0] == documents and shape[1] > 0
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--work-root", default="/home/three/ir-work/s23")
@@ -38,6 +75,9 @@ def main() -> None:
         unknown = wanted - {task["qid"] for task in tasks}
         if unknown:
             raise SystemExit(f"unknown prepared qids: {sorted(unknown)}")
+    # This runtime contains an older pinned SWE-bench site directory on PYTHONPATH.
+    # Never let it shadow the encoder environment's compatible huggingface-hub.
+    os.environ.pop("PYTHONPATH", None)
     from sentence_transformers import SentenceTransformer
 
     started = time.time()
@@ -51,18 +91,12 @@ def main() -> None:
         output = work / "dense" / qid
         ids_path = output / "docs_ids.json"
         matrix_path = output / "docs_seq256_path1.npy"
-        if not args.force and ids_path.exists() and matrix_path.exists():
+        manifest_path = output / "manifest.json"
+        if not args.force and ids_path.exists() and matrix_path.exists() \
+                and reusable_manifest(manifest_path, task):
             print(json.dumps({"qid": qid, "status": "reused"}), flush=True)
             continue
-        docs = []
-        for path in sorted(root.rglob("*")):
-            if not path.is_file() or ".git" in path.parts:
-                continue
-            rel = path.relative_to(root).as_posix()
-            text = path.read_text(encoding="utf-8", errors="replace")
-            docs.append((f"{task['repo']}:{task['base_commit']}:{rel}",
-                         f"# file: {rel}\n{text}"))
-        docs.sort()
+        docs = load_documents(root, task)
         total_docs = len(docs)
         done_docs = 0
         progress_path = output / "progress.json"
@@ -98,7 +132,7 @@ def main() -> None:
             "ids_sha256": hashlib.sha256(ids_path.read_bytes()).hexdigest(),
             "matrix_sha256": hashlib.sha256(matrix_path.read_bytes()).hexdigest(),
         }
-        write_json(output / "manifest.json", manifest)
+        write_json(manifest_path, manifest)
         progress("complete")
         print(json.dumps(manifest, ensure_ascii=False), flush=True)
 

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -15,7 +15,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from scripts.repair.build_source_trees import build_task, mirror_for  # noqa: E402
+from scripts.repair.build_source_trees import (  # noqa: E402
+    build_task,
+    git as source_git,
+    mirror_for,
+    tree_entries,
+)
 from scripts.s23.code_index import write_index  # noqa: E402
 
 DIFF_PATH = re.compile(r"^diff --git a/(.+?) b/(.+?)$", re.MULTILINE)
@@ -52,102 +57,48 @@ def git(*args: str, cwd: Path | None = None) -> str:
 
 
 def ensure_source(task: dict, mirror_root: Path, work: Path) -> dict:
-    """Build exact trees, repairing partial-mirror omissions from the corpus."""
+    """Materialize the complete commit tree and prove that every path is exact."""
     qid = task["qid"]
-    mirror = mirror_for(task["repo"], mirror_root)
+    mirror = mirror_for(task["repo"], Path(mirror_root))
     expected = git("-C", str(mirror), "rev-parse", f"{task['base_commit']}^{{tree}}")
-    entries = {}
-    output = git("-C", str(mirror), "ls-tree", "-r", "-z", task["base_commit"])
-    for record in output.split("\0"):
-        if not record:
-            continue
-        header, path = record.split("\t", 1)
-        mode, kind, sha = header.split()
-        if kind == "blob":
-            entries[path] = (mode, sha)
-    # Existing complete views or previous exact builds are preferred.
-    candidates = [work / "src" / qid,
-                  Path("/home/three/ir-work/views") / task["repo"].replace("/", "__") /
-                  task["base_commit"][:8]]
-    for candidate in candidates:
-        if not candidate.exists():
-            continue
-        actual = git("-C", str(candidate), "rev-parse", "HEAD^{tree}")
-        status = git("-C", str(candidate), "status", "--porcelain")
-        if actual == expected and not status:
-            return {"qid": qid, "repo": task["repo"], "base_commit": task["base_commit"],
-                    "source_tree": str(candidate), "expected_tree": expected,
-                    "materialized_tree": actual, "exact": True,
-                    "tracked_paths": len(entries), "materialized_paths": len(entries),
-                    "symlinks": sum(mode == "120000" for mode, _ in entries.values()),
-                    "repaired_paths": 0, "differing_paths": 0, "diff_sample": "",
-                    "worktree_clean": True, "git_status": "", "seconds": 0.0,
-                    "reused": True}
-    try:
-        result = build_task(task, mirror_root, work / "src")
-        if result["exact"] and result["worktree_clean"]:
-            return result
-    except Exception as exc:  # noqa: BLE001
-        build_error = f"{type(exc).__name__}: {exc}"
-    else:
-        build_error = "tree differs from Git"
-
-    # Corpus text is usable only when its Git blob hash is identical to the tree.
     dst = work / "src" / qid
+    expected_entries = tree_entries(mirror, task["base_commit"])
+
+    # A clean worktree with the authoritative tree id proves that tracked paths,
+    # modes, symlink payloads and bytes all match. Untracked files are rejected by
+    # status so the retrieval index cannot silently include non-commit content.
     if dst.exists():
-        shutil.rmtree(dst)
-    dst.mkdir(parents=True)
-    corpus_text = {}
-    corpus_root = ROOT / "datasets/SWEbenchCodeRetrieval/corpus"
-    prefixes = [f"{task['repo']}:{task['base_commit'][:8]}:",
-                f"{task['repo']}:{task['base_commit']}:"]
-    import pyarrow.parquet as pq
-    for path in sorted(corpus_root.glob("*.parquet")):
-        table = pq.read_table(path, columns=["id", "text"])
-        for doc_id, text in zip(table["id"].to_pylist(), table["text"].to_pylist()):
-            doc_id = str(doc_id)
-            prefix = next((item for item in prefixes if doc_id.startswith(item)), None)
-            if prefix:
-                corpus_text[doc_id[len(prefix):]] = text or ""
-    def blob_sha(data: bytes) -> str:
-        return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
-    repaired = 0
-    missing = []
-    for rel, (mode, sha) in entries.items():
-        target = dst / rel
-        target.parent.mkdir(parents=True, exist_ok=True)
-        data = None
-        if rel in corpus_text:
-            encoded = corpus_text[rel].encode("utf-8")
-            if blob_sha(encoded) == sha:
-                data = encoded
-        if data is None:
-            proc = subprocess.run(["git", "-C", str(mirror), "cat-file", "blob", sha],
-                                  capture_output=True, timeout=60)
-            if proc.returncode == 0 and blob_sha(proc.stdout) == sha:
-                data = proc.stdout
-        if data is None:
-            missing.append(rel)
-            continue
-        if mode == "120000":
-            target.symlink_to(data.decode("utf-8", "surrogateescape"))
-        else:
-            target.write_bytes(data)
-            target.chmod(0o755 if mode == "100755" else 0o644)
-        repaired += 1
-    if missing:
-        raise RuntimeError(f"cannot recover {len(missing)} exact blobs for {qid}: {missing[:8]}")
-    from scripts.repair.build_source_trees import commit_tree
-    commit_tree(dst, qid, task["base_commit"])
-    actual = git("-C", str(dst), "rev-parse", "HEAD^{tree}")
-    return {"qid": qid, "repo": task["repo"], "base_commit": task["base_commit"],
-            "source_tree": str(dst), "expected_tree": expected, "materialized_tree": actual,
-            "exact": actual == expected, "tracked_paths": len(entries),
-            "materialized_paths": len(entries), "symlinks": sum(mode == "120000" for mode, _ in entries.values()),
-            "repaired_paths": repaired, "differing_paths": 0 if actual == expected else -1,
-            "diff_sample": "", "worktree_clean": not git("-C", str(dst), "status", "--porcelain"),
-            "git_status": "", "seconds": 0.0, "reused": False,
-            "recovery": "corpus-or-mirror-blob-exact", "build_error": build_error}
+        actual = source_git(["-C", str(dst), "rev-parse", "HEAD^{tree}"], check=False)
+        status = source_git(["-C", str(dst), "status", "--porcelain"], check=False)
+        if actual.returncode == 0 and status.returncode == 0 and not status.stdout.strip() \
+                and actual.stdout.strip() == expected \
+                and tree_entries(dst, "HEAD") == expected_entries:
+            return {
+                "qid": qid, "repo": task["repo"], "base_commit": task["base_commit"],
+                "source_tree": str(dst), "expected_tree": expected,
+                "materialized_tree": expected, "exact": True,
+                "tracked_paths": len(expected_entries),
+                "materialized_paths": len(expected_entries),
+                "symlinks": sum(mode == "120000" for mode, _ in expected_entries.values()),
+                "repaired_paths": 0, "differing_paths": 0, "diff_sample": "",
+                "worktree_clean": True, "git_status": "", "seconds": 0.0,
+                "reused": True, "verification": "version_scope_git_blob_hash_exact",
+            }
+
+    # build_task streams a complete archive and then repairs and verifies every
+    # tracked blob against the mirror. It also preserves symlinks and modes.
+    result = build_task(task, Path(mirror_root), work / "src")
+    result.update({
+        "reused": False,
+        "verification": "version_scope_git_blob_hash_exact",
+    })
+    if not result["exact"] or not result["worktree_clean"]:
+        raise RuntimeError(
+            f"source tree failed exact validation for {qid}: "
+            f"expected={result.get('expected_tree')} actual={result.get('materialized_tree')} "
+            f"diff={result.get('diff_sample')} status={result.get('git_status')}"
+        )
+    return result
 
 
 def selected_cases(sample: dict, groups: set[str], qids: set[str]) -> list[tuple[str, int, dict]]:
@@ -172,6 +123,25 @@ def read_metadata(path: Path) -> dict[str, dict]:
     return {row["instance_id"]: row for row in rows}
 
 
+def load_swebench() -> tuple[object, object]:
+    """Load the pinned harness from a known environment, independent of the caller."""
+    candidates = [
+        Path("/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages"),
+        Path("/home/three/ir-work/venvs/s23_harness/lib/python3.12/site-packages"),
+    ]
+    for candidate in candidates:
+        if candidate.is_dir() and str(candidate) not in sys.path:
+            sys.path.insert(0, str(candidate))
+        try:
+            test_spec = importlib.import_module("swebench.harness.test_spec.python")
+            constants = importlib.import_module("swebench.harness.constants")
+            return test_spec.make_eval_script_list_py, constants.MAP_REPO_VERSION_TO_SPECS
+        except (ImportError, ModuleNotFoundError):
+            if str(candidate) in sys.path:
+                sys.path.remove(str(candidate))
+    raise RuntimeError("pinned SWE-bench TestSpec generator is not importable")
+
+
 def gold_record(metadata: dict, candidate: dict) -> dict:
     files = list(dict.fromkeys(match.group(2) for match in DIFF_PATH.finditer(metadata["patch"])))
     return {
@@ -191,8 +161,7 @@ def gold_record(metadata: dict, candidate: dict) -> dict:
 
 
 def spec_payload(gold: dict) -> dict:
-    from swebench.harness.test_spec.python import make_eval_script_list_py
-    from swebench.harness.constants import MAP_REPO_VERSION_TO_SPECS
+    make_eval_script_list_py, repo_specs = load_swebench()
 
     instance = {
         "repo": gold["repo"], "instance_id": gold["qid"], "version": gold["version"],
@@ -203,7 +172,7 @@ def spec_payload(gold: dict) -> dict:
         "FAIL_TO_PASS": json.dumps(gold["fail_to_pass"]),
         "PASS_TO_PASS": json.dumps(gold["pass_to_pass"]),
     }
-    specs = MAP_REPO_VERSION_TO_SPECS[gold["repo"]][gold["version"]]
+    specs = repo_specs[gold["repo"]][gold["version"]]
     eval_script_list = make_eval_script_list_py(instance, specs, "testbed",
                                                 "/testbed", gold["base_commit"],
                                                 gold["test_patch"])
@@ -299,10 +268,11 @@ def main() -> None:
                            "dense": coverage})
             write_json(gate / "index.json", {"index": manifest, "dense": coverage})
         tasks.append(result)
+        tasks_path = work / "tasks.json"
         merged = {item["qid"]: item for item in (
-            json.loads((work / "tasks.json").read_text()) if (work / "tasks.json").exists() else [])}
+            json.loads(tasks_path.read_text()) if tasks_path.exists() else [])}
         merged[qid] = result
-        write_json(work / "tasks.json", sorted(merged.values(), key=lambda item: (
+        write_json(tasks_path, sorted(merged.values(), key=lambda item: (
             GROUPS.index(item["group"]), item["order"])))
         print(json.dumps({"qid": qid, "exact": source["exact"],
                           "tracked_paths": source["tracked_paths"],

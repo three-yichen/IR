@@ -28,6 +28,18 @@ class TokenUsageTests(unittest.TestCase):
         self.assertEqual(usage["total_tokens"], 110)
         self.assertEqual(cost_per_success(aggregate_usages([usage]), 1)["total_tokens"], 110.0)
 
+    def test_duplicate_completion_is_not_double_counted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "events.jsonl"
+            path.write_text(
+                '{"type":"turn.started"}\n'
+                '{"type":"turn.completed","usage":{"input_tokens":100,"cached_input_tokens":20,"output_tokens":10,"reasoning_output_tokens":0}}\n'
+                '{"type":"turn.completed","usage":{"input_tokens":100,"cached_input_tokens":20,"output_tokens":10,"reasoning_output_tokens":0}}\n')
+            usage = normalize_usage(path)
+        self.assertEqual(usage["usage_status"], "ambiguous_duplicate_turn_completed")
+        self.assertEqual(usage["token_value_kind"], "missing")
+        self.assertIsNone(usage["input_tokens"])
+
 
 if __name__ == "__main__":
     unittest.main()

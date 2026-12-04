@@ -3,7 +3,7 @@ from __future__ import annotations
 import unittest
 
 from scripts.s23.code_index import FunctionRecord
-from scripts.s23.hybrid import HybridWeights, hybrid_rank
+from scripts.s23.hybrid import HybridWeights, hybrid_rank, path_ranking
 
 
 def record(path: str, name: str, code: str, calls: list[str] | None = None) -> FunctionRecord:
@@ -41,6 +41,19 @@ class HybridTests(unittest.TestCase):
         self.assertIn("bm25", ranked[0].ranks)
         self.assertIn("graph", ranked[0].ranks)
         self.assertEqual(ranked[0].function_id, "r@c:a.py:needle")
+
+    def test_file_path_match_does_not_duplicate_identical_functions(self):
+        records = [
+            record("lib/matplotlib/figure.py", "same", "def same(): pass"),
+            record("lib/matplotlib/figure.py", "same", "def same(): pass"),
+            record("lib/matplotlib/axes.py", "other", "def other(): pass"),
+        ]
+        ranked, metadata = hybrid_rank("matplotlib figure", records)
+        paths = [item.path for item in ranked]
+        self.assertEqual(len(paths), len(set(paths)))
+        self.assertEqual(metadata["files_considered"], 2)
+        self.assertEqual(path_ranking("matplotlib figure", records)[0][0],
+                         "lib/matplotlib/figure.py")
 
 
 if __name__ == "__main__":

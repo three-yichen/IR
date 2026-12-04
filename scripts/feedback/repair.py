@@ -21,6 +21,7 @@ from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from scripts.feedback.common import CODEX, read_json, windows_path, write_json  # noqa: E402
+from scripts.s23.token_usage import normalize_usage  # noqa: E402
 
 MAX_CONTEXT_FILES = 10
 MAX_SUPPLEMENTAL_CONTEXT_FILES = 20
@@ -55,6 +56,11 @@ def copy_tree(src: Path, dst: Path) -> None:
 def render_context(retrieval: dict | None, max_files: int = MAX_CONTEXT_FILES) -> str:
     if retrieval is None:
         return ""
+    if retrieval.get("prompt"):
+        # Stage 2.3 retrieval carries jointly rendered file/function/relationship
+        # evidence and an exact ledger. Inject the rendered block verbatim so a
+        # correct result cannot be truncated back into a file-only list.
+        return str(retrieval["prompt"])
     lines = []
     for item in retrieval["ranked"][:max_files]:
         snippet = item.get("snippet") or ""
@@ -102,59 +108,7 @@ def prompt(issue: str, context: str, feedback: str | None, evidence_mode: str = 
 
 
 def codex_usage(events_path: Path) -> dict:
-    usage = {"input_tokens": None, "cached_input_tokens": None, "output_tokens": None,
-             "reasoning_output_tokens": None, "cache_write_input_tokens": None,
-             "turns": 0, "tool_calls": 0, "turn_started": 0, "usage_status": "missing",
-             "token_value_kind": "missing", "last_event_type": None}
-    reported_keys = ("input_tokens", "cached_input_tokens", "output_tokens",
-                     "reasoning_output_tokens", "cache_write_input_tokens")
-    totals = {key: 0 for key in reported_keys}
-    observed = {key: False for key in reported_keys}
-    for line in events_path.read_text(errors="replace").splitlines():
-        line = line.strip()
-        if not line.startswith("{"):
-            continue
-        try:
-            ev = json.loads(line)
-        except json.JSONDecodeError:
-            continue
-        usage["last_event_type"] = ev.get("type")
-        if ev.get("type") == "turn.started":
-            usage["turn_started"] += 1
-        if ev.get("type") == "turn.completed":
-            u = ev.get("usage", {})
-            usage["turns"] += 1
-            for key in reported_keys:
-                if key in u and u[key] is not None:
-                    totals[key] += int(u[key])
-                    observed[key] = True
-        item = ev.get("item") or {}
-        if ev.get("type") == "item.completed" and item.get("type") in (
-                "command_execution", "file_change", "mcp_tool_call", "web_search"):
-            usage["tool_calls"] += 1
-    for key in reported_keys:
-        usage[key] = totals[key] if observed[key] else None
-    core_complete = all(observed[key] for key in (
-        "input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens"))
-    duplicate_completions = usage["turns"] > usage["turn_started"]
-    all_turns_completed = usage["turn_started"] == usage["turns"] and usage["turns"] > 0
-    if duplicate_completions:
-        # Repeated completion records may contain cumulative rather than per-turn
-        # values. Summing them would silently double count.
-        for key in reported_keys:
-            usage[key] = None
-        usage["usage_status"] = "ambiguous_duplicate_turn_completed"
-        usage["token_value_kind"] = "missing"
-    elif core_complete and all_turns_completed:
-        usage["usage_status"] = "complete"
-        usage["token_value_kind"] = "exact"
-    elif usage["turns"] > 0 and observed["input_tokens"] and observed["output_tokens"]:
-        usage["usage_status"] = "incomplete_lower_bound"
-        usage["token_value_kind"] = "lower_bound"
-    else:
-        usage["usage_status"] = "missing_turn_completed" if usage["turn_started"] else "missing"
-        usage["token_value_kind"] = "missing"
-    return usage
+    return normalize_usage(events_path)
 
 
 def changed_paths_from_events(events_path: Path, workspace: Path) -> list[str]:
@@ -294,6 +248,19 @@ def main() -> None:
     context_limit = max(0, args.context_files)
     text = prompt(issue, render_context(retrieval, context_limit), feedback,
                   evidence_mode="ir" if retrieval else "native")
+    if retrieval and retrieval.get("prompt"):
+        # The Stage 2.3 renderer already enforces the evidence token budget and
+        # produces the complete prompt. Do not wrap it in a second, different
+        # prompt template that may exclude or contradict its evidence.
+        text = str(retrieval["prompt"])
+        if feedback:
+            text += "\n\n## Result of your previous attempt (real test run)\n" + feedback.strip()
+        injected = list((retrieval.get("context_ledger") or {}).get("delivered_keys") or [])
+        delivery_error = bool(retrieval.get("context_ledger", {}).get("delivered_keys")) and not injected
+    else:
+        injected = ([item["path"] for item in retrieval["ranked"][:context_limit]]
+                    if retrieval else [])
+        delivery_error = False
     (out / "prompt.md").write_text(text)
 
     events = out / "codex_events.jsonl"
@@ -343,8 +310,8 @@ def main() -> None:
               "patch_bytes": len(diff), "patch_lines": diff.count("\n"), "prompt_chars": len(text),
               "evidence_mode": "ir" if retrieval else "native",
               "context_file_limit": context_limit,
-              "context_files": ([item["path"] for item in retrieval["ranked"][:context_limit]]
-                                if retrieval else []),
+              "context_files": injected,
+              "context_delivery_error": delivery_error,
               "feedback_applied": bool(feedback), "model": EXPERIMENT_MODEL,
               "model_requested": EXPERIMENT_MODEL,
               "reasoning_effort": "medium", "workspace": str(workspace), "patch_path": str(patch_path)}

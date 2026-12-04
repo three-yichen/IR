@@ -280,6 +280,16 @@ class AttributionTests(unittest.TestCase):
         self.assertIn("normal repository search", text)
         self.assertNotIn("Retrieved candidate files", text)
 
+    def test_s23_rendered_prompt_is_injected_without_file_limit_truncation(self):
+        retrieval = {
+            "prompt": "## File + function + relationship evidence\nFunction: `target`",
+            "context_ledger": {"delivered_keys": ["r@c:pkg/a.py:target"]},
+            "ranked": [],
+        }
+        context = render_context(retrieval, 0)
+        self.assertEqual(context, retrieval["prompt"])
+        self.assertIn("Function: `target`", context)
+
     def test_patch_paths_come_from_structured_file_change_events(self):
         with tempfile.TemporaryDirectory() as temp:
             workspace = Path(temp)

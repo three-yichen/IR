@@ -29,12 +29,17 @@
 
 ## Current work
 
-- Repairing task-list merging after the Flask preparation run, and auditing function graph identity plus hybrid file-path handling before freezing the retrieval implementation.
-- Django's exact 6,702-path tree and 2,751 parsed Python files are indexed. The earlier Dense run terminated without a manifest; it must be rerun from the updated per-case encoder.
+- Batch source materialization now uses `git archive` and rejects incomplete or dirty trees. Astropy `astropy__astropy-14369` was rebuilt from a partial 482-file directory to an exact 1,832-path Git tree.
+- The pinned TestSpec loader now selects SWE-bench 3.0.17 explicitly instead of accidentally importing an incompatible installed 5.x package.
+- Astropy function index: 16,233 functions; Dense matrix: `[1832, 768]`, path coverage 1.0.
+- Astropy official Base/Gold gate: Base 3/3 F2P failed and 732/732 P2P passed; Gold 3/3 F2P and 732/732 P2P passed. Official status PASS/PASS.
+- The initial Stage 2.3 retrieval smoke test retained 20 jointly rendered function records under a 3,927 estimated-token ledger. It also exposed a file-level fusion defect that duplicated a path for every function in that file; the fix and regression test are in place.
+- Codex structured events are normalized by one module. Missing and incomplete turns stay missing or lower-bound; duplicate completions are not summed. The repair runner now injects a Stage 2.3 rendered prompt verbatim and records an explicit context-delivery error flag.
+- Targeted regression suite: 49 passed.
 
 ## Pending
 
-- Materialize and gate the remaining 43 final/development cases; apply the frozen reserve order only when a final candidate fails a quality gate.
+- Materialize and gate the remaining 42 final/development cases; apply the frozen reserve order only when a final candidate fails a quality gate.
 - System integration and development-set tuning.
 - Frozen final S23-A through S23-G experiments.
 - Three-layer analysis, reports, reproducibility checks and final local commit.

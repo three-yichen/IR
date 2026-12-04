@@ -39,7 +39,17 @@ def normalize_usage(events_path: Path) -> dict:
                 "command_execution", "file_change", "mcp_tool_call", "web_search"):
             tool_calls += 1
     core = ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens")
-    if starts != turns or turns == 0:
+    if turns > starts:
+        # Repeated completion records may be cumulative rather than per-turn.
+        # Summing them could silently double-count tokens, so report missing.
+        status = "ambiguous_duplicate_turn_completed"
+        kind = "missing"
+        values = {key: None for key in KEYS}
+    elif starts > turns:
+        status = "incomplete_lower_bound" if turns > 0 and all(observed[key] for key in core) else "missing_turn_completed"
+        kind = "lower_bound" if status == "incomplete_lower_bound" else "missing"
+        values = {key: totals[key] if observed[key] else None for key in KEYS}
+    elif turns == 0:
         status = "missing_turn_completed" if starts else "missing"
         kind = "missing"
         values = {key: None for key in KEYS}
@@ -52,8 +62,9 @@ def normalize_usage(events_path: Path) -> dict:
         kind = "exact"
         values = dict(totals)
         if not observed["total_tokens"] and values["input_tokens"] is not None and values["output_tokens"] is not None:
+            # Codex reports input/output separately. Preserve that provenance while
+            # providing the comparable total used in efficiency analysis.
             values["total_tokens"] = values["input_tokens"] + values["output_tokens"]
-            observed["total_tokens"] = True
     return {**values, "turns": turns, "turn_started": starts, "tool_calls": tool_calls,
             "usage_status": status, "token_value_kind": kind,
             "raw_events": raw_events, "json_parse_errors": parse_errors,
