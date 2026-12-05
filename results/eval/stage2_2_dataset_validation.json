@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "counts": {
+    "development": 22,
+    "final_test": 5,
+    "total": 27
+  },
+  "development_composition": {
+    "new_cases": 13,
+    "historical_cases": 9
+  },
+  "unique_case_ids": 27,
+  "disjoint": true,
+  "historical_results_referenced": 10,
+  "official_verified": 18,
+  "historical_verified": 9,
+  "dense_asset_missing": [
+    "mwaskom__seaborn-3069"
+  ]
+}

@@ -145,11 +145,13 @@ def bm25_ranking(query: str, records: list[FunctionRecord]) -> list[tuple[str, f
 def graph_ranking(seeds: list[str], records: list[FunctionRecord], *,
                   hops: int = 1) -> list[tuple[str, float]]:
     by_call: dict[str, list[str]] = defaultdict(list)
+    by_called_symbol: dict[str, list[str]] = defaultdict(list)
     by_path: dict[str, list[str]] = defaultdict(list)
     for record in records:
         by_path[record.path].append(record.function_id)
         for call in record.calls:
             by_call[call].append(record.function_id)
+        by_called_symbol[record.name].append(record.function_id)
     scores: dict[str, float] = defaultdict(float)
     record_map = {record.function_id: record for record in records}
     frontier = [(seed, 0) for seed in seeds if seed in record_map]
@@ -163,7 +165,7 @@ def graph_ranking(seeds: list[str], records: list[FunctionRecord], *,
         if not record:
             continue
         for call in record.calls:
-            for target in by_call.get(call, []):
+            for target in set(by_call.get(call, []) + by_called_symbol.get(call, [])):
                 scores[target] += 1.0 / (level + 1)
                 frontier.append((target, level + 1))
         for target in by_path.get(record.path, []):
@@ -194,15 +196,15 @@ def function_path(function_id: str, record_map: dict[str, FunctionRecord]) -> st
 def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict[str, float] | None = None,
                 weights: HybridWeights | None = None) -> tuple[list[EvidenceRecord], dict]:
     weights = weights or HybridWeights()
+    record_map = {record.function_id: record for record in records}
     dense = [(key, score) for key, score in (dense_scores or {}).items()
-             if key in {record.function_id for record in records}]
+             if key in record_map]
     rankings = {
         "bm25": bm25_ranking(query, records),
         "dense": sorted(dense, key=lambda item: (-item[1], item[0])),
         "symbol": symbol_ranking(query, records),
         "path": path_ranking(query, records),
     }
-    record_map = {record.function_id: record for record in records}
     file_scores: dict[str, float] = defaultdict(float)
     for name, ranking in rankings.items():
         for rank, (item, _score) in enumerate(ranking, start=1):
@@ -219,15 +221,17 @@ def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict
         path = function_path(function_id, record_map)
         if path not in file_top:
             file_top.append(path)
-    eligible = [record for record in records if record.path in set(file_top)]
+    file_top_set = set(file_top)
+    eligible = [record for record in records if record.path in file_top_set]
     seed_ids = [item for item, _ in rankings["bm25"][:10] + rankings["symbol"][:10]]
     rankings["graph"] = graph_ranking(seed_ids, records, hops=weights.graph_hops)
+    path_function_scores = [(r.function_id, s) for r in eligible
+                            for p, s in rankings["path"] if p == r.path]
     fused = rrf([
         ("bm25", rankings["bm25"], weights.bm25),
         ("dense", rankings["dense"], weights.dense),
         ("symbol", rankings["symbol"], weights.symbol),
-        ("path", [(r.function_id, s) for r in eligible for p, s in rankings["path"] if p == r.path],
-         weights.path),
+        ("path", path_function_scores, weights.path),
         ("graph", rankings["graph"], weights.graph),
     ], k=weights.rrf_k, limit=weights.function_candidates)
     output = []

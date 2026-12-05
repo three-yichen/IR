@@ -1,0 +1,109 @@
+{
+  "qid": "astropy__astropy-13453",
+  "image": "docker.1ms.run/swebench/sweb.eval.x86_64.astropy_1776_astropy-13453:latest",
+  "image_id": "sha256:466329fbdcabb164b2fd24ae50a32f456366e53d29bee24899a604d0cab272d3",
+  "harness": "swebench==3.0.17",
+  "base": {
+    "label": "base",
+    "qid": "astropy__astropy-13453",
+    "seconds": 54.23,
+    "image": "docker.1ms.run/swebench/sweb.eval.x86_64.astropy_1776_astropy-13453:latest",
+    "image_alias": {
+      "official_key": "swebench/sweb.eval.x86_64.astropy_1776_astropy-13453:latest",
+      "retagged": true,
+      "source": "docker.1ms.run/swebench/sweb.eval.x86_64.astropy_1776_astropy-13453:latest"
+    },
+    "spec_eval_sha256": "f91113c54ef3f01a7fadc926431b308a69c1cccad0ca795f6445143ae3dbf428",
+    "timed_out": false,
+    "runtime": 53.74261689186096,
+    "log_path": "/home/three/ir-work/s23/gates/astropy__astropy-13453/official/s23-official-13453-1796412567-base/test_output.txt",
+    "log_sha256": "457ea6016d96be90ab79fd794cdbd0a96e4e834d356e1b5780c0c10aa82e5e11",
+    "report": {
+      "patch_is_None": true,
+      "patch_exists": false,
+      "patch_successfully_applied": true,
+      "resolved": false,
+      "tests_status": {
+        "FAIL_TO_PASS": {
+          "success": [],
+          "failure": [
+            "astropy/io/ascii/tests/test_html.py::test_write_table_formatted_columns"
+          ]
+        },
+        "PASS_TO_PASS": {
+          "success": [
+            "astropy/io/ascii/tests/test_html.py::test_listwriter",
+            "astropy/io/ascii/tests/test_html.py::test_htmlinputter_no_bs4",
+            "astropy/io/ascii/tests/test_html.py::test_multicolumn_write",
+            "astropy/io/ascii/tests/test_html.py::test_write_no_multicols",
+            "astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values",
+            "astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values_optional_columns",
+            "astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values_masked",
+            "astropy/io/ascii/tests/test_html.py::test_multicolumn_table_html_fill_values",
+            "astropy/io/ascii/tests/test_html.py::test_multi_column_write_table_html_fill_values_masked"
+          ],
+          "failure": []
+        },
+        "FAIL_TO_FAIL": {
+          "success": [],
+          "failure": []
+        },
+        "PASS_TO_FAIL": {
+          "success": [],
+          "failure": []
+        }
+      },
+      "base_control": true
+    }
+  },
+  "gold": {
+    "label": "gold",
+    "qid": "astropy__astropy-13453",
+    "seconds": 74.72,
+    "image": "docker.1ms.run/swebench/sweb.eval.x86_64.astropy_1776_astropy-13453:latest",
+    "image_alias": {
+      "official_key": "swebench/sweb.eval.x86_64.astropy_1776_astropy-13453:latest",
+      "retagged": true,
+      "source": "docker.1ms.run/swebench/sweb.eval.x86_64.astropy_1776_astropy-13453:latest"
+    },
+    "spec_eval_sha256": "f91113c54ef3f01a7fadc926431b308a69c1cccad0ca795f6445143ae3dbf428",
+    "report": {
+      "patch_is_None": false,
+      "patch_exists": true,
+      "patch_successfully_applied": true,
+      "resolved": true,
+      "tests_status": {
+        "FAIL_TO_PASS": {
+          "success": [
+            "astropy/io/ascii/tests/test_html.py::test_write_table_formatted_columns"
+          ],
+          "failure": []
+        },
+        "PASS_TO_PASS": {
+          "success": [
+            "astropy/io/ascii/tests/test_html.py::test_listwriter",
+            "astropy/io/ascii/tests/test_html.py::test_htmlinputter_no_bs4",
+            "astropy/io/ascii/tests/test_html.py::test_multicolumn_write",
+            "astropy/io/ascii/tests/test_html.py::test_write_no_multicols",
+            "astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values",
+            "astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values_optional_columns",
+            "astropy/io/ascii/tests/test_html.py::test_write_table_html_fill_values_masked",
+            "astropy/io/ascii/tests/test_html.py::test_multicolumn_table_html_fill_values",
+            "astropy/io/ascii/tests/test_html.py::test_multi_column_write_table_html_fill_values_masked"
+          ],
+          "failure": []
+        },
+        "FAIL_TO_FAIL": {
+          "success": [],
+          "failure": []
+        },
+        "PASS_TO_FAIL": {
+          "success": [],
+          "failure": []
+        }
+      }
+    }
+  },
+  "base_gate": "PASS",
+  "gold_gate": "PASS"
+}

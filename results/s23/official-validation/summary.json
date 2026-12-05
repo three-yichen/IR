@@ -1,0 +1,148 @@
+{
+  "astropy__astropy-13453": {
+    "group": "development",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "evidence": "results/s23/official-validation/astropy__astropy-13453/official-harness.json",
+    "sha256": "74d34369e95809891616e555599b31c57557365a7c3c39d91bb04dcc72b7b2f7"
+  },
+  "django__django-16255": {
+    "group": "development",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "evidence": "results/s23/official-validation/django__django-16255/official-harness.json",
+    "sha256": "1bee786c0a8b4ca863bed5fd52642c48021ceac723d555d7dbe181daa99811f5"
+  },
+  "matplotlib__matplotlib-25775": {
+    "group": "development",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "evidence": "results/s23/official-validation/matplotlib__matplotlib-25775/official-harness.json",
+    "sha256": "b497e14ac767e7cf04b5c88bedea358c3da4629234c6e62c4731515199502a15"
+  },
+  "pydata__xarray-6992": {
+    "group": "development",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "evidence": "results/s23/official-validation/pydata__xarray-6992/official-harness.json",
+    "sha256": "e6374f1c19f0568ce37fcc03197a4c6d1a7413c75692de18e24f8dc1af2684a1"
+  },
+  "pylint-dev__pylint-6386": {
+    "group": "development",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "evidence": "results/s23/official-validation/pylint-dev__pylint-6386/official-harness.json",
+    "sha256": "79268c50454410d4ae433d9ea7c9c6c9018b518f0757f2659f8f576f8a9f97e5"
+  },
+  "pytest-dev__pytest-5787": {
+    "group": "development",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "evidence": "results/s23/official-validation/pytest-dev__pytest-5787/official-harness.json",
+    "sha256": "e66426797976a6cc816ab7f921ebaf3f32d087692a25b54546f0538713e42cc7"
+  },
+  "scikit-learn__scikit-learn-13779": {
+    "group": "development",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "evidence": "results/s23/official-validation/scikit-learn__scikit-learn-13779/official-harness.json",
+    "sha256": "ee5aebeeeb79c08620dd2bbc85d8bf57d3e73d52c429773f7c86b7cdd2c902b5"
+  },
+  "sphinx-doc__sphinx-8593": {
+    "group": "development",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "evidence": "results/s23/official-validation/sphinx-doc__sphinx-8593/official-harness.json",
+    "sha256": "7dd0a489b731e3104029a7d3d3f26a0986d60dd8ac78ed8a938176588c8fe3a4"
+  },
+  "sympy__sympy-21379": {
+    "group": "development",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "evidence": "results/s23/official-validation/sympy__sympy-21379/official-harness.json",
+    "sha256": "9fdf0b6627c9b2d04163f16180e156be6b50569816fd9cf02e4390d4aefe9060"
+  },
+  "astropy__astropy-8707": {
+    "group": "development",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "evidence": "results/s23/official-validation/astropy__astropy-8707/official-harness.json",
+    "sha256": "28d0972fbd3b1a606cb057ec4efbdac15a5bbe9f96515316ddf62395228b8e67"
+  },
+  "matplotlib__matplotlib-26113": {
+    "group": "development",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "evidence": "results/s23/official-validation/matplotlib__matplotlib-26113/official-harness.json",
+    "sha256": "17b104fca0e93b4324c1ef6b87394b4003ce09decf461582c43f39ab3ec18d7b"
+  },
+  "psf__requests-1142": {
+    "group": "development",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "evidence": "results/s23/official-validation/psf__requests-1142/official-harness.json",
+    "sha256": "461d01dfc4a1274ee03b1f589c63fcf4c1f806e540eb41caeecd462f1330794b"
+  },
+  "pydata__xarray-6721": {
+    "group": "development",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "evidence": "results/s23/official-validation/pydata__xarray-6721/official-harness.json",
+    "sha256": "da7cbf6f800738a898580cb8453553ef8fd912e2a5eca92dc9dc6a3a9113b1ee"
+  },
+  "astropy__astropy-14369": {
+    "group": "final_test",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "base_attempt": "base",
+    "gold_attempt": "gold",
+    "base_evidence": "results/s23/official-validation/astropy__astropy-14369/base.json",
+    "gold_evidence": "results/s23/official-validation/astropy__astropy-14369/gold.json",
+    "base_sha256": "435b5aae9ce4d9857a622a03c06e5fc459936094a347dc1fc44a2314fc4557a0",
+    "gold_sha256": "f3f898814e1a7587e68b288ce7b422928df90fc9fecdb92663e9810f5964985d"
+  },
+  "django__django-16938": {
+    "group": "final_test",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "base_attempt": "base-03",
+    "gold_attempt": "gold-03",
+    "base_evidence": "results/s23/official-validation/django__django-16938/base.json",
+    "gold_evidence": "results/s23/official-validation/django__django-16938/gold.json",
+    "base_sha256": "3573c00e6862863802ddec888425692d92927c46f7338ad12111020fc5949a16",
+    "gold_sha256": "dc21482f11b15b5c9e08f90ff7d83636a8f2a7a367eb9aefd954db86fd625570"
+  },
+  "mwaskom__seaborn-3069": {
+    "group": "final_test",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "base_attempt": "base",
+    "gold_attempt": "gold",
+    "base_evidence": "results/s23/official-validation/mwaskom__seaborn-3069/base.json",
+    "gold_evidence": "results/s23/official-validation/mwaskom__seaborn-3069/gold.json",
+    "base_sha256": "2038c00fa0405a1eaa19f7ad1eaeb2aee8e74855f9a9ae5855c1d0a684e0baba",
+    "gold_sha256": "d558cf837784537f8e3104bf3cdd3a58b815f30b569b66481f7091901dc1fbea"
+  },
+  "pallets__flask-5014": {
+    "group": "final_test",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "base_attempt": "base-05",
+    "gold_attempt": "gold-05",
+    "base_evidence": "results/s23/official-validation/pallets__flask-5014/base.json",
+    "gold_evidence": "results/s23/official-validation/pallets__flask-5014/gold.json",
+    "base_sha256": "030cd9abfdce42f713d93d67a7b737ae3fc38f2047f866d74de28b70691c9830",
+    "gold_sha256": "6034de6e710bf9c50a8916cb561fc171bafaf260d96698145aa13d7d30e3ab0f"
+  },
+  "mwaskom__seaborn-3187": {
+    "group": "final_test",
+    "base_gate": "PASS",
+    "gold_gate": "PASS",
+    "base_attempt": "base",
+    "gold_attempt": "gold",
+    "base_evidence": "results/s23/official-validation/mwaskom__seaborn-3187/base.json",
+    "gold_evidence": "results/s23/official-validation/mwaskom__seaborn-3187/gold.json",
+    "base_sha256": "65941ab01ec52766f58fc56cb6f356ff76b36b97417458c8a206d56fbf1d2b97",
+    "gold_sha256": "68b9cf846f7f6475748b5384c705d83049c0c1de94755cd5ae6b352a06c2c577"
+  }
+}

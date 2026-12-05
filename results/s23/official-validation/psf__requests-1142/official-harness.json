@@ -1,0 +1,103 @@
+{
+  "qid": "psf__requests-1142",
+  "image": "docker.1ms.run/swebench/sweb.eval.x86_64.psf_1776_requests-1142:latest",
+  "image_id": "sha256:b2733e57feb4cfaeac24ab5ec496d4cb89a37db53bd0ca72eaededdb2ce19d1c",
+  "harness": "swebench==3.0.17",
+  "base": {
+    "label": "base",
+    "qid": "psf__requests-1142",
+    "seconds": 3.21,
+    "image": "docker.1ms.run/swebench/sweb.eval.x86_64.psf_1776_requests-1142:latest",
+    "image_alias": {
+      "official_key": "swebench/sweb.eval.x86_64.psf_1776_requests-1142:latest",
+      "retagged": true,
+      "source": "docker.1ms.run/swebench/sweb.eval.x86_64.psf_1776_requests-1142:latest"
+    },
+    "spec_eval_sha256": "7c1b567c7a139bd101d845a0f1dca55fe4f95daaeceacfcb3ae8e5e0522ab972",
+    "timed_out": false,
+    "network": "docker_default",
+    "runtime": 2.52258038520813,
+    "log_path": "/home/three/ir-work/s23/gates/psf__requests-1142/official/s23-official-1142-1796415572-base/test_output.txt",
+    "log_sha256": "667eb712620587a15023604c2468885ebdd5a137474f56cca916b1a628184b99",
+    "report": {
+      "patch_is_None": true,
+      "patch_exists": false,
+      "patch_successfully_applied": true,
+      "resolved": false,
+      "tests_status": {
+        "FAIL_TO_PASS": {
+          "success": [],
+          "failure": [
+            "test_requests.py::RequestsTestCase::test_no_content_length"
+          ]
+        },
+        "PASS_TO_PASS": {
+          "success": [
+            "test_requests.py::RequestsTestCase::test_basic_building",
+            "test_requests.py::RequestsTestCase::test_entry_points",
+            "test_requests.py::RequestsTestCase::test_invalid_url",
+            "test_requests.py::RequestsTestCase::test_params_are_added_before_fragment",
+            "test_requests.py::RequestsTestCase::test_path_is_not_double_encoded"
+          ],
+          "failure": []
+        },
+        "FAIL_TO_FAIL": {
+          "success": [],
+          "failure": []
+        },
+        "PASS_TO_FAIL": {
+          "success": [],
+          "failure": []
+        }
+      },
+      "base_control": true
+    }
+  },
+  "gold": {
+    "label": "gold",
+    "qid": "psf__requests-1142",
+    "seconds": 18.21,
+    "image": "docker.1ms.run/swebench/sweb.eval.x86_64.psf_1776_requests-1142:latest",
+    "image_alias": {
+      "official_key": "swebench/sweb.eval.x86_64.psf_1776_requests-1142:latest",
+      "retagged": true,
+      "source": "docker.1ms.run/swebench/sweb.eval.x86_64.psf_1776_requests-1142:latest"
+    },
+    "network": "docker_default",
+    "spec_eval_sha256": "7c1b567c7a139bd101d845a0f1dca55fe4f95daaeceacfcb3ae8e5e0522ab972",
+    "report": {
+      "patch_is_None": false,
+      "patch_exists": true,
+      "patch_successfully_applied": true,
+      "resolved": true,
+      "tests_status": {
+        "FAIL_TO_PASS": {
+          "success": [
+            "test_requests.py::RequestsTestCase::test_no_content_length"
+          ],
+          "failure": []
+        },
+        "PASS_TO_PASS": {
+          "success": [
+            "test_requests.py::RequestsTestCase::test_basic_building",
+            "test_requests.py::RequestsTestCase::test_entry_points",
+            "test_requests.py::RequestsTestCase::test_invalid_url",
+            "test_requests.py::RequestsTestCase::test_params_are_added_before_fragment",
+            "test_requests.py::RequestsTestCase::test_path_is_not_double_encoded"
+          ],
+          "failure": []
+        },
+        "FAIL_TO_FAIL": {
+          "success": [],
+          "failure": []
+        },
+        "PASS_TO_FAIL": {
+          "success": [],
+          "failure": []
+        }
+      }
+    }
+  },
+  "base_gate": "PASS",
+  "gold_gate": "PASS"
+}

@@ -70,6 +70,7 @@ class CodeIndexTests(unittest.TestCase):
             manifest = write_index(root, output, repo="r", commit="c")
             self.assertTrue((output / "graph.pkl").exists())
             self.assertEqual(len(manifest["graph_sha256"]), 64)
+            self.assertEqual(len(manifest["function_index_sha256"]), 64)
 
     def test_graph_nodes_do_not_conflate_same_class_name_across_files(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,0 +1,115 @@
+{
+  "qid": "astropy__astropy-8707",
+  "image": "docker.1ms.run/swebench/sweb.eval.x86_64.astropy_1776_astropy-8707:latest",
+  "image_id": "sha256:9415ee47831f190ea4ee7971dec718e386d064e7c495feca6ba0fef7b0ede715",
+  "harness": "swebench==3.0.17",
+  "base": {
+    "label": "base",
+    "qid": "astropy__astropy-8707",
+    "seconds": 8.36,
+    "image": "docker.1ms.run/swebench/sweb.eval.x86_64.astropy_1776_astropy-8707:latest",
+    "image_alias": {
+      "official_key": "swebench/sweb.eval.x86_64.astropy_1776_astropy-8707:latest",
+      "retagged": true,
+      "source": "docker.1ms.run/swebench/sweb.eval.x86_64.astropy_1776_astropy-8707:latest"
+    },
+    "spec_eval_sha256": "832417e2b4e35c1ebe78ad2b6c38d7ba0d6346d3b402afc65c54bcef1098548f",
+    "timed_out": false,
+    "network": "docker_default",
+    "runtime": 7.744438409805298,
+    "log_path": "/home/three/ir-work/s23/gates/astropy__astropy-8707/official/s23-official-8707-1796415462-base/test_output.txt",
+    "log_sha256": "37308182fec55aeae0ecd4ba4b2594547607cec327574e71e927978b56733c99",
+    "report": {
+      "patch_is_None": true,
+      "patch_exists": false,
+      "patch_successfully_applied": true,
+      "resolved": false,
+      "tests_status": {
+        "FAIL_TO_PASS": {
+          "success": [],
+          "failure": [
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_card_from_bytes"
+          ]
+        },
+        "PASS_TO_PASS": {
+          "success": [
+            "astropy/io/fits/tests/test_header.py::test_shallow_copy",
+            "astropy/io/fits/tests/test_header.py::test_init_with_header",
+            "astropy/io/fits/tests/test_header.py::test_init_with_dict",
+            "astropy/io/fits/tests/test_header.py::test_init_with_ordereddict",
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_rename_keyword",
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_card_constructor_default_args",
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_string_value_card",
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_boolean_value_card",
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_long_integer_value_card",
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_floating_point_value_card",
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_complex_value_card"
+          ],
+          "failure": []
+        },
+        "FAIL_TO_FAIL": {
+          "success": [],
+          "failure": []
+        },
+        "PASS_TO_FAIL": {
+          "success": [],
+          "failure": []
+        }
+      },
+      "base_control": true
+    }
+  },
+  "gold": {
+    "label": "gold",
+    "qid": "astropy__astropy-8707",
+    "seconds": 22.26,
+    "image": "docker.1ms.run/swebench/sweb.eval.x86_64.astropy_1776_astropy-8707:latest",
+    "image_alias": {
+      "official_key": "swebench/sweb.eval.x86_64.astropy_1776_astropy-8707:latest",
+      "retagged": true,
+      "source": "docker.1ms.run/swebench/sweb.eval.x86_64.astropy_1776_astropy-8707:latest"
+    },
+    "network": "docker_default",
+    "spec_eval_sha256": "832417e2b4e35c1ebe78ad2b6c38d7ba0d6346d3b402afc65c54bcef1098548f",
+    "report": {
+      "patch_is_None": false,
+      "patch_exists": true,
+      "patch_successfully_applied": true,
+      "resolved": true,
+      "tests_status": {
+        "FAIL_TO_PASS": {
+          "success": [
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_card_from_bytes"
+          ],
+          "failure": []
+        },
+        "PASS_TO_PASS": {
+          "success": [
+            "astropy/io/fits/tests/test_header.py::test_shallow_copy",
+            "astropy/io/fits/tests/test_header.py::test_init_with_header",
+            "astropy/io/fits/tests/test_header.py::test_init_with_dict",
+            "astropy/io/fits/tests/test_header.py::test_init_with_ordereddict",
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_rename_keyword",
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_card_constructor_default_args",
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_string_value_card",
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_boolean_value_card",
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_long_integer_value_card",
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_floating_point_value_card",
+            "astropy/io/fits/tests/test_header.py::TestHeaderFunctions::test_complex_value_card"
+          ],
+          "failure": []
+        },
+        "FAIL_TO_FAIL": {
+          "success": [],
+          "failure": []
+        },
+        "PASS_TO_FAIL": {
+          "success": [],
+          "failure": []
+        }
+      }
+    }
+  },
+  "base_gate": "PASS",
+  "gold_gate": "PASS"
+}

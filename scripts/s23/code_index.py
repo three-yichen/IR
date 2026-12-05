@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import pickle
+import subprocess
 import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -217,7 +218,18 @@ def write_index(root: Path, output: Path, *, repo: str, commit: str) -> dict:
     output.mkdir(parents=True, exist_ok=True)
     (output / "functions.jsonl").write_text(
         "".join(json.dumps(r.to_dict(), ensure_ascii=False) + "\n" for r in records))
-    (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    tree_probe = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "HEAD^{tree}"],
+        capture_output=True, text=True,
+    )
+    # Unit-test roots need not be Git repositories. Production source roots
+    # are already proven exact before this function is called.
+    manifest["source_tree"] = tree_probe.stdout.strip() if tree_probe.returncode == 0 else None
+    manifest["function_index_sha256"] = hashlib.sha256(
+        (output / "functions.jsonl").read_bytes()).hexdigest()
+    temporary_manifest = output / "manifest.json.tmp"
+    temporary_manifest.write_text(json.dumps(manifest, indent=2) + "\n")
+    os.replace(temporary_manifest, output / "manifest.json")
     graph_path = output / "graph.pkl"
     temporary = output / "graph.pkl.tmp"
     with temporary.open("wb") as handle:
@@ -225,7 +237,9 @@ def write_index(root: Path, output: Path, *, repo: str, commit: str) -> dict:
     os.replace(temporary, graph_path)
     manifest["graph_path"] = str(graph_path)
     manifest["graph_sha256"] = hashlib.sha256(graph_path.read_bytes()).hexdigest()
-    (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    temporary_manifest = output / "manifest.json.tmp"
+    temporary_manifest.write_text(json.dumps(manifest, indent=2) + "\n")
+    os.replace(temporary_manifest, output / "manifest.json")
     return manifest
 
 

@@ -1,14 +1,16 @@
 # Stage 3 Progress
 
-Updated: 2026-12-05
+Updated: 2026-12-05 16:38 Asia/Shanghai (paused at user request)
 
 ## Current status
 
 - Git branch: `stage2.3`
-- Last committed checkpoint: `a20df84`
+- Last committed checkpoint: `66ea7db`
 - Frozen sampling: unchanged (`results/s23/sample.json`)
-- Official gate passes: 5 cases (all in the final-test candidate list)
-- Development-set full passes: 0 / 15
+- Official development Base/Gold passes: 13 / 15.
+- Fully qualified development cases: 2 / 15 at the last persisted snapshot; retrieval smoke is
+  still completing for the remaining cases.
+- Official final Base/Gold passes: 5 / 30.
 - The final-test set is not being treated as complete while development preparation is unfinished.
 
 ## Resource audit and cleanup
@@ -32,6 +34,30 @@ Updated: 2026-12-05
 
 ## Official gate status
 
+Development cases with both Base negative control and Gold positive control passing:
+
+- `astropy__astropy-13453`
+- `django__django-16255`
+- `matplotlib__matplotlib-25775`
+- `pydata__xarray-6992`
+- `pylint-dev__pylint-6386`
+- `pytest-dev__pytest-5787`
+- `scikit-learn__scikit-learn-13779`
+- `sphinx-doc__sphinx-8593`
+- `sympy__sympy-21379`
+- `astropy__astropy-8707`
+- `matplotlib__matplotlib-26113`
+- `psf__requests-1142`
+- `pydata__xarray-6721`
+
+Development failures requiring classification:
+
+- `psf__requests-1766`: Base/Gold P2P includes an SSL certificate failure in
+  `test_mixed_case_scheme_acceptable`; preserve as `NEEDS_REVIEW` and do not count as a pass.
+- `django__django-11885`: the official image's `/testbed` contains zero-byte source files and an
+  incomplete `.git`, so the Gold patch cannot apply. Preserve as infrastructure failure and use the
+  frozen reserve order; do not rewrite the official patch.
+
 The following five final candidates have Base/PASS and Gold/PASS evidence:
 
 - `astropy__astropy-14369`
@@ -43,23 +69,53 @@ The following five final candidates have Base/PASS and Gold/PASS evidence:
 `psf__requests-1724` remains unresolved and is classified as an execution/infrastructure
 issue pending a correct official-Harness rerun. It is not counted as a case-quality failure.
 
-## Infrastructure blocker
+## Current gate results and implementation corrections
 
-- WSL stopped overnight and now fails to create the Ubuntu instance with
-  `Wsl/Service/CreateInstance/E_FAIL`.
-- Windows reports the F: volume has only about 14 MB free while it contains the
-  127,232,114,688-byte Ubuntu virtual disk.
-- Residual WSL/VM processes are owned by system services and cannot be stopped from the
-  current session. A Windows restart is required to release the virtual-disk handles.
-- This is an infrastructure failure, not a case gate result.
+- Refreshed Dense coverage from the persisted version-scoped caches without rebuilding indexes.
+  All 15 development cases now report exact coverage 1.0.
+- Retrieval smoke now checks both Gold placement and the evidence actually rendered into the
+  final prompt. The first completed case (`astropy__astropy-13453`) places the Gold file at rank
+  3 and delivers all 20 selected functions in 2,799 estimated evidence tokens.
+- Fixed repeated scanning in file-level aggregation and function-path lookup. Fixed graph
+  expansion so a call symbol links to the function definition with the same name.
+- The Gold localization gate now distinguishes a verified module-scope hunk from an unresolved
+  hunk. A module-only patch cannot pass the function gate, while a patch with callable hits plus
+  verified module-scope edits can pass. Re-ran the audit for all prepared development and final
+  cases; results are preserved in each gate directory.
+- `sphinx__sphinx-8638` is a true case-quality rejection for the function-localization gate:
+  its only Gold hunk changes a class-body attribute. This does not imply that the source tree,
+  Dense index or official Harness is broken.
+- All currently prepared final cases have Gold localization results. `sphinx__sphinx-8638`
+  correctly remains `FAIL` because its only Gold hunk changes a class-body attribute, not a
+  callable; this is a genuine function-localization gate failure, not a missing index.
 
-## Recovery after Windows restart
+## Active work
 
-1. Start Ubuntu and verify Docker and the F: volume.
-2. Resume the image pull only for tags absent from `docker image inspect`; never pull a local tag again.
-3. Review the image-pull status and rerun only unfinished cases.
-4. Execute the official Harness Base/Gold gates in development-candidate order.
-5. Build or reuse exact source trees, function indexes, graphs and retrieval smoke evidence.
-6. Complete all 15 development cases before proceeding to the final-test candidates.
+- All 29 prepared final/development Dense directories now have `progress.json` status `complete`.
+  The 30th final candidate, `matplotlib__matplotlib-25122`, remains unprepared because its official
+  image is unavailable from the audited mirrors.
+- Dense encoding was stopped at the user's request after the active `astropy__astropy-12907` case
+  completed. No encoding, retrieval, image-pull, preparation, SWE-bench Harness or Docker container
+  process remains active.
+- Gold hunk localization has been generated for all 15 development cases and all prepared final
+  cases.
+- `stage3_case_gates.csv` now requires all source, Dense, function-index, graph, official, Gold
+  localization and retrieval-injection gates; an official Harness pass alone is insufficient.
+
+## Resume
+
+1. Encode only those remaining final cases with the resumable encoder; do not repeat completed
+   manifests.
+2. Run official Base/Gold Harness and retrieval smoke for each final case, then regenerate the gate
+   CSV. Use the frozen reserve order only for final-set replacement.
+3. Run the pending official Base/Gold gates and retrieval smoke for the other final candidates.
+4. Resolve or classify the unavailable `matplotlib__matplotlib-25122` image as infrastructure
+   blocked. Do not count materialization alone as PASS.
+- Current development result: **13 PASS, 1 NEEDS_REVIEW, 1 BLOCKED**. The original failure
+  records remain intact; no result was relabeled as PASS.
+
+No development reserve list exists in the frozen sample. The original 15 development failures
+remain recorded; the final reserve list must not be reused to fill development slots because it
+would contaminate the development/final split.
 
 No formal A/B/C/D/E repair experiment has been started in this round.

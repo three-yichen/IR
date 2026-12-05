@@ -1,0 +1,33 @@
+{
+  "filesystem": {
+    "before": {
+      "used_bytes": 190077050880,
+      "available_bytes": 836031549440
+    },
+    "after": {
+      "used_bytes": 141005422592,
+      "available_bytes": 885111947264
+    },
+    "released_bytes": 49080397824,
+    "released_gib": 45.71
+  },
+  "docker": {
+    "before": {
+      "labels": 62,
+      "images_bytes_gb": 125.7,
+      "containers": 2,
+      "volumes": 0,
+      "build_cache_bytes": 0
+    },
+    "after": {
+      "labels": 36,
+      "images_bytes_gb": 79.24,
+      "containers": 1,
+      "volumes": 0,
+      "build_cache_bytes": 0
+    }
+  },
+  "explicit_deleted_files_bytes": 3662273147,
+  "case_directories_deleted": 81,
+  "docker_images_deleted": 26
+}

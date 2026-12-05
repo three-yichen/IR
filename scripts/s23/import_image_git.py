@@ -44,7 +44,14 @@ def main() -> None:
             shutil.rmtree(temporary)
         temporary.mkdir(parents=True)
         run(["docker", "cp", f"{container}:/testbed/.git", str(temporary / ".git")])
-        probe = run(["git", "-C", str(temporary), "rev-parse", "HEAD^{tree}"])
+        # Official images may omit HEAD/index metadata even when their object
+        # database is intact. The case's authoritative commit is the probe;
+        # never treat a missing HEAD file as proof that objects are unusable.
+        probe_commit = os.environ.get("S23_IMAGE_COMMIT")
+        probe = run(["git", "-C", str(temporary), "cat-file", "-e",
+                     f"{probe_commit}^{{commit}}" if probe_commit else "HEAD^{commit}"])
+        tree = run(["git", "-C", str(temporary), "rev-parse",
+                    f"{probe_commit}^{{tree}}" if probe_commit else "HEAD^{tree}"])
         if output.exists():
             archived = output.with_name(output.name + ".previous-" + str(int(time.time())))
             output.replace(archived)
@@ -54,11 +61,12 @@ def main() -> None:
     image = run(["docker", "image", "inspect", args.image, "--format", "{{.Id}}"]).stdout.strip()
     write_json(output / "provenance.json", {
         "qid": args.qid, "image": args.image, "image_id": image,
-        "git_head_tree": probe.stdout.strip(), "seconds": round(time.time() - started, 2),
+        "git_head_tree": tree.stdout.strip(), "probe_commit": probe_commit,
+        "seconds": round(time.time() - started, 2),
         "source": "official_swebench_testbed_git_objects",
     })
     print(json.dumps({"qid": args.qid, "image_id": image,
-                      "git_tree": probe.stdout.strip(), "output": str(output)}, indent=2))
+                      "git_tree": tree.stdout.strip(), "output": str(output)}, indent=2))
 
 
 if __name__ == "__main__":

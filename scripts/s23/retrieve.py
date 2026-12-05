@@ -59,6 +59,40 @@ def file_dense_scores(work: Path, qid: str, query_vector: np.ndarray) -> dict[st
     return output
 
 
+def retrieval_smoke(result: dict, gold_files: list[str]) -> dict:
+    """Check ranking, Gold placement, and actual prompt delivery independently."""
+    files = result.get("files") or []
+    functions = result.get("functions") or []
+    ledger = result.get("context_ledger") or {}
+    delivered = set(ledger.get("delivered_keys") or [])
+    prompt = result.get("prompt") or ""
+    file_ranks = {item.get("path"): item.get("rank") for item in files}
+    delivered_paths = {item.get("path") for item in functions
+                       if item.get("function_id") in delivered}
+    delivered_functions = {item.get("function_id") for item in functions
+                           if item.get("function_id") in delivered}
+    gold_file_hits = {path: file_ranks.get(path) for path in gold_files
+                      if path in file_ranks}
+    gold_delivered = sorted(set(gold_files) & delivered_paths)
+    injected = bool(
+        delivered and prompt
+        and "## File + function + relationship evidence" in prompt
+        and all("### " + path in prompt for path in gold_delivered)
+    )
+    return {
+        "status": "PASS" if files and functions and delivered and injected else "FAIL",
+        "gold_file_ranks": gold_file_hits,
+        "gold_files_ranked": len(gold_file_hits),
+        "gold_files_delivered": gold_delivered,
+        "gold_delivery_rate": round(len(gold_delivered) / len(gold_files), 6)
+        if gold_files else 0.0,
+        "delivered_functions": len(delivered_functions),
+        "delivered_paths": len(delivered_paths),
+        "prompt_contains_evidence": "## File + function + relationship evidence" in prompt,
+        "evidence_injected": injected,
+    }
+
+
 def function_dense_scores(records: list[FunctionRecord], scores: dict[str, float]) -> dict[str, float]:
     """Assign a file score to its functions with a conservative length penalty."""
     return {record.function_id: scores.get(record.path, -1.0)
@@ -78,12 +112,16 @@ def file_level_rank(records: list[FunctionRecord], query: str,
     by_path = defaultdict(list)
     for record in records:
         by_path[record.path].append(record.function_id)
+    function_paths = {function_id: path for path, ids in by_path.items()
+                      for function_id in ids}
     function_bm25 = bm25_ranking(query, records)
     path_scores = path_ranking(query, records)
     file_bm25 = []
+    scores_by_path = defaultdict(list)
+    for key, score in function_bm25:
+        scores_by_path[function_paths[key]].append(score)
     for path in by_path:
-        values = [score for key, score in function_bm25
-                  if key in set(by_path[path])]
+        values = scores_by_path.get(path, [])
         if values:
             file_bm25.append((path, max(values)))
     file_bm25.sort(key=lambda item: (-item[1], item[0]))
@@ -128,10 +166,15 @@ def main() -> None:
     prompt = render_repair_prompt(issue, evidence, None, evidence_mode="ir")
     functions = [item.to_dict() for item in function_records]
     files = file_level_rank(records, issue, dense)
+    delivered_set = set(ledger.delivered_keys)
+    evidence_by_id = {item.function_id: item for item in function_records}
+    delivered = [evidence_by_id[key].to_dict() for key in ledger.delivered_keys
+                 if key in evidence_by_id]
     result = {
         "schema_version": 1, "qid": args.qid, "repo": records[0].repo,
         "commit": records[0].commit, "query_sha256": hashlib.sha256(issue.encode()).hexdigest(),
-        "functions": functions, "files": files, "metadata": metadata,
+        "functions": functions, "files": files,
+        "delivered_evidence": delivered, "metadata": metadata,
         "prompt": prompt, "context_ledger": ledger.to_dict(),
         "provenance": {"function_index_sha256": sha256(functions_path),
                        "dense_matrix_sha256": sha256(work / "dense" / args.qid /
@@ -145,6 +188,8 @@ def main() -> None:
                    "rank_and_render_seconds": round(time.time() - rank_started, 3),
                    "total_seconds": round(time.time() - started, 3)},
     }
+    gold = json.loads((work / "gold" / f"{args.qid}.json").read_text())
+    result["smoke"] = retrieval_smoke(result, gold["gold_files"])
     write_json(out / "retrieval.json", result)
     (out / "prompt.md").write_text(prompt)
     print(json.dumps({"qid": args.qid, "files": len(files),

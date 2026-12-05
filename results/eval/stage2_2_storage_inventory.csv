@@ -1,0 +1,133 @@
+kind,group,resource,size_bytes,disposition,reason
+path,,/home/three/ir-work,15238696503,keep,shared or referenced asset
+path,,/home/three/ir-work/s23,4171106130,keep,shared or referenced asset
+path,,/home/three/ir-work/gitmirror,443061069,keep,shared or referenced asset
+path,,/home/three/ir-work/cache,1460768057,keep,shared or referenced asset
+path,,/home/three/ir-work/datasets,454556800,keep,shared or referenced asset
+path,,/home/three/ir-work/models,274484270,keep,shared or referenced asset
+path,,/home/three/ir-work/stage2_1_app,352161886,keep,shared or referenced asset
+path,,/home/three/ir-work/stage2_1_graphsrc,316445686,keep,shared or referenced asset
+path,,/home/three/ir-work/stage2_2c_graph_src,41649288,keep,shared or referenced asset
+path,,/home/three/ir-work/graphs,1194123380,keep,shared or referenced asset
+case_asset,src,mwaskom__seaborn-3187,7615113,keep,case in frozen 27
+case_asset,src,pydata__xarray-6721,10787902,keep,case in frozen 27
+case_asset,src,pylint-dev__pylint-6386,6228934,keep,case in frozen 27
+case_asset,src,psf__requests-1142,1819351,keep,case in frozen 27
+case_asset,src,django__django-16938,58216777,keep,case in frozen 27
+case_asset,src,pydata__xarray-6992,10902700,keep,case in frozen 27
+case_asset,src,pallets__flask-5014,2425594,keep,case in frozen 27
+case_asset,src,django__django-16255,57077815,keep,case in frozen 27
+case_asset,src,sympy__sympy-21379,43102142,keep,case in frozen 27
+case_asset,src,astropy__astropy-13453,45808165,keep,case in frozen 27
+case_asset,src,astropy__astropy-14369,41370282,keep,case in frozen 27
+case_asset,src,matplotlib__matplotlib-26113,109135330,keep,case in frozen 27
+case_asset,src,matplotlib__matplotlib-25775,110408181,keep,case in frozen 27
+case_asset,src,pytest-dev__pytest-5787,4509566,keep,case in frozen 27
+case_asset,src,sphinx-doc__sphinx-8593,22136694,keep,case in frozen 27
+case_asset,src,scikit-learn__scikit-learn-13779,23580736,keep,case in frozen 27
+case_asset,src,mwaskom__seaborn-3069,7534045,keep,case in frozen 27
+case_asset,src,astropy__astropy-8707,42914699,keep,case in frozen 27
+case_asset,indexes,mwaskom__seaborn-3187,9410291,keep,case in frozen 27
+case_asset,indexes,pydata__xarray-6721,27870380,keep,case in frozen 27
+case_asset,indexes,pylint-dev__pylint-6386,26927677,keep,case in frozen 27
+case_asset,indexes,psf__requests-1142,1692248,keep,case in frozen 27
+case_asset,indexes,django__django-16938,255716840,keep,case in frozen 27
+case_asset,indexes,pydata__xarray-6992,28530980,keep,case in frozen 27
+case_asset,indexes,pallets__flask-5014,3836352,keep,case in frozen 27
+case_asset,indexes,django__django-16255,264414271,keep,case in frozen 27
+case_asset,indexes,sympy__sympy-21379,627894491,keep,case in frozen 27
+case_asset,indexes,astropy__astropy-13453,108892467,keep,case in frozen 27
+case_asset,indexes,astropy__astropy-14369,111294080,keep,case in frozen 27
+case_asset,indexes,matplotlib__matplotlib-26113,88696360,keep,case in frozen 27
+case_asset,indexes,matplotlib__matplotlib-25775,88600520,keep,case in frozen 27
+case_asset,indexes,pytest-dev__pytest-5787,13295841,keep,case in frozen 27
+case_asset,indexes,sphinx-doc__sphinx-8593,30801804,keep,case in frozen 27
+case_asset,indexes,scikit-learn__scikit-learn-13779,121052987,keep,case in frozen 27
+case_asset,indexes,mwaskom__seaborn-3069,9180465,keep,case in frozen 27
+case_asset,indexes,astropy__astropy-8707,74477012,keep,case in frozen 27
+case_asset,dense,mwaskom__seaborn-3187,1052809,keep,case in frozen 27
+case_asset,dense,pydata__xarray-6721,1016225,keep,case in frozen 27
+case_asset,dense,pylint-dev__pylint-6386,8165670,keep,case in frozen 27
+case_asset,dense,psf__requests-1142,369005,keep,case in frozen 27
+case_asset,dense,django__django-16938,11019302,keep,case in frozen 27
+case_asset,dense,pydata__xarray-6992,1042285,keep,case in frozen 27
+case_asset,dense,pallets__flask-5014,409101,keep,case in frozen 27
+case_asset,dense,django__django-16255,21870192,keep,case in frozen 27
+case_asset,dense,sympy__sympy-21379,6154216,keep,case in frozen 27
+case_asset,dense,astropy__astropy-13453,6118937,keep,case in frozen 27
+case_asset,dense,astropy__astropy-14369,3000275,keep,case in frozen 27
+case_asset,dense,matplotlib__matplotlib-26113,15242567,keep,case in frozen 27
+case_asset,dense,matplotlib__matplotlib-25775,15199441,keep,case in frozen 27
+case_asset,dense,pytest-dev__pytest-5787,1451358,keep,case in frozen 27
+case_asset,dense,sphinx-doc__sphinx-8593,4800875,keep,case in frozen 27
+case_asset,dense,scikit-learn__scikit-learn-13779,3935786,keep,case in frozen 27
+case_asset,dense,astropy__astropy-8707,5966874,keep,case in frozen 27
+case_asset,image-git,mwaskom__seaborn-3187,44549646,keep,case in frozen 27
+case_asset,image-git,pylint-dev__pylint-6386,10656978,keep,case in frozen 27
+case_asset,image-git,django__django-16938,100202930,keep,case in frozen 27
+case_asset,image-git,pydata__xarray-6992,13790994,keep,case in frozen 27
+case_asset,image-git,django__django-16255,98692797,keep,case in frozen 27
+case_asset,image-git,sympy__sympy-21379,76867907,keep,case in frozen 27
+case_asset,image-git,matplotlib__matplotlib-26113,358816850,keep,case in frozen 27
+case_asset,image-git,matplotlib__matplotlib-25775,358602349,keep,case in frozen 27
+case_asset,image-git,pytest-dev__pytest-5787,14398192,keep,case in frozen 27
+case_asset,image-git,sphinx-doc__sphinx-8593,31313894,keep,case in frozen 27
+case_asset,image-git,scikit-learn__scikit-learn-13779,54089592,keep,case in frozen 27
+case_asset,image-git,mwaskom__seaborn-3069,44638333,keep,case in frozen 27
+case_asset,image-git,astropy__astropy-8707,40125071,keep,case in frozen 27
+docker_image,,fb-sphinx39:latest,,keep,referenced by frozen case; id=sha256:de66812908c38c375c3cbd4b356a90b7be0afe838106cde4fd2623deb875507c
+docker_image,,fb-django310:latest,,keep,referenced by frozen case; id=sha256:106c8ee01ac79e09777b8ccaafb69c92c413ea194cc3743018c600d8e3b7d877
+docker_image,,fb-sympy39:latest,,keep,shared or purpose not proven disposable; id=sha256:bda70c49465b3c238b399b136bed5c0b56cac8aafebd37b38a334957577f9e0b
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.sympy_1776_sympy-21379:latest,,keep,official image with unresolved shared or historical use; id=sha256:5a10d273b1b5ae6e4d70c0242dc9c9ecb2e111945e6aa8093b7d1e4160b4dc3b
+docker_image,,swebench/sweb.eval.x86_64.sympy_1776_sympy-21379:latest,,keep,referenced by frozen case; id=sha256:5a10d273b1b5ae6e4d70c0242dc9c9ecb2e111945e6aa8093b7d1e4160b4dc3b
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13779:latest,,keep,official image with unresolved shared or historical use; id=sha256:f7188477fd1e48e0e9bb1efa8a47068979127e1995fbab4c9eb3b04eaadf0618
+docker_image,,swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-13779:latest,,keep,referenced by frozen case; id=sha256:f7188477fd1e48e0e9bb1efa8a47068979127e1995fbab4c9eb3b04eaadf0618
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.django_1776_django-16255:latest,,keep,official image with unresolved shared or historical use; id=sha256:32b922f258d8a318319caee863c0c6cbe6122dd8efe5642ad9ab7359975ed45b
+docker_image,,swebench/sweb.eval.x86_64.django_1776_django-16255:latest,,keep,referenced by frozen case; id=sha256:32b922f258d8a318319caee863c0c6cbe6122dd8efe5642ad9ab7359975ed45b
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.django_1776_django-14017:latest,,keep,official image with unresolved shared or historical use; id=sha256:ab40fe86d24dbe0296a4ea9a82969b0c86824274242b208764d2aee227ce9ee6
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.astropy_1776_astropy-12907:latest,,keep,official image with unresolved shared or historical use; id=sha256:e082963099ed7d5a5f75a0be46e338be36faae33b2cba5289a9ddbd505997f1f
+docker_image,,swebench/sweb.eval.x86_64.django_1776_django-13033:latest,,keep,official image with unresolved shared or historical use; id=sha256:1acb49e9389a6df0df9fe52bc0c87ced013e323015b4313b7397857b41166138
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.django_1776_django-13033:latest,,keep,official image with unresolved shared or historical use; id=sha256:1acb49e9389a6df0df9fe52bc0c87ced013e323015b4313b7397857b41166138
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-26113:latest,,keep,official image with unresolved shared or historical use; id=sha256:253ed4e51037bedbfdd63ddfd758497ee0725d4885de05212c52df78fe069256
+docker_image,,swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-26113:latest,,keep,referenced by frozen case; id=sha256:253ed4e51037bedbfdd63ddfd758497ee0725d4885de05212c52df78fe069256
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-25775:latest,,keep,official image with unresolved shared or historical use; id=sha256:485ab084e7e44881a7fc10c0356020603ac560371c8806bbcba8cffb307dfa8c
+docker_image,,swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-25775:latest,,keep,referenced by frozen case; id=sha256:485ab084e7e44881a7fc10c0356020603ac560371c8806bbcba8cffb307dfa8c
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.matplotlib_1776_matplotlib-14623:latest,,keep,official image with unresolved shared or historical use; id=sha256:5f6acd976c3bc2b2f293704f88b1188307d116baa87b87e5fa82a67976f157a9
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.pydata_1776_xarray-6992:latest,,keep,official image with unresolved shared or historical use; id=sha256:a70eb8c7e98b984c8c9a75c8e165d564d2f0bd16c1717320dbab40f771691112
+docker_image,,swebench/sweb.eval.x86_64.pydata_1776_xarray-6992:latest,,keep,referenced by frozen case; id=sha256:a70eb8c7e98b984c8c9a75c8e165d564d2f0bd16c1717320dbab40f771691112
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest,,keep,official image with unresolved shared or historical use; id=sha256:815b32905af211560f2ccece18e672fb3660569d3f00b3b6c663fe55efe8e6a8
+docker_image,,swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest,,keep,referenced by frozen case; id=sha256:815b32905af211560f2ccece18e672fb3660569d3f00b3b6c663fe55efe8e6a8
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5840:latest,,keep,official image with unresolved shared or historical use; id=sha256:21a4deef9114348ab02986927e057d6bc0caf46fceca06414493f91ce4c64283
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5787:latest,,keep,official image with unresolved shared or historical use; id=sha256:48c6ca4406eb36dae43e08dc2137b750239b8ad8f9ccdf2924e8fc2177fca241
+docker_image,,swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5787:latest,,keep,referenced by frozen case; id=sha256:48c6ca4406eb36dae43e08dc2137b750239b8ad8f9ccdf2924e8fc2177fca241
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6386:latest,,keep,official image with unresolved shared or historical use; id=sha256:fda08a7a0a711af33163d53ed09b8401d84b7c9bb76b31e25a81357c98e6aeed
+docker_image,,swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6386:latest,,keep,referenced by frozen case; id=sha256:fda08a7a0a711af33163d53ed09b8401d84b7c9bb76b31e25a81357c98e6aeed
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.pydata_1776_xarray-6721:latest,,keep,official image with unresolved shared or historical use; id=sha256:6397b462fd42ea2078c8e730c12c1ba36391471adc1dd956a59baa320874a5bf
+docker_image,,swebench/sweb.eval.x86_64.pydata_1776_xarray-6721:latest,,keep,referenced by frozen case; id=sha256:6397b462fd42ea2078c8e730c12c1ba36391471adc1dd956a59baa320874a5bf
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.psf_1776_requests-1142:latest,,keep,official image with unresolved shared or historical use; id=sha256:b2733e57feb4cfaeac24ab5ec496d4cb89a37db53bd0ca72eaededdb2ce19d1c
+docker_image,,swebench/sweb.eval.x86_64.psf_1776_requests-1142:latest,,keep,referenced by frozen case; id=sha256:b2733e57feb4cfaeac24ab5ec496d4cb89a37db53bd0ca72eaededdb2ce19d1c
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.mwaskom_1776_seaborn-3187:latest,,keep,official image with unresolved shared or historical use; id=sha256:aea7e43b20703256f5cb807b54cd78a12601f21086d3a62a41de18c254771f4e
+docker_image,,swebench/sweb.eval.x86_64.mwaskom_1776_seaborn-3187:latest,,keep,referenced by frozen case; id=sha256:aea7e43b20703256f5cb807b54cd78a12601f21086d3a62a41de18c254771f4e
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.mwaskom_1776_seaborn-3069:latest,,keep,official image with unresolved shared or historical use; id=sha256:10f78850ebb5de5a4bdb70099159131fa819601dc885955d7be6f1009b23b4ea
+docker_image,,swebench/sweb.eval.x86_64.mwaskom_1776_seaborn-3069:latest,,keep,referenced by frozen case; id=sha256:10f78850ebb5de5a4bdb70099159131fa819601dc885955d7be6f1009b23b4ea
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.pallets_1776_flask-5014:latest,,keep,official image with unresolved shared or historical use; id=sha256:bde4fbdafa36141d4396944da88ec37aabdef612ed36920090675bccd0ca5d72
+docker_image,,swebench/sweb.eval.x86_64.pallets_1776_flask-5014:latest,,keep,referenced by frozen case; id=sha256:bde4fbdafa36141d4396944da88ec37aabdef612ed36920090675bccd0ca5d72
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.django_1776_django-16938:latest,,keep,official image with unresolved shared or historical use; id=sha256:f4346d8fc89a1359ed5ee8429d408ed645f7f8db97ba347ab8d77bfd59e67a4f
+docker_image,,swebench/sweb.eval.x86_64.django_1776_django-16938:latest,,keep,referenced by frozen case; id=sha256:f4346d8fc89a1359ed5ee8429d408ed645f7f8db97ba347ab8d77bfd59e67a4f
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.astropy_1776_astropy-8707:latest,,keep,official image with unresolved shared or historical use; id=sha256:9415ee47831f190ea4ee7971dec718e386d064e7c495feca6ba0fef7b0ede715
+docker_image,,swebench/sweb.eval.x86_64.astropy_1776_astropy-8707:latest,,keep,referenced by frozen case; id=sha256:9415ee47831f190ea4ee7971dec718e386d064e7c495feca6ba0fef7b0ede715
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.astropy_1776_astropy-14369:latest,,keep,official image with unresolved shared or historical use; id=sha256:ba6a17ac704562c63d361457c25320d5dcf60b0d1592568e9264bbd148025140
+docker_image,,swebench/sweb.eval.x86_64.astropy_1776_astropy-14369:latest,,keep,referenced by frozen case; id=sha256:ba6a17ac704562c63d361457c25320d5dcf60b0d1592568e9264bbd148025140
+docker_image,,docker.1ms.run/swebench/sweb.eval.x86_64.astropy_1776_astropy-13453:latest,,keep,official image with unresolved shared or historical use; id=sha256:466329fbdcabb164b2fd24ae50a32f456366e53d29bee24899a604d0cab272d3
+docker_image,,swebench/sweb.eval.x86_64.astropy_1776_astropy-13453:latest,,keep,referenced by frozen case; id=sha256:466329fbdcabb164b2fd24ae50a32f456366e53d29bee24899a604d0cab272d3
+docker_image,,malloc-bench-ubuntu:22.04,,keep,shared or purpose not proven disposable; id=sha256:5e46d948451b407a7cbadfcfd26484b06948921931af8f3b14081f07b0d3f3d9
+docker_image,,ubuntu:24.04,,keep,shared or purpose not proven disposable; id=sha256:786a8b558f7be160c6c8c4a54f9a57274f3b4fb1491cf65146521ae77ff1dc54
+docker_image,,ubuntu:22.04,,keep,shared or purpose not proven disposable; id=sha256:4f838adc7181d9039ac795a7d0aba05a9bd9ecd480d294483169c5def983b64d
+docker_image,,python:3.9-slim,,keep,shared or purpose not proven disposable; id=sha256:2d97f6910b16bd338d3060f261f53f144965f755599aab1acda1e13cf1731b1b
+docker_image,,ubuntu:20.04,,keep,shared or purpose not proven disposable; id=sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214
+docker_image,,golang:1.22,,keep,shared or purpose not proven disposable; id=sha256:1cf6c45ba39db9fd6db16922041d074a63c935556a05c5ccb62d181034df7f02
+docker_image,,maven:3.8.8-eclipse-temurin-8,,keep,shared or purpose not proven disposable; id=sha256:daa5d635ffdeb1a3c31d12079b6829115214701828e43d61e4e7f6a61640e62c
+docker_image,,golang:1.19,,keep,shared or purpose not proven disposable; id=sha256:3025bf670b8363ec9f1b4c4f27348e6d9b7fec607c47e401e40df816853e743a
+docker_image,,ubuntu:18.04,,keep,shared or purpose not proven disposable; id=sha256:152dc042452c496007f07ca9127571cb9c29697f42acbfad72324b2bb2e43c98
+docker_image,,ubuntu:16.04,,keep,shared or purpose not proven disposable; id=sha256:1f1a2d56de1d604801a9671f301190704c25d604a416f59e03c04f5c6ffee0d6
+docker_container,,lucene-lab,,keep,purpose or shared use not proven disposable

@@ -1,0 +1,107 @@
+{
+  "qid": "pylint-dev__pylint-6386",
+  "image": "docker.1ms.run/swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6386:latest",
+  "image_id": "sha256:fda08a7a0a711af33163d53ed09b8401d84b7c9bb76b31e25a81357c98e6aeed",
+  "harness": "swebench==3.0.17",
+  "base": {
+    "label": "base",
+    "qid": "pylint-dev__pylint-6386",
+    "seconds": 3.88,
+    "image": "docker.1ms.run/swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6386:latest",
+    "image_alias": {
+      "official_key": "swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6386:latest",
+      "retagged": true,
+      "source": "docker.1ms.run/swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6386:latest"
+    },
+    "spec_eval_sha256": "6c27939d4ec48c70dc6a3af311ea29b20274b4dc56421fa90ad3ca3410c69b09",
+    "timed_out": false,
+    "network": "docker_default",
+    "runtime": 3.3576736450195312,
+    "log_path": "/home/three/ir-work/s23/gates/pylint-dev__pylint-6386/official/s23-official-6386-1796415394-base/test_output.txt",
+    "log_sha256": "9ce2e1a3ba94a59c5d1d4b75f2ad17e850504b7a0b30ef130716dd5dd68a290f",
+    "report": {
+      "patch_is_None": true,
+      "patch_exists": false,
+      "patch_successfully_applied": true,
+      "resolved": false,
+      "tests_status": {
+        "FAIL_TO_PASS": {
+          "success": [],
+          "failure": [
+            "tests/config/test_config.py::test_short_verbose"
+          ]
+        },
+        "PASS_TO_PASS": {
+          "success": [
+            "tests/config/test_config.py::test_can_read_toml_env_variable",
+            "tests/config/test_config.py::test_unknown_message_id",
+            "tests/config/test_config.py::test_unknown_option_name",
+            "tests/config/test_config.py::test_unknown_short_option_name",
+            "tests/config/test_config.py::test_unknown_confidence",
+            "tests/config/test_config.py::test_unknown_yes_no",
+            "tests/config/test_config.py::test_unknown_py_version"
+          ],
+          "failure": []
+        },
+        "FAIL_TO_FAIL": {
+          "success": [],
+          "failure": []
+        },
+        "PASS_TO_FAIL": {
+          "success": [],
+          "failure": []
+        }
+      },
+      "base_control": true
+    }
+  },
+  "gold": {
+    "label": "gold",
+    "qid": "pylint-dev__pylint-6386",
+    "seconds": 18.62,
+    "image": "docker.1ms.run/swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6386:latest",
+    "image_alias": {
+      "official_key": "swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6386:latest",
+      "retagged": true,
+      "source": "docker.1ms.run/swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6386:latest"
+    },
+    "network": "docker_default",
+    "spec_eval_sha256": "6c27939d4ec48c70dc6a3af311ea29b20274b4dc56421fa90ad3ca3410c69b09",
+    "report": {
+      "patch_is_None": false,
+      "patch_exists": true,
+      "patch_successfully_applied": true,
+      "resolved": true,
+      "tests_status": {
+        "FAIL_TO_PASS": {
+          "success": [
+            "tests/config/test_config.py::test_short_verbose"
+          ],
+          "failure": []
+        },
+        "PASS_TO_PASS": {
+          "success": [
+            "tests/config/test_config.py::test_can_read_toml_env_variable",
+            "tests/config/test_config.py::test_unknown_message_id",
+            "tests/config/test_config.py::test_unknown_option_name",
+            "tests/config/test_config.py::test_unknown_short_option_name",
+            "tests/config/test_config.py::test_unknown_confidence",
+            "tests/config/test_config.py::test_unknown_yes_no",
+            "tests/config/test_config.py::test_unknown_py_version"
+          ],
+          "failure": []
+        },
+        "FAIL_TO_FAIL": {
+          "success": [],
+          "failure": []
+        },
+        "PASS_TO_FAIL": {
+          "success": [],
+          "failure": []
+        }
+      }
+    }
+  },
+  "base_gate": "PASS",
+  "gold_gate": "PASS"
+}

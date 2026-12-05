@@ -1,0 +1,97 @@
+{
+  "qid": "sphinx-doc__sphinx-8593",
+  "image": "docker.1ms.run/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest",
+  "image_id": "sha256:815b32905af211560f2ccece18e672fb3660569d3f00b3b6c663fe55efe8e6a8",
+  "harness": "swebench==3.0.17",
+  "base": {
+    "label": "base",
+    "qid": "sphinx-doc__sphinx-8593",
+    "seconds": 4.96,
+    "image": "docker.1ms.run/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest",
+    "image_alias": {
+      "official_key": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest",
+      "retagged": true,
+      "source": "docker.1ms.run/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest"
+    },
+    "spec_eval_sha256": "af9701fa6a2bbdf8298b9aa737402764881d7f5878b9db01d3604f9cd834cd46",
+    "timed_out": false,
+    "network": "docker_default",
+    "runtime": 4.479862213134766,
+    "log_path": "/home/three/ir-work/s23/gates/sphinx-doc__sphinx-8593/official/s23-official-8593-1796414959-base/test_output.txt",
+    "log_sha256": "1627e16cad9d0439a26e6fec078e259a2d5fd0a894c6f35cb952b9fd62947336",
+    "report": {
+      "patch_is_None": true,
+      "patch_exists": false,
+      "patch_successfully_applied": true,
+      "resolved": false,
+      "tests_status": {
+        "FAIL_TO_PASS": {
+          "success": [],
+          "failure": [
+            "tests/test_ext_autodoc_private_members.py::test_private_field",
+            "tests/test_ext_autodoc_private_members.py::test_private_members"
+          ]
+        },
+        "PASS_TO_PASS": {
+          "success": [
+            "tests/test_ext_autodoc_private_members.py::test_private_field_and_private_members"
+          ],
+          "failure": []
+        },
+        "FAIL_TO_FAIL": {
+          "success": [],
+          "failure": []
+        },
+        "PASS_TO_FAIL": {
+          "success": [],
+          "failure": []
+        }
+      },
+      "base_control": true
+    }
+  },
+  "gold": {
+    "label": "gold",
+    "qid": "sphinx-doc__sphinx-8593",
+    "seconds": 19.27,
+    "image": "docker.1ms.run/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest",
+    "image_alias": {
+      "official_key": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest",
+      "retagged": true,
+      "source": "docker.1ms.run/swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest"
+    },
+    "network": "docker_default",
+    "spec_eval_sha256": "af9701fa6a2bbdf8298b9aa737402764881d7f5878b9db01d3604f9cd834cd46",
+    "report": {
+      "patch_is_None": false,
+      "patch_exists": true,
+      "patch_successfully_applied": true,
+      "resolved": true,
+      "tests_status": {
+        "FAIL_TO_PASS": {
+          "success": [
+            "tests/test_ext_autodoc_private_members.py::test_private_field",
+            "tests/test_ext_autodoc_private_members.py::test_private_members"
+          ],
+          "failure": []
+        },
+        "PASS_TO_PASS": {
+          "success": [
+            "tests/test_ext_autodoc_private_members.py::test_private_field_and_private_members"
+          ],
+          "failure": []
+        },
+        "FAIL_TO_FAIL": {
+          "success": [],
+          "failure": []
+        },
+        "PASS_TO_FAIL": {
+          "success": [],
+          "failure": []
+        }
+      }
+    }
+  },
+  "base_gate": "PASS",
+  "gold_gate": "PASS"
+}
