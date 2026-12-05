@@ -24,10 +24,12 @@ class HybridWeights:
     symbol: float = 0.20
     path: float = 0.10
     graph: float = 0.10
+    test: float = 0.02
     rerank: float = 0.05
     rrf_k: int = RRF_K
     file_candidates: int = 50
     function_candidates: int = 20
+    test_candidates: int = 3
     graph_hops: int = 1
 
     def to_dict(self) -> dict:
@@ -146,11 +148,13 @@ def graph_ranking(seeds: list[str], records: list[FunctionRecord], *,
                   hops: int = 1) -> list[tuple[str, float]]:
     by_call: dict[str, list[str]] = defaultdict(list)
     by_called_symbol: dict[str, list[str]] = defaultdict(list)
+    callers: dict[str, list[str]] = defaultdict(list)
     by_path: dict[str, list[str]] = defaultdict(list)
     for record in records:
         by_path[record.path].append(record.function_id)
         for call in record.calls:
             by_call[call].append(record.function_id)
+            callers[call].append(record.function_id)
         by_called_symbol[record.name].append(record.function_id)
     scores: dict[str, float] = defaultdict(float)
     record_map = {record.function_id: record for record in records}
@@ -164,6 +168,10 @@ def graph_ranking(seeds: list[str], records: list[FunctionRecord], *,
         record = record_map.get(node)
         if not record:
             continue
+        for caller in callers.get(record.name, []):
+            if caller != node:
+                scores[caller] += 0.75 / (level + 1)
+                frontier.append((caller, level + 1))
         for call in record.calls:
             for target in set(by_call.get(call, []) + by_called_symbol.get(call, [])):
                 scores[target] += 1.0 / (level + 1)
@@ -171,6 +179,65 @@ def graph_ranking(seeds: list[str], records: list[FunctionRecord], *,
         for target in by_path.get(record.path, []):
             if target != node:
                 scores[target] += 0.25 / (level + 1)
+    return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
+
+
+def test_ranking(query: str, records: list[FunctionRecord]) -> list[tuple[str, float]]:
+    """Rank test and API usage records without using hidden test selectors."""
+    q = set(query_symbols(query))
+    scores = []
+    for record in records:
+        test_like = (
+            "/tests/" in "/" + record.path
+            or record.path.startswith("test_")
+            or "/test_" in "/" + record.path
+            or record.name.startswith("test_")
+        )
+        if not test_like:
+            continue
+        text_tokens = set(tokenize(
+            " ".join((record.path, record.name, record.qualified_name,
+                      record.signature, record.docstring, record.code)),
+            keep_stopwords=True,
+        ))
+        overlap = len(q & text_tokens)
+        if overlap:
+            scores.append((record.function_id, float(overlap)))
+    return sorted(scores, key=lambda item: (-item[1], item[0]))
+
+
+def is_test_record(record: FunctionRecord) -> bool:
+    return (
+        "/tests/" in "/" + record.path
+        or record.path.startswith("test_")
+        or "/test_" in "/" + record.path
+        or record.name.startswith("test_")
+    )
+
+
+def test_usage_ranking(tests: list[tuple[str, float]],
+                       records: list[FunctionRecord],
+                       test_records: list[FunctionRecord] | None = None
+                       ) -> list[tuple[str, float]]:
+    """Translate public test/API usage into implementation candidates."""
+    test_map = {record.function_id: record
+                for record in (test_records or records) if is_test_record(record)}
+    implementations = [record for record in records if not is_test_record(record)]
+    by_name = defaultdict(list)
+    by_owner = defaultdict(list)
+    for record in implementations:
+        by_name[record.name].append(record)
+        if record.parent_class:
+            by_owner[record.parent_class].append(record)
+    scores = defaultdict(float)
+    for rank, (test_id, _raw) in enumerate(tests, 1):
+        test = test_map.get(test_id)
+        if test is None:
+            continue
+        for call in test.calls:
+            for target in list(by_name.get(call, [])) + by_owner.get(call, []):
+                if not is_test_record(target):
+                    scores[target.function_id] += 1.0 / (rank + 10)
     return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
 
 
@@ -197,13 +264,17 @@ def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict
                 weights: HybridWeights | None = None) -> tuple[list[EvidenceRecord], dict]:
     weights = weights or HybridWeights()
     record_map = {record.function_id: record for record in records}
+    implementation_records = [record for record in records if not is_test_record(record)]
+    test_records = [record for record in records if is_test_record(record)]
     dense = [(key, score) for key, score in (dense_scores or {}).items()
-             if key in record_map]
+             if key in record_map and not is_test_record(record_map[key])]
+    public_tests = test_ranking(query, test_records)[:weights.test_candidates]
     rankings = {
-        "bm25": bm25_ranking(query, records),
+        "bm25": bm25_ranking(query, implementation_records),
         "dense": sorted(dense, key=lambda item: (-item[1], item[0])),
-        "symbol": symbol_ranking(query, records),
-        "path": path_ranking(query, records),
+        "symbol": symbol_ranking(query, implementation_records),
+        "path": path_ranking(query, implementation_records),
+        "test": test_usage_ranking(public_tests, implementation_records, test_records),
     }
     file_scores: dict[str, float] = defaultdict(float)
     for name, ranking in rankings.items():
@@ -222,9 +293,10 @@ def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict
         if path not in file_top:
             file_top.append(path)
     file_top_set = set(file_top)
-    eligible = [record for record in records if record.path in file_top_set]
+    eligible = [record for record in implementation_records if record.path in file_top_set]
     seed_ids = [item for item, _ in rankings["bm25"][:10] + rankings["symbol"][:10]]
-    rankings["graph"] = graph_ranking(seed_ids, records, hops=weights.graph_hops)
+    rankings["graph"] = graph_ranking(seed_ids, implementation_records,
+                                      hops=weights.graph_hops)
     path_function_scores = [(r.function_id, s) for r in eligible
                             for p, s in rankings["path"] if p == r.path]
     fused = rrf([
@@ -233,6 +305,7 @@ def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict
         ("symbol", rankings["symbol"], weights.symbol),
         ("path", path_function_scores, weights.path),
         ("graph", rankings["graph"], weights.graph),
+        ("test", rankings["test"], weights.test),
     ], k=weights.rrf_k, limit=weights.function_candidates)
     output = []
     rank_maps = {name: {item: rank for rank, (item, _) in enumerate(values, 1)}
@@ -246,6 +319,11 @@ def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict
             rationale.append("module/path terms match the issue")
         if function_id in rank_maps["graph"]:
             rationale.append("reached through invocation or co-location graph expansion")
+        if function_id in rank_maps["test"]:
+            rationale.append("test or API usage shares issue symbols")
+        agreement = sum(function_id in rank_maps[name]
+                        for name in ("bm25", "dense", "symbol", "path", "graph", "test"))
+        score *= 1.0 + weights.rerank * agreement / max(1, len(rankings))
         output.append(EvidenceRecord(
             path=record.path, function_id=function_id, qualified_name=record.qualified_name,
             parent_class=record.parent_class, parent_module=record.parent_module,
@@ -257,7 +335,27 @@ def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict
             ranks={name: rank_maps[name].get(function_id) for name in rankings},
             final_score=round(score, 8),
         ))
-    # File fallback is explicit: parsed files always retain a file-level candidate.
+    output.sort(key=lambda item: (-item.final_score, item.path, item.qualified_name or ""))
+    retained = output[:weights.function_candidates]
+    omitted = output[weights.function_candidates:]
+    output = retained
+    test_map = {record.function_id: record for record in test_records}
+    for rank, (test_id, raw_score) in enumerate(public_tests[:2], 1):
+        record = test_map[test_id]
+        output.append(EvidenceRecord(
+            path=record.path, function_id=record.function_id,
+            qualified_name=record.qualified_name, parent_class=record.parent_class,
+            parent_module=record.parent_module, start_line=record.start_line,
+            end_line=record.end_line, signature=record.signature,
+            snippet=record.code[:1800],
+            relations=[f"calls {call}" for call in record.calls[:8]],
+            rationale=["public test or API usage provides compatibility evidence"],
+            signals={"test": raw_score}, ranks={"test": rank},
+            final_score=min((item.final_score for item in output), default=0.0) * 0.5,
+            evidence_kind="test",
+        ))
+    # File fallback and omitted-function path references preserve the coarse file
+    # result without silently discarding a file whose functions lost the top-20 cut.
     files_with_functions = {record.path for record in records}
     file_only = [path for path in file_top if path not in files_with_functions]
     for path in file_only:
@@ -266,6 +364,16 @@ def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict
                                      end_line=None, signature="", snippet="",
                                      rationale=["file-level fallback; no parsed function"],
                                      signals={}, ranks={}, evidence_kind="file_fallback"))
+    retained_paths = {item.path for item in output if item.evidence_kind == "function"}
+    for path in file_top[:10]:
+        if path not in retained_paths:
+            output.append(EvidenceRecord(
+                path=path, function_id=None, qualified_name=None,
+                parent_class=None, parent_module=path, start_line=None,
+                end_line=None, signature="", snippet="",
+                rationale=["file-level candidate retained after function reranking"],
+                signals={}, ranks={}, final_score=0.0,
+                evidence_kind="file_reference"))
     metadata = {"weights": weights.to_dict(), "files_considered": len(file_top),
                 "functions_considered": len(records), "signal_candidates":
                 {name: len(values) for name, values in rankings.items()}}

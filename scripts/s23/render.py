@@ -79,6 +79,8 @@ def render_item(item: EvidenceRecord) -> str:
         lines.append("- Signal ranks: " + json.dumps(item.ranks, sort_keys=True))
     if item.snippet:
         lines += ["```python", item.snippet, "```"]
+    elif item.evidence_kind == "file_reference":
+        lines.append("- File reference only; the relevant callable was not retained.")
     return "\n".join(lines)
 
 
@@ -90,7 +92,11 @@ def render_evidence(records: list[EvidenceRecord], *, budget: int, attempt: int,
     ledger = ContextLedger(attempt=attempt, token_budget=budget)
     chosen: list[str] = []
     seen: set[str] = set()
-    ordered = sorted(records, key=lambda item: (evidence_key(item) in prior, -item.final_score))
+    ordered = sorted(records, key=lambda item: (
+        evidence_key(item) in prior,
+        item.evidence_kind == "test",
+        -item.final_score,
+    ))
     for item in ordered:
         key = evidence_key(item)
         if key in seen:

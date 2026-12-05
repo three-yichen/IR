@@ -3,7 +3,7 @@ from __future__ import annotations
 import unittest
 
 from scripts.s23.code_index import FunctionRecord
-from scripts.s23.hybrid import HybridWeights, hybrid_rank, path_ranking
+from scripts.s23.hybrid import HybridWeights, hybrid_rank, path_ranking, test_usage_ranking
 
 
 def record(path: str, name: str, code: str, calls: list[str] | None = None) -> FunctionRecord:
@@ -54,6 +54,25 @@ class HybridTests(unittest.TestCase):
         self.assertEqual(metadata["files_considered"], 2)
         self.assertEqual(path_ranking("matplotlib figure", records)[0][0],
                          "lib/matplotlib/figure.py")
+
+    def test_public_test_usage_ranks_implementation_not_test(self):
+        test = record("tests/test_api.py", "test_calls_target",
+                      "def test_calls_target(): target()", ["target"])
+        target = record("pkg/api.py", "target", "def target(): return 1")
+        unrelated = record("pkg/other.py", "other", "def other(): return 2")
+        ranking = test_usage_ranking(
+            [(test.function_id, 2.0)], [test, target, unrelated])
+        self.assertEqual(ranking[0][0], target.function_id)
+        self.assertNotIn(test.function_id, dict(ranking))
+
+    def test_test_evidence_does_not_take_primary_candidate_slots(self):
+        target = record("pkg/api.py", "target", "def target(): return 1")
+        test = record("tests/test_api.py", "test_target",
+                      "def test_target(): target()", ["target"])
+        ranked, _ = hybrid_rank("target", [test, target])
+        self.assertEqual(ranked[0].function_id, target.function_id)
+        self.assertEqual([item.evidence_kind for item in ranked].count("function"), 1)
+        self.assertEqual(ranked[-1].evidence_kind, "test")
 
 
 if __name__ == "__main__":
