@@ -82,7 +82,9 @@ def file_dense_scores(case: dict, vector: np.ndarray) -> dict[str, float]:
             rows.append(row)
             paths.append(path)
     if not rows:
-        raise RuntimeError(f"no Dense rows at {commit}")
+        # Historical cases can lack version-scoped Dense rows. Their frozen
+        # repair path degrades explicitly to lexical/symbol/path signals.
+        return {}
     values = np.asarray(matrix[np.asarray(rows, dtype=np.int64)], dtype=np.float32)
     values = values @ vector.astype(np.float32)
     scores: dict[str, float] = {}
@@ -180,6 +182,8 @@ def score_case(case: dict, weights: HybridWeights, budget: int,
         "gold_files": sorted(gold_files),
         "gold_functions": sorted(gold_functions),
         "localization_status": localization["status"],
+        "dense_status": ("no_version_scoped_rows" if model is not None and not dense
+                         else "disabled" if model is None else "available"),
         "file_rank": file_rank,
         "independent_file_rank": independent_file_rank,
         "hybrid_file_rank": hybrid_file_rank,
