@@ -291,7 +291,20 @@ def main() -> None:
         modules = " ".join(cmd[3:] if cmd[:2] == ["python", "-m"] else cmd)
     else:
         cmd, modules = command(gold)
-    image, image_resolution = resolve_image(gold)
+    # Historical Stage 2.1 cases were admitted and Base/Gold gated with their
+    # pinned repository image. Prefer that image when the caller explicitly
+    # supplies it; otherwise resolve the official SWE-bench image as before.
+    requested_image = os.environ.get("S23_EVAL_IMAGE")
+    if requested_image:
+        available, image_metadata, _ = _inspect_image(requested_image)
+        if not available:
+            raise RuntimeError(f"requested evaluation image is unavailable: {requested_image}")
+        image = requested_image
+        image_resolution = {"requested": requested_image, "resolved": requested_image,
+                            "source": "pinned_environment", "image_id": image_metadata.get("image_id"),
+                            "repo_digests": image_metadata.get("repo_digests", [])}
+    else:
+        image, image_resolution = resolve_image(gold)
     started = time.time()
     container = re.sub(r"[^a-z0-9_.-]", "-", f"ir-repair-{args.qid}-{args.label}".lower())[:60]
     timed_out = False

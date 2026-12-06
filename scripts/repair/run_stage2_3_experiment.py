@@ -34,10 +34,11 @@ AGENT_ROOT = ROOT.parent / ".ir_agent_workspaces"
 MANIFEST_LOCK = threading.Lock()
 
 
-def run(args: list[str], timeout: int) -> dict:
+def run(args: list[str], timeout: int, env: dict[str, str] | None = None) -> dict:
     started = time.time()
     try:
-        proc = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+        proc = subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
+                              timeout=timeout, env=env)
         return {"command": args, "exit_code": proc.returncode,
                 "seconds": round(time.time() - started, 2),
                 "stdout_tail": proc.stdout[-4000:], "stderr_tail": proc.stderr[-4000:],
@@ -99,17 +100,20 @@ def official(task: dict, workspace: Path, out: Path, label: str, timeout: int) -
         return result
     official_dir = out / "official"
     if task.get("historical_base_gate") == "PASS":
+        environment = dict(os.environ)
+        environment["S23_EVAL_IMAGE"] = str(task["docker_image"])
         args = [PY, "-m", "scripts.feedback.evaluate", "--qid", task["qid"],
                 "--tree", str(workspace), "--base-tree", task["source_tree"],
                 "--label", label, "--out", str(official_dir),
                 "--timeout", str(timeout)]
+        process = run(args, timeout + 240, env=environment)
     else:
         args = [PY, "-m", "scripts.s23.evaluate_patch_official", "--qid", task["qid"],
                 "--patch", str(patch), "--tree", str(workspace),
                 "--spec", task["test_spec_path"], "--image", task["docker_image"],
                 "--out", str(official_dir), "--run-id", f"{task['qid']}-{label}-{uuid.uuid4().hex[:8]}",
                 "--timeout", str(timeout)]
-    process = run(args, timeout + 240)
+        process = run(args, timeout + 240)
     result_path = official_dir / "result.json"
     if result_path.exists():
         result = json.loads(result_path.read_text())
