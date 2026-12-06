@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from scripts.s23.code_index import FunctionRecord
-from scripts.s23.hybrid import HybridWeights, bm25_ranking, hybrid_rank, path_ranking, rrf
+from scripts.s23.hybrid import (HybridWeights, bm25_ranking, hybrid_rank,
+                                is_test_record, path_ranking, rrf)
 from scripts.s23.render import (ContextLedger, LedgerItem, estimate_tokens,
                                 render_evidence, render_repair_prompt)
 
@@ -138,29 +139,39 @@ def failure_path_hints(query: str, records: list[FunctionRecord]) -> list[tuple[
 
 def file_evidence(records: list[FunctionRecord], query: str,
                   dense: dict[str, float], budget: int):
+    # The file-level IR arm must retrieve implementation code. Public test files
+    # are useful as a separate signal, but their fixtures must not consume the
+    # small context budget ahead of the implementation that Codex may edit.
+    implementation_records = [record for record in records
+                              if not is_test_record(record)]
     by_path = defaultdict(list)
-    for record in records:
+    for record in implementation_records:
         by_path[record.path].append(record)
-    record_map = {record.function_id: record for record in records}
-    lexical = bm25_ranking(query, records)
-    path = path_ranking(query, records)
+    record_map = {record.function_id: record for record in implementation_records}
+    lexical = bm25_ranking(query, implementation_records)
+    path_heads = path_ranking(query, implementation_records)
+    implementation_paths = set(by_path)
+    implementation_dense = {candidate: score for candidate, score in dense.items()
+                            if candidate in implementation_paths}
     scores: dict[str, float] = defaultdict(float)
     for rank, (function_id, _score) in enumerate(lexical, 1):
         scores[record_map[function_id].path] += 0.8 / (60 + rank)
-    for rank, (candidate, _score) in enumerate(path, 1):
+    for rank, (candidate, _score) in enumerate(path_heads, 1):
         scores[candidate] += 0.05 / (60 + rank)
     for rank, (candidate, _score) in enumerate(
-            sorted(dense.items(), key=lambda item: (-item[1], item[0])), 1):
+            sorted(implementation_dense.items(), key=lambda item: (-item[1], item[0])), 1):
         scores[candidate] += 0.15 / (60 + rank)
     ranked = sorted(scores.items(), key=lambda item: (-item[1], item[0]))[:50]
     # Keep independent lexical and semantic heads. A correct file can be
     # displaced from a narrow fused list by many partially matching files; these
     # tails remain available to the coarse-to-fine function stage without Gold.
-    dense_order = sorted(dense.items(), key=lambda item: (-item[1], item[0]))[:50]
+    dense_order = sorted(implementation_dense.items(),
+                         key=lambda item: (-item[1], item[0]))[:50]
     lexical_by_path: dict[str, float] = {}
     for function_id, score in lexical:
-        path = record_map[function_id].path
-        lexical_by_path[path] = max(lexical_by_path.get(path, 0.0), score)
+        lexical_path = record_map[function_id].path
+        lexical_by_path[lexical_path] = max(
+            lexical_by_path.get(lexical_path, 0.0), score)
     lexical_order = sorted(lexical_by_path.items(),
                            key=lambda item: (-item[1], item[0]))[:50]
     seen = {path for path, _score in ranked}
@@ -168,6 +179,30 @@ def file_evidence(records: list[FunctionRecord], query: str,
         if path not in seen:
             ranked.append((path, 0.0))
             seen.add(path)
+    # Preserve independent lexical, semantic and path frontiers before packing.
+    # A narrow fused list can otherwise hide a useful file that was strong in
+    # only one retrieval signal.
+    file_bm25_order = []
+    for function_id, _score in lexical:
+        path_value = record_map[function_id].path
+        if path_value not in file_bm25_order:
+            file_bm25_order.append(path_value)
+    priority = []
+    path_order = [path_value for path_value, _score in path_heads[:10]]
+    dense_order_priority = [candidate for candidate, _score in
+                            sorted(implementation_dense.items(),
+                                   key=lambda item: (-item[1], item[0]))[:10]]
+    for values in (file_bm25_order[:10], path_order, dense_order_priority):
+        for path_value in values:
+            if path_value not in priority:
+                priority.append(path_value)
+    ranked_by_path = dict(ranked)
+    # Path-only heads may name a file with no lexical or semantic contribution;
+    # such a file has fused score zero and still belongs in the coarse frontier.
+    ranked = [(path_value, ranked_by_path.get(path_value, 0.0))
+              for path_value in priority]
+    ranked += [(path_value, score) for path_value, score in ranked_by_path.items()
+               if path_value not in set(priority)]
     ledger = ContextLedger(attempt=1, token_budget=budget)
     blocks = []
     query_terms = set(query.lower().split())
@@ -177,9 +212,12 @@ def file_evidence(records: list[FunctionRecord], query: str,
             key=lambda row: (-len(query_terms & set(row.code.lower().split())),
                              row.start_line),
         )
+        # File-level evidence is a coarse pointer. Keep two compact callable
+        # snippets so the head can expose several files rather than spending the
+        # whole budget on a single long module.
         snippets = "\n\n".join(
-            f"# lines {row.start_line}-{row.end_line}\n{row.code[:1200]}"
-            for row in members[:3]
+            f"# lines {row.start_line}-{row.end_line}\n{row.code[:600]}"
+            for row in members[:2]
         )
         block = f"### {path_value}\n- File-level RRF score: {score:.8f}\n"
         if snippets:
