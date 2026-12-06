@@ -2,11 +2,16 @@ from __future__ import annotations
 
 import unittest
 from unittest import mock
+from tempfile import TemporaryDirectory
+from pathlib import Path
+import json
+
+import numpy as np
 
 from scripts.s23.code_index import FunctionRecord
 from scripts.s23.hybrid import EvidenceRecord
 from scripts.s23.render import estimate_tokens, render_evidence, render_repair_prompt
-from scripts.s23.stage2_3_retrieval import file_evidence, primary_function_keys
+from scripts.s23.stage2_3_retrieval import dense_scores, file_evidence, primary_function_keys
 
 
 def evidence(name: str, score: float, code: str) -> EvidenceRecord:
@@ -19,6 +24,18 @@ def evidence(name: str, score: float, code: str) -> EvidenceRecord:
 
 
 class RenderTests(unittest.TestCase):
+    def test_missing_version_dense_rows_degrade_to_lexical(self):
+        with TemporaryDirectory() as temporary:
+            dense = Path(temporary)
+            (dense / "docs_ids.json").write_text(json.dumps({"ids": [
+                "owner/repo:different:pkg/a.py"]}))
+            np.save(dense / "docs_seq256_path1.npy", np.ones((1, 4), dtype=np.float32))
+            scores, status = dense_scores(
+                {"case_id": "case", "base_commit": "a" * 40,
+                 "dense_path": str(dense)}, np.ones(4, dtype=np.float32))
+        self.assertEqual(scores, {})
+        self.assertEqual(status, "no_version_scoped_dense_rows")
+
     def test_file_arm_excludes_tests_and_delivers_implementation_head(self):
         def record(path: str, name: str, code: str) -> FunctionRecord:
             return FunctionRecord(

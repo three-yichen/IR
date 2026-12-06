@@ -82,7 +82,7 @@ def primary_function_keys(records: list) -> set[str]:
     return keys
 
 
-def dense_scores(case: dict, vector: np.ndarray) -> dict[str, float]:
+def dense_scores(case: dict, vector: np.ndarray) -> tuple[dict[str, float], str | None]:
     dense = local_path(case["dense_path"])
     ids_path = (dense / "docs_ids.json" if dense.is_dir() else Path(
         "/home/three/ir-work/cache/swerank/docs_ids.json"))
@@ -98,13 +98,16 @@ def dense_scores(case: dict, vector: np.ndarray) -> dict[str, float]:
         if commit.startswith(doc_commit) or doc_commit.startswith(commit[:8]):
             eligible.append((row, path))
     if not eligible:
-        raise RuntimeError(f"no Dense rows for {case['case_id']} at {commit}")
+        # Historical Stage 2.1 assets may lack version-scoped Dense vectors.
+        # This degrades only the semantic signal; lexical, symbol and path
+        # retrieval remain available and the missing signal is recorded below.
+        return {}, "no_version_scoped_dense_rows"
     rows = np.fromiter((row for row, _path in eligible), dtype=np.int64)
     values = np.asarray(matrix[rows], dtype=np.float32) @ vector.astype(np.float32)
     output: dict[str, float] = {}
     for (_row, path), score in zip(eligible, values):
         output[path] = max(output.get(path, float("-inf")), float(score))
-    return output
+    return output, None
 
 
 def function_dense(records: list[FunctionRecord],
@@ -291,6 +294,7 @@ def main() -> None:
     if args.no_dense:
         model = None
         dense = {}
+        dense_status = "disabled"
     else:
         os.environ.pop("PYTHONPATH", None)
         from sentence_transformers import SentenceTransformer
@@ -298,7 +302,7 @@ def main() -> None:
         model.max_seq_length = 256
         vector = model.encode([issue], batch_size=1, normalize_embeddings=True,
                               convert_to_numpy=True, show_progress_bar=False)[0]
-        dense = dense_scores(case, vector)
+        dense, dense_status = dense_scores(case, vector)
     if args.method == "file":
         evidence, ledger, ranked_files = file_evidence(records, issue, dense, args.budget)
         functions = []
@@ -316,6 +320,8 @@ def main() -> None:
             "mode": "file_proxy",
             "reason": "bounded function embeddings did not improve dev localization",
         }
+        if dense_status:
+            metadata["function_dense"]["status"] = dense_status
         evidence, ledger = render_evidence(
             functions, budget=args.budget, attempt=args.attempt,
             mandatory_keys=primary_function_keys(functions), snippet_chars=600)
