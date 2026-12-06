@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import os
+import random
 import shutil
 import subprocess
 import sys
@@ -181,6 +182,13 @@ def merge_evidence(first: dict, second: dict) -> dict:
     )
     merged["prompt"] = None
     return merged
+
+
+def randomized_work(tasks: list[dict], arms: list[str], seed: int) -> list[tuple[dict, str]]:
+    """Create a deterministic arm order so case position cannot favor one method."""
+    work = [(task, arm) for task in tasks for arm in arms]
+    random.Random(seed).shuffle(work)
+    return work
 
 
 def rerender_merged_evidence(merged: dict, issue: str, budget: int,
@@ -380,6 +388,8 @@ def main() -> None:
     parser.add_argument("--codex-timeout", type=int, default=600)
     parser.add_argument("--test-timeout", type=int, default=1200)
     parser.add_argument("--context-budget", type=int, default=5000)
+    parser.add_argument("--seed", type=int, default=20261206,
+                        help="fixed seed for randomized arm execution order")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     tasks = json.loads((ROOT / args.tasks).read_text(encoding="utf-8"))
@@ -398,29 +408,29 @@ def main() -> None:
               "arms": args.arms, "definitions": definitions(),
               "model": "gpt-6-sol", "reasoning_effort": "medium",
               "max_attempts": MAX_ATTEMPTS, "codex_timeout": args.codex_timeout,
-              "test_timeout": args.test_timeout, "context_budget": args.context_budget}
+              "test_timeout": args.test_timeout, "context_budget": args.context_budget,
+              "execution_seed": args.seed}
     write_json(run_root / "config.json", config)
     previous_manifest = (json.loads((run_root / "manifest.json").read_text())
                          if args.resume and (run_root / "manifest.json").exists() else {})
     manifest = {"config_sha256": hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest(),
                 "started_at": previous_manifest.get("started_at",
                     time.strftime("%Y-%m-%dT%H:%M:%S%z")), "rows": previous_manifest.get("rows", [])}
-    for task in tasks:
-        for arm in args.arms:
-            target = run_root / "runs" / task["qid"] / arm / "run.json"
-            if args.resume and target.exists():
-                row = json.loads(target.read_text())
-            else:
-                row = run_arm(task, arm, run_root / "runs", results_dir,
-                              args.codex_timeout, args.test_timeout, args.context_budget,
-                              args.resume)
-            manifest["rows"] = [existing for existing in manifest["rows"]
-                                if not (existing.get("qid") == task["qid"]
-                                        and existing.get("arm") == arm)]
-            manifest["rows"].append(row)
-            write_json(run_root / "manifest.json", manifest)
-            print(json.dumps({"qid": task["qid"], "arm": arm,
-                              "resolved": row["resolved"], "seconds": row["seconds"]}), flush=True)
+    for task, arm in randomized_work(tasks, args.arms, args.seed):
+        target = run_root / "runs" / task["qid"] / arm / "run.json"
+        if args.resume and target.exists():
+            row = json.loads(target.read_text())
+        else:
+            row = run_arm(task, arm, run_root / "runs", results_dir,
+                          args.codex_timeout, args.test_timeout, args.context_budget,
+                          args.resume)
+        manifest["rows"] = [existing for existing in manifest["rows"]
+                            if not (existing.get("qid") == task["qid"]
+                                    and existing.get("arm") == arm)]
+        manifest["rows"].append(row)
+        write_json(run_root / "manifest.json", manifest)
+        print(json.dumps({"qid": task["qid"], "arm": arm,
+                          "resolved": row["resolved"], "seconds": row["seconds"]}), flush=True)
     manifest["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     write_json(run_root / "manifest.json", manifest)
 

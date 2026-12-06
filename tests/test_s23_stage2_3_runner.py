@@ -6,12 +6,21 @@ from tempfile import TemporaryDirectory
 
 from scripts.feedback.repair import render_context
 from scripts.repair.run_stage2_3_experiment import (
-    classify_failure, merge_evidence, rerender_merged_evidence,
+    classify_failure, merge_evidence, randomized_work, rerender_merged_evidence,
 )
 from scripts.s23.stage2_3_retrieval import file_context_rows
 
 
 class Stage23RunnerTests(unittest.TestCase):
+    def test_execution_order_is_randomized_and_reproducible(self):
+        tasks = [{"qid": "a"}, {"qid": "b"}, {"qid": "c"}]
+        arms = ["S23-A", "S23-B", "S23-C", "S23-D", "S23-E"]
+        first = randomized_work(tasks, arms, 20261206)
+        second = randomized_work(tasks, arms, 20261206)
+        self.assertEqual(first, second)
+        self.assertNotEqual(first, [(task, arm) for task in tasks for arm in arms])
+        self.assertEqual(len(first), 15)
+
     def test_context_ablation_uses_ranked_rows_without_optimized_prompt(self):
         retrieval = {"prompt": "optimized",
                      "ranked": [{"rank": 1, "path": "a.py", "score": 1,
