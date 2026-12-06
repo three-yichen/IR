@@ -124,6 +124,24 @@ class PatchCaptureTests(unittest.TestCase):
             self.assertIn("a.py", capture["patch_paths"])
             self.assertIn("new_module.py", capture["patch_paths"])
 
+    def test_generated_pytest_tree_is_excluded_from_candidate_patch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            workspace = Path(temp) / "ws"
+            init_repo(workspace)
+            (workspace / "source.py").write_text("value = 1\n")
+            run_git("add", "-A", cwd=workspace)
+            run_git("commit", "-q", "-m", "base", cwd=workspace)
+
+            (workspace / "source.py").write_text("value = 2\n")
+            generated = workspace / ".pytest-tmp" / "root" / "fixture.txt"
+            generated.parent.mkdir(parents=True)
+            generated.write_text("generated\n")
+            with mock.patch.dict(os.environ, {"REPAIR_GIT": "git"}):
+                capture = capture_patch(workspace, ["source.py"])
+
+            self.assertEqual(capture["patch_paths"], ["source.py"])
+            self.assertEqual(capture["excluded_generated_paths"], [".pytest-tmp/root/fixture.txt"])
+
 
 class ArmBudgetTests(unittest.TestCase):
     def test_each_attempt_uses_a_unique_workspace_outside_run_metadata(self):

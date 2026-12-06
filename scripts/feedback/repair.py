@@ -218,6 +218,12 @@ def status_paths(workspace: Path) -> tuple[list[str], str]:
     return paths, raw.replace("\0", "\n")
 
 
+def is_generated_test_artifact(path: str) -> bool:
+    """Reject test-runner output that is not part of the candidate patch."""
+    parts = Path(path).parts
+    return any(part.startswith((".pytest-tmp", ".tox", "htmlcov")) for part in parts)
+
+
 def capture_patch(workspace: Path, event_paths: list[str]) -> dict:
     """Reconcile structured events, git status and the final patch.
 
@@ -227,7 +233,9 @@ def capture_patch(workspace: Path, event_paths: list[str]) -> dict:
     """
     status_list, raw_status = status_paths(workspace)
     candidates = list(dict.fromkeys([*event_paths, *status_list]))
-    candidates = [path for path in candidates if path and not path.startswith(".scratch")]
+    excluded = [path for path in candidates if is_generated_test_artifact(path)]
+    candidates = [path for path in candidates if path and not path.startswith(".scratch")
+                  and not is_generated_test_artifact(path)]
     if candidates:
         # Intent-to-add makes new files visible to "git diff" without staging content.
         untracked = [path for path in candidates
@@ -246,6 +254,7 @@ def capture_patch(workspace: Path, event_paths: list[str]) -> dict:
         "missing_after_run": [path for path in candidates if not (workspace / path).exists()],
         "events_without_git_change": [path for path in event_paths if path not in set(status_list)],
         "git_changes_without_event": [path for path in status_list if path not in set(event_paths)],
+        "excluded_generated_paths": excluded,
         "patch": diff,
         "patch_paths": sorted({line[6:] for line in diff.splitlines() if line.startswith("+++ b/")}),
     }
@@ -367,6 +376,7 @@ def main() -> None:
               "git_status_paths": capture["git_status_paths"],
               "events_without_git_change": capture["events_without_git_change"],
               "git_changes_without_event": capture["git_changes_without_event"],
+              "excluded_generated_paths": capture["excluded_generated_paths"],
               "worktree_dirty": bool(capture["git_status_paths"]),
               "patch_bytes": len(diff), "patch_lines": diff.count("\n"), "prompt_chars": len(text),
               "evidence_mode": "ir" if retrieval else "native",
