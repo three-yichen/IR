@@ -299,25 +299,19 @@ def main() -> None:
                                        not args.no_context_optimization), feedback,
                   evidence_mode="ir" if retrieval else "native")
     if retrieval and retrieval.get("prompt"):
-        # The Stage 2.3 renderer already enforces the evidence token budget and
-        # produces the complete prompt. Do not wrap it in a second, different
-        # prompt template that may exclude or contradict its evidence.
-        text = str(retrieval["prompt"])
-        text += "\n\n## Task\n" + (
-            "The current repository is the entire available experiment. Do not inspect "
-            "parent directories, other runs, hidden test patches, or results from another arm. "
-            "Do not inspect installed packages outside this repository, search the machine for "
-            "Python environments or build artifacts, build the project, or run its test suite. "
-            "Use the supplied evidence to identify the target function and its callers/callees. "
-            "Keep the change minimal and do not reformat unrelated code. When you are done, stop.")
         if args.no_context_optimization:
             # S23-G keeps the complete ranked file context and deliberately drops
             # the optimized function-level pack. This is a paired ablation, not a
             # second definition of the main system.
             text = prompt(issue, render_context(retrieval, context_limit, False), feedback,
                           evidence_mode="ir")
-        elif feedback:
-            text += "\n\n## Result of your previous attempt (real test run)\n" + feedback.strip()
+        else:
+            # The renderer already enforces the evidence token budget and includes
+            # the shared task instructions. Preserve it verbatim and append only
+            # the real failure result in the second round.
+            text = str(retrieval["prompt"])
+            if feedback:
+                text += "\n\n## Result of your previous attempt (real test run)\n" + feedback.strip()
         injected, delivery_error = verify_context_delivery(
             text, retrieval.get("context_ledger"))
     else:
