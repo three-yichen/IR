@@ -7,11 +7,25 @@ from tempfile import TemporaryDirectory
 from scripts.feedback.repair import render_context
 from scripts.repair.run_stage2_3_experiment import (
     classify_failure, merge_evidence, randomized_work, rerender_merged_evidence,
+    run_work_item,
 )
 from scripts.s23.stage2_3_retrieval import file_context_rows
 
 
 class Stage23RunnerTests(unittest.TestCase):
+    def test_parallel_jobs_are_isolated_and_can_reuse_completed_arm(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            completed = root / "runs" / "case" / "S23-A" / "run.json"
+            completed.parent.mkdir(parents=True)
+            completed.write_text('{"qid": "case", "arm": "S23-A", "resolved": true}')
+            args = type("Args", (), {
+                "run_root": str(root), "resume": True, "codex_timeout": 1,
+                "test_timeout": 1, "context_budget": 5000,
+            })()
+            row = run_work_item(({"qid": "case"}, "S23-A"), args)
+        self.assertTrue(row["resolved"])
+
     def test_execution_order_is_randomized_and_reproducible(self):
         tasks = [{"qid": "a"}, {"qid": "b"}, {"qid": "c"}]
         arms = ["S23-A", "S23-B", "S23-C", "S23-D", "S23-E"]

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -10,6 +11,7 @@ import random
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import uuid
 from pathlib import Path
@@ -29,6 +31,7 @@ from scripts.s23.stage2_3_retrieval import primary_function_keys  # noqa: E402
 PY = sys.executable
 MAX_ATTEMPTS = 2
 AGENT_ROOT = ROOT.parent / ".ir_agent_workspaces"
+MANIFEST_LOCK = threading.Lock()
 
 
 def run(args: list[str], timeout: int) -> dict:
@@ -189,6 +192,18 @@ def randomized_work(tasks: list[dict], arms: list[str], seed: int) -> list[tuple
     work = [(task, arm) for task in tasks for arm in arms]
     random.Random(seed).shuffle(work)
     return work
+
+
+def run_work_item(work: tuple[dict, str], args) -> dict:
+    """Execute one isolated arm; concurrent callers share only durable manifests."""
+    task, arm = work
+    run_root = ROOT / args.run_root
+    target = run_root / "runs" / task["qid"] / arm / "run.json"
+    if args.resume and target.exists():
+        return json.loads(target.read_text())
+    return run_arm(task, arm, run_root / "runs", run_root / "results",
+                   args.codex_timeout, args.test_timeout, args.context_budget,
+                   args.resume)
 
 
 def rerender_merged_evidence(merged: dict, issue: str, budget: int,
@@ -390,6 +405,8 @@ def main() -> None:
     parser.add_argument("--context-budget", type=int, default=5000)
     parser.add_argument("--seed", type=int, default=20261206,
                         help="fixed seed for randomized arm execution order")
+    parser.add_argument("--jobs", type=int, default=1,
+                        help="number of isolated arms to execute concurrently")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     tasks = json.loads((ROOT / args.tasks).read_text(encoding="utf-8"))
@@ -409,28 +426,27 @@ def main() -> None:
               "model": "gpt-6-sol", "reasoning_effort": "medium",
               "max_attempts": MAX_ATTEMPTS, "codex_timeout": args.codex_timeout,
               "test_timeout": args.test_timeout, "context_budget": args.context_budget,
-              "execution_seed": args.seed}
+              "execution_seed": args.seed, "jobs": args.jobs}
     write_json(run_root / "config.json", config)
     previous_manifest = (json.loads((run_root / "manifest.json").read_text())
                          if args.resume and (run_root / "manifest.json").exists() else {})
     manifest = {"config_sha256": hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest(),
                 "started_at": previous_manifest.get("started_at",
                     time.strftime("%Y-%m-%dT%H:%M:%S%z")), "rows": previous_manifest.get("rows", [])}
-    for task, arm in randomized_work(tasks, args.arms, args.seed):
-        target = run_root / "runs" / task["qid"] / arm / "run.json"
-        if args.resume and target.exists():
-            row = json.loads(target.read_text())
-        else:
-            row = run_arm(task, arm, run_root / "runs", results_dir,
-                          args.codex_timeout, args.test_timeout, args.context_budget,
-                          args.resume)
-        manifest["rows"] = [existing for existing in manifest["rows"]
-                            if not (existing.get("qid") == task["qid"]
-                                    and existing.get("arm") == arm)]
-        manifest["rows"].append(row)
-        write_json(run_root / "manifest.json", manifest)
-        print(json.dumps({"qid": task["qid"], "arm": arm,
-                          "resolved": row["resolved"], "seconds": row["seconds"]}), flush=True)
+    work = randomized_work(tasks, args.arms, args.seed)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+        futures = {pool.submit(run_work_item, item, args): item for item in work}
+        for future in concurrent.futures.as_completed(futures):
+            task, arm = futures[future]
+            row = future.result()
+            with MANIFEST_LOCK:
+                manifest["rows"] = [existing for existing in manifest["rows"]
+                                    if not (existing.get("qid") == task["qid"]
+                                            and existing.get("arm") == arm)]
+                manifest["rows"].append(row)
+                write_json(run_root / "manifest.json", manifest)
+            print(json.dumps({"qid": task["qid"], "arm": arm,
+                              "resolved": row["resolved"], "seconds": row["seconds"]}), flush=True)
     manifest["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     write_json(run_root / "manifest.json", manifest)
 
