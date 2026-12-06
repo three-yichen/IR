@@ -1,4 +1,4 @@
-﻿"""Function-aware hybrid retrieval over file, symbol and structural signals."""
+"""Function-aware hybrid retrieval over file, symbol and structural signals."""
 
 from __future__ import annotations
 
@@ -29,6 +29,9 @@ class HybridWeights:
     rrf_k: int = RRF_K
     file_candidates: int = 50
     function_candidates: int = 20
+    dense_files: int = 12
+    dense_functions_per_file: int = 12
+    dense_function_limit: int = 96
     test_candidates: int = 3
     graph_hops: int = 1
 
@@ -261,11 +264,64 @@ def function_path(function_id: str, record_map: dict[str, FunctionRecord]) -> st
 
 
 def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict[str, float] | None = None,
-                weights: HybridWeights | None = None) -> tuple[list[EvidenceRecord], dict]:
+                weights: HybridWeights | None = None,
+                dense_scorer: object | None = None,
+                coarse_file_ranking: list[tuple[str, float]] | None = None
+                ) -> tuple[list[EvidenceRecord], dict]:
     weights = weights or HybridWeights()
     record_map = {record.function_id: record for record in records}
     implementation_records = [record for record in records if not is_test_record(record)]
     test_records = [record for record in records if is_test_record(record)]
+    if coarse_file_ranking is not None:
+        file_order = list(coarse_file_ranking)
+    else:
+        file_order = []
+    if dense_scorer is not None and dense_scores is None:
+        coarse_rankings = {
+            "bm25": bm25_ranking(query, implementation_records),
+            "symbol": symbol_ranking(query, implementation_records),
+            "path": path_ranking(query, implementation_records),
+        }
+        coarse_files: dict[str, float] = defaultdict(float)
+        for name, ranking in coarse_rankings.items():
+            for rank, (item, _score) in enumerate(ranking, start=1):
+                path = item if name == "path" else function_path(item, record_map)
+                coarse_files[path] += 0.25 / (RRF_K + rank)
+        if not file_order:
+            file_order = sorted(coarse_files.items(), key=lambda item: (-item[1], item[0]))
+        selected_files = {path for path, _score in file_order[:weights.dense_files]}
+        # Dense reranking is the expensive stage. Keep the coarse file breadth, but
+        # encode only a bounded lexical/symbol neighborhood inside each file.
+        bm25_by_path: dict[str, list[str]] = defaultdict(list)
+        symbol_by_path: dict[str, list[str]] = defaultdict(list)
+        path_by_path: dict[str, list[str]] = defaultdict(list)
+        for function_id, _score in coarse_rankings["bm25"]:
+            bm25_by_path[record_map[function_id].path].append(function_id)
+        for function_id, _score in coarse_rankings["symbol"]:
+            symbol_by_path[record_map[function_id].path].append(function_id)
+        for function_id in implementation_records:
+            path_by_path[function_id.path].append(function_id.function_id)
+        dense_ids: list[str] = []
+        for path, _score in file_order[:weights.file_candidates]:
+            # Dense uses a smaller set of the best files, but the final candidate
+            # pool retains the full coarse file top-k. These are distinct stages.
+            if path not in selected_files:
+                continue
+            seeds = list(dict.fromkeys(
+                bm25_by_path[path] + symbol_by_path[path] + path_by_path[path]))
+            for function_id in seeds[:weights.dense_functions_per_file]:
+                if function_id not in dense_ids:
+                    dense_ids.append(function_id)
+            if len(dense_ids) >= weights.dense_function_limit:
+                break
+        selected_ids = set(dense_ids[:weights.dense_function_limit])
+        dense_records = [record_map[function_id] for function_id in selected_ids]
+        dense_scores, dense_audit = dense_scorer(selected_files, dense_records)
+        dense_audit = {**dense_audit, "dense_files": len(selected_files),
+                       "dense_function_limit": weights.dense_function_limit,
+                       "dense_functions_per_file": weights.dense_functions_per_file}
+    else:
+        dense_audit = {}
     dense = [(key, score) for key, score in (dense_scores or {}).items()
              if key in record_map and not is_test_record(record_map[key])]
     public_tests = test_ranking(query, test_records)[:weights.test_candidates]
@@ -281,7 +337,17 @@ def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict
         for rank, (item, _score) in enumerate(ranking, start=1):
             path = item if name == "path" else function_path(item, record_map)
             file_scores[path] += 0.25 / (RRF_K + rank)
-    file_order = sorted(file_scores.items(), key=lambda item: (-item[1], item[0]))
+    if coarse_file_ranking is not None:
+        # Preserve the coarse stage as a rank prior. The final ordering may also
+        # reflect function agreement; raw scores from incomparable retrievers are
+        # never added together.
+        coarse_position = {path: rank for rank, (path, _score)
+                           in enumerate(coarse_file_ranking, 1)}
+        file_order = sorted(coarse_file_ranking, key=lambda item: (
+            coarse_position[item[0]] - 0.35 * file_scores.get(item[0], 0.0),
+            item[0]))
+    else:
+        file_order = sorted(file_scores.items(), key=lambda item: (-item[1], item[0]))
     # A file must never crowd out every function from another file merely because
     # several matching symbols share it. Keep a small function-level reserve from the
     # remaining file candidates, preserving the coarse-to-fine stage boundary.
@@ -310,6 +376,8 @@ def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict
     output = []
     rank_maps = {name: {item: rank for rank, (item, _) in enumerate(values, 1)}
                  for name, values in rankings.items()}
+    coarse_rank = ({path: rank for rank, (path, _score) in enumerate(coarse_file_ranking, 1)}
+                   if coarse_file_ranking is not None else {})
     for rank, (function_id, score) in enumerate(fused, start=1):
         record = record_map[function_id]
         rationale = []
@@ -324,6 +392,8 @@ def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict
         agreement = sum(function_id in rank_maps[name]
                         for name in ("bm25", "dense", "symbol", "path", "graph", "test"))
         score *= 1.0 + weights.rerank * agreement / max(1, len(rankings))
+        if coarse_rank:
+            score *= 1.0 + 0.15 / (RRF_K + coarse_rank.get(record.path, len(coarse_rank) + 1))
         output.append(EvidenceRecord(
             path=record.path, function_id=function_id, qualified_name=record.qualified_name,
             parent_class=record.parent_class, parent_module=record.parent_module,
@@ -375,6 +445,8 @@ def hybrid_rank(query: str, records: list[FunctionRecord], *, dense_scores: dict
                 signals={}, ranks={}, final_score=0.0,
                 evidence_kind="file_reference"))
     metadata = {"weights": weights.to_dict(), "files_considered": len(file_top),
+                "coarse_file_ranking": bool(coarse_file_ranking),
                 "functions_considered": len(records), "signal_candidates":
-                {name: len(values) for name, values in rankings.items()}}
+                {name: len(values) for name, values in rankings.items()},
+                "function_dense": dense_audit}
     return output, metadata

@@ -10,6 +10,7 @@ uses it by default so that results never mix versions of the same path.
 from __future__ import annotations
 
 import json
+import os
 import pickle
 import threading
 import time
@@ -200,8 +201,43 @@ class SnapshotIndex:
     def bm25(self) -> BM25:
         if self._bm25 is None:
             started = time.perf_counter()
-            docs = [tokenize(f"{f}\n{(self.root / f).read_text(errors='replace')}") for f in self.files]
-            self._bm25 = BM25(docs)
+            # Keep the cache outside the agent-visible work tree. Otherwise Codex
+            # could inspect it, and the experiment source tree would become dirty.
+            cache_root = Path(os.environ.get("IR_WORK", str(WORK))) / "cache" / "bm25"
+            cache_key = __import__("hashlib").sha256(
+                f"{self.repo}:{self.full_commit}:{self.scope}".encode()).hexdigest()
+            cache_path = cache_root / f"{cache_key}.pkl"
+            fingerprint = {
+                "repo": self.repo, "commit": self.commit,
+                "scope": self.scope, "files": len(self.files),
+                "file_list_sha256": __import__("hashlib").sha256(
+                    "\n".join(self.files).encode("utf-8", "surrogateescape")).hexdigest(),
+                "max_chars": 30000,
+            }
+            cached = None
+            try:
+                if cache_path.is_file():
+                    with cache_path.open("rb") as handle:
+                        payload = pickle.load(handle)
+                    if payload.get("fingerprint") == fingerprint:
+                        cached = payload.get("bm25")
+            except (OSError, pickle.UnpicklingError, AttributeError):
+                cached = None
+            if cached is not None:
+                self._bm25 = cached
+            else:
+                docs = [tokenize(f"{f}\n{(self.root / f).read_text(errors='replace')[:30000]}")
+                        for f in self.files]
+                self._bm25 = BM25(docs)
+                try:
+                    cache_path.parent.mkdir(parents=True, exist_ok=True)
+                    temporary = cache_path.with_suffix(".tmp")
+                    with temporary.open("wb") as handle:
+                        pickle.dump({"fingerprint": fingerprint, "bm25": self._bm25},
+                                    handle, protocol=pickle.HIGHEST_PROTOCOL)
+                    temporary.replace(cache_path)
+                except OSError:
+                    pass
             self.bm25_build_seconds = time.perf_counter() - started
         return self._bm25
 

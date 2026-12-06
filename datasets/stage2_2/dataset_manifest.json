@@ -969,14 +969,14 @@
       "gold_path": "/home/three/ir-work/feedback/gold/django__django-13033.json",
       "issue_path": "/home/three/ir-work/feedback/issues/django__django-13033.md",
       "test_spec_path": "/home/three/ir-work/feedback/gold/django__django-13033.json",
-      "index_path": "results/eval/stage2_1_index/django__django-13033/retrieval.json",
+      "index_path": "/home/three/ir-work/s23/indexes/django__django-13033",
       "dense_path": "/home/three/ir-work/cache/swerank/docs_seq256_path1.npy",
       "official_evidence": "results/eval/stage2_2_merged_task_gates.json",
       "source_path_exists": true,
       "gold_path_exists": true,
       "issue_path_exists": true,
       "test_spec_exists": true,
-      "index_exists": false,
+      "index_exists": true,
       "dense_exists": false,
       "official_evidence_exists": true,
       "legacy_results": [
@@ -1020,7 +1020,9 @@
         "docker_gold": "PASS",
         "formal_ready": true
       },
-      "docker_image": "fb-django310:latest"
+      "docker_image": "fb-django310:latest",
+      "legacy_index_record": "results/eval/stage2_1_index/django__django-13033/retrieval.json",
+      "function_index_status": "BUILT"
     },
     {
       "case_id": "django__django-14053",
@@ -1038,14 +1040,14 @@
       "gold_path": "/home/three/ir-work/feedback/gold/django__django-14053.json",
       "issue_path": "/home/three/ir-work/feedback/issues/django__django-14053.md",
       "test_spec_path": "/home/three/ir-work/feedback/gold/django__django-14053.json",
-      "index_path": "results/eval/stage2_1_index/django__django-14053/retrieval.json",
+      "index_path": "/home/three/ir-work/s23/indexes/django__django-14053",
       "dense_path": "/home/three/ir-work/cache/swerank/docs_seq256_path1.npy",
       "official_evidence": "results/eval/stage2_2_merged_task_gates.json",
       "source_path_exists": true,
       "gold_path_exists": true,
       "issue_path_exists": true,
       "test_spec_exists": true,
-      "index_exists": false,
+      "index_exists": true,
       "dense_exists": false,
       "official_evidence_exists": true,
       "legacy_results": [
@@ -1089,7 +1091,9 @@
         "docker_gold": "PASS",
         "formal_ready": true
       },
-      "docker_image": "fb-django310:latest"
+      "docker_image": "fb-django310:latest",
+      "legacy_index_record": "results/eval/stage2_1_index/django__django-14053/retrieval.json",
+      "function_index_status": "BUILT"
     },
     {
       "case_id": "django__django-10880",
@@ -1107,14 +1111,14 @@
       "gold_path": "/home/three/ir-work/feedback/gold/django__django-10880.json",
       "issue_path": "/home/three/ir-work/feedback/issues/django__django-10880.md",
       "test_spec_path": "/home/three/ir-work/feedback/gold/django__django-10880.json",
-      "index_path": "results/eval/stage2_1_index/django__django-10880/retrieval.json",
+      "index_path": "/home/three/ir-work/s23/indexes/django__django-10880",
       "dense_path": "/home/three/ir-work/cache/swerank/docs_seq256_path1.npy",
       "official_evidence": "results/eval/stage2_2_merged_task_gates.json",
       "source_path_exists": true,
       "gold_path_exists": true,
       "issue_path_exists": true,
       "test_spec_exists": true,
-      "index_exists": false,
+      "index_exists": true,
       "dense_exists": false,
       "official_evidence_exists": true,
       "legacy_results": [
@@ -1156,7 +1160,9 @@
         "docker_gold": "PASS",
         "formal_ready": true
       },
-      "docker_image": "fb-django310:latest"
+      "docker_image": "fb-django310:latest",
+      "legacy_index_record": "results/eval/stage2_1_index/django__django-10880/retrieval.json",
+      "function_index_status": "BUILT"
     },
     {
       "case_id": "django__django-16408",
@@ -1174,14 +1180,14 @@
       "gold_path": "/home/three/ir-work/feedback/gold/django__django-16408.json",
       "issue_path": "/home/three/ir-work/feedback/issues/django__django-16408.md",
       "test_spec_path": "/home/three/ir-work/feedback/gold/django__django-16408.json",
-      "index_path": "results/eval/stage2_1_index/django__django-16408/retrieval.json",
+      "index_path": "/home/three/ir-work/s23/indexes/django__django-16408",
       "dense_path": "/home/three/ir-work/cache/swerank/docs_seq256_path1.npy",
       "official_evidence": "results/eval/stage2_2_merged_task_gates.json",
       "source_path_exists": true,
       "gold_path_exists": true,
       "issue_path_exists": true,
       "test_spec_exists": true,
-      "index_exists": false,
+      "index_exists": true,
       "dense_exists": false,
       "official_evidence_exists": true,
       "legacy_results": [
@@ -1225,7 +1231,9 @@
         "docker_gold": "PASS",
         "formal_ready": true
       },
-      "docker_image": "fb-django310:latest"
+      "docker_image": "fb-django310:latest",
+      "legacy_index_record": "results/eval/stage2_1_index/django__django-16408/retrieval.json",
+      "function_index_status": "BUILT"
     },
     {
       "case_id": "django__django-12851",
@@ -1243,14 +1251,14 @@
       "gold_path": "/home/three/ir-work/feedback/gold/django__django-12851.json",
       "issue_path": "/home/three/ir-work/feedback/issues/django__django-12851.md",
       "test_spec_path": "/home/three/ir-work/feedback/gold/django__django-12851.json",
-      "index_path": "results/eval/stage2_1_index/django__django-12851/retrieval.json",
+      "index_path": "/home/three/ir-work/s23/indexes/django__django-12851",
       "dense_path": "/home/three/ir-work/cache/swerank/docs_seq256_path1.npy",
       "official_evidence": "results/eval/stage2_2_merged_task_gates.json",
       "source_path_exists": true,
       "gold_path_exists": true,
       "issue_path_exists": true,
       "test_spec_exists": true,
-      "index_exists": false,
+      "index_exists": true,
       "dense_exists": false,
       "official_evidence_exists": true,
       "legacy_results": [
@@ -1293,7 +1301,9 @@
         "docker_gold": "PASS",
         "formal_ready": true
       },
-      "docker_image": "fb-django310:latest"
+      "docker_image": "fb-django310:latest",
+      "legacy_index_record": "results/eval/stage2_1_index/django__django-12851/retrieval.json",
+      "function_index_status": "BUILT"
     },
     {
       "case_id": "sphinx-doc__sphinx-9698",
@@ -1311,14 +1321,14 @@
       "gold_path": "/home/three/ir-work/feedback/gold/sphinx-doc__sphinx-9698.json",
       "issue_path": "/home/three/ir-work/feedback/issues/sphinx-doc__sphinx-9698.md",
       "test_spec_path": "/home/three/ir-work/feedback/gold/sphinx-doc__sphinx-9698.json",
-      "index_path": "results/eval/stage2_1_index/sphinx-doc__sphinx-9698/retrieval.json",
+      "index_path": "/home/three/ir-work/s23/indexes/sphinx-doc__sphinx-9698",
       "dense_path": "/home/three/ir-work/cache/swerank/docs_seq256_path1.npy",
       "official_evidence": "results/eval/stage2_2_merged_task_gates.json",
       "source_path_exists": true,
       "gold_path_exists": true,
       "issue_path_exists": true,
       "test_spec_exists": true,
-      "index_exists": false,
+      "index_exists": true,
       "dense_exists": false,
       "official_evidence_exists": true,
       "legacy_results": [
@@ -1360,7 +1370,9 @@
         "docker_gold": "PASS",
         "formal_ready": true
       },
-      "docker_image": "fb-sphinx39:latest"
+      "docker_image": "fb-sphinx39:latest",
+      "legacy_index_record": "results/eval/stage2_1_index/sphinx-doc__sphinx-9698/retrieval.json",
+      "function_index_status": "BUILT"
     },
     {
       "case_id": "sphinx-doc__sphinx-9128",
@@ -1378,14 +1390,14 @@
       "gold_path": "/home/three/ir-work/feedback/gold/sphinx-doc__sphinx-9128.json",
       "issue_path": "/home/three/ir-work/feedback/issues/sphinx-doc__sphinx-9128.md",
       "test_spec_path": "/home/three/ir-work/feedback/gold/sphinx-doc__sphinx-9128.json",
-      "index_path": "results/eval/stage2_1_index/sphinx-doc__sphinx-9128/retrieval.json",
+      "index_path": "/home/three/ir-work/s23/indexes/sphinx-doc__sphinx-9128",
       "dense_path": "/home/three/ir-work/cache/swerank/docs_seq256_path1.npy",
       "official_evidence": "results/eval/stage2_2_merged_task_gates.json",
       "source_path_exists": true,
       "gold_path_exists": true,
       "issue_path_exists": true,
       "test_spec_exists": true,
-      "index_exists": false,
+      "index_exists": true,
       "dense_exists": false,
       "official_evidence_exists": true,
       "legacy_results": [
@@ -1427,7 +1439,9 @@
         "docker_gold": "PASS",
         "formal_ready": true
       },
-      "docker_image": "fb-sphinx39:latest"
+      "docker_image": "fb-sphinx39:latest",
+      "legacy_index_record": "results/eval/stage2_1_index/sphinx-doc__sphinx-9128/retrieval.json",
+      "function_index_status": "BUILT"
     },
     {
       "case_id": "sphinx-doc__sphinx-8264",
@@ -1445,14 +1459,14 @@
       "gold_path": "/home/three/ir-work/feedback/gold/sphinx-doc__sphinx-8264.json",
       "issue_path": "/home/three/ir-work/feedback/issues/sphinx-doc__sphinx-8264.md",
       "test_spec_path": "/home/three/ir-work/feedback/gold/sphinx-doc__sphinx-8264.json",
-      "index_path": "results/eval/stage2_1_index/sphinx-doc__sphinx-8264/retrieval.json",
+      "index_path": "/home/three/ir-work/s23/indexes/sphinx-doc__sphinx-8264",
       "dense_path": "/home/three/ir-work/cache/swerank/docs_seq256_path1.npy",
       "official_evidence": "results/eval/stage2_2_merged_task_gates.json",
       "source_path_exists": true,
       "gold_path_exists": true,
       "issue_path_exists": true,
       "test_spec_exists": true,
-      "index_exists": false,
+      "index_exists": true,
       "dense_exists": false,
       "official_evidence_exists": true,
       "legacy_results": [
@@ -1494,7 +1508,9 @@
         "docker_gold": "PASS",
         "formal_ready": true
       },
-      "docker_image": "fb-sphinx39:latest"
+      "docker_image": "fb-sphinx39:latest",
+      "legacy_index_record": "results/eval/stage2_1_index/sphinx-doc__sphinx-8264/retrieval.json",
+      "function_index_status": "BUILT"
     },
     {
       "case_id": "sphinx-doc__sphinx-7501",
@@ -1512,14 +1528,14 @@
       "gold_path": "/home/three/ir-work/feedback/gold/sphinx-doc__sphinx-7501.json",
       "issue_path": "/home/three/ir-work/feedback/issues/sphinx-doc__sphinx-7501.md",
       "test_spec_path": "/home/three/ir-work/feedback/gold/sphinx-doc__sphinx-7501.json",
-      "index_path": "results/eval/stage2_1_index/sphinx-doc__sphinx-7501/retrieval.json",
+      "index_path": "/home/three/ir-work/s23/indexes/sphinx-doc__sphinx-7501",
       "dense_path": "/home/three/ir-work/cache/swerank/docs_seq256_path1.npy",
       "official_evidence": "results/eval/stage2_2_merged_task_gates.json",
       "source_path_exists": true,
       "gold_path_exists": true,
       "issue_path_exists": true,
       "test_spec_exists": true,
-      "index_exists": false,
+      "index_exists": true,
       "dense_exists": false,
       "official_evidence_exists": true,
       "legacy_results": [
@@ -1561,7 +1577,9 @@
         "docker_gold": "PASS",
         "formal_ready": true
       },
-      "docker_image": "fb-sphinx39:latest"
+      "docker_image": "fb-sphinx39:latest",
+      "legacy_index_record": "results/eval/stage2_1_index/sphinx-doc__sphinx-7501/retrieval.json",
+      "function_index_status": "BUILT"
     }
   ],
   "historical_verification": {

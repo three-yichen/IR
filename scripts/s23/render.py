@@ -13,9 +13,13 @@ TOKEN_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*|\d+|\S")
 
 
 def estimate_tokens(text: str) -> int:
-    """Deterministic conservative proxy for context budgeting, not API usage."""
-    return max(1, (len(TOKEN_RE.findall(text)) + APPROX_CHARS_PER_TOKEN - 1)
-               // APPROX_CHARS_PER_TOKEN)
+    """Conservative proxy for code/English tokenizer context budgeting.
+
+    Counting only lexical tokens badly understates punctuation-heavy code. This
+    character-based estimate remains deterministic and deliberately conservative;
+    it is never reported as API usage.
+    """
+    return max(1, (len(text) + 2) // 3 + text.count("\n") // 8)
 
 
 @dataclass
@@ -61,8 +65,9 @@ def evidence_key(item: EvidenceRecord) -> str:
     return item.function_id or f"file:{item.path}:{item.start_line}:{item.end_line}"
 
 
-def render_item(item: EvidenceRecord) -> str:
+def render_item(item: EvidenceRecord, snippet_chars: int | None = None) -> str:
     lines = [f"### {item.path}"]
+    lines.append(f"- Evidence ID: `{evidence_key(item)}`")
     if item.qualified_name:
         lines.append(f"- Function: `{item.qualified_name}`")
         lines.append(f"- Lines: {item.start_line}-{item.end_line}")
@@ -78,7 +83,8 @@ def render_item(item: EvidenceRecord) -> str:
     if item.ranks:
         lines.append("- Signal ranks: " + json.dumps(item.ranks, sort_keys=True))
     if item.snippet:
-        lines += ["```python", item.snippet, "```"]
+        snippet = item.snippet if snippet_chars is None else item.snippet[:snippet_chars]
+        lines += ["```python", snippet, "```"]
     elif item.evidence_kind == "file_reference":
         lines.append("- File reference only; the relevant callable was not retained.")
     return "\n".join(lines)
@@ -86,13 +92,17 @@ def render_item(item: EvidenceRecord) -> str:
 
 def render_evidence(records: list[EvidenceRecord], *, budget: int, attempt: int,
                     prior_delivered: set[str] | None = None,
-                    include_full_file: bool = True) -> tuple[str, ContextLedger]:
+                    include_full_file: bool = True,
+                    mandatory_keys: set[str] | None = None,
+                    snippet_chars: int | None = None) -> tuple[str, ContextLedger]:
     """Pack unique evidence into a fixed budget; later rounds prefer increments."""
     prior = prior_delivered or set()
+    mandatory = mandatory_keys or set()
     ledger = ContextLedger(attempt=attempt, token_budget=budget)
     chosen: list[str] = []
     seen: set[str] = set()
     ordered = sorted(records, key=lambda item: (
+        evidence_key(item) not in mandatory,
         evidence_key(item) in prior,
         item.evidence_kind == "test",
         -item.final_score,
@@ -103,8 +113,11 @@ def render_evidence(records: list[EvidenceRecord], *, budget: int, attempt: int,
             ledger.duplicate_keys.append(key)
             continue
         seen.add(key)
-        block = render_item(item)
+        block = render_item(item, snippet_chars=snippet_chars)
         tokens = estimate_tokens(block)
+        # A caller may pin the highest-ranked primary function from each file.
+        # It still counts against the budget, but a weaker function cannot crowd
+        # it out through ordering or prompt prose.
         retained = ledger.estimated_tokens + tokens <= budget
         ledger.items.append(LedgerItem(
             evidence_key=key, path=item.path, function_id=item.function_id,
@@ -139,8 +152,8 @@ def render_repair_prompt(issue: str, evidence: str, feedback: str | None,
     if feedback:
         parts += ["## Result of your previous attempt (real test run)", feedback.strip(), ""]
     parts += ["## Task",
-              "Edit the repository source so the reported bug is fixed. Work only inside this directory.",
               "The current repository is the entire available experiment. Do not inspect parent directories, other runs, hidden test patches, or results from another arm.",
+              "Do not inspect installed packages outside this repository, search the machine for Python environments or build artifacts, build the project, or run its test suite.",
               "Use the supplied evidence to identify the target function and its callers/callees.",
               "Keep the change minimal and do not reformat unrelated code. When you are done, stop."]
     return "\n".join(parts)

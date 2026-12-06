@@ -1,0 +1,80 @@
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from scripts.feedback.repair import render_context
+from scripts.repair.run_stage2_3_experiment import (
+    classify_failure, merge_evidence, rerender_merged_evidence,
+)
+from scripts.s23.stage2_3_retrieval import file_context_rows
+
+
+class Stage23RunnerTests(unittest.TestCase):
+    def test_context_ablation_uses_ranked_rows_without_optimized_prompt(self):
+        retrieval = {"prompt": "optimized",
+                     "ranked": [{"rank": 1, "path": "a.py", "score": 1,
+                                 "snippet": "print('a')"}]}
+        rendered = render_context(retrieval, context_optimized=False)
+        self.assertIn("a.py", rendered)
+        self.assertNotIn("optimized", rendered)
+
+    def test_context_ablation_is_bounded_and_deduplicated(self):
+        records = [type("Record", (), {
+            "path": "a.py", "start_line": i, "end_line": i + 1,
+            "code": "x" * 2000,
+        })() for i in range(1, 4)]
+        ranked = [("a.py", 3.0)] * 4 + [("b.py", 2.0)]
+        rows = file_context_rows(records, ranked, max_files=1)
+        self.assertEqual([row["path"] for row in rows], ["a.py"])
+        self.assertLess(len(rows[0]["snippet"]), 4000)
+
+    def test_legacy_log_name_is_used_for_failure_attribution(self):
+        with TemporaryDirectory() as temp:
+            out = Path(temp)
+            log = out / "official" / "tests_S23-C-a1.log"
+            log.parent.mkdir(parents=True)
+            log.write_text("AssertionError: expected 2, got 1\n")
+            classification = classify_failure(
+                {"repo": "pkg"}, out, None,
+                {"f2p_passed": 0, "f2p_total": 1, "p2p_regressions": []},
+                {"changed_files": ["pkg/a.py"], "patch_bytes": 20},
+            )
+            self.assertIn("AssertionError", classification["signals"]["exception_types"])
+
+    def test_estimate_tokens_does_not_undercount_code_punctuation(self):
+        from scripts.s23.render import estimate_tokens
+        self.assertGreater(estimate_tokens("x = {'a': [1, 2, 3]}\n" * 100), 300)
+
+    def test_supplemental_evidence_is_deduplicated_and_ranked_paths_refreshed(self):
+        first = {"ranked": [{"path": "a.py"}], "ranked_paths": ["a.py"]}
+        second = {"ranked": [{"path": "a.py"}, {"path": "b.py"}]}
+        merged = merge_evidence(first, second)
+        self.assertEqual(merged["ranked_paths"], ["a.py", "b.py"])
+        self.assertEqual(merged["ranked"][1]["source_round"], "supplemental")
+
+    def test_supplemental_functions_are_merged_and_prompt_rebuilt(self):
+        def fn(function_id, path, score):
+            return {
+                "path": path, "function_id": function_id,
+                "qualified_name": function_id.rsplit(":", 1)[-1],
+                "parent_class": None, "parent_module": path,
+                "start_line": 1, "end_line": 2, "signature": "def f():",
+                "snippet": "def f():\n    return 1", "relations": [],
+                "rationale": ["test"], "signals": {}, "ranks": {},
+                "final_score": score, "evidence_kind": "function",
+            }
+        first = {"functions": [fn("a:one", "a.py", 1.0)], "ranked": []}
+        second = {"functions": [fn("b:two", "b.py", 2.0)],
+                  "ranked": [{"rank": 1, "path": "b.py", "score": 1}]}
+        merged = rerender_merged_evidence(
+            merge_evidence(first, second), "issue", budget=5000, attempt=2)
+        self.assertEqual([row["function_id"] for row in merged["functions"]],
+                         ["b:two", "a:one"])
+        self.assertIn("b:two", merged["prompt"])
+        self.assertEqual(merged["context_ledger"]["attempt"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

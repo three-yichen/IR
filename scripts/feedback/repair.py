@@ -46,23 +46,47 @@ def remove_tree(path: Path) -> None:
 def copy_tree(src: Path, dst: Path) -> None:
     remove_tree(dst)
     dst.mkdir(parents=True, exist_ok=True)
+    if str(src).startswith("/home/"):
+        # Source trees may live on WSL ext4 while attempt worktrees live on the
+        # Windows-visible mount. Use the native filesystem for this one-way copy.
+        copied = subprocess.run(["cp", "-a", str(src).rstrip("/") + "/.", str(dst) + "/"],
+                                capture_output=True, text=True, timeout=900)
+        if copied.returncode != 0:
+            raise RuntimeError(f"source copy failed: {copied.stderr[-1200:]}")
+        subprocess.run([git_bin(), "-C", windows_path(dst), "config",
+                        "core.filemode", "false"], capture_output=True)
+        return
     # /SL keeps the repository's symlinks as links; without it robocopy replaces them
     # with copies of their targets and every run looks dirty before it starts.
     subprocess.run([ROBOCOPY, windows_path(src), windows_path(dst), "/E", "/SL",
                     "/XD", "__pycache__",
                     "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/R:1", "/W:1"], capture_output=True)
+    # Windows mounts do not preserve executable bits; avoid mode-only false patches.
+    subprocess.run([git_bin(), "-C", windows_path(dst), "config",
+                    "core.filemode", "false"], capture_output=True)
 
 
-def render_context(retrieval: dict | None, max_files: int = MAX_CONTEXT_FILES) -> str:
+def prepare_workspace(src: Path, dst: Path, apply_patch: bool,
+                      previous_workspace: Path | None = None) -> None:
+    """Build a fresh attempt from the exact failed worktree when available."""
+    if previous_workspace is not None and previous_workspace.exists():
+        copy_tree(previous_workspace, dst)
+        return
+    copy_tree(src, dst)
+
+
+def render_context(retrieval: dict | None, max_files: int = MAX_CONTEXT_FILES,
+                   context_optimized: bool = True) -> str:
     if retrieval is None:
         return ""
-    if retrieval.get("prompt"):
+    if context_optimized and retrieval.get("prompt"):
         # Stage 2.3 retrieval carries jointly rendered file/function/relationship
         # evidence and an exact ledger. Inject the rendered block verbatim so a
         # correct result cannot be truncated back into a file-only list.
         return str(retrieval["prompt"])
     lines = []
-    for item in retrieval["ranked"][:max_files]:
+    selected = retrieval["ranked"] if not context_optimized else retrieval["ranked"][:max_files]
+    for item in selected:
         snippet = item.get("snippet") or ""
         lines.append("### %d. %s  (score %s)" % (item["rank"], item["path"], item["score"]))
         if snippet:
@@ -75,6 +99,13 @@ def render_context(retrieval: dict | None, max_files: int = MAX_CONTEXT_FILES) -
 
 def verify_context_delivery(text: str, ledger: dict | None) -> tuple[list[str], bool]:
     """Return only evidence whose stable key is present in the final prompt."""
+    if ledger and ledger.get("delivered_keys") and "Evidence ID:" not in text:
+        # Native file retrieval uses file paths as stable evidence identities. Its
+        # prompt carries the path header directly rather than synthetic IDs.
+        delivered = [str(key) for key in ledger.get("delivered_keys") or []]
+        injected = [key for key in delivered
+                    if key in text or (key.startswith("file:") and key[5:] in text)]
+        return injected, len(injected) != len(delivered)
     delivered = list((ledger or {}).get("delivered_keys") or [])
     injected = [str(key) for key in delivered if str(key) in text]
     return injected, len(injected) != len(delivered)
@@ -90,7 +121,7 @@ def prompt(issue: str, context: str, feedback: str | None, evidence_mode: str = 
     ]
     if evidence_mode == "ir":
         parts += [
-            "## Retrieved candidate files (ranked, excerpt only; read the full files yourself)",
+            "## File + function + relationship evidence",
             context.strip() if context.strip() else "(no candidates)",
             "",
         ]
@@ -225,6 +256,8 @@ def main() -> None:
     ap.add_argument("--qid", required=True)
     ap.add_argument("--source-tree", required=True, help="base tree to copy for this attempt")
     ap.add_argument("--apply-patch", default=None, help="patch from the previous attempt to apply first")
+    ap.add_argument("--previous-workspace", default=None,
+                    help="exact worktree from the failed attempt to revise")
     ap.add_argument("--issue-file", required=True)
     ap.add_argument("--retrieval", default=None, help="retrieval JSON; omit for native-Codex arm")
     ap.add_argument("--feedback-file", default=None)
@@ -235,14 +268,23 @@ def main() -> None:
     ap.add_argument("--context-files", type=int, default=MAX_CONTEXT_FILES,
                     help="maximum ranked evidence files injected into this attempt")
     ap.add_argument("--timeout", type=int, default=600)
+    ap.add_argument("--keep-workspace", action="store_true",
+                    help="leave the attempt workspace for official test evaluation")
+    ap.add_argument("--no-context-optimization", action="store_true",
+                    help="S23-G ablation: pass the full ranked file context")
     args = ap.parse_args()
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     workspace = Path(args.workspace) if args.workspace else out / "repo"
     workspace.parent.mkdir(parents=True, exist_ok=True)
-    copy_tree(Path(args.source_tree), workspace)
-    if args.apply_patch:
+    # A failed patch must be revised from the exact worktree and test feedback it
+    # produced. Recopying the pristine source would discard that state.
+    prepare_workspace(Path(args.source_tree), workspace, bool(args.apply_patch),
+                      Path(args.previous_workspace) if args.previous_workspace else None)
+    # When the previous workspace is available it already contains the failed
+    # patch. Reapplying the same diff would duplicate hunks or fail outright.
+    if args.apply_patch and not args.previous_workspace:
         applied = subprocess.run(["patch", "-p1", "--batch", "--forward", "-i", args.apply_patch,
                                   "-d", str(workspace)], capture_output=True, text=True)
         if applied.returncode != 0:
@@ -253,14 +295,28 @@ def main() -> None:
     issue = Path(args.issue_file).read_text()
     feedback = Path(args.feedback_file).read_text() if args.feedback_file else None
     context_limit = max(0, args.context_files)
-    text = prompt(issue, render_context(retrieval, context_limit), feedback,
+    text = prompt(issue, render_context(retrieval, context_limit,
+                                       not args.no_context_optimization), feedback,
                   evidence_mode="ir" if retrieval else "native")
     if retrieval and retrieval.get("prompt"):
         # The Stage 2.3 renderer already enforces the evidence token budget and
         # produces the complete prompt. Do not wrap it in a second, different
         # prompt template that may exclude or contradict its evidence.
         text = str(retrieval["prompt"])
-        if feedback:
+        text += "\n\n## Task\n" + (
+            "The current repository is the entire available experiment. Do not inspect "
+            "parent directories, other runs, hidden test patches, or results from another arm. "
+            "Do not inspect installed packages outside this repository, search the machine for "
+            "Python environments or build artifacts, build the project, or run its test suite. "
+            "Use the supplied evidence to identify the target function and its callers/callees. "
+            "Keep the change minimal and do not reformat unrelated code. When you are done, stop.")
+        if args.no_context_optimization:
+            # S23-G keeps the complete ranked file context and deliberately drops
+            # the optimized function-level pack. This is a paired ablation, not a
+            # second definition of the main system.
+            text = prompt(issue, render_context(retrieval, context_limit, False), feedback,
+                          evidence_mode="ir")
+        elif feedback:
             text += "\n\n## Result of your previous attempt (real test run)\n" + feedback.strip()
         injected, delivery_error = verify_context_delivery(
             text, retrieval.get("context_ledger"))
@@ -268,6 +324,10 @@ def main() -> None:
         injected = ([item["path"] for item in retrieval["ranked"][:context_limit]]
                     if retrieval else [])
         delivery_error = False
+    if retrieval and args.no_context_optimization and feedback:
+        # The ablation changes context granularity, not failure feedback. Keep
+        # the real test result in this arm so C and G differ only by evidence pack.
+        text += "\n\n## Result of your previous attempt (real test run)\n" + feedback.strip()
     (out / "prompt.md").write_text(text)
 
     events = out / "codex_events.jsonl"
@@ -328,4 +388,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

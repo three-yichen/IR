@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.s23.audit_gold_localization import localize, patch_hunks
 from scripts.s23.code_index import FunctionRecord
-from scripts.s23.hybrid import HybridWeights, bm25_ranking, hybrid_rank, is_test_record, path_ranking
+from scripts.s23.hybrid import HybridWeights, bm25_ranking, hybrid_rank, is_test_record
 from scripts.s23.render import render_evidence
 
 
@@ -59,12 +59,20 @@ def load_functions(index: Path) -> list[FunctionRecord]:
     return records
 
 
-def file_dense_scores(case: dict, vector: np.ndarray) -> dict[str, float]:
+def dense_store(case: dict) -> tuple[Path, list[str], np.ndarray]:
     dense = local_path(case["dense_path"])
-    if not dense.is_dir():
-        raise FileNotFoundError(f"case-specific Dense cache missing: {dense}")
-    ids = read_json(dense / "docs_ids.json")["ids"]
-    matrix = np.load(dense / "docs_seq256_path1.npy", mmap_mode="r")
+    if dense.is_dir():
+        ids_path, matrix_path = dense / "docs_ids.json", dense / "docs_seq256_path1.npy"
+    else:
+        shared = Path("/home/three/ir-work/cache/swerank")
+        ids_path, matrix_path = shared / "docs_ids.json", dense
+    if not ids_path.is_file() or not matrix_path.is_file():
+        raise FileNotFoundError(f"Dense cache missing: {ids_path}, {matrix_path}")
+    return ids_path, read_json(ids_path)["ids"], np.load(matrix_path, mmap_mode="r")
+
+
+def file_dense_scores(case: dict, vector: np.ndarray) -> dict[str, float]:
+    _ids_path, ids, matrix = dense_store(case)
     commit = case["base_commit"]
     rows = []
     paths = []
@@ -120,6 +128,8 @@ def score_case(case: dict, weights: HybridWeights, budget: int,
     gold_functions = {
         key for hit in localization["hits"] for key in hit["function_ids"]
     }
+    implementations = [record for record in records if not is_test_record(record)]
+    record_by_id = {record.function_id: record for record in implementations}
     if model is None:
         dense = {}
     else:
@@ -129,8 +139,6 @@ def score_case(case: dict, weights: HybridWeights, budget: int,
     ranked, metadata = hybrid_rank(
         issue, records, dense_scores=function_dense_scores(records, dense),
         weights=weights)
-    implementations = [record for record in records if not is_test_record(record)]
-    record_by_id = {record.function_id: record for record in implementations}
     lexical_by_path = {}
     for function_id, score in bm25_ranking(issue, implementations):
         path = record_by_id[function_id].path
@@ -221,6 +229,7 @@ def main() -> None:
     parser.add_argument("--budget", type=int, default=5000)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--qids", nargs="*")
+    parser.add_argument("--groups", nargs="*")
     parser.add_argument("--no-dense", action="store_true")
     args = parser.parse_args()
     manifest = read_json(ROOT / args.manifest)
@@ -228,10 +237,13 @@ def main() -> None:
     if args.qids:
         wanted = set(args.qids)
         cases = [case for case in cases if case["case_id"] in wanted]
+    if args.groups:
+        wanted = set(args.groups)
+        cases = [case for case in cases if case["group"] in wanted]
     if args.limit:
         cases = cases[:args.limit]
     cases = [case for case in cases if manifest_path(case["index_path"]).is_dir()
-             and (args.no_dense or local_path(case["dense_path"]).is_dir())]
+             and (args.no_dense or local_path(case["dense_path"]).exists())]
     os.environ.pop("PYTHONPATH", None)
     model = None
     if not args.no_dense:

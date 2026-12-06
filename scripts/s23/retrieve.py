@@ -126,8 +126,8 @@ def file_level_rank(records: list[FunctionRecord], query: str,
             file_bm25.append((path, max(values)))
     file_bm25.sort(key=lambda item: (-item[1], item[0]))
     file_dense = sorted(dense.items(), key=lambda item: (-item[1], item[0]))
-    fused = rrf([("bm25", file_bm25, 0.55), ("dense", file_dense, 0.35),
-                 ("path", path_scores, 0.10)], limit=100)
+    fused = rrf([("bm25", file_bm25, 0.80), ("dense", file_dense, 0.15),
+                 ("path", path_scores, 0.05)], limit=100)
     return [{"rank": index, "path": path, "score": score}
             for index, (path, score) in enumerate(fused, 1)]
 

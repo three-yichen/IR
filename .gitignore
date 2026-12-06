@@ -39,3 +39,9 @@ results/repair/**/eval_*/
 results/repair/*aborted*/
 results/repair/pilot_commit_scope_*/
 results/repair/pilot_commit_scope_run_manifest.json
+
+# Stage 2.3 agent work trees and large per-attempt evaluation payloads
+.ir_agent_workspaces/
+results/stage2_3/**/codex_events.jsonl
+results/stage2_3/**/testbed.tar.gz
+results/stage2_3/**/repo/

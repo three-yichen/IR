@@ -44,6 +44,17 @@
 - Frozen final S23-A through S23-G experiments.
 - Three-layer analysis, reports, reproducibility checks and final local commit.
 
+## 2026-12-06 - algorithm and delivery audit
+
+- Re-audited the Stage 2.3 implementation against the frozen 22-development / 5-final-test split. No final-test case was used for tuning.
+- Fixed evidence packing so the best function from each candidate file is considered before lower-ranked snippets. The packer now uses a bounded 600-character snippet while retaining identity, signature, line range, signals and relationships, allowing more primary functions to fit the same budget.
+- Fixed failure attribution for historical cases whose evaluator writes `official/tests_<label>.log` instead of `official/tests_official.log`.
+- Bounded the S23-G no-context-optimization input to ten unique files; the earlier path could expose hundreds of file summaries.
+- Re-evaluated the 13 newly admitted development cases under one fixed retrieval budget. The current lexical coarse-to-fine configuration produced File Recall@5 76.92%, File Recall@10 76.92%, Function Recall@5 61.54%, Gold file delivery 62.82% and Gold function delivery 44.48%.
+- Negative ablations were retained: adding failure-path and Dense heads to the coarse file frontier, widening 50 to 400 file candidates, widening 20 to 40 function candidates, and selected-function embedding did not improve localization. The runner therefore uses the simpler version-scoped file Dense signal and the 50/20 candidate boundary.
+- Targeted retrieval, renderer, runner and repair-control suite: 41 passed.
+- Formal S23-A through S23-E development experiments, method freeze, five independent final cases and final statistics remain outstanding. Engineering completion is not reported as algorithmic improvement.
+
 ## Resume
 
 - Work root: `/home/three/ir-work/s23`.

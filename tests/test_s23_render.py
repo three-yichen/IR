@@ -4,6 +4,7 @@ import unittest
 
 from scripts.s23.hybrid import EvidenceRecord
 from scripts.s23.render import estimate_tokens, render_evidence, render_repair_prompt
+from scripts.s23.stage2_3_retrieval import primary_function_keys
 
 
 def evidence(name: str, score: float, code: str) -> EvidenceRecord:
@@ -39,6 +40,31 @@ class RenderTests(unittest.TestCase):
         self.assertIn("File + function + relationship evidence", text)
         self.assertIn("Function: `foo`", text)
         self.assertGreater(estimate_tokens(text), 0)
+
+    def test_snippet_budget_keeps_identity_for_more_primary_functions(self):
+        rows = [evidence(f"fn{index}", 10 - index, "value = 1\n" * 300)
+                for index in range(8)]
+        for index, row in enumerate(rows):
+            row.path = f"pkg/{index}.py"
+        keys = primary_function_keys(rows)
+        _text, ledger = render_evidence(
+            rows, budget=1000, attempt=1, mandatory_keys=keys, snippet_chars=200)
+        self.assertGreaterEqual(len(ledger.delivered_keys), 6)
+
+    def test_primary_function_is_pinned_and_still_counts_against_budget(self):
+        first = evidence("first", 2.0, "first()")
+        weak_same_file = evidence("weak", .1, "weak()")
+        other = evidence("other", 100.0, "other()")
+        other.path = "pkg/z.py"
+        keys = primary_function_keys([weak_same_file, other, first])
+        self.assertEqual(keys, {first.function_id, other.function_id})
+        text, ledger = render_evidence(
+            [weak_same_file, other, first], budget=1000, attempt=1,
+            mandatory_keys=keys)
+        self.assertLess(text.index("Function: `first`"),
+                        text.index("Function: `weak`"))
+        self.assertGreater(ledger.estimated_tokens, 0)
+        self.assertLessEqual(ledger.estimated_tokens, 1000)
 
 
 if __name__ == "__main__":

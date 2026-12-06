@@ -1,0 +1,56 @@
+"""Stage 2.3 experiment primitives shared by the runner and its unit tests."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+
+S23_A = "S23-A"
+S23_B = "S23-B"
+S23_C = "S23-C"
+S23_D = "S23-D"
+S23_E = "S23-E"
+S23_F = "S23-F"
+S23_G = "S23-G"
+ARMS = (S23_A, S23_B, S23_C, S23_D, S23_E, S23_F, S23_G)
+
+
+@dataclass(frozen=True)
+class ArmDefinition:
+    name: str
+    retrieval: str | None
+    failure_feedback: bool
+    supplemental_retrieval: str
+    context_optimized: bool
+
+
+ARM_DEFINITIONS = {
+    S23_A: ArmDefinition(S23_A, None, True, "never", True),
+    S23_B: ArmDefinition(S23_B, "file", True, "never", True),
+    S23_C: ArmDefinition(S23_C, "function", True, "never", True),
+    S23_D: ArmDefinition(S23_D, "function", True, "adaptive", True),
+    S23_E: ArmDefinition(S23_E, "function", True, "never", True),
+    S23_F: ArmDefinition(S23_F, "function", True, "fixed", True),
+    S23_G: ArmDefinition(S23_G, "function", True, "adaptive", False),
+}
+
+
+def definitions() -> dict[str, dict]:
+    return {name: asdict(value) for name, value in ARM_DEFINITIONS.items()}
+
+
+def write_json(path: Path, value: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n",
+                         encoding="utf-8")
+    temporary.replace(path)
+
+
+def canonical_sha256(value: object) -> str:
+    import hashlib
+    payload = json.dumps(value, sort_keys=True, separators=(",", ":"),
+                         ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
