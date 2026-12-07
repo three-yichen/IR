@@ -210,7 +210,6 @@ class InvocationRecorder:
                 and elapsed >= min(self.hard_timeout, self.soft_timeout + 60)
             ):
                 self._stop_request_recorded = True
-                self.stop_requested = True
                 self.stop_requested_at = elapsed
                 self._append(
                     self.events_path,
@@ -608,7 +607,7 @@ def main() -> None:
                 recorder.poll_usage()
                 recorder.check_timeouts(proc)
                 remaining = args.timeout - recorder.elapsed()
-                if recorder.stop_requested or remaining <= 0:
+                if remaining <= 0:
                     break
                 time.sleep(min(1.0, remaining))
             if proc.poll() is None:

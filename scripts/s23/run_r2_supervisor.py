@@ -53,9 +53,11 @@ def main() -> None:
         if child is not None and child.poll() is None:
             child.send_signal(signal.SIGTERM)
 
-    signal.signal(signal.SIGTERM, stop)
-    signal.signal(signal.SIGINT, stop)
+    # Each WSL invocation runs in its own session. Ignoring SIGHUP keeps a
+    # launcher/session exit from terminating the detached supervisor.
     signal.signal(signal.SIGHUP, signal.SIG_IGN)
+    signal.signal(signal.SIGINT, stop)
+    signal.signal(signal.SIGTERM, stop)
     restarts = 0
     while not stopping:
         started = time.time()

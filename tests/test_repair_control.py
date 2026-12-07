@@ -22,6 +22,7 @@ from scripts.repair.run_experiment import (
 )
 from scripts.repair.summarize import token_pair
 from scripts.feedback.repair import (
+    InvocationRecorder,
     changed_paths_from_events, codex_usage, prompt, render_context, verify_context_delivery,
 )
 from scripts.feedback.evaluate import command as evaluation_command
@@ -281,6 +282,19 @@ class AttributionTests(unittest.TestCase):
         text = prompt("bug", "", None, evidence_mode="native")
         self.assertIn("normal repository search", text)
         self.assertNotIn("Retrieved candidate files", text)
+
+    def test_stop_request_after_soft_deadline_does_not_shorten_hard_deadline(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            recorder = InvocationRecorder(
+                out, {"invocation_id": "inv", "started_at": "now"}, 0, 2)
+            recorder.started_monotonic -= 2
+            proc = type("Proc", (), {"pid": 1, "poll": lambda self: None})()
+            recorder.check_timeouts(proc)
+            self.assertTrue(recorder._stop_request_recorded)
+            self.assertFalse(getattr(recorder, "stop_requested", False))
+            events = (out / "invocation_events.jsonl").read_text()
+            self.assertIn("STOP_REQUESTED", events)
 
     def test_s23_context_delivery_checks_keys_are_actually_in_prompt(self):
         injected, error = verify_context_delivery(
