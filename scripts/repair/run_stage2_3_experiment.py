@@ -286,7 +286,15 @@ def run_work_item(work: tuple[dict, str], args) -> dict:
                       "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}), flush=True)
     target = run_root / "runs" / task["qid"] / arm / "run.json"
     if args.resume and target.exists():
-        return json.loads(target.read_text())
+        prior = json.loads(target.read_text())
+        if is_completed_row(prior):
+            return prior
+        # Preserve an invalid interrupted arm in the same batch while allowing
+        # the resumed execution to create a clean arm directory.
+        archive = (run_root / "invalid_runs" / task["qid"] / arm /
+                   time.strftime("%Y%m%dT%H%M%S"))
+        archive.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(target.parent), str(archive))
     result = run_arm(task, arm, run_root / "runs", run_root / "results",
                      args.codex_timeout, args.test_timeout, args.context_budget,
                      args.resume, getattr(args, "soft_timeout", 480),
@@ -331,7 +339,9 @@ def publish_queue(queue_path: Path, queue: dict) -> None:
                     item.update(prior)
             queue.update({key: value for key, value in current.items()
                           if key not in ("items", "running_arms", "pending_arms",
-                                         "completed_arms", "updated_at")})
+                                         "completed_arms", "updated_at", "scheduler_pid",
+                                         "scheduler_status")})
+        queue["scheduler_pid"] = os.getpid()
         queue["running_arms"] = sum(item.get("status") == "RUNNING"
                                     for item in queue.get("items", []))
         queue["pending_arms"] = sum(item.get("status") == "PENDING"
@@ -340,6 +350,12 @@ def publish_queue(queue_path: Path, queue: dict) -> None:
             item.get("status") == "COMPLETED" for item in queue.get("items", []))
         queue["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
         write_json(queue_path, queue)
+
+
+def is_completed_row(row: dict) -> bool:
+    """A row with a recorded infrastructure failure must remain retryable."""
+    return (row.get("status") != "INFRASTRUCTURE_ERROR"
+            and not row.get("infrastructure_error"))
 
 
 def rerender_merged_evidence(merged: dict, issue: str, budget: int,
@@ -583,7 +599,7 @@ def main() -> None:
                     time.strftime("%Y-%m-%dT%H:%M:%S%z")), "rows": previous_manifest.get("rows", [])}
     work = randomized_work(tasks, args.arms, args.seed)
     completed_keys = {(row.get("qid"), row.get("arm")) for row in manifest["rows"]
-                      if row.get("status") != "INFRASTRUCTURE_ERROR"}
+                      if is_completed_row(row)}
     pending = [item for item in work
                if (item[0]["qid"], item[1]) not in completed_keys]
     batch_queue = run_root / "batch_queue.json"

@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 from scripts.feedback.repair import add_runtime_budget, render_context
 from scripts.repair.run_stage2_3_experiment import (
+    is_completed_row,
     normalize_infrastructure_error, provenance,
     classify_failure, merge_evidence, randomized_work, rerender_merged_evidence,
     run_work_item,
@@ -17,6 +18,11 @@ from scripts.s23.experiment import write_json
 
 
 class Stage23RunnerTests(unittest.TestCase):
+    def test_infrastructure_failure_remains_retryable(self):
+        self.assertTrue(is_completed_row({"status": "COMPLETED"}))
+        self.assertFalse(is_completed_row({"status": "INFRASTRUCTURE_ERROR"}))
+        self.assertFalse(is_completed_row({"infrastructure_error": "copy timeout"}))
+
     def test_manifest_writes_are_safe_across_concurrent_arms(self):
         with TemporaryDirectory() as temporary:
             path = Path(temporary) / "batch_queue.json"
