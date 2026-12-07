@@ -1,14 +1,14 @@
 # Stage 2.3 R2 Launch Report
 
 - Batch ID: `s23-r2-20261207-222944`
-- Git commit: `6d55f4a9b833835c63482e4773b34d6e6987496d`
-- Remote: `origin` is configured; this commit was not pushed.
+- Git commit: `fe9e76389aefa12b35b7a621086d9b0a3e9c98fc`
+- Remote: `origin` is configured. Local commits `d6ff78b` and `fe9e763` are
+  pending because the GitHub push connection did not respond.
 - Queue: 110 Arms in total.
 - Arm counts: S23-A 22, S23-B 22, S23-C 22, S23-D 22, S23-E 22.
-- Observed state at 2026-12-07T22:37:33+08:00: RUNNING 2, PENDING 108, COMPLETED 0.
-- Supervisor PID: 2347.
-- Scheduler/Worker PID: 2349.
-- Active Codex child PIDs observed: 2577 and 2578.
+- Observed state after the final recovery check: 4 COMPLETED, 3 RUNNING, 103 PENDING.
+- Supervisor PID: 791.
+- Scheduler/Worker PID: 900.
 - Supervisor log: `logs/stage2_3/r2/s23-r2-20261207-222944.supervisor.log`
 - Results: `results/repair/final_s23_r2/s23-r2-20261207-222944/`
 - Per-invocation events: `runs/<case>/<arm>/attempts/attempt-*/invocation_events.jsonl`
@@ -50,3 +50,20 @@ cat results/repair/final_s23_r2/s23-r2-20261207-222944/batch_queue.json
 ## Earlier launch
 
 `s23-r2-20261207-220903` was stopped during launch validation because it shortened the hard deadline to 540 seconds. Its directory is retained as an invalid preliminary run and is not part of the formal batch.
+
+## Recovery audit
+
+The first formal supervisor was PID 2347 and its scheduler was PID 2349. Two
+early arms failed because concurrent writers used the same temporary queue
+file. The queue now uses unique temporary names and every publication is
+serialized. Those two arms were returned to the durable queue rather than
+counted as repair failures.
+
+`sphinx-doc__sphinx-9128/S23-A` was interrupted by the outer `subprocess.run`
+timeout while copying its source tree. Its `run.json` is retained but marked
+invalid for outcome analysis. The same case and arm will run again with a new
+invocation ID; the interrupted row is not an algorithm failure.
+
+The final supervisor was started with `setsid`, ignores SIGHUP, writes to the
+supervisor log, and launches the scheduler with `--resume`. The complete 110
+Arm queue remains durable in `batch_queue.json`.
