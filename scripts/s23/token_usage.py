@@ -71,6 +71,46 @@ def normalize_usage(events_path: Path) -> dict:
             "event_path": str(events_path)}
 
 
+def aggregate_usage_records(records: list[dict]) -> dict:
+    """Aggregate persisted per-completion records without double counting."""
+    if not records:
+        return {
+            **{key: None for key in KEYS},
+            "token_value_kind": "missing",
+            "calls": 0,
+            "missing_calls": 0,
+            "lower_bound_calls": 0,
+            "exact_calls": 0,
+        }
+    # Multiple completion records in one invocation are treated conservatively.
+    # They may be cumulative snapshots, so adding them would silently inflate cost.
+    if len(records) > 1:
+        return {
+            **{key: None for key in KEYS},
+            "token_value_kind": "missing",
+            "calls": len(records),
+            "missing_calls": len(records),
+            "lower_bound_calls": 0,
+            "exact_calls": 0,
+            "reason": "ambiguous_multiple_usage_records",
+        }
+    usage = records[0].get("usage") or {}
+    values = {key: (int(usage[key]) if usage.get(key) is not None else None) for key in KEYS}
+    observed = ("input_tokens", "cached_input_tokens", "output_tokens",
+                "reasoning_output_tokens")
+    kind = "exact" if all(values[key] is not None for key in observed) else "lower_bound"
+    if values["total_tokens"] is None and values["input_tokens"] is not None and values["output_tokens"] is not None:
+        values["total_tokens"] = values["input_tokens"] + values["output_tokens"]
+    return {
+        **values,
+        "token_value_kind": kind,
+        "calls": 1,
+        "missing_calls": 0,
+        "lower_bound_calls": int(kind == "lower_bound"),
+        "exact_calls": int(kind == "exact"),
+    }
+
+
 def aggregate_usages(usages: list[dict]) -> dict:
     kinds = {usage.get("token_value_kind") for usage in usages}
     if not usages or "missing" in kinds:

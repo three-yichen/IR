@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.s23.token_usage import aggregate_usages, cost_per_success, normalize_usage
+from scripts.s23.token_usage import aggregate_usage_records, aggregate_usages, cost_per_success, normalize_usage
+from scripts.s23.summarize_r2_usage import aggregate_invocation_records, main
 
 
 class TokenUsageTests(unittest.TestCase):
@@ -27,6 +28,61 @@ class TokenUsageTests(unittest.TestCase):
         self.assertEqual(usage["token_value_kind"], "exact")
         self.assertEqual(usage["total_tokens"], 110)
         self.assertEqual(cost_per_success(aggregate_usages([usage]), 1)["total_tokens"], 110.0)
+
+    def test_r2_usage_summary_is_rebuildable_from_raw_records(self):
+        import contextlib
+        import io
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            attempt = root / "runs" / "case" / "S23-A" / "attempts" / "attempt-1"
+            attempt.mkdir(parents=True)
+            (attempt / "invocation.json").write_text(json.dumps({
+                "bug_id": "case", "arm": "S23-A", "round": 1,
+                "invocation_id": "inv-1"}))
+            (attempt / "usage_events.jsonl").write_text(json.dumps({
+                "usage": {"input_tokens": 10, "cached_input_tokens": 2,
+                          "output_tokens": 3, "reasoning_output_tokens": 0}}) + "\n")
+            (attempt / "repair.json").write_text(json.dumps({
+                "soft_timed_out": False, "hard_terminated": False}))
+            (attempt / "live_usage.json").write_text(json.dumps({"status": "usage_received"}))
+            import sys
+            old = sys.argv
+            try:
+                sys.argv = ["summarize_r2_usage", "--run-root", str(root)]
+                with contextlib.redirect_stdout(io.StringIO()):
+                    main()
+            finally:
+                sys.argv = old
+            rows = (root / "usage_by_invocation.csv").read_text().splitlines()
+            self.assertEqual(len(rows), 2)
+            self.assertIn("exact", rows[1])
+
+    def test_arm_aggregation_never_reports_partial_totals_as_exact(self):
+        exact = {"input_tokens": 10, "cached_input_tokens": 2,
+                 "output_tokens": 3, "reasoning_output_tokens": 0,
+                 "total_tokens": 13, "token_value_kind": "exact"}
+        missing = {"input_tokens": None, "cached_input_tokens": None,
+                   "output_tokens": None, "reasoning_output_tokens": None,
+                   "total_tokens": None, "token_value_kind": "missing"}
+        result = aggregate_invocation_records([exact, missing])
+        self.assertEqual(result["token_value_kind"], "missing")
+        self.assertIsNone(result["input_tokens"])
+
+    def test_persisted_single_usage_record_is_exact(self):
+        records = [{"usage": {"input_tokens": 100, "cached_input_tokens": 20,
+                              "output_tokens": 10, "reasoning_output_tokens": 0}}]
+        usage = aggregate_usage_records(records)
+        self.assertEqual(usage["token_value_kind"], "exact")
+        self.assertEqual(usage["total_tokens"], 110)
+
+    def test_multiple_persisted_usage_records_remain_missing(self):
+        record = {"usage": {"input_tokens": 100, "cached_input_tokens": 20,
+                            "output_tokens": 10, "reasoning_output_tokens": 0}}
+        usage = aggregate_usage_records([record, record])
+        self.assertEqual(usage["token_value_kind"], "missing")
+        self.assertEqual(usage["reason"], "ambiguous_multiple_usage_records")
+        self.assertIsNone(usage["input_tokens"])
 
     def test_duplicate_completion_is_not_double_counted(self):
         with tempfile.TemporaryDirectory() as tmp:

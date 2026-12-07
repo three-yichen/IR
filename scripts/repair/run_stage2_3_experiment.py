@@ -69,11 +69,23 @@ def retrieve(task: dict, query: Path, method: str, out: Path, budget: int,
 def repair(task: dict, source: Path, issue: Path, retrieval: Path | None, feedback: Path | None,
            previous_patch: Path | None, workspace: Path, out: Path, label: str,
            timeout: int, context_optimized: bool = True,
-           previous_workspace: Path | None = None) -> dict:
+           previous_workspace: Path | None = None,
+           soft_timeout: int = 480, invocation_id: str | None = None,
+           round_number: int | None = None, arm: str | None = None,
+           batch_id: str | None = None) -> dict:
     args = [PY, "-m", "scripts.feedback.repair", "--qid", task["qid"],
             "--source-tree", str(source), "--issue-file", str(issue),
             "--workspace", str(workspace), "--label", label, "--out", str(out),
-            "--timeout", str(timeout), "--keep-workspace"]
+            "--timeout", str(timeout), "--soft-timeout", str(soft_timeout),
+            "--keep-workspace"]
+    if invocation_id:
+        args += ["--invocation-id", invocation_id]
+    if round_number is not None:
+        args += ["--round", str(round_number)]
+    if arm:
+        args += ["--arm", arm]
+    if batch_id:
+        args += ["--batch-id", batch_id]
     if not context_optimized:
         args.append("--no-context-optimization")
     if retrieval is not None:
@@ -191,6 +203,56 @@ def merge_evidence(first: dict, second: dict) -> dict:
     return merged
 
 
+def normalize_infrastructure_error(exc: Exception, task: dict, arm: str) -> dict:
+    """Represent worker exceptions as invalid infrastructure, never repair failure."""
+    return {
+        "qid": task.get("qid"), "arm": arm, "repo": task.get("repo"),
+        "definition": definitions().get(arm), "attempts": [], "decisions": [],
+        "resolved": False, "pass_at_1": False, "seconds": 0,
+        "status": "INFRASTRUCTURE_ERROR",
+        "infrastructure_error": f"{type(exc).__name__}: {exc}",
+        "source": task.get("source_tree"),
+    }
+
+
+def provenance(config: dict) -> dict:
+    """Hash the execution files that determine the batch's behavior."""
+    files = [
+        "scripts/feedback/repair.py",
+        "scripts/feedback/evaluate.py",
+        "scripts/feedback/feedback.py",
+        "scripts/repair/run_stage2_3_experiment.py",
+        "scripts/repair/attribution.py",
+        "scripts/repair/control.py",
+        "scripts/repair/profile.py",
+        "scripts/s23/experiment.py",
+        "scripts/s23/hybrid.py",
+        "scripts/s23/render.py",
+        "scripts/s23/stage2_3_retrieval.py",
+        "scripts/s23/token_usage.py",
+        "scripts/s23/run_r2_supervisor.py",
+        "scripts/s23/summarize_r2_usage.py",
+        "scripts/repair/tasks_stage2_3.json",
+    ]
+    digest = hashlib.sha256()
+    hashes = {}
+    for relative in files:
+        path = ROOT / relative
+        data = path.read_bytes()
+        hashes[relative] = hashlib.sha256(data).hexdigest()
+        digest.update(relative.encode())
+        digest.update(data)
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                          capture_output=True, text=True, check=True).stdout.strip()
+    config_bytes = json.dumps(config, sort_keys=True, default=str).encode()
+    return {
+        "code_git_sha": head,
+        "code_diff_sha256": digest.hexdigest(),
+        "code_files": hashes,
+        "config_sha256": hashlib.sha256(config_bytes).hexdigest(),
+    }
+
+
 def randomized_work(tasks: list[dict], arms: list[str], seed: int) -> list[tuple[dict, str]]:
     """Create a deterministic arm order so case position cannot favor one method."""
     work = [(task, arm) for task in tasks for arm in arms]
@@ -201,13 +263,21 @@ def randomized_work(tasks: list[dict], arms: list[str], seed: int) -> list[tuple
 def run_work_item(work: tuple[dict, str], args) -> dict:
     """Execute one isolated arm; concurrent callers share only durable manifests."""
     task, arm = work
+    print(json.dumps({"event": "ARM_STARTED", "qid": task["qid"], "arm": arm,
+                      "worker_pid": os.getpid(),
+                      "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}), flush=True)
     run_root = ROOT / args.run_root
     target = run_root / "runs" / task["qid"] / arm / "run.json"
     if args.resume and target.exists():
         return json.loads(target.read_text())
-    return run_arm(task, arm, run_root / "runs", run_root / "results",
-                   args.codex_timeout, args.test_timeout, args.context_budget,
-                   args.resume)
+    result = run_arm(task, arm, run_root / "runs", run_root / "results",
+                     args.codex_timeout, args.test_timeout, args.context_budget,
+                     args.resume, getattr(args, "soft_timeout", 480),
+                     getattr(args, "batch_id", None))
+    print(json.dumps({"event": "ARM_FINISHED", "qid": task["qid"], "arm": arm,
+                      "worker_pid": os.getpid(),
+                      "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}), flush=True)
+    return result
 
 
 def rerender_merged_evidence(merged: dict, issue: str, budget: int,
@@ -230,7 +300,8 @@ def rerender_merged_evidence(merged: dict, issue: str, budget: int,
 
 
 def run_arm(task: dict, arm: str, run_dir: Path, results_dir: Path, codex_timeout: int,
-            test_timeout: int, budget: int, resume: bool = False) -> dict:
+            test_timeout: int, budget: int, resume: bool = False,
+            soft_timeout: int = 480, batch_id: str | None = None) -> dict:
     definition = ARM_DEFINITIONS[arm]
     arm_dir = run_dir / task["qid"] / arm
     attempt_root = arm_dir / "attempts"
@@ -292,10 +363,12 @@ def run_arm(task: dict, arm: str, run_dir: Path, results_dir: Path, codex_timeou
         if number > 1:
             previous_feedback = attempt_root / f"attempt-{number - 1}" / "feedback.txt"
             feedback = previous_feedback if previous_feedback.exists() else None
+        invocation_id = f"{batch_id or 's23-r2'}:{task['qid']}:{arm}:a{number}:{uuid.uuid4().hex}"
         repair_process = repair(task, source, issue, retrieval_path, feedback,
                                 previous_patch, workspace, out,
                                 f"{arm}-a{number}", codex_timeout,
-                                definition.context_optimized, previous_workspace)
+                                definition.context_optimized, previous_workspace,
+                                soft_timeout, invocation_id, number, arm, batch_id)
         repair_record = (json.loads((out / "repair.json").read_text())
                          if (out / "repair.json").exists() else {})
         result = official(task, workspace, out, f"{arm}-a{number}", test_timeout)
@@ -377,7 +450,8 @@ def run_arm(task: dict, arm: str, run_dir: Path, results_dir: Path, codex_timeou
         target.mkdir(parents=True, exist_ok=True)
         for name in ("prompt.md", "patch.diff", "repair.json", "attempt.json",
                      "decision.json", "feedback.txt", "supplemental_query.md",
-                     "codex_events.jsonl", "git_status.txt"):
+                     "codex_events.jsonl", "git_status.txt", "invocation.json",
+                     "invocation_events.jsonl", "usage_events.jsonl", "live_usage.json"):
             if (out / name).exists():
                 shutil.copy2(out / name, target / name)
         if (out / "official").is_dir():
@@ -405,6 +479,8 @@ def main() -> None:
     parser.add_argument("--arms", nargs="*", default=list(ARMS))
     parser.add_argument("--run-root", default="results/stage2_3/experiments")
     parser.add_argument("--codex-timeout", type=int, default=600)
+    parser.add_argument("--soft-timeout", type=int, default=480)
+    parser.add_argument("--batch-id", default=None)
     parser.add_argument("--test-timeout", type=int, default=1200)
     parser.add_argument("--context-budget", type=int, default=5000)
     parser.add_argument("--seed", type=int, default=20261206,
@@ -412,6 +488,8 @@ def main() -> None:
     parser.add_argument("--jobs", type=int, default=1,
                         help="number of isolated arms to execute concurrently")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--queue-only", action="store_true",
+                        help="create the complete durable queue without starting workers")
     args = parser.parse_args()
     tasks = json.loads((ROOT / args.tasks).read_text(encoding="utf-8"))
     if args.qids:
@@ -425,34 +503,98 @@ def main() -> None:
         raise SystemExit(f"unknown arms: {sorted(unknown)}")
     run_root = ROOT / args.run_root
     results_dir = run_root / "results"
+    if not args.batch_id:
+        raise SystemExit("--batch-id is required for a formal experiment batch")
     config = {"tasks": args.tasks, "qids": [task["qid"] for task in tasks],
               "arms": args.arms, "definitions": definitions(),
               "model": "gpt-6-sol", "reasoning_effort": "medium",
               "max_attempts": MAX_ATTEMPTS, "codex_timeout": args.codex_timeout,
+              "soft_timeout": args.soft_timeout, "batch_id": args.batch_id,
               "test_timeout": args.test_timeout, "context_budget": args.context_budget,
               "execution_seed": args.seed, "jobs": args.jobs}
     write_json(run_root / "config.json", config)
+    write_json(run_root / "provenance.json", provenance(config))
     previous_manifest = (json.loads((run_root / "manifest.json").read_text())
                          if args.resume and (run_root / "manifest.json").exists() else {})
     manifest = {"config_sha256": hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest(),
                 "started_at": previous_manifest.get("started_at",
                     time.strftime("%Y-%m-%dT%H:%M:%S%z")), "rows": previous_manifest.get("rows", [])}
     work = randomized_work(tasks, args.arms, args.seed)
+    completed_keys = {(row.get("qid"), row.get("arm")) for row in manifest["rows"]
+                      if row.get("status") != "INFRASTRUCTURE_ERROR"}
+    pending = [item for item in work
+               if (item[0]["qid"], item[1]) not in completed_keys]
+    batch_queue = run_root / "batch_queue.json"
+    queue = {
+        "batch_id": args.batch_id,
+        "scheduler_pid": os.getpid(),
+        "scheduler_status": "RUNNING",
+        "created_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "total_arms": len(work),
+        "arm_counts": {arm: sum(1 for _task, candidate in work if candidate == arm)
+                       for arm in args.arms},
+        "items": [
+            {"ordinal": index, "qid": task["qid"], "arm": arm,
+             "status": "COMPLETED" if (task["qid"], arm) in completed_keys else "PENDING"}
+            for index, (task, arm) in enumerate(work, 1)
+        ],
+    }
+    queue["running_arms"] = 0
+    queue["completed_arms"] = len(completed_keys)
+    queue["pending_arms"] = len(work) - len(completed_keys)
+    queue["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    write_json(batch_queue, queue)
+    if args.queue_only:
+        return
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-        futures = {pool.submit(run_work_item, item, args): item for item in work}
+        futures = {pool.submit(run_work_item, item, args): item for item in pending}
+        queue["running_arms"] = min(args.jobs, len(pending))
+        queue["pending_arms"] = max(0, len(work) - queue["completed_arms"]
+                                    - queue["running_arms"])
+        queue["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+        write_json(batch_queue, queue)
         for future in concurrent.futures.as_completed(futures):
             task, arm = futures[future]
-            row = future.result()
+            try:
+                row = future.result()
+            except Exception as exc:
+                row = normalize_infrastructure_error(exc, task, arm)
+                write_json(run_root / "runs" / task["qid"] / arm / "error.json", row)
             with MANIFEST_LOCK:
                 manifest["rows"] = [existing for existing in manifest["rows"]
                                     if not (existing.get("qid") == task["qid"]
                                             and existing.get("arm") == arm)]
                 manifest["rows"].append(row)
                 write_json(run_root / "manifest.json", manifest)
+                for item in queue["items"]:
+                    if item["qid"] == task["qid"] and item["arm"] == arm:
+                        item["status"] = ("INFRASTRUCTURE_ERROR"
+                                          if row.get("status") == "INFRASTRUCTURE_ERROR"
+                                          else "COMPLETED")
+                valid = [row for row in manifest["rows"]
+                         if row.get("status") != "INFRASTRUCTURE_ERROR"]
+                queue["completed_arms"] = len(valid)
+                queue["pending_arms"] = len(work) - len(valid)
+                queue["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+                write_json(batch_queue, queue)
+            queue["running_arms"] = sum(1 for future in futures
+                                        if not future.done())
+            queue["pending_arms"] = max(
+                0, len(work) - queue["completed_arms"] - queue["running_arms"])
+            write_json(batch_queue, queue)
             print(json.dumps({"qid": task["qid"], "arm": arm,
                               "resolved": row["resolved"], "seconds": row["seconds"]}), flush=True)
     manifest["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     write_json(run_root / "manifest.json", manifest)
+    valid = [row for row in manifest["rows"]
+             if row.get("status") != "INFRASTRUCTURE_ERROR"]
+    queue["completed_arms"] = len(valid)
+    queue["running_arms"] = 0
+    queue["pending_arms"] = max(0, len(work) - len(valid))
+    queue["scheduler_status"] = (
+        "FINISHED" if not queue["pending_arms"] else "COMPLETED_WITH_INFRASTRUCTURE_ERRORS")
+    queue["finished_at"] = manifest["finished_at"]
+    write_json(batch_queue, queue)
 
 
 if __name__ == "__main__":

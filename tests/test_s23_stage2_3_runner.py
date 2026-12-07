@@ -4,8 +4,9 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from scripts.feedback.repair import render_context
+from scripts.feedback.repair import add_runtime_budget, render_context
 from scripts.repair.run_stage2_3_experiment import (
+    normalize_infrastructure_error, provenance,
     classify_failure, merge_evidence, randomized_work, rerender_merged_evidence,
     run_work_item,
 )
@@ -34,6 +35,29 @@ class Stage23RunnerTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertNotEqual(first, [(task, arm) for task in tasks for arm in arms])
         self.assertEqual(len(first), 15)
+
+    def test_worker_exception_is_infrastructure_not_repair_failure(self):
+        row = normalize_infrastructure_error(
+            RuntimeError("docker unavailable"),
+            {"qid": "case", "repo": "demo/pkg", "source_tree": "/src"}, "S23-D")
+        self.assertEqual(row["status"], "INFRASTRUCTURE_ERROR")
+        self.assertFalse(row["resolved"])
+        self.assertIn("docker unavailable", row["infrastructure_error"])
+        self.assertEqual(row["attempts"], [])
+
+    def test_provenance_records_code_and_config_fingerprints(self):
+        frozen = provenance({"batch": "test"})
+        self.assertRegex(frozen["code_git_sha"], r"^[0-9a-f]{40}$")
+        self.assertRegex(frozen["code_diff_sha256"], r"^[0-9a-f]{64}$")
+        self.assertRegex(frozen["config_sha256"], r"^[0-9a-f]{64}$")
+
+    def test_runtime_budget_is_explicit_without_changing_evidence(self):
+        original = "issue\n\n## File + function + relationship evidence\nfoo"
+        result = add_runtime_budget(original, 480, 600)
+        self.assertIn(original, result)
+        self.assertIn("8 minutes", result)
+        self.assertIn("10-minute", result)
+        self.assertIn("avoid exhaustive repository traversal", result)
 
     def test_context_ablation_uses_ranked_rows_without_optimized_prompt(self):
         retrieval = {"prompt": "optimized",

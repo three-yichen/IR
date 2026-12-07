@@ -9,19 +9,23 @@ disabled for the codex process and the run is bounded by a wall-clock budget.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
+import threading
 import time
+import uuid
 from pathlib import Path
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from scripts.feedback.common import CODEX, read_json, windows_path, write_json  # noqa: E402
-from scripts.s23.token_usage import normalize_usage  # noqa: E402
+from scripts.s23.token_usage import aggregate_usage_records, normalize_usage  # noqa: E402
 
 MAX_CONTEXT_FILES = 10
 MAX_SUPPLEMENTAL_CONTEXT_FILES = 20
@@ -111,6 +115,203 @@ def verify_context_delivery(text: str, ledger: dict | None) -> tuple[list[str], 
     return injected, len(injected) != len(delivered)
 
 
+def add_runtime_budget(text: str, soft_timeout: int, hard_timeout: int) -> str:
+    """Append the shared wall-clock contract without changing task evidence."""
+    minutes = soft_timeout / 60
+    hard_minutes = hard_timeout / 60
+    note = (
+        f"You have about {minutes:g} minutes for the preferred work phase and a hard "
+        f"{hard_minutes:g}-minute wall-clock limit for this single invocation. "
+        "Prioritize the supplied evidence, avoid exhaustive repository traversal, and "
+        "reserve enough time to finish and save a minimal patch. "
+        "Stop after completing the requested repair."
+    )
+    return text.rstrip() + "\n\n## Runtime budget\n" + note
+
+
+class InvocationRecorder:
+    """Persist invocation metadata and Codex usage as soon as it is observable."""
+
+    def __init__(self, out: Path, invocation: dict, soft_timeout: int, hard_timeout: int):
+        self.out = out
+        self.invocation = invocation
+        self.soft_timeout = soft_timeout
+        self.hard_timeout = hard_timeout
+        self.started_monotonic = time.monotonic()
+        self.started_wall = time.time()
+        self.events_path = out / "invocation_events.jsonl"
+        self.usage_path = out / "usage_events.jsonl"
+        self.live_path = out / "live_usage.json"
+        self._offset = 0
+        self._partial = ""
+        self._usage_events: list[dict] = []
+        self._lock = threading.Lock()
+        self._soft_recorded = False
+        self._stop_request_recorded = False
+        self.stop_requested = False
+        self.stop_requested_at: float | None = None
+        write_json(out / "invocation.json", invocation)
+        self._append(
+            self.events_path,
+            {
+                "type": "INVOCATION_STARTED",
+                "invocation_id": invocation["invocation_id"],
+                "started_at": invocation["started_at"],
+                "soft_timeout_seconds": soft_timeout,
+                "hard_timeout_seconds": hard_timeout,
+                "live_reminder_supported": False,
+                "live_reminder_note": "codex exec stdin is closed after the initial prompt",
+            },
+        )
+
+    @staticmethod
+    def _append(path: Path, payload: dict) -> None:
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(payload, ensure_ascii=False, default=str) + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+
+    def elapsed(self) -> float:
+        return time.monotonic() - self.started_monotonic
+
+    def event(self, kind: str, **payload) -> None:
+        with self._lock:
+            self._append(
+                self.events_path,
+                {
+                    "type": kind,
+                    "invocation_id": self.invocation["invocation_id"],
+                    "observed_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                    "elapsed_seconds": round(self.elapsed(), 3),
+                    **payload,
+                },
+            )
+
+    def check_timeouts(self, proc: subprocess.Popen) -> None:
+        elapsed = self.elapsed()
+        with self._lock:
+            if not self._soft_recorded and elapsed >= self.soft_timeout:
+                self._soft_recorded = True
+                self._append(
+                    self.events_path,
+                    {
+                        "type": "SOFT_TIMEOUT",
+                        "invocation_id": self.invocation["invocation_id"],
+                        "observed_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                        "elapsed_seconds": round(elapsed, 3),
+                        "pid": proc.pid,
+                        "reminder_sent": False,
+                        "reason": "live stdin is unavailable after codex exec starts",
+                    },
+                )
+            if (
+                not self._stop_request_recorded
+                and self.soft_timeout < elapsed
+                and elapsed >= min(self.hard_timeout, self.soft_timeout + 60)
+            ):
+                self._stop_request_recorded = True
+                self.stop_requested = True
+                self.stop_requested_at = elapsed
+                self._append(
+                    self.events_path,
+                    {
+                        "type": "STOP_REQUESTED",
+                        "invocation_id": self.invocation["invocation_id"],
+                        "observed_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                        "elapsed_seconds": round(elapsed, 3),
+                        "pid": proc.pid,
+                        "grace_seconds": self.hard_timeout - elapsed,
+                        "reason": "soft deadline plus 60 seconds reached; terminating the process tree",
+                    },
+                )
+
+    def poll_usage(self) -> None:
+        """Tail complete JSONL records and durably retain each usage event."""
+        path = self.out / "codex_events.jsonl"
+        if not path.exists():
+            return
+        with path.open("r", encoding="utf-8", errors="replace") as handle:
+            handle.seek(self._offset)
+            chunk = handle.read()
+            self._offset = handle.tell()
+        if not chunk:
+            return
+        data = self._partial + chunk
+        lines = data.split("\n")
+        self._partial = lines.pop()
+        for line in lines:
+            if not line.strip():
+                continue
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                self.event("CODEX_EVENT_PARSE_ERROR", raw_line=line[-1000:])
+                continue
+            if event.get("type") != "turn.completed":
+                continue
+            usage = event.get("usage")
+            if not isinstance(usage, dict):
+                continue
+            with self._lock:
+                sequence = len(self._usage_events) + 1
+                item = {
+                    "invocation_id": self.invocation["invocation_id"],
+                    "sequence": sequence,
+                    "observed_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                    "elapsed_seconds": round(self.elapsed(), 3),
+                    "usage": usage,
+                }
+                self._usage_events.append(item)
+                self._append(self.usage_path, item)
+                write_json(
+                    self.live_path,
+                    {
+                        "invocation_id": self.invocation["invocation_id"],
+                        "status": "usage_received",
+                        "completion_events": self._usage_events,
+                        "aggregation_note": (
+                            "Each completion is retained separately; cumulative "
+                            "duplicates are not added together here."
+                        ),
+                        "updated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                    },
+                )
+                self._append(
+                    self.events_path,
+                    {
+                        "type": "USAGE_RECEIVED",
+                        "invocation_id": self.invocation["invocation_id"],
+                        "observed_at": item["observed_at"],
+                        "elapsed_seconds": item["elapsed_seconds"],
+                        "sequence": sequence,
+                        "usage": usage,
+                    },
+                )
+
+    def finish(self, proc: subprocess.Popen, timed_out: bool, hard_terminated: bool) -> None:
+        self.poll_usage()
+        self.event(
+            "CODEX_EXITED",
+            pid=proc.pid,
+            returncode=proc.returncode,
+            timed_out=timed_out,
+            hard_terminated=hard_terminated,
+        )
+        if not self._usage_events:
+            write_json(
+                self.live_path,
+                {
+                    "invocation_id": self.invocation["invocation_id"],
+                    "status": "missing",
+                    "completion_events": [],
+                    "aggregation_note": (
+                        "No turn.completed usage event was available. This is missing, not zero."
+                    ),
+                    "updated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                },
+            )
+
+
 def prompt(issue: str, context: str, feedback: str | None, evidence_mode: str = "ir") -> str:
     parts = [
         "You are fixing a real bug in the Python repository at the current working directory.",
@@ -147,6 +348,23 @@ def prompt(issue: str, context: str, feedback: str | None, evidence_mode: str = 
 
 def codex_usage(events_path: Path) -> dict:
     return normalize_usage(events_path)
+
+
+def persisted_usage(events_path: Path) -> tuple[dict, list[dict]]:
+    """Prefer durable usage records and fall back only when none were captured."""
+    path = events_path.with_name("usage_events.jsonl")
+    records = []
+    if path.exists():
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(record, dict) and isinstance(record.get("usage"), dict):
+                records.append(record)
+    if records:
+        return aggregate_usage_records(records), records
+    return codex_usage(events_path), []
 
 
 def changed_paths_from_events(events_path: Path, workspace: Path) -> list[str]:
@@ -260,6 +478,16 @@ def capture_patch(workspace: Path, event_paths: list[str]) -> dict:
     }
 
 
+def _stop_requested(proc: subprocess.Popen) -> None:
+    """Terminate only the active Codex process tree after the stop deadline."""
+    if proc.poll() is not None:
+        return
+    subprocess.run(["/mnt/c/Windows/system32/taskkill.exe", "/PID", str(proc.pid),
+                    "/T", "/F"], capture_output=True)
+    if proc.poll() is None:
+        proc.kill()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--qid", required=True)
@@ -277,6 +505,16 @@ def main() -> None:
     ap.add_argument("--context-files", type=int, default=MAX_CONTEXT_FILES,
                     help="maximum ranked evidence files injected into this attempt")
     ap.add_argument("--timeout", type=int, default=600)
+    ap.add_argument("--soft-timeout", type=int, default=480,
+                    help="record the soft timeout at this many seconds")
+    ap.add_argument("--invocation-id", default=None,
+                    help="stable ID assigned by the experiment runner")
+    ap.add_argument("--round", type=int, default=None,
+                    help="repair round number for invocation provenance")
+    ap.add_argument("--arm", default=None,
+                    help="experiment arm for invocation provenance")
+    ap.add_argument("--batch-id", default=None,
+                    help="experiment batch for invocation provenance")
     ap.add_argument("--keep-workspace", action="store_true",
                     help="leave the attempt workspace for official test evaluation")
     ap.add_argument("--no-context-optimization", action="store_true",
@@ -331,8 +569,21 @@ def main() -> None:
         # The ablation changes context granularity, not failure feedback. Keep
         # the real test result in this arm so C and G differ only by evidence pack.
         text += "\n\n## Result of your previous attempt (real test run)\n" + feedback.strip()
+    text = add_runtime_budget(text, args.soft_timeout, args.timeout)
     (out / "prompt.md").write_text(text)
 
+    invocation_id = args.invocation_id or uuid.uuid4().hex
+    invocation = {
+        "bug_id": args.qid, "arm": args.arm, "round": args.round,
+        "invocation_id": invocation_id, "batch_id": args.batch_id,
+        "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "model": EXPERIMENT_MODEL, "reasoning_effort": "medium",
+        "soft_timeout_seconds": args.soft_timeout,
+        "hard_timeout_seconds": args.timeout,
+        "label": args.label, "workspace": str(workspace),
+        "prompt_sha256": hashlib.sha256(text.encode()).hexdigest(),
+    }
+    recorder = InvocationRecorder(out, invocation, args.soft_timeout, args.timeout)
     events = out / "codex_events.jsonl"
     started = time.time()
     cmd = [CODEX, "exec", "--json", "-C", windows_path(workspace), "--skip-git-repo-check",
@@ -340,17 +591,47 @@ def main() -> None:
            "-s", "workspace-write", "-c", "sandbox_workspace_write.network_access=false",
            "-c", 'model_reasoning_effort="medium"', "-"]
     timed_out = False
+    hard_terminated = False
+    previous_sigterm = signal.getsignal(signal.SIGTERM)
+
+    def request_stop(_signum, _frame):
+        _stop_requested(proc)
+
+    signal.signal(signal.SIGTERM, request_stop)
     with events.open("w", encoding="utf-8") as fh:
-        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=fh, stderr=subprocess.STDOUT, text=True)
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=fh,
+                                stderr=subprocess.STDOUT, text=True)
         try:
-            proc.communicate(text, timeout=args.timeout)
-        except subprocess.TimeoutExpired:
-            subprocess.run(["/mnt/c/Windows/system32/taskkill.exe", "/PID", str(proc.pid), "/T", "/F"],
-                           capture_output=True)
+            proc.stdin.write(text)
+            proc.stdin.close()
+            while proc.poll() is None:
+                recorder.poll_usage()
+                recorder.check_timeouts(proc)
+                remaining = args.timeout - recorder.elapsed()
+                if recorder.stop_requested or remaining <= 0:
+                    break
+                time.sleep(min(1.0, remaining))
             if proc.poll() is None:
-                proc.kill()
-            proc.communicate()
+                hard_terminated = True
+                _stop_requested(proc)
+            proc.wait()
+            timed_out = hard_terminated
+        except subprocess.TimeoutExpired:
+            hard_terminated = True
+            _stop_requested(proc)
+            proc.wait()
             timed_out = True
+        except BaseException as exc:
+            recorder.event("INVOCATION_INTERRUPTED", error=f"{type(exc).__name__}: {exc}")
+            if proc.poll() is None:
+                hard_terminated = True
+                _stop_requested(proc)
+                proc.wait()
+            timed_out = True
+        finally:
+            recorder.poll_usage()
+            recorder.finish(proc, timed_out, hard_terminated)
+    signal.signal(signal.SIGTERM, previous_sigterm)
     elapsed = time.time() - started
 
     event_paths = changed_paths_from_events(events, workspace)
@@ -360,7 +641,7 @@ def main() -> None:
     patch_path.write_text(diff)
     (out / "git_status.txt").write_text(capture["git_status_raw"])
     changed = capture["changed_files"]
-    usage = codex_usage(events)
+    usage, persisted_usage_records = persisted_usage(events)
     patch_before_timeout = bool(timed_out and diff.strip())
     if timed_out:
         codex_status = "timeout_with_patch" if patch_before_timeout else "timeout_without_patch"
@@ -370,7 +651,10 @@ def main() -> None:
         codex_status = "process_error"
     record = {"qid": args.qid, "label": args.label, "seconds": round(elapsed, 2), "timed_out": timed_out,
               "exit_code": proc.returncode, "codex_status": codex_status,
-              "patch_before_timeout": patch_before_timeout, "usage": usage, "changed_files": changed,
+              "invocation": invocation, "soft_timed_out": recorder._soft_recorded,
+              "hard_terminated": hard_terminated,
+              "patch_before_timeout": patch_before_timeout, "usage": usage,
+              "usage_records": persisted_usage_records, "changed_files": changed,
               "patch_paths": capture["patch_paths"],
               "event_paths": event_paths,
               "git_status_paths": capture["git_status_paths"],
