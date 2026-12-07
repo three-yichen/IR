@@ -525,11 +525,13 @@ def main() -> None:
     pending = [item for item in work
                if (item[0]["qid"], item[1]) not in completed_keys]
     batch_queue = run_root / "batch_queue.json"
+    prior_queue = (json.loads(batch_queue.read_text(encoding="utf-8"))
+                   if batch_queue.exists() else {})
     queue = {
         "batch_id": args.batch_id,
         "scheduler_pid": os.getpid(),
-        "scheduler_status": "RUNNING",
-        "created_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "scheduler_status": "QUEUED" if args.queue_only else "RUNNING",
+        "created_at": prior_queue.get("created_at", time.strftime("%Y-%m-%dT%H:%M:%S%z")),
         "total_arms": len(work),
         "arm_counts": {arm: sum(1 for _task, candidate in work if candidate == arm)
                        for arm in args.arms},
@@ -539,6 +541,8 @@ def main() -> None:
             for index, (task, arm) in enumerate(work, 1)
         ],
     }
+    if prior_queue.get("launch_manifest"):
+        queue["launch_manifest"] = prior_queue["launch_manifest"]
     queue["running_arms"] = 0
     queue["completed_arms"] = len(completed_keys)
     queue["pending_arms"] = len(work) - len(completed_keys)
@@ -546,6 +550,7 @@ def main() -> None:
     write_json(batch_queue, queue)
     if args.queue_only:
         return
+    queue["scheduler_status"] = "RUNNING"
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
         futures = {pool.submit(run_work_item, item, args): item for item in pending}
         queue["running_arms"] = min(args.jobs, len(pending))

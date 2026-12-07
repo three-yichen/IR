@@ -7,6 +7,7 @@ import json
 import os
 import signal
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -23,10 +24,24 @@ def main() -> None:
     parser.add_argument("--batch-id", required=True)
     parser.add_argument("--run-root", required=True)
     parser.add_argument("--max-restarts", type=int, default=20)
-    parser.add_argument("--command", nargs=argparse.REMAINDER, required=True)
+    parser.add_argument("--tasks", default="scripts/repair/tasks_stage2_3.json")
+    parser.add_argument("--groups", nargs="+", default=["development", "development_history"])
+    parser.add_argument("--arms", nargs="+", default=["S23-A", "S23-B", "S23-C", "S23-D", "S23-E"])
+    parser.add_argument("--codex-timeout", type=int, default=600)
+    parser.add_argument("--soft-timeout", type=int, default=480)
+    parser.add_argument("--test-timeout", type=int, default=1200)
+    parser.add_argument("--context-budget", type=int, default=5000)
+    parser.add_argument("--seed", type=int, default=20261207)
+    parser.add_argument("--jobs", type=int, default=3)
     args = parser.parse_args()
-    if args.command and args.command[0] == "--":
-        args.command = args.command[1:]
+    command = [
+        sys.executable, "-u", "-m", "scripts.repair.run_stage2_3_experiment",
+        "--tasks", args.tasks, "--groups", *args.groups, "--arms", *args.arms,
+        "--run-root", args.run_root, "--codex-timeout", str(args.codex_timeout),
+        "--soft-timeout", str(args.soft_timeout), "--test-timeout", str(args.test_timeout),
+        "--context-budget", str(args.context_budget), "--seed", str(args.seed),
+        "--jobs", str(args.jobs), "--resume", "--batch-id", args.batch_id,
+    ]
 
     state_path = Path(args.run_root) / "supervisor.json"
     child: subprocess.Popen | None = None
@@ -44,7 +59,7 @@ def main() -> None:
     restarts = 0
     while not stopping:
         started = time.time()
-        child = subprocess.Popen(args.command, cwd=Path(__file__).resolve().parents[2],
+        child = subprocess.Popen(command, cwd=Path(__file__).resolve().parents[2],
                                  start_new_session=True)
         write_json(state_path, {
             "batch_id": args.batch_id,
