@@ -23,6 +23,13 @@ class Stage23RunnerTests(unittest.TestCase):
         self.assertFalse(is_completed_row({"status": "INFRASTRUCTURE_ERROR"}))
         self.assertFalse(is_completed_row({"infrastructure_error": "copy timeout"}))
 
+    def test_manifest_invalid_row_is_not_a_completed_key(self):
+        rows = [{"qid": "bad", "arm": "S23-A", "infrastructure_error": "copy timeout"},
+                {"qid": "good", "arm": "S23-A", "status": "COMPLETED"}]
+        completed = {(row["qid"], row["arm"]) for row in rows
+                     if is_completed_row(row)}
+        self.assertEqual(completed, {("good", "S23-A")})
+
     def test_manifest_writes_are_safe_across_concurrent_arms(self):
         with TemporaryDirectory() as temporary:
             path = Path(temporary) / "batch_queue.json"

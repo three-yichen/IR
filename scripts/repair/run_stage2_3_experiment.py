@@ -625,7 +625,9 @@ def main() -> None:
     queue["completed_arms"] = len(completed_keys)
     queue["pending_arms"] = len(work) - len(completed_keys)
     queue["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
-    publish_queue(batch_queue, queue)
+    # This queue is freshly reconstructed from the durable manifest. Write it
+    # directly so a stale terminal status cannot mask a retryable invalid Arm.
+    write_json(batch_queue, queue)
     if args.queue_only:
         return
     queue["scheduler_status"] = "RUNNING"
