@@ -1,8 +1,9 @@
 # Stage 2.3 R2 Launch Report
 
 - Batch ID: `s23-r2-20261207-222944`
-- Git commit: `fe9e76389aefa12b35b7a621086d9b0a3e9c98fc`
-- Remote: `origin` is configured. Local commits `d6ff78b` and `fe9e763` are
+- Git commit: `b8e89f550614118f205327d265d104b8a3fd3632`
+- Remote: `origin` is configured. Local commits `d6ff78b`, `fe9e763`, and
+  `b8e89f5` are
   pending because the GitHub push connection did not respond.
 - Queue: 110 Arms in total.
 - Arm counts: S23-A 22, S23-B 22, S23-C 22, S23-D 22, S23-E 22.
@@ -41,7 +42,7 @@ cd /mnt/f/IR/IR
 ## Progress commands
 
 ```bash
-ps -p 2347,2349 -o pid,ppid,sid,stat,etime,cmd
+ps -p 791,900 -o pid,ppid,sid,stat,etime,cmd
 tail -f logs/stage2_3/r2/s23-r2-20261207-222944.supervisor.log
 cat results/repair/final_s23_r2/s23-r2-20261207-222944/supervisor.json
 cat results/repair/final_s23_r2/s23-r2-20261207-222944/batch_queue.json
