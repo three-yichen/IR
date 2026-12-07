@@ -263,10 +263,27 @@ def randomized_work(tasks: list[dict], arms: list[str], seed: int) -> list[tuple
 def run_work_item(work: tuple[dict, str], args) -> dict:
     """Execute one isolated arm; concurrent callers share only durable manifests."""
     task, arm = work
+    run_root = ROOT / args.run_root
+    queue_path = run_root / "batch_queue.json"
+    if queue_path.exists():
+        with MANIFEST_LOCK:
+            queue = json.loads(queue_path.read_text())
+            for item in queue.get("items", []):
+                if item.get("qid") == task["qid"] and item.get("arm") == arm:
+                    item["status"] = "RUNNING"
+                    item["started_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+            queue["running_arms"] = sum(item.get("status") == "RUNNING"
+                                        for item in queue.get("items", []))
+            queue["pending_arms"] = sum(item.get("status") == "PENDING"
+                                        for item in queue.get("items", []))
+            queue["completed_arms"] = sum(
+                item.get("status") in ("COMPLETED", "INFRASTRUCTURE_ERROR")
+                for item in queue.get("items", []))
+            queue["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+            write_json(queue_path, queue)
     print(json.dumps({"event": "ARM_STARTED", "qid": task["qid"], "arm": arm,
                       "worker_pid": os.getpid(),
                       "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}), flush=True)
-    run_root = ROOT / args.run_root
     target = run_root / "runs" / task["qid"] / arm / "run.json"
     if args.resume and target.exists():
         return json.loads(target.read_text())
@@ -274,6 +291,22 @@ def run_work_item(work: tuple[dict, str], args) -> dict:
                      args.codex_timeout, args.test_timeout, args.context_budget,
                      args.resume, getattr(args, "soft_timeout", 480),
                      getattr(args, "batch_id", None))
+    if queue_path.exists():
+        with MANIFEST_LOCK:
+            queue = json.loads(queue_path.read_text())
+            for item in queue.get("items", []):
+                if item.get("qid") == task["qid"] and item.get("arm") == arm:
+                    item["status"] = "COMPLETED"
+                    item["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+            queue["running_arms"] = sum(item.get("status") == "RUNNING"
+                                        for item in queue.get("items", []))
+            queue["pending_arms"] = sum(item.get("status") == "PENDING"
+                                        for item in queue.get("items", []))
+            queue["completed_arms"] = sum(
+                item.get("status") in ("COMPLETED", "INFRASTRUCTURE_ERROR")
+                for item in queue.get("items", []))
+            queue["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+            write_json(queue_path, queue)
     print(json.dumps({"event": "ARM_FINISHED", "qid": task["qid"], "arm": arm,
                       "worker_pid": os.getpid(),
                       "time": time.strftime("%Y-%m-%dT%H:%M:%S%z")}), flush=True)
