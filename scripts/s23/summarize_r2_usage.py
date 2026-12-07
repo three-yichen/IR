@@ -66,19 +66,18 @@ def main() -> None:
     args = parser.parse_args()
     root = Path(args.run_root)
     rows = []
-    for path in sorted(root.glob("runs/*/*/attempts/attempt-*/usage_events.jsonl")):
-        invocation_path = path.with_name("invocation.json")
-        invocation = (json.loads(invocation_path.read_text(encoding="utf-8"))
-                      if invocation_path.exists() else {})
-        repair_path = path.with_name("repair.json")
-        records = read_records(path)
+    for invocation_path in sorted(root.glob("runs/*/*/attempts/attempt-*/invocation.json")):
+        attempt_dir = invocation_path.parent
+        invocation = json.loads(invocation_path.read_text(encoding="utf-8"))
+        repair_path = attempt_dir / "repair.json"
+        records = read_records(attempt_dir / "usage_events.jsonl")
         usage = merge_attempt_usage(repair_path, records)
-        live_path = path.with_name("live_usage.json")
+        live_path = attempt_dir / "live_usage.json"
         live = (json.loads(live_path.read_text(encoding="utf-8"))
                 if live_path.exists() else {})
         rows.append({
-            "qid": invocation.get("bug_id") or path.parents[5].name,
-            "arm": invocation.get("arm") or path.parents[4].name,
+            "qid": invocation.get("bug_id") or attempt_dir.parents[2].name,
+            "arm": invocation.get("arm") or attempt_dir.parents[1].name,
             "round": invocation.get("round"),
             "invocation_id": invocation.get("invocation_id"),
             "soft_timed_out": usage.pop("soft_timed_out"),

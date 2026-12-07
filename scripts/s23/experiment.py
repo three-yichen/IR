@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import os
+import threading
+import uuid
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -43,7 +46,13 @@ def definitions() -> dict[str, dict]:
 
 def write_json(path: Path, value: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".tmp")
+    # Concurrent arms may publish different manifests to the same directory.
+    # A fixed ".tmp" name lets one writer replace another writer's temporary
+    # file before it can be renamed, which previously produced false
+    # infrastructure failures in otherwise valid arms.
+    temporary = path.with_name(
+        f".{path.name}.{os.getpid()}.{threading.get_ident()}.{uuid.uuid4().hex}.tmp"
+    )
     temporary.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n",
                          encoding="utf-8")
     temporary.replace(path)

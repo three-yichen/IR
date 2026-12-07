@@ -69,6 +69,30 @@ class TokenUsageTests(unittest.TestCase):
         self.assertEqual(result["token_value_kind"], "missing")
         self.assertIsNone(result["input_tokens"])
 
+    def test_invocation_without_usage_is_preserved_as_missing(self):
+        import contextlib
+        import io
+        import json
+        import sys
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            attempt = root / "runs" / "case" / "S23-A" / "attempts" / "attempt-1"
+            attempt.mkdir(parents=True)
+            (attempt / "invocation.json").write_text(json.dumps({
+                "bug_id": "case", "arm": "S23-A", "round": 1,
+                "invocation_id": "inv-missing"}))
+            old = sys.argv
+            try:
+                sys.argv = ["summarize_r2_usage", "--run-root", str(root)]
+                with contextlib.redirect_stdout(io.StringIO()):
+                    main()
+            finally:
+                sys.argv = old
+            rows = (root / "usage_by_invocation.csv").read_text().splitlines()
+            self.assertEqual(len(rows), 2)
+            self.assertIn("inv-missing", rows[1])
+            self.assertIn("missing", rows[1])
+
     def test_persisted_single_usage_record_is_exact(self):
         records = [{"usage": {"input_tokens": 100, "cached_input_tokens": 20,
                               "output_tokens": 10, "reasoning_output_tokens": 0}}]

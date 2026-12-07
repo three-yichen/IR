@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import unittest
+import json
+import threading
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -11,9 +13,30 @@ from scripts.repair.run_stage2_3_experiment import (
     run_work_item,
 )
 from scripts.s23.stage2_3_retrieval import file_context_rows
+from scripts.s23.experiment import write_json
 
 
 class Stage23RunnerTests(unittest.TestCase):
+    def test_manifest_writes_are_safe_across_concurrent_arms(self):
+        with TemporaryDirectory() as temporary:
+            path = Path(temporary) / "batch_queue.json"
+            errors = []
+
+            def publish(number):
+                try:
+                    write_json(path, {"writer": number, "items": []})
+                except Exception as exc:
+                    errors.append(exc)
+
+            threads = [threading.Thread(target=publish, args=(index,))
+                       for index in range(24)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join()
+            self.assertEqual(errors, [])
+            self.assertIn("writer", json.loads(path.read_text()))
+
     def test_parallel_jobs_are_isolated_and_can_reuse_completed_arm(self):
         with TemporaryDirectory() as temporary:
             root = Path(temporary)

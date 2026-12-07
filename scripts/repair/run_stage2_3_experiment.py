@@ -313,6 +313,35 @@ def run_work_item(work: tuple[dict, str], args) -> dict:
     return result
 
 
+def publish_queue(queue_path: Path, queue: dict) -> None:
+    """Publish scheduler state under the process-wide manifest lock."""
+    with MANIFEST_LOCK:
+        # Worker threads and the scheduler both update the queue. Re-read it on
+        # every publication so a local copy cannot overwrite newer RUNNING or
+        # COMPLETED state written by another thread.
+        if queue_path.exists():
+            current = json.loads(queue_path.read_text(encoding="utf-8"))
+            current_items = {(item.get("qid"), item.get("arm")): item
+                             for item in current.get("items", [])}
+            for item in queue.get("items", []):
+                key = (item.get("qid"), item.get("arm"))
+                prior = current_items.get(key)
+                if prior and item.get("status") == "PENDING" and prior.get("status") in (
+                        "RUNNING", "COMPLETED", "INFRASTRUCTURE_ERROR"):
+                    item.update(prior)
+            queue.update({key: value for key, value in current.items()
+                          if key not in ("items", "running_arms", "pending_arms",
+                                         "completed_arms", "updated_at")})
+        queue["running_arms"] = sum(item.get("status") == "RUNNING"
+                                    for item in queue.get("items", []))
+        queue["pending_arms"] = sum(item.get("status") == "PENDING"
+                                    for item in queue.get("items", []))
+        queue["completed_arms"] = sum(
+            item.get("status") == "COMPLETED" for item in queue.get("items", []))
+        queue["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+        write_json(queue_path, queue)
+
+
 def rerender_merged_evidence(merged: dict, issue: str, budget: int,
                              attempt: int) -> dict:
     """Rebuild a bounded prompt from merged function evidence."""
@@ -580,17 +609,17 @@ def main() -> None:
     queue["completed_arms"] = len(completed_keys)
     queue["pending_arms"] = len(work) - len(completed_keys)
     queue["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
-    write_json(batch_queue, queue)
+    publish_queue(batch_queue, queue)
     if args.queue_only:
         return
     queue["scheduler_status"] = "RUNNING"
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
         futures = {pool.submit(run_work_item, item, args): item for item in pending}
-        queue["running_arms"] = min(args.jobs, len(pending))
-        queue["pending_arms"] = max(0, len(work) - queue["completed_arms"]
-                                    - queue["running_arms"])
-        queue["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
-        write_json(batch_queue, queue)
+        for item in pending[:max(1, args.jobs)]:
+            for row in queue["items"]:
+                if row["qid"] == item[0]["qid"] and row["arm"] == item[1]:
+                    row["status"] = "RUNNING"
+        publish_queue(batch_queue, queue)
         for future in concurrent.futures.as_completed(futures):
             task, arm = futures[future]
             try:
@@ -604,22 +633,22 @@ def main() -> None:
                                             and existing.get("arm") == arm)]
                 manifest["rows"].append(row)
                 write_json(run_root / "manifest.json", manifest)
+                queue = json.loads(batch_queue.read_text(encoding="utf-8"))
                 for item in queue["items"]:
                     if item["qid"] == task["qid"] and item["arm"] == arm:
-                        item["status"] = ("INFRASTRUCTURE_ERROR"
-                                          if row.get("status") == "INFRASTRUCTURE_ERROR"
-                                          else "COMPLETED")
+                        if row.get("status") == "INFRASTRUCTURE_ERROR":
+                            # Keep the durable queue item retryable. The error record
+                            # and manifest retain the failed attempt for audit.
+                            item["status"] = "PENDING"
+                            item["last_error"] = row.get("infrastructure_error")
+                        else:
+                            item["status"] = "COMPLETED"
                 valid = [row for row in manifest["rows"]
                          if row.get("status") != "INFRASTRUCTURE_ERROR"]
                 queue["completed_arms"] = len(valid)
                 queue["pending_arms"] = len(work) - len(valid)
                 queue["updated_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
-                write_json(batch_queue, queue)
-            queue["running_arms"] = sum(1 for future in futures
-                                        if not future.done())
-            queue["pending_arms"] = max(
-                0, len(work) - queue["completed_arms"] - queue["running_arms"])
-            write_json(batch_queue, queue)
+                publish_queue(batch_queue, queue)
             print(json.dumps({"qid": task["qid"], "arm": arm,
                               "resolved": row["resolved"], "seconds": row["seconds"]}), flush=True)
     manifest["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
@@ -632,7 +661,11 @@ def main() -> None:
     queue["scheduler_status"] = (
         "FINISHED" if not queue["pending_arms"] else "COMPLETED_WITH_INFRASTRUCTURE_ERRORS")
     queue["finished_at"] = manifest["finished_at"]
-    write_json(batch_queue, queue)
+    publish_queue(batch_queue, queue)
+    if queue["pending_arms"]:
+        # Invalid infrastructure arms remain runnable. The supervisor restarts
+        # this same durable batch and --resume selects them again.
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":

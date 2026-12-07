@@ -220,7 +220,8 @@ class InvocationRecorder:
                         "elapsed_seconds": round(elapsed, 3),
                         "pid": proc.pid,
                         "grace_seconds": self.hard_timeout - elapsed,
-                        "reason": "soft deadline plus 60 seconds reached; terminating the process tree",
+                        "reason": ("soft deadline plus 60 seconds reached; live interruption is "
+                                   "unsupported, so the process continues to the hard deadline"),
                     },
                 )
 
