@@ -1,7 +1,7 @@
 # Stage 2.3 R2 Launch Report
 
 - Batch ID: `s23-r2-20261207-222944`
-- Git commit: `b8e89f550614118f205327d265d104b8a3fd3632`
+- Git commit: `20f46997513780172772841917a86b14f0471493`
 - Remote: `origin` is configured. Local commits `d6ff78b`, `fe9e763`, and
   `b8e89f5` are
   pending because the GitHub push connection did not respond.
