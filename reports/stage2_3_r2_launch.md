@@ -1,15 +1,14 @@
 # Stage 2.3 R2 Launch Report
 
 - Batch ID: `s23-r2-20261207-222944`
-- Git commit: `20f46997513780172772841917a86b14f0471493`
-- Remote: `origin` is configured. Local commits `d6ff78b`, `fe9e763`, and
-  `b8e89f5` are
+- Git commit: `9d6af5cbaa061d9449c8d1b3b1d64be56973702f`
+- Remote: `origin` is configured. Local commits through `9d6af5c` are
   pending because the GitHub push connection did not respond.
 - Queue: 110 Arms in total.
 - Arm counts: S23-A 22, S23-B 22, S23-C 22, S23-D 22, S23-E 22.
-- Observed state after the final recovery check: 4 COMPLETED, 3 RUNNING, 103 PENDING.
-- Supervisor PID: 791.
-- Scheduler/Worker PID: 900.
+- Observed state after the final recovery check: 5 COMPLETED, 3 RUNNING, 102 PENDING.
+- Supervisor PID: 2009.
+- Scheduler/Worker PID: 2011.
 - Supervisor log: `logs/stage2_3/r2/s23-r2-20261207-222944.supervisor.log`
 - Results: `results/repair/final_s23_r2/s23-r2-20261207-222944/`
 - Per-invocation events: `runs/<case>/<arm>/attempts/attempt-*/invocation_events.jsonl`
@@ -42,7 +41,7 @@ cd /mnt/f/IR/IR
 ## Progress commands
 
 ```bash
-ps -p 791,900 -o pid,ppid,sid,stat,etime,cmd
+ps -p 2009,2011 -o pid,ppid,sid,stat,etime,cmd
 tail -f logs/stage2_3/r2/s23-r2-20261207-222944.supervisor.log
 cat results/repair/final_s23_r2/s23-r2-20261207-222944/supervisor.json
 cat results/repair/final_s23_r2/s23-r2-20261207-222944/batch_queue.json
