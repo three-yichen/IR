@@ -31,7 +31,9 @@ from scripts.s23.stage2_3_retrieval import primary_function_keys  # noqa: E402
 PY = sys.executable
 MAX_ATTEMPTS = 2
 AGENT_ROOT = ROOT.parent / ".ir_agent_workspaces"
-MANIFEST_LOCK = threading.Lock()
+# Queue publication is sometimes called while the scheduler already holds this
+# lock. A re-entrant lock prevents a completion write from deadlocking itself.
+MANIFEST_LOCK = threading.RLock()
 
 
 def run(args: list[str], timeout: int, env: dict[str, str] | None = None) -> dict:
@@ -597,6 +599,20 @@ def main() -> None:
     manifest = {"config_sha256": hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest(),
                 "started_at": previous_manifest.get("started_at",
                     time.strftime("%Y-%m-%dT%H:%M:%S%z")), "rows": previous_manifest.get("rows", [])}
+    if args.resume:
+        # A worker may finish and write run.json just before the scheduler is
+        # interrupted while publishing the manifest. Recover those durable
+        # results so resume does not repeat completed arms.
+        known = {(row.get("qid"), row.get("arm")) for row in manifest["rows"]}
+        for run_path in sorted(run_root.glob("runs/*/*/run.json")):
+            try:
+                row = json.loads(run_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            key = (row.get("qid"), row.get("arm"))
+            if key not in known and is_completed_row(row):
+                manifest["rows"].append(row)
+                known.add(key)
     work = randomized_work(tasks, args.arms, args.seed)
     completed_keys = {(row.get("qid"), row.get("arm")) for row in manifest["rows"]
                       if is_completed_row(row)}

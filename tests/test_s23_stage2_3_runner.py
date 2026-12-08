@@ -18,6 +18,12 @@ from scripts.s23.experiment import write_json
 
 
 class Stage23RunnerTests(unittest.TestCase):
+    def test_manifest_lock_is_reentrant_for_nested_queue_publication(self):
+        from scripts.repair.run_stage2_3_experiment import MANIFEST_LOCK
+        with MANIFEST_LOCK:
+            with MANIFEST_LOCK:
+                self.assertTrue(True)
+
     def test_infrastructure_failure_remains_retryable(self):
         self.assertTrue(is_completed_row({"status": "COMPLETED"}))
         self.assertFalse(is_completed_row({"status": "INFRASTRUCTURE_ERROR"}))
