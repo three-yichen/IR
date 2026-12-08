@@ -1,0 +1,398 @@
+[
+  {
+    "qid": "pydata__xarray-6992",
+    "arm": "S23-A",
+    "attempt": 1,
+    "invocation_id": "s23-r2-20261207-222944:pydata__xarray-6992:S23-A:a1:ea813546df6f4c3ea9e89c77fbcb58e7",
+    "started_at": "2026-12-07T22:45:18+08:00",
+    "ended_at": "2026-12-07T22:57:32.140000+08:00",
+    "elapsed_seconds": 734.14,
+    "codex_status": "normal_exit",
+    "timed_out": false,
+    "official_resolved": false,
+    "classification": "INVALID_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-07T22:49:44+0800",
+        "end": "2026-12-07T22:52:33+0800",
+        "reason": "Modern Standby: Idle Timeout",
+        "overlap_seconds": 169.0
+      }
+    ],
+    "total_overlap_seconds": 169.0
+  },
+  {
+    "qid": "django__django-16408",
+    "arm": "S23-A",
+    "attempt": 1,
+    "invocation_id": "s23-r2-20261207-222944:django__django-16408:S23-A:a1:d7927be585d848e38d700087ce24a10a",
+    "started_at": "2026-12-07T22:45:26+08:00",
+    "ended_at": "2026-12-07T22:58:29.050000+08:00",
+    "elapsed_seconds": 783.05,
+    "codex_status": "timeout_without_patch",
+    "timed_out": true,
+    "official_resolved": false,
+    "classification": "INVALID_OUTCOME_AND_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-07T22:49:44+0800",
+        "end": "2026-12-07T22:52:33+0800",
+        "reason": "Modern Standby: Idle Timeout",
+        "overlap_seconds": 169.0
+      }
+    ],
+    "total_overlap_seconds": 169.0
+  },
+  {
+    "qid": "sphinx-doc__sphinx-7501",
+    "arm": "S23-E",
+    "attempt": 1,
+    "invocation_id": "s23-r2-20261207-222944:sphinx-doc__sphinx-7501:S23-E:a1:17090b1987f649d9b69d0a91304d8e79",
+    "started_at": "2026-12-07T22:45:28+08:00",
+    "ended_at": "2026-12-07T22:58:30.950000+08:00",
+    "elapsed_seconds": 782.95,
+    "codex_status": "timeout_without_patch",
+    "timed_out": true,
+    "official_resolved": false,
+    "classification": "INVALID_OUTCOME_AND_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-07T22:49:44+0800",
+        "end": "2026-12-07T22:52:33+0800",
+        "reason": "Modern Standby: Idle Timeout",
+        "overlap_seconds": 169.0
+      }
+    ],
+    "total_overlap_seconds": 169.0
+  },
+  {
+    "qid": "django__django-12851",
+    "arm": "S23-D",
+    "attempt": 2,
+    "invocation_id": "s23-r2-20261207-222944:django__django-12851:S23-D:a2:36783916d0484b1188f991d4418126bc",
+    "started_at": "2026-12-08T12:10:42+08:00",
+    "ended_at": "2026-12-08T12:20:54.140000+08:00",
+    "elapsed_seconds": 612.14,
+    "codex_status": "timeout_with_patch",
+    "timed_out": true,
+    "official_resolved": false,
+    "classification": "INVALID_OUTCOME_AND_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T12:19:55+0800",
+        "end": "2026-12-08T12:20:12+0800",
+        "reason": "Modern Standby: Idle Timeout",
+        "overlap_seconds": 17.0
+      }
+    ],
+    "total_overlap_seconds": 17.0
+  },
+  {
+    "qid": "django__django-14053",
+    "arm": "S23-A",
+    "attempt": 1,
+    "invocation_id": "s23-r2-20261207-222944:django__django-14053:S23-A:a1:aa40c52ed06a47c39f785a339717bcb3",
+    "started_at": "2026-12-08T12:09:51+08:00",
+    "ended_at": "2026-12-08T12:20:09.290000+08:00",
+    "elapsed_seconds": 618.29,
+    "codex_status": "timeout_with_patch",
+    "timed_out": true,
+    "official_resolved": true,
+    "classification": "INVALID_OUTCOME_AND_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T12:19:55+0800",
+        "end": "2026-12-08T12:20:12+0800",
+        "reason": "Modern Standby: Idle Timeout",
+        "overlap_seconds": 14.29
+      }
+    ],
+    "total_overlap_seconds": 14.29
+  },
+  {
+    "qid": "django__django-14053",
+    "arm": "S23-B",
+    "attempt": 1,
+    "invocation_id": "s23-r2-20261207-222944:django__django-14053:S23-B:a1:13a1454bca88408dab8c31e07e1dc35c",
+    "started_at": "2026-12-08T12:13:56+08:00",
+    "ended_at": "2026-12-08T12:24:38.430000+08:00",
+    "elapsed_seconds": 642.43,
+    "codex_status": "timeout_with_patch",
+    "timed_out": true,
+    "official_resolved": true,
+    "classification": "INVALID_OUTCOME_AND_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T12:19:55+0800",
+        "end": "2026-12-08T12:20:12+0800",
+        "reason": "Modern Standby: Idle Timeout",
+        "overlap_seconds": 17.0
+      }
+    ],
+    "total_overlap_seconds": 17.0
+  },
+  {
+    "qid": "psf__requests-1142",
+    "arm": "S23-B",
+    "attempt": 1,
+    "invocation_id": "s23-r2-20261207-222944:psf__requests-1142:S23-B:a1:a63fcc3443b8476183ff72d1b493aa45",
+    "started_at": "2026-12-08T13:38:49+08:00",
+    "ended_at": "2026-12-08T13:47:05.260000+08:00",
+    "elapsed_seconds": 496.26,
+    "codex_status": "normal_exit",
+    "timed_out": false,
+    "official_resolved": true,
+    "classification": "INVALID_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T13:42:54+0800",
+        "end": "2026-12-08T13:57:35+0800",
+        "reason": "Modern Standby: Idle Timeout",
+        "overlap_seconds": 251.26
+      }
+    ],
+    "total_overlap_seconds": 251.26
+  },
+  {
+    "qid": "sphinx-doc__sphinx-7501",
+    "arm": "S23-D",
+    "attempt": 2,
+    "invocation_id": "s23-r2-20261207-222944:sphinx-doc__sphinx-7501:S23-D:a2:c4072fd3e0434f66bb6182dd281f9148",
+    "started_at": "2026-12-08T13:38:58+08:00",
+    "ended_at": "2026-12-08T13:49:10.310000+08:00",
+    "elapsed_seconds": 612.31,
+    "codex_status": "timeout_with_patch",
+    "timed_out": true,
+    "official_resolved": false,
+    "classification": "INVALID_OUTCOME_AND_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T13:42:54+0800",
+        "end": "2026-12-08T13:57:35+0800",
+        "reason": "Modern Standby: Idle Timeout",
+        "overlap_seconds": 376.31
+      }
+    ],
+    "total_overlap_seconds": 376.31
+  },
+  {
+    "qid": "scikit-learn__scikit-learn-13779",
+    "arm": "S23-B",
+    "attempt": 1,
+    "invocation_id": "s23-r2-20261207-222944:scikit-learn__scikit-learn-13779:S23-B:a1:f56cbd327572494c81e4c961ece94d8e",
+    "started_at": "2026-12-08T13:49:57+08:00",
+    "ended_at": "2026-12-08T13:52:26.970000+08:00",
+    "elapsed_seconds": 149.97,
+    "codex_status": "normal_exit",
+    "timed_out": false,
+    "official_resolved": true,
+    "classification": "INVALID_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T13:42:54+0800",
+        "end": "2026-12-08T13:57:35+0800",
+        "reason": "Modern Standby: Idle Timeout",
+        "overlap_seconds": 149.97
+      }
+    ],
+    "total_overlap_seconds": 149.97
+  },
+  {
+    "qid": "matplotlib__matplotlib-25775",
+    "arm": "S23-B",
+    "attempt": 1,
+    "invocation_id": "s23-r2-20261207-222944:matplotlib__matplotlib-25775:S23-B:a1:25f23e186d264190817e9e35cc84702f",
+    "started_at": "2026-12-08T13:40:46+08:00",
+    "ended_at": "2026-12-08T13:50:57.590000+08:00",
+    "elapsed_seconds": 611.59,
+    "codex_status": "timeout_with_patch",
+    "timed_out": true,
+    "official_resolved": true,
+    "classification": "INVALID_OUTCOME_AND_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T13:42:54+0800",
+        "end": "2026-12-08T13:57:35+0800",
+        "reason": "Modern Standby: Idle Timeout",
+        "overlap_seconds": 483.59
+      }
+    ],
+    "total_overlap_seconds": 483.59
+  },
+  {
+    "qid": "sympy__sympy-21379",
+    "arm": "S23-B",
+    "attempt": 1,
+    "invocation_id": "s23-r2-20261207-222944:sympy__sympy-21379:S23-B:a1:5f87fc66ee044b209b446e47dfa227c2",
+    "started_at": "2026-12-08T13:48:26+08:00",
+    "ended_at": "2026-12-08T13:58:38.930000+08:00",
+    "elapsed_seconds": 612.93,
+    "codex_status": "timeout_with_patch",
+    "timed_out": true,
+    "official_resolved": true,
+    "classification": "INVALID_OUTCOME_AND_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T13:42:54+0800",
+        "end": "2026-12-08T13:57:35+0800",
+        "reason": "Modern Standby: Idle Timeout",
+        "overlap_seconds": 549.0
+      }
+    ],
+    "total_overlap_seconds": 549.0
+  },
+  {
+    "qid": "sympy__sympy-21379",
+    "arm": "S23-E",
+    "attempt": 1,
+    "invocation_id": "s23-r2-20261207-222944:sympy__sympy-21379:S23-E:a1:2daf8bbcabaf4664a0e572d235cb8814",
+    "started_at": "2026-12-08T13:54:36+08:00",
+    "ended_at": "2026-12-08T14:02:10.630000+08:00",
+    "elapsed_seconds": 454.63,
+    "codex_status": "normal_exit",
+    "timed_out": false,
+    "official_resolved": true,
+    "classification": "INVALID_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T13:42:54+0800",
+        "end": "2026-12-08T13:57:35+0800",
+        "reason": "Modern Standby: Idle Timeout",
+        "overlap_seconds": 179.0
+      }
+    ],
+    "total_overlap_seconds": 179.0
+  },
+  {
+    "qid": "astropy__astropy-8707",
+    "arm": "S23-E",
+    "attempt": 1,
+    "invocation_id": "s23-r2-20261207-222944:astropy__astropy-8707:S23-E:a1:70635227694948c090239a7c0f192cc7",
+    "started_at": "2026-12-08T13:53:46+08:00",
+    "ended_at": "2026-12-08T13:56:32.620000+08:00",
+    "elapsed_seconds": 166.62,
+    "codex_status": "normal_exit",
+    "timed_out": false,
+    "official_resolved": false,
+    "classification": "INVALID_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T13:42:54+0800",
+        "end": "2026-12-08T13:57:35+0800",
+        "reason": "Modern Standby: Idle Timeout",
+        "overlap_seconds": 166.62
+      }
+    ],
+    "total_overlap_seconds": 166.62
+  },
+  {
+    "qid": "astropy__astropy-8707",
+    "arm": "S23-E",
+    "attempt": 2,
+    "invocation_id": "s23-r2-20261207-222944:astropy__astropy-8707:S23-E:a2:64a44569cbf947399e3abf60b789dc81",
+    "started_at": "2026-12-08T13:56:36+08:00",
+    "ended_at": "2026-12-08T14:05:13.430000+08:00",
+    "elapsed_seconds": 517.43,
+    "codex_status": "normal_exit",
+    "timed_out": false,
+    "official_resolved": true,
+    "classification": "INVALID_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T13:42:54+0800",
+        "end": "2026-12-08T13:57:35+0800",
+        "reason": "Modern Standby: Idle Timeout",
+        "overlap_seconds": 59.0
+      }
+    ],
+    "total_overlap_seconds": 59.0
+  },
+  {
+    "qid": "sphinx-doc__sphinx-7501",
+    "arm": "S23-C",
+    "attempt": 2,
+    "invocation_id": "s23-r2-20261207-222944:sphinx-doc__sphinx-7501:S23-C:a2:a1e17c31e5ab4774a726838646edafcc",
+    "started_at": "2026-12-08T15:23:22+08:00",
+    "ended_at": "2026-12-08T15:48:15.660000+08:00",
+    "elapsed_seconds": 1493.66,
+    "codex_status": "timeout_with_patch",
+    "timed_out": true,
+    "official_resolved": false,
+    "classification": "INVALID_OUTCOME_AND_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T15:28:25+0800",
+        "end": "2026-12-08T15:43:15+0800",
+        "reason": "Modern Standby: Lid",
+        "overlap_seconds": 890.0
+      }
+    ],
+    "total_overlap_seconds": 890.0
+  },
+  {
+    "qid": "matplotlib__matplotlib-25775",
+    "arm": "S23-C",
+    "attempt": 1,
+    "invocation_id": "s23-r2-20261207-222944:matplotlib__matplotlib-25775:S23-C:a1:a677516afa5145e2bc106835fc389bd7",
+    "started_at": "2026-12-08T15:27:04+08:00",
+    "ended_at": "2026-12-08T15:51:58.150000+08:00",
+    "elapsed_seconds": 1494.15,
+    "codex_status": "timeout_with_patch",
+    "timed_out": true,
+    "official_resolved": true,
+    "classification": "INVALID_OUTCOME_AND_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T15:28:25+0800",
+        "end": "2026-12-08T15:43:15+0800",
+        "reason": "Modern Standby: Lid",
+        "overlap_seconds": 890.0
+      }
+    ],
+    "total_overlap_seconds": 890.0
+  },
+  {
+    "qid": "pytest-dev__pytest-5787",
+    "arm": "S23-A",
+    "attempt": 2,
+    "invocation_id": "s23-r2-20261207-222944:pytest-dev__pytest-5787:S23-A:a2:e650759f200945e79b09794eb1dd0e6e",
+    "started_at": "2026-12-08T17:09:14+08:00",
+    "ended_at": "2026-12-08T18:43:51.520000+08:00",
+    "elapsed_seconds": 5677.52,
+    "codex_status": "timeout_with_patch",
+    "timed_out": true,
+    "official_resolved": true,
+    "classification": "INVALID_OUTCOME_AND_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T17:14:23+0800",
+        "end": "2026-12-08T18:38:58+0800",
+        "reason": "Modern Standby with 54.5-minute system time jump",
+        "overlap_seconds": 5075.0
+      }
+    ],
+    "total_overlap_seconds": 5075.0
+  },
+  {
+    "qid": "astropy__astropy-13453",
+    "arm": "S23-B",
+    "attempt": 1,
+    "invocation_id": "s23-r2-20261207-222944:astropy__astropy-13453:S23-B:a1:6742128a489446f195e956cc98b74356",
+    "started_at": "2026-12-08T17:10:12+08:00",
+    "ended_at": "2026-12-08T18:44:46.270000+08:00",
+    "elapsed_seconds": 5674.27,
+    "codex_status": "timeout_with_patch",
+    "timed_out": true,
+    "official_resolved": true,
+    "classification": "INVALID_OUTCOME_AND_TIMING",
+    "standby_intervals": [
+      {
+        "start": "2026-12-08T17:14:23+0800",
+        "end": "2026-12-08T18:38:58+0800",
+        "reason": "Modern Standby with 54.5-minute system time jump",
+        "overlap_seconds": 5075.0
+      }
+    ],
+    "total_overlap_seconds": 5075.0
+  }
+]

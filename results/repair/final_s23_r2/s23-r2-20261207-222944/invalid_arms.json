@@ -1,0 +1,159 @@
+{
+  "reason": "SYSTEM_STANDBY",
+  "arms": [
+    {
+      "qid": "astropy__astropy-13453",
+      "arm": "S23-B",
+      "classification": "INVALID_OUTCOME_AND_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        1
+      ]
+    },
+    {
+      "qid": "astropy__astropy-8707",
+      "arm": "S23-E",
+      "classification": "INVALID_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        1,
+        2
+      ]
+    },
+    {
+      "qid": "django__django-12851",
+      "arm": "S23-D",
+      "classification": "INVALID_OUTCOME_AND_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        2
+      ]
+    },
+    {
+      "qid": "django__django-14053",
+      "arm": "S23-A",
+      "classification": "INVALID_OUTCOME_AND_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        1
+      ]
+    },
+    {
+      "qid": "django__django-14053",
+      "arm": "S23-B",
+      "classification": "INVALID_OUTCOME_AND_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        1
+      ]
+    },
+    {
+      "qid": "django__django-16408",
+      "arm": "S23-A",
+      "classification": "INVALID_OUTCOME_AND_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        1
+      ]
+    },
+    {
+      "qid": "matplotlib__matplotlib-25775",
+      "arm": "S23-B",
+      "classification": "INVALID_OUTCOME_AND_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        1
+      ]
+    },
+    {
+      "qid": "matplotlib__matplotlib-25775",
+      "arm": "S23-C",
+      "classification": "INVALID_OUTCOME_AND_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        1
+      ]
+    },
+    {
+      "qid": "psf__requests-1142",
+      "arm": "S23-B",
+      "classification": "INVALID_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        1
+      ]
+    },
+    {
+      "qid": "pydata__xarray-6992",
+      "arm": "S23-A",
+      "classification": "INVALID_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        1
+      ]
+    },
+    {
+      "qid": "pytest-dev__pytest-5787",
+      "arm": "S23-A",
+      "classification": "INVALID_OUTCOME_AND_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        2
+      ]
+    },
+    {
+      "qid": "scikit-learn__scikit-learn-13779",
+      "arm": "S23-B",
+      "classification": "INVALID_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        1
+      ]
+    },
+    {
+      "qid": "sphinx-doc__sphinx-7501",
+      "arm": "S23-C",
+      "classification": "INVALID_OUTCOME_AND_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        2
+      ]
+    },
+    {
+      "qid": "sphinx-doc__sphinx-7501",
+      "arm": "S23-D",
+      "classification": "INVALID_OUTCOME_AND_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        2
+      ]
+    },
+    {
+      "qid": "sphinx-doc__sphinx-7501",
+      "arm": "S23-E",
+      "classification": "INVALID_OUTCOME_AND_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        1
+      ]
+    },
+    {
+      "qid": "sympy__sympy-21379",
+      "arm": "S23-B",
+      "classification": "INVALID_OUTCOME_AND_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        1
+      ]
+    },
+    {
+      "qid": "sympy__sympy-21379",
+      "arm": "S23-E",
+      "classification": "INVALID_TIMING",
+      "analysis_eligible": false,
+      "affected_attempts": [
+        1
+      ]
+    }
+  ]
+}
