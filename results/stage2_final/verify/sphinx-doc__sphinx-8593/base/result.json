@@ -1,0 +1,47 @@
+{
+  "qid": "sphinx-doc__sphinx-8593",
+  "label": "audit-sphinx-doc__sphinx-8593-base",
+  "status": "completed",
+  "image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest",
+  "spec_sha256": "1231b37c650482097689250d76c824f908532d607d09567aac65c8266d1ab633",
+  "eval_script_sha256": "0e97ccdfaa8fef9975cbd56a54e63e6b8b3bd61647a884ae7a133369d1819427",
+  "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "timed_out": false,
+  "seconds": 21.58,
+  "runtime": 4.931380033493042,
+  "log_path": "/mnt/f/IR/IR/results/stage2_final/verify/sphinx-doc__sphinx-8593/base/tests_official.log",
+  "log_sha256": "c5faf7f47f8f8ee4f57ee13a4e363a9dbbbb8157addf2267a44a68ebb03ea41c",
+  "patch_is_None": false,
+  "patch_exists": true,
+  "patch_successfully_applied": true,
+  "resolved": false,
+  "tests_status": {
+    "FAIL_TO_PASS": {
+      "success": [],
+      "failure": [
+        "tests/test_ext_autodoc_private_members.py::test_private_field",
+        "tests/test_ext_autodoc_private_members.py::test_private_members"
+      ]
+    },
+    "PASS_TO_PASS": {
+      "success": [],
+      "failure": [
+        "tests/test_ext_autodoc_private_members.py::test_private_field_and_private_members"
+      ]
+    },
+    "FAIL_TO_FAIL": {
+      "success": [],
+      "failure": []
+    },
+    "PASS_TO_FAIL": {
+      "success": [],
+      "failure": []
+    }
+  },
+  "f2p_passed": 0,
+  "f2p_total": 2,
+  "p2p_ran": 1,
+  "p2p_regressions": [
+    "tests/test_ext_autodoc_private_members.py::test_private_field_and_private_members"
+  ]
+}

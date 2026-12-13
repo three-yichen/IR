@@ -45,3 +45,14 @@ results/repair/pilot_commit_scope_run_manifest.json
 results/stage2_3/**/codex_events.jsonl
 results/stage2_3/**/testbed.tar.gz
 results/stage2_3/**/repo/
+
+# Stage 2 final audit: derived Base/Gold trees and container payloads stay on disk
+results/stage2_final/verify/trees/
+results/stage2_final/verify/**/testbed.tar.gz
+results/stage2_final/verify/standby_recheck/manifest.json
+# Hidden SWE-bench test patches and raw verification logs stay local evidence
+results/stage2_final/verify/**/test_patch.diff
+results/stage2_final/verify/**/eval.sh
+results/stage2_final/verify/**/patch.diff
+results/stage2_final/verify/**/tests_*.log
+results/stage2_final/verify/patches/

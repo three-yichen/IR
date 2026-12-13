@@ -1,0 +1,13 @@
+{
+  "source": "Windows System log, Microsoft-Windows-Kernel-Power events 506/507/42/107",
+  "timezone": "Asia/Shanghai",
+  "intervals": [
+    {"start": "2026-12-07T22:49:44+0800", "end": "2026-12-07T22:52:33+0800", "reason": "Modern Standby: Idle Timeout"},
+    {"start": "2026-12-08T11:03:39+0800", "end": "2026-12-08T11:03:43+0800", "reason": "Modern Standby: Idle Timeout"},
+    {"start": "2026-12-08T11:03:57+0800", "end": "2026-12-08T11:46:52+0800", "reason": "Modern Standby: Lid"},
+    {"start": "2026-12-08T12:19:55+0800", "end": "2026-12-08T12:20:12+0800", "reason": "Modern Standby: Idle Timeout"},
+    {"start": "2026-12-08T13:42:54+0800", "end": "2026-12-08T13:57:35+0800", "reason": "Modern Standby: Idle Timeout"},
+    {"start": "2026-12-08T15:28:25+0800", "end": "2026-12-08T15:43:15+0800", "reason": "Modern Standby: Lid"},
+    {"start": "2026-12-08T17:14:23+0800", "end": "2026-12-08T18:38:58+0800", "reason": "Modern Standby with 54.5-minute system time jump"}
+  ]
+}

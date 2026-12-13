@@ -1,0 +1,23 @@
+qid,group,S23-A,S23-B,S23-C,S23-D,S23-E,S23-A_corrected,S23-B_corrected,S23-C_corrected,S23-D_corrected,S23-E_corrected,successes,all_fail,corrected_successes,classification,evidence,classification_reason,base_tree_matches,base_f2p,base_p2p_regressions,gold_f2p,gold_p2p_ran,gold_p2p_regressions,gold_resolved,gold_log_passed_phrases,grader_parse_defect,reference_base_gate,reference_gold_gate,image
+astropy__astropy-13453,development,S,S,S,S,S,S,S,S,S,S,5,False,5,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+django__django-16255,development,S,S,S,S,S,S,S,S,S,S,5,False,5,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+matplotlib__matplotlib-25775,development,F,F,F,F,S,F,F,F,F,S,1,False,1,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+pydata__xarray-6992,development,F,F,F,F,F,F,F,F,F,F,0,True,0,VALID,fresh Base/Gold controls pass in the R2 evaluation environment,fresh Base/Gold controls pass in the R2 evaluation environment,True,0/12,0,12/12,945,0,True,1,False,PASS,PASS,swebench/sweb.eval.x86_64.pydata_1776_xarray-6992:latest
+pylint-dev__pylint-6386,development,S,F,S,S,S,S,F,S,S,S,4,False,4,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+pytest-dev__pytest-5787,development,F,F,S,S,F,F,F,S,S,F,2,False,2,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+scikit-learn__scikit-learn-13779,development,S,S,S,S,S,S,S,S,S,S,5,False,5,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+sphinx-doc__sphinx-8593,development,F,F,F,F,F,S,S,S,S,S,0,True,5,INFRA_BLOCKED,R2 grader cannot parse passing tests for this TestSpec; historical Base/Gold gates pass under the parseable harness,R2 grader cannot parse passing tests for this TestSpec; historical Base/Gold gates pass under the parseable harness,True,0/2,1,0/2,1,1,False,1,True,PASS,PASS,swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest
+sympy__sympy-21379,development,S,S,S,S,S,S,S,S,S,S,5,False,5,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+astropy__astropy-8707,development,S,F,S,S,S,S,F,S,S,S,4,False,4,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+matplotlib__matplotlib-26113,development,S,S,S,S,S,S,S,S,S,S,5,False,5,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+psf__requests-1142,development,S,S,S,S,S,S,S,S,S,S,5,False,5,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+pydata__xarray-6721,development,S,S,S,S,S,S,S,S,S,S,5,False,5,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+django__django-13033,development_history,S,S,S,S,S,S,S,S,S,S,5,False,5,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+django__django-14053,development_history,F,S,S,S,S,F,S,S,S,S,4,False,4,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+django__django-10880,development_history,S,S,F,S,S,S,S,F,S,S,4,False,4,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+django__django-16408,development_history,F,F,S,F,F,F,F,S,F,F,1,False,1,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+django__django-12851,development_history,F,F,F,F,F,F,F,F,F,F,0,True,0,VALID,fresh Base/Gold controls pass in the R2 evaluation environment,fresh Base/Gold controls pass in the R2 evaluation environment,True,0/2,0,2/2,43,0,True,0,False,PASS,PASS,fb-django310:latest
+sphinx-doc__sphinx-9698,development_history,S,S,S,S,S,S,S,S,S,S,5,False,5,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+sphinx-doc__sphinx-9128,development_history,F,F,F,F,F,F,F,F,F,F,0,True,0,VALID,fresh Base/Gold controls pass in the R2 evaluation environment,fresh Base/Gold controls pass in the R2 evaluation environment,True,0/2,0,2/2,42,0,True,1,False,PASS,PASS,fb-sphinx39:latest
+sphinx-doc__sphinx-8264,development_history,S,S,S,S,S,S,S,S,S,S,5,False,5,VALID,at least one R2 arm resolved F2P and P2P,,,,,,,,,,,,,
+sphinx-doc__sphinx-7501,development_history,F,F,F,F,F,F,F,F,F,F,0,True,0,VALID,fresh Base/Gold controls pass in the R2 evaluation environment,fresh Base/Gold controls pass in the R2 evaluation environment,True,0/1,0,1/1,12,0,True,1,False,PASS,PASS,fb-sphinx39:latest
