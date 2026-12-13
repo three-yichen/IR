@@ -1,0 +1,22 @@
+{
+  "code_git_sha": "0b5af853549ee9fcd4dec505e1f867af3bc1c950",
+  "code_diff_sha256": "d5d03eb494c501e6008eac8a3c6539b93a7a0c722f1d71a2845747b53ec38aa2",
+  "code_files": {
+    "scripts/feedback/repair.py": "ec8abab392060bd841ec83a317e468f475138f54a281c254233fe1e9d07aaac6",
+    "scripts/feedback/evaluate.py": "cf24ef406fe2e761f751fcee68a42fb671134f16e6b6b85d8ba6b3812ce1f28e",
+    "scripts/feedback/feedback.py": "6bd25d50a5661d946fb5bd131c145b35364143f318dae09191c99f11bfecd278",
+    "scripts/repair/run_stage2_3_experiment.py": "063f0759d4a069e41beeb6d47cd98d9d57a7dced7a280aa0505376e8724684a8",
+    "scripts/repair/attribution.py": "e344cc2842186a9a519a04f5eb993903359ba791f20459359bd5d98658dfbc54",
+    "scripts/repair/control.py": "6ec3197b683a631e707413e3f8f9e4c555747706b8a371d800fe2cde76f9dfd5",
+    "scripts/repair/profile.py": "259d840e985262786406fb6ff3320fa0fa11a938f2ce0018bdbb966dce7ab70e",
+    "scripts/s23/experiment.py": "8cbc19cfa344b7b71696825eee4ed0a0e5f65ae60ff2b8337d56a6fabb7b1383",
+    "scripts/s23/hybrid.py": "1a2952c9f09b3ea5502c8bd5c7a11a04576804f7d519f43c912863a1a6f5e2b5",
+    "scripts/s23/render.py": "6f223d19c2ac29b7344c4691bc49813b05b8c8a70f8324386e78dcc3c1cd5ac0",
+    "scripts/s23/stage2_3_retrieval.py": "1a97a6091b83f9d37f881660a0718f2b713e1cc3985744132335b0d67a75513c",
+    "scripts/s23/token_usage.py": "46147eb8d7aad50f63554078ca212c1c2143f6d97df36737ffa2c484df0a2501",
+    "scripts/s23/run_r2_supervisor.py": "8c7ffa9d0e7d81014c423715cc46c7a1b04cf7117de51a84e47254b20e7d68be",
+    "scripts/s23/summarize_r2_usage.py": "044a1533abaf8cb07d2c7cadd169d1beb90b05303c210eae22f993270c590425",
+    "scripts/repair/tasks_stage2_3.json": "b02370afaaf90351ecf1da817b5a5e57778cfb73ea20aa5173996382f7cbf32f"
+  },
+  "config_sha256": "f0ef9880266d56ffaba01c1e16fcb5336cdbc9955398f840d2fc47214dfb5dda"
+}

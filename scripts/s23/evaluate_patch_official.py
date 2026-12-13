@@ -59,6 +59,12 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--timeout", type=int, default=1200)
+    parser.add_argument(
+        "--preserve-config",
+        nargs="*",
+        default=[],
+        help="root-level official image config files not overwritten by the synchronized tree",
+    )
     args = parser.parse_args()
     spec = cached_spec(args.spec, args.image)
     args.out.mkdir(parents=True, exist_ok=True)
@@ -69,12 +75,26 @@ def main() -> None:
     try:
         container = build_container(spec, client, args.run_id, logger, False, False)
         container.start()
+        preserved_config = {}
+        for name in args.preserve_config:
+            path = PurePosixPath("/testbed") / name
+            checksum = container.exec_run(
+                ["sha256sum", str(path)], workdir="/testbed", user="root"
+            )
+            preserved_config[name] = {
+                "exists": checksum.exit_code == 0,
+                "sha256": checksum.output.decode("utf-8", "replace").split()[0]
+                if checksum.exit_code == 0 and checksum.output.split() else None,
+            }
         # The official image starts at the pristine base tree. Synchronize only
         # tracked/untracked experiment source into /testbed, excluding .git and
-        # generated caches. The test patch is applied by the official eval script.
+        # generated caches. Some SWE-bench setup commits alter root test config;
+        # those files must remain authoritative and are explicitly excluded.
         archive_path = args.out / "testbed.tar.gz"
         with tarfile.open(archive_path, "w:gz", compresslevel=1) as archive:
             for child in args.tree.iterdir():
+                if child.name in args.preserve_config:
+                    continue
                 if child.name in {".git", "__pycache__", "build", "dist"}:
                     continue
                 if child.name.endswith(".egg-info") or child.name.endswith(".so"):
@@ -99,6 +119,24 @@ def main() -> None:
                 "stderr": detail[-4000:], "resolved": False,
             })
             raise SystemExit(4)
+        for name, before in preserved_config.items():
+            checksum = container.exec_run(
+                ["sha256sum", str(PurePosixPath("/testbed") / name)],
+                workdir="/testbed", user="root",
+            )
+            after = (checksum.output.decode("utf-8", "replace").split()[0]
+                     if checksum.exit_code == 0 and checksum.output.split() else None)
+            before["sha256_after_sync"] = after
+            before["preserved"] = before["sha256"] == after
+        if any(not item["exists"] or not item["preserved"]
+               for item in preserved_config.values()):
+            detail = json.dumps(preserved_config, indent=2)
+            write_json(args.out / "result.json", {
+                "qid": args.qid, "label": args.run_id,
+                "status": "official-config-not-preserved", "resolved": False,
+                "preserved_config": preserved_config, "stderr": detail,
+            })
+            raise SystemExit(5)
         # The synchronized tree already contains the final model patch. Applying
         # it a second time would correctly fail and invalidate a valid attempt.
         patch_file = args.out / "patch.diff"
@@ -139,6 +177,7 @@ def main() -> None:
             "timed_out": timed_out, "seconds": round(time.time() - started, 2),
             "runtime": runtime, "log_path": str(log_path),
             "log_sha256": hashlib.sha256(log_path.read_bytes()).hexdigest(),
+            "preserved_config": preserved_config,
             **report,
             "f2p_passed": len(f2p.get("success", [])),
             "f2p_total": len(spec.FAIL_TO_PASS),

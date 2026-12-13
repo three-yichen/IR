@@ -1,23 +1,23 @@
-qid,group,all_five_failed,classification,excluded_from_adjusted_stats,reason,evidence
-astropy__astropy-13453,development,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-django__django-16255,development,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-matplotlib__matplotlib-25775,development,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-pydata__xarray-6992,development,True,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",fresh Base/Gold controls pass in the R2 evaluation environment
-pylint-dev__pylint-6386,development,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-pytest-dev__pytest-5787,development,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-scikit-learn__scikit-learn-13779,development,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-sphinx-doc__sphinx-8593,development,True,INFRA_BLOCKED,False,"retained: INFRA_BLOCKED (case valid, R2 grading blocked)",R2 grader cannot parse passing tests for this TestSpec; historical Base/Gold gates pass under the parseable harness
-sympy__sympy-21379,development,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-astropy__astropy-8707,development,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-matplotlib__matplotlib-26113,development,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-psf__requests-1142,development,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-pydata__xarray-6721,development,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-django__django-13033,development_history,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-django__django-14053,development_history,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-django__django-10880,development_history,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-django__django-16408,development_history,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-django__django-12851,development_history,True,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",fresh Base/Gold controls pass in the R2 evaluation environment
-sphinx-doc__sphinx-9698,development_history,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-sphinx-doc__sphinx-9128,development_history,True,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",fresh Base/Gold controls pass in the R2 evaluation environment
-sphinx-doc__sphinx-8264,development_history,False,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",at least one R2 arm resolved F2P and P2P
-sphinx-doc__sphinx-7501,development_history,True,VALID,False,"retained: VALID (Base reproduces, Gold resolves)",fresh Base/Gold controls pass in the R2 evaluation environment
+qid,group,final_all_five_failed,classification,excluded_from_final_stats,reason,evidence
+astropy__astropy-13453,development,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+django__django-16255,development,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+matplotlib__matplotlib-25775,development,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+pydata__xarray-6992,development,True,VALID,False,fresh Base/Gold controls pass in the R2 evaluation environment,fresh Base/Gold controls pass in the R2 evaluation environment
+pylint-dev__pylint-6386,development,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+pytest-dev__pytest-5787,development,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+scikit-learn__scikit-learn-13779,development,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+sphinx-doc__sphinx-8593,development,False,VALID,False,fixed official test configuration; all five existing patches passed F2P/P2P,R2 grader cannot parse passing tests for this TestSpec; historical Base/Gold gates pass under the parseable harness
+sympy__sympy-21379,development,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+astropy__astropy-8707,development,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+matplotlib__matplotlib-26113,development,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+psf__requests-1142,development,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+pydata__xarray-6721,development,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+django__django-13033,development_history,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+django__django-14053,development_history,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+django__django-10880,development_history,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+django__django-16408,development_history,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+django__django-12851,development_history,True,VALID,False,fresh Base/Gold controls pass in the R2 evaluation environment,fresh Base/Gold controls pass in the R2 evaluation environment
+sphinx-doc__sphinx-9698,development_history,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+sphinx-doc__sphinx-9128,development_history,True,VALID,False,fresh Base/Gold controls pass in the R2 evaluation environment,fresh Base/Gold controls pass in the R2 evaluation environment
+sphinx-doc__sphinx-8264,development_history,False,VALID,False,,at least one R2 arm resolved F2P and P2P
+sphinx-doc__sphinx-7501,development_history,True,VALID,False,fresh Base/Gold controls pass in the R2 evaluation environment,fresh Base/Gold controls pass in the R2 evaluation environment

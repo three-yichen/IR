@@ -1,0 +1,53 @@
+{
+  "qid": "sphinx-doc__sphinx-8593",
+  "label": "stage2-remediation-sphinx8593-S23-E",
+  "status": "completed",
+  "image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest",
+  "spec_sha256": "1231b37c650482097689250d76c824f908532d607d09567aac65c8266d1ab633",
+  "eval_script_sha256": "0e97ccdfaa8fef9975cbd56a54e63e6b8b3bd61647a884ae7a133369d1819427",
+  "patch_sha256": "fe3187004694fcebdd853aa18553c47e870cac254331ae3c105d742509168f2e",
+  "timed_out": false,
+  "seconds": 43.0,
+  "runtime": 5.078799486160278,
+  "log_path": "/mnt/f/IR/IR/results/stage2_final/remediation/sphinx-doc__sphinx-8593/S23-E/tests_official.log",
+  "log_sha256": "fe53b495a7d1d7ea89eb4e84a0612ccf1ddcade0f4a26070bd1ff6bb3ad800cb",
+  "preserved_config": {
+    "tox.ini": {
+      "exists": true,
+      "sha256": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+      "sha256_after_sync": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+      "preserved": true
+    }
+  },
+  "patch_is_None": false,
+  "patch_exists": true,
+  "patch_successfully_applied": true,
+  "resolved": true,
+  "tests_status": {
+    "FAIL_TO_PASS": {
+      "success": [
+        "tests/test_ext_autodoc_private_members.py::test_private_field",
+        "tests/test_ext_autodoc_private_members.py::test_private_members"
+      ],
+      "failure": []
+    },
+    "PASS_TO_PASS": {
+      "success": [
+        "tests/test_ext_autodoc_private_members.py::test_private_field_and_private_members"
+      ],
+      "failure": []
+    },
+    "FAIL_TO_FAIL": {
+      "success": [],
+      "failure": []
+    },
+    "PASS_TO_FAIL": {
+      "success": [],
+      "failure": []
+    }
+  },
+  "f2p_passed": 2,
+  "f2p_total": 2,
+  "p2p_ran": 1,
+  "p2p_regressions": []
+}

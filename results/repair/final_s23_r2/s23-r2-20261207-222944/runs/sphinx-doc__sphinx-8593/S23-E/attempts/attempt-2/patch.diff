@@ -1,0 +1,14 @@
+diff --git a/sphinx/ext/autodoc/__init__.py b/sphinx/ext/autodoc/__init__.py
+index 76265f5..2bd16cd 100644
+--- a/sphinx/ext/autodoc/__init__.py
++++ b/sphinx/ext/autodoc/__init__.py
+@@ -726,6 +726,9 @@ class Documenter:
+                 # hack for ClassDocumenter to inject docstring via ObjectMember
+                 doc = obj.docstring
+ 
++            if not doc and (namespace, membername) in attr_docs:
++                doc = '\n'.join(attr_docs[namespace, membername])
++
+             has_doc = bool(doc)
+ 
+             metadata = extract_metadata(doc)

@@ -1,0 +1,210 @@
+{
+  "generated_at": "2026-12-13T08:50:44.720559+00:00",
+  "sphinx8593": {
+    "indicator": "official tox.ini preserved during source synchronization",
+    "arms": [
+      {
+        "arm": "S23-A",
+        "resolved": true,
+        "f2p": "2/2",
+        "p2p_ran": 1,
+        "p2p_regressions": [],
+        "patch_sha256": "e079b42edd449680abbc0c43b65610ac49d7d132093bc224e93e57b9d4fc1896",
+        "log_sha256": "04e4bf5b1d28ce77d2f929b07484da2f1ff228e444915942ed0490fed9e07f3a",
+        "seconds": 105.02,
+        "preserved_config": {
+          "tox.ini": {
+            "exists": true,
+            "sha256": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+            "sha256_after_sync": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+            "preserved": true
+          }
+        },
+        "first_attempt_passed": true,
+        "result_path": "/mnt/f/IR/IR/results/stage2_final/remediation/sphinx-doc__sphinx-8593/S23-A/result.json"
+      },
+      {
+        "arm": "S23-B",
+        "resolved": true,
+        "f2p": "2/2",
+        "p2p_ran": 1,
+        "p2p_regressions": [],
+        "patch_sha256": "1ec7386d2c89bd2290bb5391b78e26c68a37a8ef2b7b64e8dda893957c94d72a",
+        "log_sha256": "ffe19883eb18ce1cd047e2b3a7609b3446f59fd5ba61675f93c0aadda0581227",
+        "seconds": 90.54,
+        "preserved_config": {
+          "tox.ini": {
+            "exists": true,
+            "sha256": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+            "sha256_after_sync": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+            "preserved": true
+          }
+        },
+        "first_attempt_passed": true,
+        "result_path": "/mnt/f/IR/IR/results/stage2_final/remediation/sphinx-doc__sphinx-8593/S23-B/result.json"
+      },
+      {
+        "arm": "S23-C",
+        "resolved": true,
+        "f2p": "2/2",
+        "p2p_ran": 1,
+        "p2p_regressions": [],
+        "patch_sha256": "202760f5e781d4916b6996e35b98eb1a0df75c73df7914bc37a317ac9402dde4",
+        "log_sha256": "99ebed8c88ba10ff14e32f3b4a7309f0723e8dc09a30189a2e8f1cae41e2f001",
+        "seconds": 85.62,
+        "preserved_config": {
+          "tox.ini": {
+            "exists": true,
+            "sha256": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+            "sha256_after_sync": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+            "preserved": true
+          }
+        },
+        "first_attempt_passed": true,
+        "result_path": "/mnt/f/IR/IR/results/stage2_final/remediation/sphinx-doc__sphinx-8593/S23-C/result.json"
+      },
+      {
+        "arm": "S23-D",
+        "resolved": true,
+        "f2p": "2/2",
+        "p2p_ran": 1,
+        "p2p_regressions": [],
+        "patch_sha256": "9f3e903c21c63f19304b42bcab4fbde2070e5703d4e1d2b7a7483a4f56c811f1",
+        "log_sha256": "8fa539eb30c0a60db15b2301d21ee3deb50b2e29bd9b695ea39076e15890956b",
+        "seconds": 125.34,
+        "preserved_config": {
+          "tox.ini": {
+            "exists": true,
+            "sha256": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+            "sha256_after_sync": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+            "preserved": true
+          }
+        },
+        "first_attempt_passed": true,
+        "result_path": "/mnt/f/IR/IR/results/stage2_final/remediation/sphinx-doc__sphinx-8593/S23-D/result.json"
+      },
+      {
+        "arm": "S23-E",
+        "resolved": true,
+        "f2p": "2/2",
+        "p2p_ran": 1,
+        "p2p_regressions": [],
+        "patch_sha256": "fe3187004694fcebdd853aa18553c47e870cac254331ae3c105d742509168f2e",
+        "log_sha256": "fe53b495a7d1d7ea89eb4e84a0612ccf1ddcade0f4a26070bd1ff6bb3ad800cb",
+        "seconds": 43.0,
+        "preserved_config": {
+          "tox.ini": {
+            "exists": true,
+            "sha256": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+            "sha256_after_sync": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+            "preserved": true
+          }
+        },
+        "first_attempt_passed": true,
+        "result_path": "/mnt/f/IR/IR/results/stage2_final/remediation/sphinx-doc__sphinx-8593/S23-E/result.json"
+      }
+    ]
+  },
+  "infrastructure_reruns": [
+    {
+      "qid": "django__django-10880",
+      "arm": "S23-C",
+      "resolved": true,
+      "pass_at_1": true,
+      "attempts": 1,
+      "seconds": 353.11,
+      "final_f2p": "1/1",
+      "final_p2p_ran": 55,
+      "p2p_regressions": [],
+      "failure": "official evaluation did not resolve"
+    },
+    {
+      "qid": "django__django-14053",
+      "arm": "S23-A",
+      "resolved": true,
+      "pass_at_1": true,
+      "attempts": 1,
+      "seconds": 466.36,
+      "final_f2p": "1/1",
+      "final_p2p_ran": 31,
+      "p2p_regressions": [],
+      "failure": "official evaluation did not resolve"
+    },
+    {
+      "qid": "matplotlib__matplotlib-25775",
+      "arm": "S23-B",
+      "resolved": true,
+      "pass_at_1": true,
+      "attempts": 1,
+      "seconds": 756.58,
+      "final_f2p": "7/7",
+      "final_p2p_ran": 89,
+      "p2p_regressions": [],
+      "failure": "completed"
+    },
+    {
+      "qid": "sphinx-doc__sphinx-9128",
+      "arm": "S23-A",
+      "resolved": false,
+      "pass_at_1": false,
+      "attempts": 2,
+      "seconds": 1275.35,
+      "final_f2p": "2/2",
+      "final_p2p_ran": 42,
+      "p2p_regressions": [
+        "tests/test_domain_py.py::test_canonical_duplicated"
+      ],
+      "failure": "P2P regressions 1 (tests/test_domain_py.py::test_canonical_duplicated)"
+    }
+  ],
+  "token_audit": {
+    "totals": {
+      "original_invocation_records": 155,
+      "remediation_invocation_records": 5,
+      "final_invocation_records": 160,
+      "invocation_exact": 89,
+      "invocation_missing": 71,
+      "attempt_exact": 89,
+      "attempt_missing": 73,
+      "lower_bound": 0,
+      "note": "Exact-only Token sums exclude missing values; method totals are not imputed."
+    },
+    "attempts": [
+      {
+        "qid": "django__django-10880",
+        "arm": "S23-C",
+        "attempt": 1,
+        "token_value_kind": "exact",
+        "invocation_id": "s23-r2-targeted-django10880-C-20261213:django__django-10880:S23-C:a1:beb06039f5c44352a28a462e07860b92"
+      },
+      {
+        "qid": "django__django-14053",
+        "arm": "S23-A",
+        "attempt": 1,
+        "token_value_kind": "exact",
+        "invocation_id": "s23-r2-targeted-django14053-A-20261213:django__django-14053:S23-A:a1:910a9ffdfc68496a8e135b13aa6b5bd8"
+      },
+      {
+        "qid": "matplotlib__matplotlib-25775",
+        "arm": "S23-B",
+        "attempt": 1,
+        "token_value_kind": "exact",
+        "invocation_id": "s23-r2-targeted-matplotlib25775-B-20261213:matplotlib__matplotlib-25775:S23-B:a1:bdd453c4b6e044689ec7ff506adfb76f"
+      },
+      {
+        "qid": "sphinx-doc__sphinx-9128",
+        "arm": "S23-A",
+        "attempt": 1,
+        "token_value_kind": "missing",
+        "invocation_id": "s23-r2-targeted-sphinx9128-A-20261213:sphinx-doc__sphinx-9128:S23-A:a1:d92e6dd263e848029216f6152a68b39d"
+      },
+      {
+        "qid": "sphinx-doc__sphinx-9128",
+        "arm": "S23-A",
+        "attempt": 2,
+        "token_value_kind": "missing",
+        "invocation_id": "s23-r2-targeted-sphinx9128-A-20261213:sphinx-doc__sphinx-9128:S23-A:a2:ad265f4a9f724322b221e9854a05f1bf"
+      }
+    ]
+  }
+}

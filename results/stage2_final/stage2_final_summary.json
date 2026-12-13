@@ -1,14 +1,17 @@
 {
-  "generated_at": "2026-12-13T07:04:11.024166+00:00",
+  "generated_at": "2026-12-13T08:50:44.720559+00:00",
+  "status": "FROZEN_FINAL",
   "batch_id": "s23-r2-20261207-222944",
-  "source_run_root": "F:\\IR\\IR\\results\\repair\\final_s23_r2\\s23-r2-20261207-222944",
-  "cases": 22,
-  "arms": 110,
-  "attempt_directories": 157,
-  "invocation_records": 155,
-  "raw": {
-    "total_successes": 70,
-    "total_failures": 40,
+  "scope": {
+    "cases": 22,
+    "arms": 110,
+    "reused_raw_arms": 101,
+    "sphinx_reevaluated_arms": 5,
+    "infrastructure_rerun_arms": 4
+  },
+  "original_raw": {
+    "successes": 70,
+    "failures": 40,
     "success_rate": 0.636364,
     "pass_at_1": 59,
     "by_method": {
@@ -16,43 +19,62 @@
         "name": "Native Codex",
         "successes": 13,
         "arms": 22,
-        "rate": 0.590909
+        "rate": 0.590909,
+        "pass_at_1": 12,
+        "pass_at_1_rate": 0.545455
       },
       "S23-B": {
         "name": "File Retrieval",
         "successes": 12,
         "arms": 22,
-        "rate": 0.545455
+        "rate": 0.545455,
+        "pass_at_1": 12,
+        "pass_at_1_rate": 0.545455
       },
       "S23-C": {
         "name": "File + Function",
         "successes": 15,
         "arms": 22,
-        "rate": 0.681818
+        "rate": 0.681818,
+        "pass_at_1": 10,
+        "pass_at_1_rate": 0.454545
       },
       "S23-D": {
         "name": "Adaptive",
         "successes": 15,
         "arms": 22,
-        "rate": 0.681818
+        "rate": 0.681818,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.590909
       },
       "S23-E": {
         "name": "Feedback Retry",
         "successes": 15,
         "arms": 22,
-        "rate": 0.681818
+        "rate": 0.681818,
+        "pass_at_1": 12,
+        "pass_at_1_rate": 0.545455
       },
       "TOTAL": {
         "name": "Total",
         "successes": 70,
         "arms": 110,
-        "rate": 0.636364
+        "rate": 0.636364,
+        "pass_at_1": 59,
+        "pass_at_1_rate": 0.536364
       }
-    }
+    },
+    "all_failure_cases": [
+      "pydata__xarray-6992",
+      "sphinx-doc__sphinx-8593",
+      "django__django-12851",
+      "sphinx-doc__sphinx-9128",
+      "sphinx-doc__sphinx-7501"
+    ]
   },
-  "corrected": {
-    "total_successes": 75,
-    "total_failures": 35,
+  "scoring_corrected": {
+    "successes": 75,
+    "failures": 35,
     "success_rate": 0.681818,
     "pass_at_1": 64,
     "by_method": {
@@ -60,1205 +82,1197 @@
         "name": "Native Codex",
         "successes": 14,
         "arms": 22,
-        "rate": 0.636364
+        "rate": 0.636364,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.590909
       },
       "S23-B": {
         "name": "File Retrieval",
         "successes": 13,
         "arms": 22,
-        "rate": 0.590909
+        "rate": 0.590909,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.590909
       },
       "S23-C": {
         "name": "File + Function",
         "successes": 16,
         "arms": 22,
-        "rate": 0.727273
+        "rate": 0.727273,
+        "pass_at_1": 11,
+        "pass_at_1_rate": 0.5
       },
       "S23-D": {
         "name": "Adaptive",
         "successes": 16,
         "arms": 22,
-        "rate": 0.727273
+        "rate": 0.727273,
+        "pass_at_1": 14,
+        "pass_at_1_rate": 0.636364
       },
       "S23-E": {
         "name": "Feedback Retry",
         "successes": 16,
         "arms": 22,
-        "rate": 0.727273
+        "rate": 0.727273,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.590909
       },
       "TOTAL": {
         "name": "Total",
         "successes": 75,
         "arms": 110,
-        "rate": 0.681818
+        "rate": 0.681818,
+        "pass_at_1": 64,
+        "pass_at_1_rate": 0.581818
+      }
+    }
+  },
+  "final": {
+    "successes": 78,
+    "failures": 32,
+    "success_rate": 0.709091,
+    "pass_at_1": 67,
+    "pass_at_1_rate": 0.609091,
+    "by_method": {
+      "S23-A": {
+        "name": "Native Codex",
+        "successes": 15,
+        "arms": 22,
+        "rate": 0.681818,
+        "pass_at_1": 14,
+        "pass_at_1_rate": 0.636364
+      },
+      "S23-B": {
+        "name": "File Retrieval",
+        "successes": 14,
+        "arms": 22,
+        "rate": 0.636364,
+        "pass_at_1": 14,
+        "pass_at_1_rate": 0.636364
+      },
+      "S23-C": {
+        "name": "File + Function",
+        "successes": 17,
+        "arms": 22,
+        "rate": 0.772727,
+        "pass_at_1": 12,
+        "pass_at_1_rate": 0.545455
+      },
+      "S23-D": {
+        "name": "Adaptive",
+        "successes": 16,
+        "arms": 22,
+        "rate": 0.727273,
+        "pass_at_1": 14,
+        "pass_at_1_rate": 0.636364
+      },
+      "S23-E": {
+        "name": "Feedback Retry",
+        "successes": 16,
+        "arms": 22,
+        "rate": 0.727273,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.590909
+      },
+      "TOTAL": {
+        "name": "Total",
+        "successes": 78,
+        "arms": 110,
+        "rate": 0.709091,
+        "pass_at_1": 67,
+        "pass_at_1_rate": 0.609091
       }
     },
-    "reclassified_arms": [
-      {
-        "qid": "sphinx-doc__sphinx-8593",
-        "arm": "S23-A",
-        "raw_resolved": false,
-        "corrected_resolved": true,
-        "evidence": [
-          "======================== 3 passed, 7 warnings in 0.38s =========================",
-          "======================== 3 passed, 7 warnings in 0.57s ========================="
-        ]
-      },
-      {
-        "qid": "sphinx-doc__sphinx-8593",
-        "arm": "S23-B",
-        "raw_resolved": false,
-        "corrected_resolved": true,
-        "evidence": [
-          "======================== 3 passed, 7 warnings in 0.64s =========================",
-          "======================== 3 passed, 7 warnings in 0.36s ========================="
-        ]
-      },
-      {
-        "qid": "sphinx-doc__sphinx-8593",
-        "arm": "S23-C",
-        "raw_resolved": false,
-        "corrected_resolved": true,
-        "evidence": [
-          "======================== 3 passed, 7 warnings in 0.47s =========================",
-          "======================== 3 passed, 7 warnings in 1.08s ========================="
-        ]
-      },
-      {
-        "qid": "sphinx-doc__sphinx-8593",
-        "arm": "S23-D",
-        "raw_resolved": false,
-        "corrected_resolved": true,
-        "evidence": [
-          "======================== 3 passed, 7 warnings in 0.63s =========================",
-          "======================== 3 passed, 7 warnings in 0.34s ========================="
-        ]
-      },
-      {
-        "qid": "sphinx-doc__sphinx-8593",
-        "arm": "S23-E",
-        "raw_resolved": false,
-        "corrected_resolved": true,
-        "evidence": [
-          "======================== 3 passed, 7 warnings in 0.55s =========================",
-          "======================== 3 passed, 7 warnings in 0.65s ========================="
-        ]
-      }
+    "all_failure_cases": [
+      "pydata__xarray-6992",
+      "django__django-12851",
+      "sphinx-doc__sphinx-9128",
+      "sphinx-doc__sphinx-7501"
     ]
   },
-  "all_failure_cases": [
-    "pydata__xarray-6992",
-    "sphinx-doc__sphinx-8593",
-    "django__django-12851",
-    "sphinx-doc__sphinx-9128",
-    "sphinx-doc__sphinx-7501"
-  ],
-  "valid_all_failure_cases": [
-    "pydata__xarray-6992",
-    "django__django-12851",
-    "sphinx-doc__sphinx-9128",
-    "sphinx-doc__sphinx-7501"
-  ],
-  "invalid_cases": [],
-  "infra_blocked_cases": [
-    "sphinx-doc__sphinx-8593"
-  ],
-  "indeterminate_cases": [],
   "adjusted": {
-    "excluded_cases": [],
+    "excluded_invalid_cases": [],
     "remaining_cases": 22,
     "by_method": {
       "S23-A": {
         "name": "Native Codex",
-        "successes": 13,
+        "successes": 15,
         "arms": 22,
-        "rate": 0.590909
+        "rate": 0.681818,
+        "pass_at_1": 14,
+        "pass_at_1_rate": 0.636364
       },
       "S23-B": {
         "name": "File Retrieval",
-        "successes": 12,
+        "successes": 14,
         "arms": 22,
-        "rate": 0.545455
+        "rate": 0.636364,
+        "pass_at_1": 14,
+        "pass_at_1_rate": 0.636364
       },
       "S23-C": {
         "name": "File + Function",
-        "successes": 15,
+        "successes": 17,
         "arms": 22,
-        "rate": 0.681818
+        "rate": 0.772727,
+        "pass_at_1": 12,
+        "pass_at_1_rate": 0.545455
       },
       "S23-D": {
         "name": "Adaptive",
-        "successes": 15,
+        "successes": 16,
         "arms": 22,
-        "rate": 0.681818
+        "rate": 0.727273,
+        "pass_at_1": 14,
+        "pass_at_1_rate": 0.636364
       },
       "S23-E": {
         "name": "Feedback Retry",
-        "successes": 15,
+        "successes": 16,
         "arms": 22,
-        "rate": 0.681818
+        "rate": 0.727273,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.590909
       },
       "TOTAL": {
         "name": "Total",
-        "successes": 70,
+        "successes": 78,
         "arms": 110,
-        "rate": 0.636364
+        "rate": 0.709091,
+        "pass_at_1": 67,
+        "pass_at_1_rate": 0.609091
+      }
+    },
+    "note": "No case is INVALID; adjusted statistics equal final statistics."
+  },
+  "case_validity": {
+    "VALID": 22,
+    "INVALID": 0,
+    "INFRA_BLOCKED": 0,
+    "INDETERMINATE": 0,
+    "final_all_failure_cases": [
+      "pydata__xarray-6992",
+      "django__django-12851",
+      "sphinx-doc__sphinx-9128",
+      "sphinx-doc__sphinx-7501"
+    ]
+  },
+  "remediation": {
+    "sphinx8593": {
+      "indicator": "official tox.ini preserved during source synchronization",
+      "arms": [
+        {
+          "arm": "S23-A",
+          "resolved": true,
+          "f2p": "2/2",
+          "p2p_ran": 1,
+          "p2p_regressions": [],
+          "patch_sha256": "e079b42edd449680abbc0c43b65610ac49d7d132093bc224e93e57b9d4fc1896",
+          "log_sha256": "04e4bf5b1d28ce77d2f929b07484da2f1ff228e444915942ed0490fed9e07f3a",
+          "seconds": 105.02,
+          "preserved_config": {
+            "tox.ini": {
+              "exists": true,
+              "sha256": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+              "sha256_after_sync": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+              "preserved": true
+            }
+          },
+          "first_attempt_passed": true,
+          "result_path": "/mnt/f/IR/IR/results/stage2_final/remediation/sphinx-doc__sphinx-8593/S23-A/result.json"
+        },
+        {
+          "arm": "S23-B",
+          "resolved": true,
+          "f2p": "2/2",
+          "p2p_ran": 1,
+          "p2p_regressions": [],
+          "patch_sha256": "1ec7386d2c89bd2290bb5391b78e26c68a37a8ef2b7b64e8dda893957c94d72a",
+          "log_sha256": "ffe19883eb18ce1cd047e2b3a7609b3446f59fd5ba61675f93c0aadda0581227",
+          "seconds": 90.54,
+          "preserved_config": {
+            "tox.ini": {
+              "exists": true,
+              "sha256": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+              "sha256_after_sync": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+              "preserved": true
+            }
+          },
+          "first_attempt_passed": true,
+          "result_path": "/mnt/f/IR/IR/results/stage2_final/remediation/sphinx-doc__sphinx-8593/S23-B/result.json"
+        },
+        {
+          "arm": "S23-C",
+          "resolved": true,
+          "f2p": "2/2",
+          "p2p_ran": 1,
+          "p2p_regressions": [],
+          "patch_sha256": "202760f5e781d4916b6996e35b98eb1a0df75c73df7914bc37a317ac9402dde4",
+          "log_sha256": "99ebed8c88ba10ff14e32f3b4a7309f0723e8dc09a30189a2e8f1cae41e2f001",
+          "seconds": 85.62,
+          "preserved_config": {
+            "tox.ini": {
+              "exists": true,
+              "sha256": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+              "sha256_after_sync": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+              "preserved": true
+            }
+          },
+          "first_attempt_passed": true,
+          "result_path": "/mnt/f/IR/IR/results/stage2_final/remediation/sphinx-doc__sphinx-8593/S23-C/result.json"
+        },
+        {
+          "arm": "S23-D",
+          "resolved": true,
+          "f2p": "2/2",
+          "p2p_ran": 1,
+          "p2p_regressions": [],
+          "patch_sha256": "9f3e903c21c63f19304b42bcab4fbde2070e5703d4e1d2b7a7483a4f56c811f1",
+          "log_sha256": "8fa539eb30c0a60db15b2301d21ee3deb50b2e29bd9b695ea39076e15890956b",
+          "seconds": 125.34,
+          "preserved_config": {
+            "tox.ini": {
+              "exists": true,
+              "sha256": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+              "sha256_after_sync": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+              "preserved": true
+            }
+          },
+          "first_attempt_passed": true,
+          "result_path": "/mnt/f/IR/IR/results/stage2_final/remediation/sphinx-doc__sphinx-8593/S23-D/result.json"
+        },
+        {
+          "arm": "S23-E",
+          "resolved": true,
+          "f2p": "2/2",
+          "p2p_ran": 1,
+          "p2p_regressions": [],
+          "patch_sha256": "fe3187004694fcebdd853aa18553c47e870cac254331ae3c105d742509168f2e",
+          "log_sha256": "fe53b495a7d1d7ea89eb4e84a0612ccf1ddcade0f4a26070bd1ff6bb3ad800cb",
+          "seconds": 43.0,
+          "preserved_config": {
+            "tox.ini": {
+              "exists": true,
+              "sha256": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+              "sha256_after_sync": "603120646e1be82dc5ca166e8d8c1a4039adfb09e5953a2e48c7e90d237ae6a7",
+              "preserved": true
+            }
+          },
+          "first_attempt_passed": true,
+          "result_path": "/mnt/f/IR/IR/results/stage2_final/remediation/sphinx-doc__sphinx-8593/S23-E/result.json"
+        }
+      ]
+    },
+    "infrastructure_reruns": [
+      {
+        "qid": "django__django-10880",
+        "arm": "S23-C",
+        "resolved": true,
+        "pass_at_1": true,
+        "attempts": 1,
+        "seconds": 353.11,
+        "final_f2p": "1/1",
+        "final_p2p_ran": 55,
+        "p2p_regressions": [],
+        "failure": "official evaluation did not resolve"
+      },
+      {
+        "qid": "django__django-14053",
+        "arm": "S23-A",
+        "resolved": true,
+        "pass_at_1": true,
+        "attempts": 1,
+        "seconds": 466.36,
+        "final_f2p": "1/1",
+        "final_p2p_ran": 31,
+        "p2p_regressions": [],
+        "failure": "official evaluation did not resolve"
+      },
+      {
+        "qid": "matplotlib__matplotlib-25775",
+        "arm": "S23-B",
+        "resolved": true,
+        "pass_at_1": true,
+        "attempts": 1,
+        "seconds": 756.58,
+        "final_f2p": "7/7",
+        "final_p2p_ran": 89,
+        "p2p_regressions": [],
+        "failure": "completed"
+      },
+      {
+        "qid": "sphinx-doc__sphinx-9128",
+        "arm": "S23-A",
+        "resolved": false,
+        "pass_at_1": false,
+        "attempts": 2,
+        "seconds": 1275.35,
+        "final_f2p": "2/2",
+        "final_p2p_ran": 42,
+        "p2p_regressions": [
+          "tests/test_domain_py.py::test_canonical_duplicated"
+        ],
+        "failure": "P2P regressions 1 (tests/test_domain_py.py::test_canonical_duplicated)"
+      }
+    ]
+  },
+  "three_layer": {
+    "retrieval": {
+      "S23-B": {
+        "cases": 22,
+        "file_r1": 0.219697,
+        "file_r5": 0.458333,
+        "file_r10": 0.640152,
+        "file_mrr": 0.395202,
+        "function_r1": 0.0,
+        "function_r5": 0.0,
+        "function_r10": 0.0,
+        "function_mrr": 0.0,
+        "file_entity_delivery": 0.640152,
+        "function_entity_delivery": 0.0,
+        "retrieval_seconds": 13.293273
+      },
+      "S23-C": {
+        "cases": 22,
+        "file_r1": 0.19697,
+        "file_r5": 0.643939,
+        "file_r10": 0.659091,
+        "file_mrr": 0.439394,
+        "function_r1": 0.155647,
+        "function_r5": 0.395386,
+        "function_r10": 0.476446,
+        "function_mrr": 0.372024,
+        "file_entity_delivery": 0.659091,
+        "function_entity_delivery": 0.393871,
+        "retrieval_seconds": 14.449364
+      },
+      "S23-D": {
+        "cases": 22,
+        "file_r1": 0.19697,
+        "file_r5": 0.643939,
+        "file_r10": 0.659091,
+        "file_mrr": 0.439394,
+        "function_r1": 0.155647,
+        "function_r5": 0.395386,
+        "function_r10": 0.476446,
+        "function_mrr": 0.372024,
+        "file_entity_delivery": 0.659091,
+        "function_entity_delivery": 0.393871,
+        "retrieval_seconds": 12.294545
+      },
+      "S23-E": {
+        "cases": 22,
+        "file_r1": 0.19697,
+        "file_r5": 0.643939,
+        "file_r10": 0.659091,
+        "file_mrr": 0.439394,
+        "function_r1": 0.155647,
+        "function_r5": 0.395386,
+        "function_r10": 0.476446,
+        "function_mrr": 0.372024,
+        "file_entity_delivery": 0.659091,
+        "function_entity_delivery": 0.393871,
+        "retrieval_seconds": 11.952091
+      }
+    },
+    "repair": {
+      "S23-A": {
+        "name": "Native Codex",
+        "successes": 15,
+        "arms": 22,
+        "rate": 0.681818,
+        "pass_at_1": 14,
+        "pass_at_1_rate": 0.636364
+      },
+      "S23-B": {
+        "name": "File Retrieval",
+        "successes": 14,
+        "arms": 22,
+        "rate": 0.636364,
+        "pass_at_1": 14,
+        "pass_at_1_rate": 0.636364
+      },
+      "S23-C": {
+        "name": "File + Function",
+        "successes": 17,
+        "arms": 22,
+        "rate": 0.772727,
+        "pass_at_1": 12,
+        "pass_at_1_rate": 0.545455
+      },
+      "S23-D": {
+        "name": "Adaptive",
+        "successes": 16,
+        "arms": 22,
+        "rate": 0.727273,
+        "pass_at_1": 14,
+        "pass_at_1_rate": 0.636364
+      },
+      "S23-E": {
+        "name": "Feedback Retry",
+        "successes": 16,
+        "arms": 22,
+        "rate": 0.727273,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.590909
+      },
+      "TOTAL": {
+        "name": "Total",
+        "successes": 78,
+        "arms": 110,
+        "rate": 0.709091,
+        "pass_at_1": 67,
+        "pass_at_1_rate": 0.609091
+      }
+    },
+    "efficiency": {
+      "original_recorded_total_seconds": 89836.0,
+      "original_mean_seconds": 816.69,
+      "original_median_seconds": 723.42,
+      "final_effective_total_seconds": 89372.2,
+      "final_effective_mean_seconds": 812.47,
+      "final_effective_median_seconds": 691.21,
+      "targeted_rerun_wall_seconds": 2851.4,
+      "sphinx_reevaluation_seconds": 449.52,
+      "note": "Final effective runtime substitutes targeted reruns for the four invalid original Arm records. Sphinx-8593 grading corrections are replacements and are not inserted into algorithmic runtime.",
+      "by_method": {
+        "S23-A": {
+          "cases": 22,
+          "total_seconds": 21675.62,
+          "mean_seconds": 985.26,
+          "median_seconds": 600.04,
+          "total_attempts": 31,
+          "codex_timeout_cases": 1,
+          "tokens": {
+            "attempt_dirs": 33,
+            "invocation_json": 31,
+            "attempts_with_usage": 16,
+            "usage_records": 17,
+            "exact": 16,
+            "missing": 17,
+            "multi_record": 1,
+            "input": 7677258,
+            "cached": 7038285,
+            "output": 159982,
+            "total": 7837240,
+            "lower_bound": 0,
+            "remediation_exact": 1,
+            "remediation_missing": 2,
+            "status": "missing",
+            "attempt_exact": 16,
+            "attempt_missing": 17,
+            "invocation_exact": 16,
+            "invocation_missing": 15
+          }
+        },
+        "S23-B": {
+          "cases": 22,
+          "total_seconds": 17436.62,
+          "mean_seconds": 792.57,
+          "median_seconds": 767.88,
+          "total_attempts": 31,
+          "codex_timeout_cases": 0,
+          "tokens": {
+            "attempt_dirs": 32,
+            "invocation_json": 32,
+            "attempts_with_usage": 17,
+            "usage_records": 17,
+            "exact": 18,
+            "missing": 14,
+            "multi_record": 0,
+            "input": 8641657,
+            "cached": 7939935,
+            "output": 183992,
+            "total": 8825649,
+            "lower_bound": 0,
+            "remediation_exact": 1,
+            "remediation_missing": 0,
+            "status": "missing",
+            "attempt_exact": 18,
+            "attempt_missing": 14,
+            "invocation_exact": 18,
+            "invocation_missing": 14
+          }
+        },
+        "S23-C": {
+          "cases": 22,
+          "total_seconds": 16393.39,
+          "mean_seconds": 745.15,
+          "median_seconds": 664.42,
+          "total_attempts": 33,
+          "codex_timeout_cases": 0,
+          "tokens": {
+            "attempt_dirs": 34,
+            "invocation_json": 34,
+            "attempts_with_usage": 23,
+            "usage_records": 23,
+            "exact": 24,
+            "missing": 10,
+            "multi_record": 0,
+            "input": 12839734,
+            "cached": 11600285,
+            "output": 241455,
+            "total": 13081189,
+            "lower_bound": 0,
+            "remediation_exact": 1,
+            "remediation_missing": 0,
+            "status": "missing",
+            "attempt_exact": 24,
+            "attempt_missing": 10,
+            "invocation_exact": 24,
+            "invocation_missing": 10
+          }
+        },
+        "S23-D": {
+          "cases": 22,
+          "total_seconds": 15990.48,
+          "mean_seconds": 726.84,
+          "median_seconds": 667.21,
+          "total_attempts": 31,
+          "codex_timeout_cases": 0,
+          "tokens": {
+            "attempt_dirs": 31,
+            "invocation_json": 31,
+            "attempts_with_usage": 18,
+            "usage_records": 19,
+            "exact": 17,
+            "missing": 14,
+            "multi_record": 1,
+            "input": 9947330,
+            "cached": 9122682,
+            "output": 188706,
+            "total": 10136036,
+            "lower_bound": 0,
+            "remediation_exact": 0,
+            "remediation_missing": 0,
+            "status": "missing",
+            "attempt_exact": 17,
+            "attempt_missing": 14,
+            "invocation_exact": 17,
+            "invocation_missing": 14
+          }
+        },
+        "S23-E": {
+          "cases": 22,
+          "total_seconds": 17876.09,
+          "mean_seconds": 812.55,
+          "median_seconds": 729.63,
+          "total_attempts": 32,
+          "codex_timeout_cases": 0,
+          "tokens": {
+            "attempt_dirs": 32,
+            "invocation_json": 32,
+            "attempts_with_usage": 14,
+            "usage_records": 14,
+            "exact": 14,
+            "missing": 18,
+            "multi_record": 0,
+            "input": 9201769,
+            "cached": 8530708,
+            "output": 147095,
+            "total": 9348864,
+            "lower_bound": 0,
+            "remediation_exact": 0,
+            "remediation_missing": 0,
+            "status": "missing",
+            "attempt_exact": 14,
+            "attempt_missing": 18,
+            "invocation_exact": 14,
+            "invocation_missing": 18
+          }
+        }
+      }
+    },
+    "tokens": {
+      "by_method": {
+        "S23-A": {
+          "attempt_dirs": 33,
+          "invocation_json": 31,
+          "attempts_with_usage": 16,
+          "usage_records": 17,
+          "exact": 16,
+          "missing": 17,
+          "multi_record": 1,
+          "input": 7677258,
+          "cached": 7038285,
+          "output": 159982,
+          "total": 7837240,
+          "lower_bound": 0,
+          "remediation_exact": 1,
+          "remediation_missing": 2,
+          "status": "missing",
+          "attempt_exact": 16,
+          "attempt_missing": 17,
+          "invocation_exact": 16,
+          "invocation_missing": 15
+        },
+        "S23-B": {
+          "attempt_dirs": 32,
+          "invocation_json": 32,
+          "attempts_with_usage": 17,
+          "usage_records": 17,
+          "exact": 18,
+          "missing": 14,
+          "multi_record": 0,
+          "input": 8641657,
+          "cached": 7939935,
+          "output": 183992,
+          "total": 8825649,
+          "lower_bound": 0,
+          "remediation_exact": 1,
+          "remediation_missing": 0,
+          "status": "missing",
+          "attempt_exact": 18,
+          "attempt_missing": 14,
+          "invocation_exact": 18,
+          "invocation_missing": 14
+        },
+        "S23-C": {
+          "attempt_dirs": 34,
+          "invocation_json": 34,
+          "attempts_with_usage": 23,
+          "usage_records": 23,
+          "exact": 24,
+          "missing": 10,
+          "multi_record": 0,
+          "input": 12839734,
+          "cached": 11600285,
+          "output": 241455,
+          "total": 13081189,
+          "lower_bound": 0,
+          "remediation_exact": 1,
+          "remediation_missing": 0,
+          "status": "missing",
+          "attempt_exact": 24,
+          "attempt_missing": 10,
+          "invocation_exact": 24,
+          "invocation_missing": 10
+        },
+        "S23-D": {
+          "attempt_dirs": 31,
+          "invocation_json": 31,
+          "attempts_with_usage": 18,
+          "usage_records": 19,
+          "exact": 17,
+          "missing": 14,
+          "multi_record": 1,
+          "input": 9947330,
+          "cached": 9122682,
+          "output": 188706,
+          "total": 10136036,
+          "lower_bound": 0,
+          "remediation_exact": 0,
+          "remediation_missing": 0,
+          "status": "missing",
+          "attempt_exact": 17,
+          "attempt_missing": 14,
+          "invocation_exact": 17,
+          "invocation_missing": 14
+        },
+        "S23-E": {
+          "attempt_dirs": 32,
+          "invocation_json": 32,
+          "attempts_with_usage": 14,
+          "usage_records": 14,
+          "exact": 14,
+          "missing": 18,
+          "multi_record": 0,
+          "input": 9201769,
+          "cached": 8530708,
+          "output": 147095,
+          "total": 9348864,
+          "lower_bound": 0,
+          "remediation_exact": 0,
+          "remediation_missing": 0,
+          "status": "missing",
+          "attempt_exact": 14,
+          "attempt_missing": 18,
+          "invocation_exact": 14,
+          "invocation_missing": 18
+        }
+      },
+      "audit": {
+        "totals": {
+          "original_invocation_records": 155,
+          "remediation_invocation_records": 5,
+          "final_invocation_records": 160,
+          "invocation_exact": 89,
+          "invocation_missing": 71,
+          "attempt_exact": 89,
+          "attempt_missing": 73,
+          "lower_bound": 0,
+          "note": "Exact-only Token sums exclude missing values; method totals are not imputed."
+        },
+        "attempts": [
+          {
+            "qid": "django__django-10880",
+            "arm": "S23-C",
+            "attempt": 1,
+            "token_value_kind": "exact",
+            "invocation_id": "s23-r2-targeted-django10880-C-20261213:django__django-10880:S23-C:a1:beb06039f5c44352a28a462e07860b92"
+          },
+          {
+            "qid": "django__django-14053",
+            "arm": "S23-A",
+            "attempt": 1,
+            "token_value_kind": "exact",
+            "invocation_id": "s23-r2-targeted-django14053-A-20261213:django__django-14053:S23-A:a1:910a9ffdfc68496a8e135b13aa6b5bd8"
+          },
+          {
+            "qid": "matplotlib__matplotlib-25775",
+            "arm": "S23-B",
+            "attempt": 1,
+            "token_value_kind": "exact",
+            "invocation_id": "s23-r2-targeted-matplotlib25775-B-20261213:matplotlib__matplotlib-25775:S23-B:a1:bdd453c4b6e044689ec7ff506adfb76f"
+          },
+          {
+            "qid": "sphinx-doc__sphinx-9128",
+            "arm": "S23-A",
+            "attempt": 1,
+            "token_value_kind": "missing",
+            "invocation_id": "s23-r2-targeted-sphinx9128-A-20261213:sphinx-doc__sphinx-9128:S23-A:a1:d92e6dd263e848029216f6152a68b39d"
+          },
+          {
+            "qid": "sphinx-doc__sphinx-9128",
+            "arm": "S23-A",
+            "attempt": 2,
+            "token_value_kind": "missing",
+            "invocation_id": "s23-r2-targeted-sphinx9128-A-20261213:sphinx-doc__sphinx-9128:S23-A:a2:ad265f4a9f724322b221e9854a05f1bf"
+          }
+        ]
       }
     }
   },
   "sensitivity": {
-    "exclude_infra_blocked_arms": {
-      "arms": [
-        "django__django-10880/S23-C",
-        "django__django-14053/S23-A",
-        "matplotlib__matplotlib-25775/S23-B",
-        "sphinx-doc__sphinx-9128/S23-A"
-      ],
-      "by_method": {
-        "S23-A": {
-          "name": "Native Codex",
-          "successes": 13,
-          "arms": 20,
-          "rate": 0.65
-        },
-        "S23-B": {
-          "name": "File Retrieval",
-          "successes": 12,
-          "arms": 21,
-          "rate": 0.571429
-        },
-        "S23-C": {
-          "name": "File + Function",
-          "successes": 15,
-          "arms": 21,
-          "rate": 0.714286
-        },
-        "S23-D": {
-          "name": "Adaptive",
-          "successes": 15,
-          "arms": 22,
-          "rate": 0.681818
-        },
-        "S23-E": {
-          "name": "Feedback Retry",
-          "successes": 15,
-          "arms": 22,
-          "rate": 0.681818
-        },
-        "TOTAL": {
-          "name": "Total",
-          "successes": 70,
-          "arms": 106,
-          "rate": 0.660377
-        }
-      }
-    },
-    "exclude_standby_affected_arms": {
-      "arms": 1,
-      "by_method": {
-        "S23-A": {
-          "name": "Native Codex",
-          "successes": 13,
-          "arms": 21,
-          "rate": 0.619048
-        },
-        "S23-B": {
-          "name": "File Retrieval",
-          "successes": 12,
-          "arms": 22,
-          "rate": 0.545455
-        },
-        "S23-C": {
-          "name": "File + Function",
-          "successes": 15,
-          "arms": 22,
-          "rate": 0.681818
-        },
-        "S23-D": {
-          "name": "Adaptive",
-          "successes": 15,
-          "arms": 22,
-          "rate": 0.681818
-        },
-        "S23-E": {
-          "name": "Feedback Retry",
-          "successes": 15,
-          "arms": 22,
-          "rate": 0.681818
-        },
-        "TOTAL": {
-          "name": "Total",
-          "successes": 70,
-          "arms": 109,
-          "rate": 0.642202
-        }
-      },
-      "note": "Recomputed against the final durable manifest. The recorded invalid_arms.json is a stale snapshot."
-    },
-    "recorded_standby_marking": {
-      "arms": 17,
-      "by_method": {
-        "S23-A": {
-          "name": "Native Codex",
-          "successes": 13,
-          "arms": 18,
-          "rate": 0.722222
-        },
-        "S23-B": {
-          "name": "File Retrieval",
-          "successes": 7,
-          "arms": 16,
-          "rate": 0.4375
-        },
-        "S23-C": {
-          "name": "File + Function",
-          "successes": 15,
-          "arms": 20,
-          "rate": 0.75
-        },
-        "S23-D": {
-          "name": "Adaptive",
-          "successes": 15,
-          "arms": 20,
-          "rate": 0.75
-        },
-        "S23-E": {
-          "name": "Feedback Retry",
-          "successes": 13,
-          "arms": 19,
-          "rate": 0.684211
-        },
-        "TOTAL": {
-          "name": "Total",
-          "successes": 63,
-          "arms": 93,
-          "rate": 0.677419
-        }
-      }
-    },
-    "corrected_and_exclude_infra_blocked_arms": {
-      "arms": [
-        "django__django-10880/S23-C",
-        "django__django-14053/S23-A",
-        "matplotlib__matplotlib-25775/S23-B",
-        "sphinx-doc__sphinx-9128/S23-A"
-      ],
-      "by_method": {
-        "S23-A": {
-          "name": "Native Codex",
-          "successes": 14,
-          "arms": 20,
-          "rate": 0.7
-        },
-        "S23-B": {
-          "name": "File Retrieval",
-          "successes": 13,
-          "arms": 21,
-          "rate": 0.619048
-        },
-        "S23-C": {
-          "name": "File + Function",
-          "successes": 16,
-          "arms": 21,
-          "rate": 0.761905
-        },
-        "S23-D": {
-          "name": "Adaptive",
-          "successes": 16,
-          "arms": 22,
-          "rate": 0.727273
-        },
-        "S23-E": {
-          "name": "Feedback Retry",
-          "successes": 16,
-          "arms": 22,
-          "rate": 0.727273
-        },
-        "TOTAL": {
-          "name": "Total",
-          "successes": 75,
-          "arms": 106,
-          "rate": 0.707547
-        }
-      }
-    }
-  },
-  "timing": {
-    "raw_total_seconds": 89836.0,
-    "raw_mean_seconds": 816.69,
-    "raw_median_seconds": 723.42,
-    "standby_free_total_seconds": 83457.52,
-    "standby_free_mean_seconds": 765.67,
-    "standby_free_median_seconds": 711.52,
-    "standby_free_arms": 109
-  },
-  "tokens": {
-    "per_method": {
+    "corrected_scoring_without_infrastructure_reruns": {
       "S23-A": {
-        "attempt_dirs": 30,
-        "invocation_json": 28,
-        "attempts_with_usage": 16,
-        "usage_records": 17,
-        "exact": 15,
-        "missing": 15,
-        "multi_record": 1,
-        "input": 7232918,
-        "cached": 6655136,
-        "output": 150039,
-        "total": 7382957
+        "name": "Native Codex",
+        "successes": 14,
+        "arms": 22,
+        "rate": 0.636364,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.590909
       },
       "S23-B": {
-        "attempt_dirs": 31,
-        "invocation_json": 31,
-        "attempts_with_usage": 17,
-        "usage_records": 17,
-        "exact": 17,
-        "missing": 14,
-        "multi_record": 0,
-        "input": 7299255,
-        "cached": 6670477,
-        "output": 164447,
-        "total": 7463702
+        "name": "File Retrieval",
+        "successes": 13,
+        "arms": 22,
+        "rate": 0.590909,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.590909
       },
       "S23-C": {
-        "attempt_dirs": 33,
-        "invocation_json": 33,
-        "attempts_with_usage": 23,
-        "usage_records": 23,
-        "exact": 23,
-        "missing": 10,
-        "multi_record": 0,
-        "input": 12431753,
-        "cached": 11239631,
-        "output": 235353,
-        "total": 12667106
+        "name": "File + Function",
+        "successes": 16,
+        "arms": 22,
+        "rate": 0.727273,
+        "pass_at_1": 11,
+        "pass_at_1_rate": 0.5
       },
       "S23-D": {
-        "attempt_dirs": 31,
-        "invocation_json": 31,
-        "attempts_with_usage": 18,
-        "usage_records": 19,
-        "exact": 17,
-        "missing": 14,
-        "multi_record": 1,
-        "input": 9947330,
-        "cached": 9122682,
-        "output": 188706,
-        "total": 10136036
+        "name": "Adaptive",
+        "successes": 16,
+        "arms": 22,
+        "rate": 0.727273,
+        "pass_at_1": 14,
+        "pass_at_1_rate": 0.636364
       },
       "S23-E": {
-        "attempt_dirs": 32,
-        "invocation_json": 32,
-        "attempts_with_usage": 14,
-        "usage_records": 14,
-        "exact": 14,
-        "missing": 18,
-        "multi_record": 0,
-        "input": 9201769,
-        "cached": 8530708,
-        "output": 147095,
-        "total": 9348864
+        "name": "Feedback Retry",
+        "successes": 16,
+        "arms": 22,
+        "rate": 0.727273,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.590909
+      },
+      "TOTAL": {
+        "name": "Total",
+        "successes": 75,
+        "arms": 110,
+        "rate": 0.681818,
+        "pass_at_1": 64,
+        "pass_at_1_rate": 0.581818
       }
     },
-    "problems": [],
-    "attempt_dirs": 157,
-    "invocation_json": 155,
-    "usage_records": 90,
-    "multi_record_attempts": 2,
-    "never_launched_attempts": [
-      "django__django-14053/S23-A/a1",
-      "sphinx-doc__sphinx-9128/S23-A/a1"
-    ],
-    "official_accounting": [
-      {
-        "arm": "S23-A",
-        "input_tokens": null,
-        "cached_input_tokens": null,
-        "cache_write_input_tokens": null,
-        "output_tokens": null,
-        "reasoning_output_tokens": null,
-        "total_tokens": null,
-        "token_value_kind": "missing",
-        "calls": 28,
-        "missing_calls": 13,
-        "lower_bound_calls": 0,
-        "exact_calls": 15
+    "exclude_original_infrastructure_arms_after_correction": {
+      "S23-A": {
+        "name": "Native Codex",
+        "successes": 14,
+        "arms": 20,
+        "rate": 0.7,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.65
       },
-      {
-        "arm": "S23-B",
-        "input_tokens": null,
-        "cached_input_tokens": null,
-        "cache_write_input_tokens": null,
-        "output_tokens": null,
-        "reasoning_output_tokens": null,
-        "total_tokens": null,
-        "token_value_kind": "missing",
-        "calls": 31,
-        "missing_calls": 14,
-        "lower_bound_calls": 0,
-        "exact_calls": 17
+      "S23-B": {
+        "name": "File Retrieval",
+        "successes": 13,
+        "arms": 21,
+        "rate": 0.619048,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.619048
       },
-      {
-        "arm": "S23-C",
-        "input_tokens": null,
-        "cached_input_tokens": null,
-        "cache_write_input_tokens": null,
-        "output_tokens": null,
-        "reasoning_output_tokens": null,
-        "total_tokens": null,
-        "token_value_kind": "missing",
-        "calls": 33,
-        "missing_calls": 10,
-        "lower_bound_calls": 0,
-        "exact_calls": 23
+      "S23-C": {
+        "name": "File + Function",
+        "successes": 16,
+        "arms": 21,
+        "rate": 0.761905,
+        "pass_at_1": 11,
+        "pass_at_1_rate": 0.52381
       },
-      {
-        "arm": "S23-D",
-        "input_tokens": null,
-        "cached_input_tokens": null,
-        "cache_write_input_tokens": null,
-        "output_tokens": null,
-        "reasoning_output_tokens": null,
-        "total_tokens": null,
-        "token_value_kind": "missing",
-        "calls": 31,
-        "missing_calls": 14,
-        "lower_bound_calls": 0,
-        "exact_calls": 17
+      "S23-D": {
+        "name": "Adaptive",
+        "successes": 16,
+        "arms": 22,
+        "rate": 0.727273,
+        "pass_at_1": 14,
+        "pass_at_1_rate": 0.636364
       },
-      {
-        "arm": "S23-E",
-        "input_tokens": null,
-        "cached_input_tokens": null,
-        "cache_write_input_tokens": null,
-        "output_tokens": null,
-        "reasoning_output_tokens": null,
-        "total_tokens": null,
-        "token_value_kind": "missing",
-        "calls": 32,
-        "missing_calls": 18,
-        "lower_bound_calls": 0,
-        "exact_calls": 14
+      "S23-E": {
+        "name": "Feedback Retry",
+        "successes": 16,
+        "arms": 22,
+        "rate": 0.727273,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.590909
+      },
+      "TOTAL": {
+        "name": "Total",
+        "successes": 75,
+        "arms": 106,
+        "rate": 0.707547,
+        "pass_at_1": 64,
+        "pass_at_1_rate": 0.603774
       }
-    ],
-    "note": "Token totals are reported only per exact invocation. Method totals stay null when any invocation lacks usage; no value is imputed."
-  },
-  "case_validity": {
-    "sphinx-doc__sphinx-7501": {
-      "base_tree_matches": true,
-      "gold_patch_applied": true,
-      "base_f2p": "0/1",
-      "base_p2p_ran": 12,
-      "base_p2p_regressions": 0,
-      "gold_f2p": "1/1",
-      "gold_p2p_ran": 12,
-      "gold_p2p_regressions": 0,
-      "gold_resolved": true,
-      "base_reproduces": true,
-      "gold_fixes": true,
-      "gold_log_passed_lines": 14,
-      "gold_log_passed_phrases": 1,
-      "reference_base_gate": "PASS",
-      "reference_gold_gate": "PASS",
-      "reference_source": "/mnt/f/IR/IR/results/eval/stage2_2b_task_gates.json",
-      "grader_parse_defect": false,
-      "image": "fb-sphinx39:latest",
-      "base_log": "/mnt/f/IR/IR/results/stage2_final/verify/sphinx-doc__sphinx-7501/base/tests_audit-base.log",
-      "gold_log": "/mnt/f/IR/IR/results/stage2_final/verify/sphinx-doc__sphinx-7501/gold/tests_audit-gold.log",
-      "classification": "VALID",
-      "reason": "fresh Base/Gold controls pass in the R2 evaluation environment"
     },
-    "pydata__xarray-6992": {
-      "base_tree_matches": true,
-      "gold_patch_applied": true,
-      "base_f2p": "0/12",
-      "base_p2p_ran": 945,
-      "base_p2p_regressions": 0,
-      "gold_f2p": "12/12",
-      "gold_p2p_ran": 945,
-      "gold_p2p_regressions": 0,
-      "gold_resolved": true,
-      "base_reproduces": true,
-      "gold_fixes": true,
-      "gold_log_passed_lines": 958,
-      "gold_log_passed_phrases": 1,
-      "reference_base_gate": "PASS",
-      "reference_gold_gate": "PASS",
-      "reference_source": "/home/three/ir-work/s23/gates/pydata__xarray-6992/official-harness.json",
-      "grader_parse_defect": false,
-      "image": "swebench/sweb.eval.x86_64.pydata_1776_xarray-6992:latest",
-      "base_log": "/mnt/f/IR/IR/results/stage2_final/verify/pydata__xarray-6992/base/tests_official.log",
-      "gold_log": "/mnt/f/IR/IR/results/stage2_final/verify/pydata__xarray-6992/gold/tests_official.log",
-      "classification": "VALID",
-      "reason": "fresh Base/Gold controls pass in the R2 evaluation environment"
-    },
-    "sphinx-doc__sphinx-8593": {
-      "base_tree_matches": true,
-      "gold_patch_applied": true,
-      "base_f2p": "0/2",
-      "base_p2p_ran": 1,
-      "base_p2p_regressions": 1,
-      "gold_f2p": "0/2",
-      "gold_p2p_ran": 1,
-      "gold_p2p_regressions": 1,
-      "gold_resolved": false,
-      "base_reproduces": true,
-      "gold_fixes": false,
-      "gold_log_passed_lines": 0,
-      "gold_log_passed_phrases": 1,
-      "reference_base_gate": "PASS",
-      "reference_gold_gate": "PASS",
-      "reference_source": "/home/three/ir-work/s23/gates/sphinx-doc__sphinx-8593/official-harness.json",
-      "grader_parse_defect": true,
-      "image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest",
-      "base_log": "/mnt/f/IR/IR/results/stage2_final/verify/sphinx-doc__sphinx-8593/base/tests_official.log",
-      "gold_log": "/mnt/f/IR/IR/results/stage2_final/verify/sphinx-doc__sphinx-8593/gold/tests_official.log",
-      "classification": "INFRA_BLOCKED",
-      "reason": "R2 grader cannot parse passing tests for this TestSpec; historical Base/Gold gates pass under the parseable harness"
-    },
-    "django__django-12851": {
-      "base_tree_matches": true,
-      "gold_patch_applied": true,
-      "base_f2p": "0/2",
-      "base_p2p_ran": 43,
-      "base_p2p_regressions": 0,
-      "gold_f2p": "2/2",
-      "gold_p2p_ran": 43,
-      "gold_p2p_regressions": 0,
-      "gold_resolved": true,
-      "base_reproduces": true,
-      "gold_fixes": true,
-      "gold_log_passed_lines": 0,
-      "gold_log_passed_phrases": 0,
-      "reference_base_gate": "PASS",
-      "reference_gold_gate": "PASS",
-      "reference_source": "/mnt/f/IR/IR/results/eval/stage2_2b_task_gates.json",
-      "grader_parse_defect": false,
-      "image": "fb-django310:latest",
-      "base_log": "/mnt/f/IR/IR/results/stage2_final/verify/django__django-12851/base/tests_audit-base.log",
-      "gold_log": "/mnt/f/IR/IR/results/stage2_final/verify/django__django-12851/gold/tests_audit-gold.log",
-      "classification": "VALID",
-      "reason": "fresh Base/Gold controls pass in the R2 evaluation environment"
-    },
-    "sphinx-doc__sphinx-9128": {
-      "base_tree_matches": true,
-      "gold_patch_applied": true,
-      "base_f2p": "0/2",
-      "base_p2p_ran": 42,
-      "base_p2p_regressions": 0,
-      "gold_f2p": "2/2",
-      "gold_p2p_ran": 42,
-      "gold_p2p_regressions": 0,
-      "gold_resolved": true,
-      "base_reproduces": true,
-      "gold_fixes": true,
-      "gold_log_passed_lines": 44,
-      "gold_log_passed_phrases": 1,
-      "reference_base_gate": "PASS",
-      "reference_gold_gate": "PASS",
-      "reference_source": "/mnt/f/IR/IR/results/eval/stage2_2b_task_gates.json",
-      "grader_parse_defect": false,
-      "image": "fb-sphinx39:latest",
-      "base_log": "/mnt/f/IR/IR/results/stage2_final/verify/sphinx-doc__sphinx-9128/base/tests_audit-base.log",
-      "gold_log": "/mnt/f/IR/IR/results/stage2_final/verify/sphinx-doc__sphinx-9128/gold/tests_audit-gold.log",
-      "classification": "VALID",
-      "reason": "fresh Base/Gold controls pass in the R2 evaluation environment"
+    "exclude_original_infrastructure_arms_from_final": {
+      "S23-A": {
+        "name": "Native Codex",
+        "successes": 14,
+        "arms": 20,
+        "rate": 0.7,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.65
+      },
+      "S23-B": {
+        "name": "File Retrieval",
+        "successes": 13,
+        "arms": 21,
+        "rate": 0.619048,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.619048
+      },
+      "S23-C": {
+        "name": "File + Function",
+        "successes": 16,
+        "arms": 21,
+        "rate": 0.761905,
+        "pass_at_1": 11,
+        "pass_at_1_rate": 0.52381
+      },
+      "S23-D": {
+        "name": "Adaptive",
+        "successes": 16,
+        "arms": 22,
+        "rate": 0.727273,
+        "pass_at_1": 14,
+        "pass_at_1_rate": 0.636364
+      },
+      "S23-E": {
+        "name": "Feedback Retry",
+        "successes": 16,
+        "arms": 22,
+        "rate": 0.727273,
+        "pass_at_1": 13,
+        "pass_at_1_rate": 0.590909
+      },
+      "TOTAL": {
+        "name": "Total",
+        "successes": 75,
+        "arms": 106,
+        "rate": 0.707547,
+        "pass_at_1": 64,
+        "pass_at_1_rate": 0.603774
+      }
     }
   },
   "matrix": [
     {
       "qid": "astropy__astropy-13453",
       "group": "development",
-      "results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
+      "S23-A": "S",
+      "S23-B": "S",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
       "successes": 5,
-      "corrected_results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 5,
-      "all_fail": false
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "django__django-16255",
       "group": "development",
-      "results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
+      "S23-A": "S",
+      "S23-B": "S",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
       "successes": 5,
-      "corrected_results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 5,
-      "all_fail": false
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "matplotlib__matplotlib-25775",
       "group": "development",
-      "results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "F",
-        "S23-D": "F",
-        "S23-E": "S"
-      },
-      "successes": 1,
-      "corrected_results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "F",
-        "S23-D": "F",
-        "S23-E": "S"
-      },
-      "corrected_successes": 1,
-      "all_fail": false
+      "S23-A": "F",
+      "S23-B": "S",
+      "S23-C": "F",
+      "S23-D": "F",
+      "S23-E": "S",
+      "successes": 2,
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "pydata__xarray-6992",
       "group": "development",
-      "results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "F",
-        "S23-D": "F",
-        "S23-E": "F"
-      },
+      "S23-A": "F",
+      "S23-B": "F",
+      "S23-C": "F",
+      "S23-D": "F",
+      "S23-E": "F",
       "successes": 0,
-      "corrected_results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "F",
-        "S23-D": "F",
-        "S23-E": "F"
-      },
-      "corrected_successes": 0,
-      "all_fail": true
+      "all_fail": true,
+      "classification": "VALID"
     },
     {
       "qid": "pylint-dev__pylint-6386",
       "group": "development",
-      "results": {
-        "S23-A": "S",
-        "S23-B": "F",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
+      "S23-A": "S",
+      "S23-B": "F",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
       "successes": 4,
-      "corrected_results": {
-        "S23-A": "S",
-        "S23-B": "F",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 4,
-      "all_fail": false
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "pytest-dev__pytest-5787",
       "group": "development",
-      "results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "F"
-      },
+      "S23-A": "F",
+      "S23-B": "F",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "F",
       "successes": 2,
-      "corrected_results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "F"
-      },
-      "corrected_successes": 2,
-      "all_fail": false
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "scikit-learn__scikit-learn-13779",
       "group": "development",
-      "results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
+      "S23-A": "S",
+      "S23-B": "S",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
       "successes": 5,
-      "corrected_results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 5,
-      "all_fail": false
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "sphinx-doc__sphinx-8593",
       "group": "development",
-      "results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "F",
-        "S23-D": "F",
-        "S23-E": "F"
-      },
-      "successes": 0,
-      "corrected_results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 5,
-      "all_fail": true
+      "S23-A": "S",
+      "S23-B": "S",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
+      "successes": 5,
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "sympy__sympy-21379",
       "group": "development",
-      "results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
+      "S23-A": "S",
+      "S23-B": "S",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
       "successes": 5,
-      "corrected_results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 5,
-      "all_fail": false
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "astropy__astropy-8707",
       "group": "development",
-      "results": {
-        "S23-A": "S",
-        "S23-B": "F",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
+      "S23-A": "S",
+      "S23-B": "F",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
       "successes": 4,
-      "corrected_results": {
-        "S23-A": "S",
-        "S23-B": "F",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 4,
-      "all_fail": false
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "matplotlib__matplotlib-26113",
       "group": "development",
-      "results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
+      "S23-A": "S",
+      "S23-B": "S",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
       "successes": 5,
-      "corrected_results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 5,
-      "all_fail": false
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "psf__requests-1142",
       "group": "development",
-      "results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
+      "S23-A": "S",
+      "S23-B": "S",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
       "successes": 5,
-      "corrected_results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 5,
-      "all_fail": false
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "pydata__xarray-6721",
       "group": "development",
-      "results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
+      "S23-A": "S",
+      "S23-B": "S",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
       "successes": 5,
-      "corrected_results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 5,
-      "all_fail": false
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "django__django-13033",
       "group": "development_history",
-      "results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
+      "S23-A": "S",
+      "S23-B": "S",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
       "successes": 5,
-      "corrected_results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 5,
-      "all_fail": false
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "django__django-14053",
       "group": "development_history",
-      "results": {
-        "S23-A": "F",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "successes": 4,
-      "corrected_results": {
-        "S23-A": "F",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 4,
-      "all_fail": false
+      "S23-A": "S",
+      "S23-B": "S",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
+      "successes": 5,
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "django__django-10880",
       "group": "development_history",
-      "results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "F",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "successes": 4,
-      "corrected_results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "F",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 4,
-      "all_fail": false
+      "S23-A": "S",
+      "S23-B": "S",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
+      "successes": 5,
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "django__django-16408",
       "group": "development_history",
-      "results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "S",
-        "S23-D": "F",
-        "S23-E": "F"
-      },
+      "S23-A": "F",
+      "S23-B": "F",
+      "S23-C": "S",
+      "S23-D": "F",
+      "S23-E": "F",
       "successes": 1,
-      "corrected_results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "S",
-        "S23-D": "F",
-        "S23-E": "F"
-      },
-      "corrected_successes": 1,
-      "all_fail": false
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "django__django-12851",
       "group": "development_history",
-      "results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "F",
-        "S23-D": "F",
-        "S23-E": "F"
-      },
+      "S23-A": "F",
+      "S23-B": "F",
+      "S23-C": "F",
+      "S23-D": "F",
+      "S23-E": "F",
       "successes": 0,
-      "corrected_results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "F",
-        "S23-D": "F",
-        "S23-E": "F"
-      },
-      "corrected_successes": 0,
-      "all_fail": true
+      "all_fail": true,
+      "classification": "VALID"
     },
     {
       "qid": "sphinx-doc__sphinx-9698",
       "group": "development_history",
-      "results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
+      "S23-A": "S",
+      "S23-B": "S",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
       "successes": 5,
-      "corrected_results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 5,
-      "all_fail": false
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "sphinx-doc__sphinx-9128",
       "group": "development_history",
-      "results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "F",
-        "S23-D": "F",
-        "S23-E": "F"
-      },
+      "S23-A": "F",
+      "S23-B": "F",
+      "S23-C": "F",
+      "S23-D": "F",
+      "S23-E": "F",
       "successes": 0,
-      "corrected_results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "F",
-        "S23-D": "F",
-        "S23-E": "F"
-      },
-      "corrected_successes": 0,
-      "all_fail": true
+      "all_fail": true,
+      "classification": "VALID"
     },
     {
       "qid": "sphinx-doc__sphinx-8264",
       "group": "development_history",
-      "results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
+      "S23-A": "S",
+      "S23-B": "S",
+      "S23-C": "S",
+      "S23-D": "S",
+      "S23-E": "S",
       "successes": 5,
-      "corrected_results": {
-        "S23-A": "S",
-        "S23-B": "S",
-        "S23-C": "S",
-        "S23-D": "S",
-        "S23-E": "S"
-      },
-      "corrected_successes": 5,
-      "all_fail": false
+      "all_fail": false,
+      "classification": "VALID"
     },
     {
       "qid": "sphinx-doc__sphinx-7501",
       "group": "development_history",
-      "results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "F",
-        "S23-D": "F",
-        "S23-E": "F"
-      },
+      "S23-A": "F",
+      "S23-B": "F",
+      "S23-C": "F",
+      "S23-D": "F",
+      "S23-E": "F",
       "successes": 0,
-      "corrected_results": {
-        "S23-A": "F",
-        "S23-B": "F",
-        "S23-C": "F",
-        "S23-D": "F",
-        "S23-E": "F"
-      },
-      "corrected_successes": 0,
-      "all_fail": true
+      "all_fail": true,
+      "classification": "VALID"
     }
   ],
-  "checks": {
-    "arms_present": 110,
-    "cases_present": 22,
-    "resolved_arms": 70,
-    "failed_arms": 40,
-    "pass_at_1": 59,
-    "inconsistencies": [],
-    "official_standby_overlaps": [
-      {
-        "qid": "django__django-12851",
-        "arm": "S23-A",
-        "attempt": 1,
-        "overlap_seconds": 5075.0,
-        "marked_in_invalid_arms": false,
-        "official_status": null,
-        "f2p": "0/2",
-        "p2p_ran": 0
-      }
-    ],
-    "standby_marked_arms": 17,
-    "standby_final_affected_arms": 1,
-    "stale_standby_marking": [
-      {
-        "qid": "astropy__astropy-13453",
-        "arm": "S23-B",
-        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "matplotlib__matplotlib-25775",
-        "arm": "S23-B",
-        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "matplotlib__matplotlib-25775",
-        "arm": "S23-C",
-        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "pydata__xarray-6992",
-        "arm": "S23-A",
-        "recorded_classification": "INVALID_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "pytest-dev__pytest-5787",
-        "arm": "S23-A",
-        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "scikit-learn__scikit-learn-13779",
-        "arm": "S23-B",
-        "recorded_classification": "INVALID_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "sympy__sympy-21379",
-        "arm": "S23-B",
-        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "sympy__sympy-21379",
-        "arm": "S23-E",
-        "recorded_classification": "INVALID_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "astropy__astropy-8707",
-        "arm": "S23-E",
-        "recorded_classification": "INVALID_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "psf__requests-1142",
-        "arm": "S23-B",
-        "recorded_classification": "INVALID_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "django__django-14053",
-        "arm": "S23-A",
-        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "django__django-14053",
-        "arm": "S23-B",
-        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "django__django-16408",
-        "arm": "S23-A",
-        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "django__django-12851",
-        "arm": "S23-D",
-        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "sphinx-doc__sphinx-7501",
-        "arm": "S23-C",
-        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "sphinx-doc__sphinx-7501",
-        "arm": "S23-D",
-        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
-        "final_manifest_overlap_seconds": 0
-      },
-      {
-        "qid": "sphinx-doc__sphinx-7501",
-        "arm": "S23-E",
-        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
-        "final_manifest_overlap_seconds": 0
-      }
-    ],
-    "infra_blocked_arms": [
-      "django__django-10880/S23-C",
-      "django__django-14053/S23-A",
-      "matplotlib__matplotlib-25775/S23-B",
-      "sphinx-doc__sphinx-9128/S23-A"
-    ]
+  "integrity": {
+    "raw_arms": 110,
+    "final_arms": 110,
+    "original_attempt_directories": 157,
+    "targeted_attempt_directories": 5,
+    "final_attempt_directories": 162,
+    "original_invocation_records": 155,
+    "targeted_invocation_records": 5,
+    "final_invocation_records": 160,
+    "actual_codex_launches": 162,
+    "duplicate_completion_summed": false,
+    "cached_input_counted_as_additive": false
   }
 }

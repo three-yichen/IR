@@ -1,0 +1,45 @@
+diff --git a/django/db/models/aggregates.py b/django/db/models/aggregates.py
+index ac0b62d..ea88c54 100644
+--- a/django/db/models/aggregates.py
++++ b/django/db/models/aggregates.py
+@@ -68,7 +68,7 @@ class Aggregate(Func):
+         return []
+ 
+     def as_sql(self, compiler, connection, **extra_context):
+-        extra_context['distinct'] = 'DISTINCT' if self.distinct else ''
++        extra_context['distinct'] = 'DISTINCT ' if self.distinct else ''
+         if self.filter:
+             if connection.features.supports_aggregate_filter_clause:
+                 filter_sql, filter_params = self.filter.as_sql(compiler, connection)
+diff --git a/docs/_theme/djangodocs-epub/static/docicons-behindscenes.png b/docs/_theme/djangodocs-epub/static/docicons-behindscenes.png
+deleted file mode 120000
+index 3f1cd17..0000000
+--- a/docs/_theme/djangodocs-epub/static/docicons-behindscenes.png
++++ /dev/null
+@@ -1 +0,0 @@
+-../../djangodocs/static/docicons-behindscenes.png
+\ No newline at end of file
+diff --git a/docs/_theme/djangodocs-epub/static/docicons-note.png b/docs/_theme/djangodocs-epub/static/docicons-note.png
+deleted file mode 120000
+index b8193a3..0000000
+--- a/docs/_theme/djangodocs-epub/static/docicons-note.png
++++ /dev/null
+@@ -1 +0,0 @@
+-../../djangodocs/static/docicons-note.png
+\ No newline at end of file
+diff --git a/docs/_theme/djangodocs-epub/static/docicons-philosophy.png b/docs/_theme/djangodocs-epub/static/docicons-philosophy.png
+deleted file mode 120000
+index 26d9a0c..0000000
+--- a/docs/_theme/djangodocs-epub/static/docicons-philosophy.png
++++ /dev/null
+@@ -1 +0,0 @@
+-../../djangodocs/static/docicons-philosophy.png
+\ No newline at end of file
+diff --git a/docs/_theme/djangodocs-epub/static/docicons-warning.png b/docs/_theme/djangodocs-epub/static/docicons-warning.png
+deleted file mode 120000
+index 455195f..0000000
+--- a/docs/_theme/djangodocs-epub/static/docicons-warning.png
++++ /dev/null
+@@ -1 +0,0 @@
+-../../djangodocs/static/docicons-warning.png
+\ No newline at end of file

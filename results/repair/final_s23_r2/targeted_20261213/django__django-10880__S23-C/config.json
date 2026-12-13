@@ -1,0 +1,70 @@
+{
+  "tasks": "scripts/repair/tasks_stage2_3.json",
+  "qids": [
+    "django__django-10880"
+  ],
+  "arms": [
+    "S23-C"
+  ],
+  "definitions": {
+    "S23-A": {
+      "name": "S23-A",
+      "retrieval": null,
+      "failure_feedback": true,
+      "supplemental_retrieval": "never",
+      "context_optimized": true
+    },
+    "S23-B": {
+      "name": "S23-B",
+      "retrieval": "file",
+      "failure_feedback": true,
+      "supplemental_retrieval": "never",
+      "context_optimized": true
+    },
+    "S23-C": {
+      "name": "S23-C",
+      "retrieval": "function",
+      "failure_feedback": true,
+      "supplemental_retrieval": "never",
+      "context_optimized": true
+    },
+    "S23-D": {
+      "name": "S23-D",
+      "retrieval": "function",
+      "failure_feedback": true,
+      "supplemental_retrieval": "adaptive",
+      "context_optimized": true
+    },
+    "S23-E": {
+      "name": "S23-E",
+      "retrieval": "function",
+      "failure_feedback": true,
+      "supplemental_retrieval": "never",
+      "context_optimized": true
+    },
+    "S23-F": {
+      "name": "S23-F",
+      "retrieval": "function",
+      "failure_feedback": true,
+      "supplemental_retrieval": "fixed",
+      "context_optimized": true
+    },
+    "S23-G": {
+      "name": "S23-G",
+      "retrieval": "function",
+      "failure_feedback": true,
+      "supplemental_retrieval": "adaptive",
+      "context_optimized": false
+    }
+  },
+  "model": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "max_attempts": 2,
+  "codex_timeout": 600,
+  "soft_timeout": 480,
+  "batch_id": "s23-r2-targeted-django10880-C-20261213",
+  "test_timeout": 1200,
+  "context_budget": 5000,
+  "execution_seed": 20261207,
+  "jobs": 1
+}

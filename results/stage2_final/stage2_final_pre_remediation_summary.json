@@ -1,0 +1,1264 @@
+{
+  "generated_at": "2026-12-13T07:04:11.024166+00:00",
+  "batch_id": "s23-r2-20261207-222944",
+  "source_run_root": "F:\\IR\\IR\\results\\repair\\final_s23_r2\\s23-r2-20261207-222944",
+  "cases": 22,
+  "arms": 110,
+  "attempt_directories": 157,
+  "invocation_records": 155,
+  "raw": {
+    "total_successes": 70,
+    "total_failures": 40,
+    "success_rate": 0.636364,
+    "pass_at_1": 59,
+    "by_method": {
+      "S23-A": {
+        "name": "Native Codex",
+        "successes": 13,
+        "arms": 22,
+        "rate": 0.590909
+      },
+      "S23-B": {
+        "name": "File Retrieval",
+        "successes": 12,
+        "arms": 22,
+        "rate": 0.545455
+      },
+      "S23-C": {
+        "name": "File + Function",
+        "successes": 15,
+        "arms": 22,
+        "rate": 0.681818
+      },
+      "S23-D": {
+        "name": "Adaptive",
+        "successes": 15,
+        "arms": 22,
+        "rate": 0.681818
+      },
+      "S23-E": {
+        "name": "Feedback Retry",
+        "successes": 15,
+        "arms": 22,
+        "rate": 0.681818
+      },
+      "TOTAL": {
+        "name": "Total",
+        "successes": 70,
+        "arms": 110,
+        "rate": 0.636364
+      }
+    }
+  },
+  "corrected": {
+    "total_successes": 75,
+    "total_failures": 35,
+    "success_rate": 0.681818,
+    "pass_at_1": 64,
+    "by_method": {
+      "S23-A": {
+        "name": "Native Codex",
+        "successes": 14,
+        "arms": 22,
+        "rate": 0.636364
+      },
+      "S23-B": {
+        "name": "File Retrieval",
+        "successes": 13,
+        "arms": 22,
+        "rate": 0.590909
+      },
+      "S23-C": {
+        "name": "File + Function",
+        "successes": 16,
+        "arms": 22,
+        "rate": 0.727273
+      },
+      "S23-D": {
+        "name": "Adaptive",
+        "successes": 16,
+        "arms": 22,
+        "rate": 0.727273
+      },
+      "S23-E": {
+        "name": "Feedback Retry",
+        "successes": 16,
+        "arms": 22,
+        "rate": 0.727273
+      },
+      "TOTAL": {
+        "name": "Total",
+        "successes": 75,
+        "arms": 110,
+        "rate": 0.681818
+      }
+    },
+    "reclassified_arms": [
+      {
+        "qid": "sphinx-doc__sphinx-8593",
+        "arm": "S23-A",
+        "raw_resolved": false,
+        "corrected_resolved": true,
+        "evidence": [
+          "======================== 3 passed, 7 warnings in 0.38s =========================",
+          "======================== 3 passed, 7 warnings in 0.57s ========================="
+        ]
+      },
+      {
+        "qid": "sphinx-doc__sphinx-8593",
+        "arm": "S23-B",
+        "raw_resolved": false,
+        "corrected_resolved": true,
+        "evidence": [
+          "======================== 3 passed, 7 warnings in 0.64s =========================",
+          "======================== 3 passed, 7 warnings in 0.36s ========================="
+        ]
+      },
+      {
+        "qid": "sphinx-doc__sphinx-8593",
+        "arm": "S23-C",
+        "raw_resolved": false,
+        "corrected_resolved": true,
+        "evidence": [
+          "======================== 3 passed, 7 warnings in 0.47s =========================",
+          "======================== 3 passed, 7 warnings in 1.08s ========================="
+        ]
+      },
+      {
+        "qid": "sphinx-doc__sphinx-8593",
+        "arm": "S23-D",
+        "raw_resolved": false,
+        "corrected_resolved": true,
+        "evidence": [
+          "======================== 3 passed, 7 warnings in 0.63s =========================",
+          "======================== 3 passed, 7 warnings in 0.34s ========================="
+        ]
+      },
+      {
+        "qid": "sphinx-doc__sphinx-8593",
+        "arm": "S23-E",
+        "raw_resolved": false,
+        "corrected_resolved": true,
+        "evidence": [
+          "======================== 3 passed, 7 warnings in 0.55s =========================",
+          "======================== 3 passed, 7 warnings in 0.65s ========================="
+        ]
+      }
+    ]
+  },
+  "all_failure_cases": [
+    "pydata__xarray-6992",
+    "sphinx-doc__sphinx-8593",
+    "django__django-12851",
+    "sphinx-doc__sphinx-9128",
+    "sphinx-doc__sphinx-7501"
+  ],
+  "valid_all_failure_cases": [
+    "pydata__xarray-6992",
+    "django__django-12851",
+    "sphinx-doc__sphinx-9128",
+    "sphinx-doc__sphinx-7501"
+  ],
+  "invalid_cases": [],
+  "infra_blocked_cases": [
+    "sphinx-doc__sphinx-8593"
+  ],
+  "indeterminate_cases": [],
+  "adjusted": {
+    "excluded_cases": [],
+    "remaining_cases": 22,
+    "by_method": {
+      "S23-A": {
+        "name": "Native Codex",
+        "successes": 13,
+        "arms": 22,
+        "rate": 0.590909
+      },
+      "S23-B": {
+        "name": "File Retrieval",
+        "successes": 12,
+        "arms": 22,
+        "rate": 0.545455
+      },
+      "S23-C": {
+        "name": "File + Function",
+        "successes": 15,
+        "arms": 22,
+        "rate": 0.681818
+      },
+      "S23-D": {
+        "name": "Adaptive",
+        "successes": 15,
+        "arms": 22,
+        "rate": 0.681818
+      },
+      "S23-E": {
+        "name": "Feedback Retry",
+        "successes": 15,
+        "arms": 22,
+        "rate": 0.681818
+      },
+      "TOTAL": {
+        "name": "Total",
+        "successes": 70,
+        "arms": 110,
+        "rate": 0.636364
+      }
+    }
+  },
+  "sensitivity": {
+    "exclude_infra_blocked_arms": {
+      "arms": [
+        "django__django-10880/S23-C",
+        "django__django-14053/S23-A",
+        "matplotlib__matplotlib-25775/S23-B",
+        "sphinx-doc__sphinx-9128/S23-A"
+      ],
+      "by_method": {
+        "S23-A": {
+          "name": "Native Codex",
+          "successes": 13,
+          "arms": 20,
+          "rate": 0.65
+        },
+        "S23-B": {
+          "name": "File Retrieval",
+          "successes": 12,
+          "arms": 21,
+          "rate": 0.571429
+        },
+        "S23-C": {
+          "name": "File + Function",
+          "successes": 15,
+          "arms": 21,
+          "rate": 0.714286
+        },
+        "S23-D": {
+          "name": "Adaptive",
+          "successes": 15,
+          "arms": 22,
+          "rate": 0.681818
+        },
+        "S23-E": {
+          "name": "Feedback Retry",
+          "successes": 15,
+          "arms": 22,
+          "rate": 0.681818
+        },
+        "TOTAL": {
+          "name": "Total",
+          "successes": 70,
+          "arms": 106,
+          "rate": 0.660377
+        }
+      }
+    },
+    "exclude_standby_affected_arms": {
+      "arms": 1,
+      "by_method": {
+        "S23-A": {
+          "name": "Native Codex",
+          "successes": 13,
+          "arms": 21,
+          "rate": 0.619048
+        },
+        "S23-B": {
+          "name": "File Retrieval",
+          "successes": 12,
+          "arms": 22,
+          "rate": 0.545455
+        },
+        "S23-C": {
+          "name": "File + Function",
+          "successes": 15,
+          "arms": 22,
+          "rate": 0.681818
+        },
+        "S23-D": {
+          "name": "Adaptive",
+          "successes": 15,
+          "arms": 22,
+          "rate": 0.681818
+        },
+        "S23-E": {
+          "name": "Feedback Retry",
+          "successes": 15,
+          "arms": 22,
+          "rate": 0.681818
+        },
+        "TOTAL": {
+          "name": "Total",
+          "successes": 70,
+          "arms": 109,
+          "rate": 0.642202
+        }
+      },
+      "note": "Recomputed against the final durable manifest. The recorded invalid_arms.json is a stale snapshot."
+    },
+    "recorded_standby_marking": {
+      "arms": 17,
+      "by_method": {
+        "S23-A": {
+          "name": "Native Codex",
+          "successes": 13,
+          "arms": 18,
+          "rate": 0.722222
+        },
+        "S23-B": {
+          "name": "File Retrieval",
+          "successes": 7,
+          "arms": 16,
+          "rate": 0.4375
+        },
+        "S23-C": {
+          "name": "File + Function",
+          "successes": 15,
+          "arms": 20,
+          "rate": 0.75
+        },
+        "S23-D": {
+          "name": "Adaptive",
+          "successes": 15,
+          "arms": 20,
+          "rate": 0.75
+        },
+        "S23-E": {
+          "name": "Feedback Retry",
+          "successes": 13,
+          "arms": 19,
+          "rate": 0.684211
+        },
+        "TOTAL": {
+          "name": "Total",
+          "successes": 63,
+          "arms": 93,
+          "rate": 0.677419
+        }
+      }
+    },
+    "corrected_and_exclude_infra_blocked_arms": {
+      "arms": [
+        "django__django-10880/S23-C",
+        "django__django-14053/S23-A",
+        "matplotlib__matplotlib-25775/S23-B",
+        "sphinx-doc__sphinx-9128/S23-A"
+      ],
+      "by_method": {
+        "S23-A": {
+          "name": "Native Codex",
+          "successes": 14,
+          "arms": 20,
+          "rate": 0.7
+        },
+        "S23-B": {
+          "name": "File Retrieval",
+          "successes": 13,
+          "arms": 21,
+          "rate": 0.619048
+        },
+        "S23-C": {
+          "name": "File + Function",
+          "successes": 16,
+          "arms": 21,
+          "rate": 0.761905
+        },
+        "S23-D": {
+          "name": "Adaptive",
+          "successes": 16,
+          "arms": 22,
+          "rate": 0.727273
+        },
+        "S23-E": {
+          "name": "Feedback Retry",
+          "successes": 16,
+          "arms": 22,
+          "rate": 0.727273
+        },
+        "TOTAL": {
+          "name": "Total",
+          "successes": 75,
+          "arms": 106,
+          "rate": 0.707547
+        }
+      }
+    }
+  },
+  "timing": {
+    "raw_total_seconds": 89836.0,
+    "raw_mean_seconds": 816.69,
+    "raw_median_seconds": 723.42,
+    "standby_free_total_seconds": 83457.52,
+    "standby_free_mean_seconds": 765.67,
+    "standby_free_median_seconds": 711.52,
+    "standby_free_arms": 109
+  },
+  "tokens": {
+    "per_method": {
+      "S23-A": {
+        "attempt_dirs": 30,
+        "invocation_json": 28,
+        "attempts_with_usage": 16,
+        "usage_records": 17,
+        "exact": 15,
+        "missing": 15,
+        "multi_record": 1,
+        "input": 7232918,
+        "cached": 6655136,
+        "output": 150039,
+        "total": 7382957
+      },
+      "S23-B": {
+        "attempt_dirs": 31,
+        "invocation_json": 31,
+        "attempts_with_usage": 17,
+        "usage_records": 17,
+        "exact": 17,
+        "missing": 14,
+        "multi_record": 0,
+        "input": 7299255,
+        "cached": 6670477,
+        "output": 164447,
+        "total": 7463702
+      },
+      "S23-C": {
+        "attempt_dirs": 33,
+        "invocation_json": 33,
+        "attempts_with_usage": 23,
+        "usage_records": 23,
+        "exact": 23,
+        "missing": 10,
+        "multi_record": 0,
+        "input": 12431753,
+        "cached": 11239631,
+        "output": 235353,
+        "total": 12667106
+      },
+      "S23-D": {
+        "attempt_dirs": 31,
+        "invocation_json": 31,
+        "attempts_with_usage": 18,
+        "usage_records": 19,
+        "exact": 17,
+        "missing": 14,
+        "multi_record": 1,
+        "input": 9947330,
+        "cached": 9122682,
+        "output": 188706,
+        "total": 10136036
+      },
+      "S23-E": {
+        "attempt_dirs": 32,
+        "invocation_json": 32,
+        "attempts_with_usage": 14,
+        "usage_records": 14,
+        "exact": 14,
+        "missing": 18,
+        "multi_record": 0,
+        "input": 9201769,
+        "cached": 8530708,
+        "output": 147095,
+        "total": 9348864
+      }
+    },
+    "problems": [],
+    "attempt_dirs": 157,
+    "invocation_json": 155,
+    "usage_records": 90,
+    "multi_record_attempts": 2,
+    "never_launched_attempts": [
+      "django__django-14053/S23-A/a1",
+      "sphinx-doc__sphinx-9128/S23-A/a1"
+    ],
+    "official_accounting": [
+      {
+        "arm": "S23-A",
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "total_tokens": null,
+        "token_value_kind": "missing",
+        "calls": 28,
+        "missing_calls": 13,
+        "lower_bound_calls": 0,
+        "exact_calls": 15
+      },
+      {
+        "arm": "S23-B",
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "total_tokens": null,
+        "token_value_kind": "missing",
+        "calls": 31,
+        "missing_calls": 14,
+        "lower_bound_calls": 0,
+        "exact_calls": 17
+      },
+      {
+        "arm": "S23-C",
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "total_tokens": null,
+        "token_value_kind": "missing",
+        "calls": 33,
+        "missing_calls": 10,
+        "lower_bound_calls": 0,
+        "exact_calls": 23
+      },
+      {
+        "arm": "S23-D",
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "total_tokens": null,
+        "token_value_kind": "missing",
+        "calls": 31,
+        "missing_calls": 14,
+        "lower_bound_calls": 0,
+        "exact_calls": 17
+      },
+      {
+        "arm": "S23-E",
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "cache_write_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_output_tokens": null,
+        "total_tokens": null,
+        "token_value_kind": "missing",
+        "calls": 32,
+        "missing_calls": 18,
+        "lower_bound_calls": 0,
+        "exact_calls": 14
+      }
+    ],
+    "note": "Token totals are reported only per exact invocation. Method totals stay null when any invocation lacks usage; no value is imputed."
+  },
+  "case_validity": {
+    "sphinx-doc__sphinx-7501": {
+      "base_tree_matches": true,
+      "gold_patch_applied": true,
+      "base_f2p": "0/1",
+      "base_p2p_ran": 12,
+      "base_p2p_regressions": 0,
+      "gold_f2p": "1/1",
+      "gold_p2p_ran": 12,
+      "gold_p2p_regressions": 0,
+      "gold_resolved": true,
+      "base_reproduces": true,
+      "gold_fixes": true,
+      "gold_log_passed_lines": 14,
+      "gold_log_passed_phrases": 1,
+      "reference_base_gate": "PASS",
+      "reference_gold_gate": "PASS",
+      "reference_source": "/mnt/f/IR/IR/results/eval/stage2_2b_task_gates.json",
+      "grader_parse_defect": false,
+      "image": "fb-sphinx39:latest",
+      "base_log": "/mnt/f/IR/IR/results/stage2_final/verify/sphinx-doc__sphinx-7501/base/tests_audit-base.log",
+      "gold_log": "/mnt/f/IR/IR/results/stage2_final/verify/sphinx-doc__sphinx-7501/gold/tests_audit-gold.log",
+      "classification": "VALID",
+      "reason": "fresh Base/Gold controls pass in the R2 evaluation environment"
+    },
+    "pydata__xarray-6992": {
+      "base_tree_matches": true,
+      "gold_patch_applied": true,
+      "base_f2p": "0/12",
+      "base_p2p_ran": 945,
+      "base_p2p_regressions": 0,
+      "gold_f2p": "12/12",
+      "gold_p2p_ran": 945,
+      "gold_p2p_regressions": 0,
+      "gold_resolved": true,
+      "base_reproduces": true,
+      "gold_fixes": true,
+      "gold_log_passed_lines": 958,
+      "gold_log_passed_phrases": 1,
+      "reference_base_gate": "PASS",
+      "reference_gold_gate": "PASS",
+      "reference_source": "/home/three/ir-work/s23/gates/pydata__xarray-6992/official-harness.json",
+      "grader_parse_defect": false,
+      "image": "swebench/sweb.eval.x86_64.pydata_1776_xarray-6992:latest",
+      "base_log": "/mnt/f/IR/IR/results/stage2_final/verify/pydata__xarray-6992/base/tests_official.log",
+      "gold_log": "/mnt/f/IR/IR/results/stage2_final/verify/pydata__xarray-6992/gold/tests_official.log",
+      "classification": "VALID",
+      "reason": "fresh Base/Gold controls pass in the R2 evaluation environment"
+    },
+    "sphinx-doc__sphinx-8593": {
+      "base_tree_matches": true,
+      "gold_patch_applied": true,
+      "base_f2p": "0/2",
+      "base_p2p_ran": 1,
+      "base_p2p_regressions": 1,
+      "gold_f2p": "0/2",
+      "gold_p2p_ran": 1,
+      "gold_p2p_regressions": 1,
+      "gold_resolved": false,
+      "base_reproduces": true,
+      "gold_fixes": false,
+      "gold_log_passed_lines": 0,
+      "gold_log_passed_phrases": 1,
+      "reference_base_gate": "PASS",
+      "reference_gold_gate": "PASS",
+      "reference_source": "/home/three/ir-work/s23/gates/sphinx-doc__sphinx-8593/official-harness.json",
+      "grader_parse_defect": true,
+      "image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8593:latest",
+      "base_log": "/mnt/f/IR/IR/results/stage2_final/verify/sphinx-doc__sphinx-8593/base/tests_official.log",
+      "gold_log": "/mnt/f/IR/IR/results/stage2_final/verify/sphinx-doc__sphinx-8593/gold/tests_official.log",
+      "classification": "INFRA_BLOCKED",
+      "reason": "R2 grader cannot parse passing tests for this TestSpec; historical Base/Gold gates pass under the parseable harness"
+    },
+    "django__django-12851": {
+      "base_tree_matches": true,
+      "gold_patch_applied": true,
+      "base_f2p": "0/2",
+      "base_p2p_ran": 43,
+      "base_p2p_regressions": 0,
+      "gold_f2p": "2/2",
+      "gold_p2p_ran": 43,
+      "gold_p2p_regressions": 0,
+      "gold_resolved": true,
+      "base_reproduces": true,
+      "gold_fixes": true,
+      "gold_log_passed_lines": 0,
+      "gold_log_passed_phrases": 0,
+      "reference_base_gate": "PASS",
+      "reference_gold_gate": "PASS",
+      "reference_source": "/mnt/f/IR/IR/results/eval/stage2_2b_task_gates.json",
+      "grader_parse_defect": false,
+      "image": "fb-django310:latest",
+      "base_log": "/mnt/f/IR/IR/results/stage2_final/verify/django__django-12851/base/tests_audit-base.log",
+      "gold_log": "/mnt/f/IR/IR/results/stage2_final/verify/django__django-12851/gold/tests_audit-gold.log",
+      "classification": "VALID",
+      "reason": "fresh Base/Gold controls pass in the R2 evaluation environment"
+    },
+    "sphinx-doc__sphinx-9128": {
+      "base_tree_matches": true,
+      "gold_patch_applied": true,
+      "base_f2p": "0/2",
+      "base_p2p_ran": 42,
+      "base_p2p_regressions": 0,
+      "gold_f2p": "2/2",
+      "gold_p2p_ran": 42,
+      "gold_p2p_regressions": 0,
+      "gold_resolved": true,
+      "base_reproduces": true,
+      "gold_fixes": true,
+      "gold_log_passed_lines": 44,
+      "gold_log_passed_phrases": 1,
+      "reference_base_gate": "PASS",
+      "reference_gold_gate": "PASS",
+      "reference_source": "/mnt/f/IR/IR/results/eval/stage2_2b_task_gates.json",
+      "grader_parse_defect": false,
+      "image": "fb-sphinx39:latest",
+      "base_log": "/mnt/f/IR/IR/results/stage2_final/verify/sphinx-doc__sphinx-9128/base/tests_audit-base.log",
+      "gold_log": "/mnt/f/IR/IR/results/stage2_final/verify/sphinx-doc__sphinx-9128/gold/tests_audit-gold.log",
+      "classification": "VALID",
+      "reason": "fresh Base/Gold controls pass in the R2 evaluation environment"
+    }
+  },
+  "matrix": [
+    {
+      "qid": "astropy__astropy-13453",
+      "group": "development",
+      "results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "successes": 5,
+      "corrected_results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 5,
+      "all_fail": false
+    },
+    {
+      "qid": "django__django-16255",
+      "group": "development",
+      "results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "successes": 5,
+      "corrected_results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 5,
+      "all_fail": false
+    },
+    {
+      "qid": "matplotlib__matplotlib-25775",
+      "group": "development",
+      "results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "F",
+        "S23-D": "F",
+        "S23-E": "S"
+      },
+      "successes": 1,
+      "corrected_results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "F",
+        "S23-D": "F",
+        "S23-E": "S"
+      },
+      "corrected_successes": 1,
+      "all_fail": false
+    },
+    {
+      "qid": "pydata__xarray-6992",
+      "group": "development",
+      "results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "F",
+        "S23-D": "F",
+        "S23-E": "F"
+      },
+      "successes": 0,
+      "corrected_results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "F",
+        "S23-D": "F",
+        "S23-E": "F"
+      },
+      "corrected_successes": 0,
+      "all_fail": true
+    },
+    {
+      "qid": "pylint-dev__pylint-6386",
+      "group": "development",
+      "results": {
+        "S23-A": "S",
+        "S23-B": "F",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "successes": 4,
+      "corrected_results": {
+        "S23-A": "S",
+        "S23-B": "F",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 4,
+      "all_fail": false
+    },
+    {
+      "qid": "pytest-dev__pytest-5787",
+      "group": "development",
+      "results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "F"
+      },
+      "successes": 2,
+      "corrected_results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "F"
+      },
+      "corrected_successes": 2,
+      "all_fail": false
+    },
+    {
+      "qid": "scikit-learn__scikit-learn-13779",
+      "group": "development",
+      "results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "successes": 5,
+      "corrected_results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 5,
+      "all_fail": false
+    },
+    {
+      "qid": "sphinx-doc__sphinx-8593",
+      "group": "development",
+      "results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "F",
+        "S23-D": "F",
+        "S23-E": "F"
+      },
+      "successes": 0,
+      "corrected_results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 5,
+      "all_fail": true
+    },
+    {
+      "qid": "sympy__sympy-21379",
+      "group": "development",
+      "results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "successes": 5,
+      "corrected_results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 5,
+      "all_fail": false
+    },
+    {
+      "qid": "astropy__astropy-8707",
+      "group": "development",
+      "results": {
+        "S23-A": "S",
+        "S23-B": "F",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "successes": 4,
+      "corrected_results": {
+        "S23-A": "S",
+        "S23-B": "F",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 4,
+      "all_fail": false
+    },
+    {
+      "qid": "matplotlib__matplotlib-26113",
+      "group": "development",
+      "results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "successes": 5,
+      "corrected_results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 5,
+      "all_fail": false
+    },
+    {
+      "qid": "psf__requests-1142",
+      "group": "development",
+      "results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "successes": 5,
+      "corrected_results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 5,
+      "all_fail": false
+    },
+    {
+      "qid": "pydata__xarray-6721",
+      "group": "development",
+      "results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "successes": 5,
+      "corrected_results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 5,
+      "all_fail": false
+    },
+    {
+      "qid": "django__django-13033",
+      "group": "development_history",
+      "results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "successes": 5,
+      "corrected_results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 5,
+      "all_fail": false
+    },
+    {
+      "qid": "django__django-14053",
+      "group": "development_history",
+      "results": {
+        "S23-A": "F",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "successes": 4,
+      "corrected_results": {
+        "S23-A": "F",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 4,
+      "all_fail": false
+    },
+    {
+      "qid": "django__django-10880",
+      "group": "development_history",
+      "results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "F",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "successes": 4,
+      "corrected_results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "F",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 4,
+      "all_fail": false
+    },
+    {
+      "qid": "django__django-16408",
+      "group": "development_history",
+      "results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "S",
+        "S23-D": "F",
+        "S23-E": "F"
+      },
+      "successes": 1,
+      "corrected_results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "S",
+        "S23-D": "F",
+        "S23-E": "F"
+      },
+      "corrected_successes": 1,
+      "all_fail": false
+    },
+    {
+      "qid": "django__django-12851",
+      "group": "development_history",
+      "results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "F",
+        "S23-D": "F",
+        "S23-E": "F"
+      },
+      "successes": 0,
+      "corrected_results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "F",
+        "S23-D": "F",
+        "S23-E": "F"
+      },
+      "corrected_successes": 0,
+      "all_fail": true
+    },
+    {
+      "qid": "sphinx-doc__sphinx-9698",
+      "group": "development_history",
+      "results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "successes": 5,
+      "corrected_results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 5,
+      "all_fail": false
+    },
+    {
+      "qid": "sphinx-doc__sphinx-9128",
+      "group": "development_history",
+      "results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "F",
+        "S23-D": "F",
+        "S23-E": "F"
+      },
+      "successes": 0,
+      "corrected_results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "F",
+        "S23-D": "F",
+        "S23-E": "F"
+      },
+      "corrected_successes": 0,
+      "all_fail": true
+    },
+    {
+      "qid": "sphinx-doc__sphinx-8264",
+      "group": "development_history",
+      "results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "successes": 5,
+      "corrected_results": {
+        "S23-A": "S",
+        "S23-B": "S",
+        "S23-C": "S",
+        "S23-D": "S",
+        "S23-E": "S"
+      },
+      "corrected_successes": 5,
+      "all_fail": false
+    },
+    {
+      "qid": "sphinx-doc__sphinx-7501",
+      "group": "development_history",
+      "results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "F",
+        "S23-D": "F",
+        "S23-E": "F"
+      },
+      "successes": 0,
+      "corrected_results": {
+        "S23-A": "F",
+        "S23-B": "F",
+        "S23-C": "F",
+        "S23-D": "F",
+        "S23-E": "F"
+      },
+      "corrected_successes": 0,
+      "all_fail": true
+    }
+  ],
+  "checks": {
+    "arms_present": 110,
+    "cases_present": 22,
+    "resolved_arms": 70,
+    "failed_arms": 40,
+    "pass_at_1": 59,
+    "inconsistencies": [],
+    "official_standby_overlaps": [
+      {
+        "qid": "django__django-12851",
+        "arm": "S23-A",
+        "attempt": 1,
+        "overlap_seconds": 5075.0,
+        "marked_in_invalid_arms": false,
+        "official_status": null,
+        "f2p": "0/2",
+        "p2p_ran": 0
+      }
+    ],
+    "standby_marked_arms": 17,
+    "standby_final_affected_arms": 1,
+    "stale_standby_marking": [
+      {
+        "qid": "astropy__astropy-13453",
+        "arm": "S23-B",
+        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "matplotlib__matplotlib-25775",
+        "arm": "S23-B",
+        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "matplotlib__matplotlib-25775",
+        "arm": "S23-C",
+        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "pydata__xarray-6992",
+        "arm": "S23-A",
+        "recorded_classification": "INVALID_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "pytest-dev__pytest-5787",
+        "arm": "S23-A",
+        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "scikit-learn__scikit-learn-13779",
+        "arm": "S23-B",
+        "recorded_classification": "INVALID_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "sympy__sympy-21379",
+        "arm": "S23-B",
+        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "sympy__sympy-21379",
+        "arm": "S23-E",
+        "recorded_classification": "INVALID_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "astropy__astropy-8707",
+        "arm": "S23-E",
+        "recorded_classification": "INVALID_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "psf__requests-1142",
+        "arm": "S23-B",
+        "recorded_classification": "INVALID_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "django__django-14053",
+        "arm": "S23-A",
+        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "django__django-14053",
+        "arm": "S23-B",
+        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "django__django-16408",
+        "arm": "S23-A",
+        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "django__django-12851",
+        "arm": "S23-D",
+        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "sphinx-doc__sphinx-7501",
+        "arm": "S23-C",
+        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "sphinx-doc__sphinx-7501",
+        "arm": "S23-D",
+        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
+        "final_manifest_overlap_seconds": 0
+      },
+      {
+        "qid": "sphinx-doc__sphinx-7501",
+        "arm": "S23-E",
+        "recorded_classification": "INVALID_OUTCOME_AND_TIMING",
+        "final_manifest_overlap_seconds": 0
+      }
+    ],
+    "infra_blocked_arms": [
+      "django__django-10880/S23-C",
+      "django__django-14053/S23-A",
+      "matplotlib__matplotlib-25775/S23-B",
+      "sphinx-doc__sphinx-9128/S23-A"
+    ]
+  }
+}

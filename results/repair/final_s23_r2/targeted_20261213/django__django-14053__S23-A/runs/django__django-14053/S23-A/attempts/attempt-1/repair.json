@@ -1,0 +1,95 @@
+{
+  "qid": "django__django-14053",
+  "label": "S23-A-a1",
+  "seconds": 390.79,
+  "timed_out": false,
+  "exit_code": 0,
+  "codex_status": "normal_exit",
+  "invocation": {
+    "bug_id": "django__django-14053",
+    "arm": "S23-A",
+    "round": 1,
+    "invocation_id": "s23-r2-targeted-django14053-A-20261213:django__django-14053:S23-A:a1:910a9ffdfc68496a8e135b13aa6b5bd8",
+    "batch_id": "s23-r2-targeted-django14053-A-20261213",
+    "started_at": "2026-12-13T16:03:33+0800",
+    "model": "gpt-6-sol",
+    "reasoning_effort": "medium",
+    "soft_timeout_seconds": 480,
+    "hard_timeout_seconds": 600,
+    "label": "S23-A-a1",
+    "workspace": "/mnt/f/IR/.ir_agent_workspaces/django__django-14053/S23-A-a1-1b3910d6aad347c5ae5798c2301501e4/repo",
+    "prompt_sha256": "311f6427dcd391bd2a342bc54b935a97baf0ef38d70478d11a69532546bf57d7"
+  },
+  "soft_timed_out": false,
+  "hard_terminated": false,
+  "patch_before_timeout": false,
+  "usage": {
+    "input_tokens": 444340,
+    "cached_input_tokens": 383149,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9943,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 454283,
+    "token_value_kind": "exact",
+    "calls": 1,
+    "missing_calls": 0,
+    "lower_bound_calls": 0,
+    "exact_calls": 1
+  },
+  "usage_records": [
+    {
+      "invocation_id": "s23-r2-targeted-django14053-A-20261213:django__django-14053:S23-A:a1:910a9ffdfc68496a8e135b13aa6b5bd8",
+      "sequence": 1,
+      "observed_at": "2026-12-13T16:10:03+0800",
+      "elapsed_seconds": 390.194,
+      "usage": {
+        "input_tokens": 444340,
+        "cached_input_tokens": 383149,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9943,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "changed_files": [
+    "django/contrib/staticfiles/storage.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "patch_paths": [
+    "django/contrib/staticfiles/storage.py"
+  ],
+  "event_paths": [],
+  "git_status_paths": [
+    "django/contrib/staticfiles/storage.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    "django/contrib/staticfiles/storage.py",
+    "docs/_theme/djangodocs-epub/static/docicons-behindscenes.png",
+    "docs/_theme/djangodocs-epub/static/docicons-note.png",
+    "docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+    "docs/_theme/djangodocs-epub/static/docicons-warning.png"
+  ],
+  "excluded_generated_paths": [],
+  "worktree_dirty": true,
+  "patch_bytes": 2109,
+  "patch_lines": 42,
+  "prompt_chars": 4158,
+  "evidence_mode": "native",
+  "context_file_limit": 10,
+  "context_files": [],
+  "context_delivery_error": false,
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/.ir_agent_workspaces/django__django-14053/S23-A-a1-1b3910d6aad347c5ae5798c2301501e4/repo",
+  "patch_path": "/mnt/f/IR/IR/results/repair/final_s23_r2/targeted_20261213/django__django-14053__S23-A/runs/django__django-14053/S23-A/attempts/attempt-1/patch.diff"
+}
