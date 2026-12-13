@@ -3,7 +3,7 @@ from __future__ import annotations
 import unittest
 
 from scripts.s23.code_index import FunctionRecord
-from scripts.s23.hybrid import HybridWeights, hybrid_rank, path_ranking, test_usage_ranking
+from scripts.s23.hybrid import HybridWeights, hybrid_rank, path_ranking, test_usage_ranking as rank_test_usage
 
 
 def record(path: str, name: str, code: str, calls: list[str] | None = None) -> FunctionRecord:
@@ -60,7 +60,7 @@ class HybridTests(unittest.TestCase):
                       "def test_calls_target(): target()", ["target"])
         target = record("pkg/api.py", "target", "def target(): return 1")
         unrelated = record("pkg/other.py", "other", "def other(): return 2")
-        ranking = test_usage_ranking(
+        ranking = rank_test_usage(
             [(test.function_id, 2.0)], [test, target, unrelated])
         self.assertEqual(ranking[0][0], target.function_id)
         self.assertNotIn(test.function_id, dict(ranking))

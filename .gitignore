@@ -27,6 +27,10 @@ credentials*
 # 本地临时脚本（scratch，不进版本库）
 tmp_*
 .scratch/
+.codeir-data/
+vscode-extension/node_modules/
+vscode-extension/*.vsix
+vscode-extension/dist/**/*.map
 
 # Stage-2 repair experiments: retain auditable summaries, patches and test logs,
 # but never version the hidden SWE-bench test patch or large per-run event stream.

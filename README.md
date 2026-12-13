@@ -1,4 +1,175 @@
-# 面向软件缺陷修复的自适应代码检索与验证系统
+# CodeIR — Intelligent Code Retrieval & Repair
+
+CodeIR is a local VS Code workbench that turns the frozen research retrieval and repair pipeline into a usable product for arbitrary Python Git projects. It keeps committed revisions and uncommitted working-tree content separate, retrieves file and function evidence from one revision, invokes the real Codex CLI in an isolated clone, runs the user's tests, attributes failures, performs feedback-only or adaptive supplemental retry, and presents a native VS Code diff before any patch is applied.
+
+The installable extension is [codeir-intelligent-code-retrieval-repair-0.1.0.vsix](vscode-extension/codeir-intelligent-code-retrieval-repair-0.1.0.vsix). The detailed Stage 3.1–3.3 development and verification report is [reports/stage3_1_3_3_report.md](reports/stage3_1_3_3_report.md).
+
+## Install the VS Code extension
+
+Use VS Code 1.95 or newer.
+
+```powershell
+code --install-extension F:\IR\IR\vscode-extension\codeir-intelligent-code-retrieval-repair-0.1.0.vsix --force
+```
+
+If `code` is not on `PATH`, use the full path to `Code.exe` with the same arguments. Reload VS Code after installation and open the **CodeIR** activity-bar icon. You can also install manually through **Extensions → … → Install from VSIX**.
+
+## Start the backend
+
+The backend listens on `127.0.0.1:8765` by default and binds only to a local address. It needs Python 3.11+, FastAPI, Uvicorn, Git, NumPy, NetworkX, and the existing retrieval/repair modules. Dense retrieval additionally needs `sentence-transformers`, PyTorch, and a configured encoder asset.
+
+From WSL:
+
+```bash
+cd /mnt/f/IR/IR
+CODEIR_PYTHON=/home/three/ir-work/venvs/swerank/bin/python \
+CODEIR_CODEX=/mnt/f/Tools/codex-bin/codex.exe \
+./scripts/start_codeir_backend.sh
+```
+
+From Windows PowerShell:
+
+```powershell
+$env:CODEIR_PYTHON='/home/three/ir-work/venvs/swerank/bin/python'
+$env:CODEIR_CODEX='/mnt/f/Tools/codex-bin/codex.exe'
+.\scripts\start_codeir_backend.ps1 -Port 8765
+```
+
+The PowerShell script converts `F:\IR\IR` to `/mnt/f/IR/IR` through `wslpath`; no project path is hardcoded in application code. Use `CODEIR_DATA_DIR` (or `-DataDir`) to move indexes, tasks, patches, and event logs away from the default `~/.codeir`.
+
+Verify the service:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8765/api/health
+Invoke-RestMethod http://127.0.0.1:8765/api/diagnostics
+```
+
+## Configure Windows VS Code with the WSL backend
+
+Open **Settings** and configure:
+
+```json
+{
+  "codeir.backend.url": "http://127.0.0.1:8765",
+  "codeir.backend.autoStart": true,
+  "codeir.backend.transport": "wsl",
+  "codeir.backend.cwd": "F:\\IR\\IR",
+  "codeir.backend.pythonPath": "/home/three/ir-work/venvs/swerank/bin/python",
+  "codeir.backend.pathStyle": "wsl",
+  "codeir.codex.path": "/mnt/f/Tools/codex-bin/codex.exe",
+  "codeir.codex.model": "gpt-6-sol",
+  "codeir.dense.model": "/home/three/ir-work/models/SweRankEmbed-Small",
+  "codeir.defaultMethod": "D"
+}
+```
+
+`codeir.backend.pathStyle: "wsl"` converts Windows workspace paths such as `F:\code\project` to `/mnt/f/code/project` before registration. Set it to `windows` when the backend itself runs natively on Windows. The extension checks health before starting a process, so it does not spawn a duplicate backend when one is already healthy. A backend process started by the extension is stopped when that extension-host window shuts down.
+
+The optional token mode is supported without exposing secrets: set the same value in `CODEIR_API_TOKEN` for the backend and `codeir.backend.apiToken` for the extension. The extension never logs this token. The backend refuses non-local binding unless `CODEIR_ALLOW_NONLOCAL=1` is explicitly set.
+
+## Connect Codex
+
+Codex is invoked through its real CLI with `codex exec --json`. Install and authenticate Codex on the backend host, then verify:
+
+```bash
+/mnt/f/Tools/codex-bin/codex.exe --version
+/mnt/f/Tools/codex-bin/codex.exe login status
+```
+
+Configure `CODEIR_CODEX` or `codeir.codex.path`, and optionally `CODEIR_CODEX_MODEL` or `codeir.codex.model`. CodeIR gives Codex a workspace-write sandbox with network access disabled for the repair process. The default request includes a 480-second soft limit and a hard stop at 600 seconds. Reaching the hard limit does not automatically discard a patch: any patch already present is captured, and tests can still run.
+
+## Open and index a user project
+
+1. Open the Python project folder in VS Code. CodeIR currently uses the first workspace folder.
+2. Grant workspace trust. Search and index operations are read-only; Codex, tests, patch application, and rollback are blocked in Restricted Mode.
+3. Click the CodeIR activity-bar icon and connect the backend.
+4. Select **HEAD** for the committed current version or **WORKTREE** for the current uncommitted files. A historical commit can be selected from the revision list.
+5. Click **Build / update**.
+
+Each index is keyed by project, source kind, and commit. A working-tree index includes content hashes of dirty paths and becomes stale when their contents change. Incremental rebuilds reuse unchanged file/function records and dense vectors. Historical commit searches read code with `git show <commit>:<path>` and never open the current working-tree copy in place of that revision.
+
+The Workspace panel shows index state, progress, file/function coverage, parse failures, dense coverage, current branch, full commit, and uncommitted paths. A non-Git folder, an unparseable Python file, a configured parser failure, or an unavailable dense asset produces an explicit status and a lexical/structural fallback where possible.
+
+## Search
+
+The Search panel accepts natural-language issue text. Results include file rank, function rank, path, class/function, line range, score, source signals, revision, and a real code snippet. Click a result to open the exact revision. Historical files appear in a read-only virtual document so a same-named current file cannot be shown by mistake.
+
+The five strategies retain the Stage 2 definitions:
+
+| Method | Retrieval | Failure feedback | Supplemental retrieval |
+|---|---|---|---|
+| A | None; native Codex exploration | Yes | Never |
+| B | File-level hybrid | Yes | Never |
+| C | File + function joint retrieval | Yes | Never |
+| D | File + function adaptive retrieval | Yes | Only when attribution supports it |
+| E | File + function retrieval | Yes | Never |
+
+D is the default. On a failed attempt it classifies the observable failure as retrieval gap, patch error, environment error, or unknown. A supplemental retrieval occurs only for a high-confidence retrieval gap or another policy-supported retrieval signal. This is not a generic “run it again” loop.
+
+## Run repair and tests
+
+1. Enter a Bug description in **Repair**.
+2. Choose A–E, revision, test command, target tests, and regression tests.
+3. Start the task and watch the observable timeline: indexing, retrieval, evidence pack, isolated workspace, Codex, patch capture, tests, attribution, decision, optional supplemental retrieval, and final status.
+4. Use **Cancel** to stop Codex or tests. Existing events, usage records, and any patch remain on disk.
+
+Test commands run inside the isolated attempt workspace. The command may use `{targets}`, `{regression}`, and `{workspace}` placeholders. Target and regression test lists are displayed and used for the conservative verification label. A normal test pass is labelled `repaired`; it is not called a SWE-bench strict success. `strict_subset_verified` is set only when a detected test runner passes at least as many tests as the configured target/regression selectors. `strict_swebench_success` remains `false` because this product does not assume a hidden F2P/P2P harness.
+
+The UI distinguishes patch generated and tests passed, patch generated without tests, tests passed without a patch, tests failed, environment error, test timeout, Codex timeout with/without a patch, Codex unavailable, and user cancellation.
+
+## Review, apply, reject, and roll back
+
+Click any patch file to open VS Code's native Diff Editor. Before application the backend checks the current full commit, working-tree fingerprint, affected dirty files, and `git apply --check`. The user must confirm in a modal dialog. Files touched by the patch are backed up before application. **Safe undo** refuses to overwrite files changed after application and restores the exact pre-application bytes, including creation and deletion states.
+
+Rejecting a patch leaves the task, diff, tests, events, and usage in History. Applying to a different commit, a changed working tree, or a conflicting dirty file returns an actionable `409` error instead of silently forcing the patch.
+
+## Efficiency and token accounting
+
+The extension shows retrieval, Codex, test, and total time; retrieval count; repair attempt count; input, cached-input, output, reasoning-output, and total tokens when available. Usage follows the existing `exact`, `lower_bound`, and `missing` rules. Missing usage is rendered as **未获取完整用量** and is never shown as zero or estimated.
+
+## API
+
+The local FastAPI service exposes health/diagnostics, project registration and Git metadata, commits, read-only revision files, index start/status, search, Evidence Pack, repair creation, task progress, SSE events, history, test results, patch content, apply, reject, rollback, and cancellation. Open `http://127.0.0.1:8765/docs` for the generated API reference.
+
+## Develop and test
+
+```powershell
+cd F:\IR\IR\vscode-extension
+npm install
+npm run compile
+npm run package
+```
+
+Press `F5` with the root folder open to launch the **CodeIR Extension Development Host**. The launch configuration compiles the extension first. `scripts\run_codeir_extension_dev.ps1` is an alternative launcher, and `scripts\package_codeir_extension.ps1` builds or installs the VSIX.
+
+Backend tests:
+
+```bash
+cd /mnt/f/IR/IR
+/home/three/ir-work/venvs/swerank/bin/python -m pytest -q tests/test_codeir_product.py
+/home/three/ir-work/venvs/swerank/bin/python scripts/codeir_smoke.py --real-codex
+```
+
+The automated suite covers Git discovery, version-separated indexes, worktree staleness and incremental reuse, file/function search, Evidence Pack generation, API endpoints, trust blocking, real test execution, adaptive failure feedback and supplemental retrieval, cancellation, patch conflict blocking, application, and rollback. The smoke client additionally invokes the real Codex CLI when `--real-codex` is used.
+
+## Common errors
+
+| Symptom | Action |
+|---|---|
+| Backend offline | Verify `http://127.0.0.1:8765/api/health`; set `codeir.backend.command` or `backend.cwd` plus `pythonPath`; inspect **CodeIR: Show Backend Logs**. |
+| `not a Git repository` | Initialize/commit the project with Git or open the repository root. |
+| Wrong Windows path | Set `codeir.backend.pathStyle` to `wsl` or `windows`, matching where the backend runs. |
+| Codex unavailable | Set the backend-visible executable path and run `codex login status`. |
+| Workspace untrusted | Trust the folder in VS Code; CodeIR will not run external processes otherwise. |
+| Dense unavailable | Configure `codeir.dense.model`; BM25 and structural retrieval continue with a visible warning. |
+| Index stale | Select the revision and run **Build / update**. Worktree updates are incremental. |
+| Patch conflict | Refresh/rebase your worktree or choose the correct task/revision. CodeIR never forces an overwritten patch. |
+| Token usage missing | Inspect the task event stream; the UI intentionally shows missing usage rather than zero. |
+| Test pass is not a strict SWE-bench result | Supply the appropriate harness and target/regression configuration; the product keeps `strict_swebench_success=false`. |
+
+## Research background and frozen Stage 2 record
+
+The following material documents the research system and frozen second-stage experiments that CodeIR reuses. The Stage 2 result table and 110 Arm records are unchanged.
 
 本仓库在真实 SWE-bench Code Retrieval 数据上实现了 BM25、SweRank dense、LocAgent 结构检索、固定 RRF、route-v2 自适应路由和三种 training-free 新融合。检索实验使用 CPU，不训练检索模型；第二阶段另提供受预算约束的 Codex 修复与失败反馈实验闭环。
 

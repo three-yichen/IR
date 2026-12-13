@@ -19,6 +19,22 @@ app = [
   "sentence-transformers",
   "torch",
 ]
+product = [
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "pydantic>=2",
+  "numpy",
+  "networkx",
+  "sentence-transformers>=3",
+  "torch",
+]
+dev = [
+  "pytest>=8",
+  "httpx>=0.27",
+]
+
+[project.scripts]
+codeir-server = "codeir.server:main"
 
 [tool.setuptools.packages.find]
-include = ["ir_tool*", "app*"]
+include = ["ir_tool*", "app*", "codeir*", "scripts*"]

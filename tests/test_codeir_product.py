@@ -1,0 +1,326 @@
+from __future__ import annotations
+
+import json
+import os
+import shlex
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from codeir.events import EventBus
+from codeir.gitrepo import GitRepository
+from codeir.indexing import IndexManager
+from codeir.patches import PatchError, PatchService
+from codeir.projects import ProjectRegistry
+from codeir.repair import RepairManager
+from codeir.search import evidence_pack, search
+from codeir.tasks import SearchHistoryStore, TaskStore
+from codeir.server import create_app
+from codeir.workspace import capture_patch, prepare_workspace
+
+
+def git(root: Path, *args: str) -> str:
+    proc = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stderr
+    return proc.stdout.strip()
+
+
+@pytest.fixture()
+def project(tmp_path: Path) -> dict:
+    root = tmp_path / "sample-project"
+    root.mkdir()
+    git(root, "init", "-q")
+    git(root, "config", "user.email", "test@example.com")
+    git(root, "config", "user.name", "Test User")
+    (root / "sample").mkdir()
+    (root / "sample" / "__init__.py").write_text("", encoding="utf-8")
+    (root / "sample" / "calculator.py").write_text(
+        "def add(a, b):\n    return a + b\n\ndef divide(a, b):\n    return a / b\n", encoding="utf-8"
+    )
+    (root / "tests").mkdir()
+    (root / "tests" / "test_calculator.py").write_text(
+        "from sample.calculator import add, divide\n\ndef test_divide():\n    assert divide(6, 2) == 3\n\ndef test_add():\n    assert add(2, 3) == 5\n", encoding="utf-8"
+    )
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "working calculator")
+    correct_commit = git(root, "rev-parse", "HEAD")
+    (root / "sample" / "calculator.py").write_text(
+        "def add(a, b):\n    return a - b\n\ndef divide(a, b):\n    return a / b\n", encoding="utf-8"
+    )
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "introduce add bug")
+    head_commit = git(root, "rev-parse", "HEAD")
+    return {"root": root, "correct": correct_commit, "head": head_commit}
+
+
+def test_version_keyed_index_and_search(project: dict, tmp_path: Path):
+    projects = ProjectRegistry(tmp_path / "registry")
+    record = projects.register(str(project["root"]))
+    assert record["project_id"]
+    manager = IndexManager(projects=projects, data_dir=tmp_path / "indexes")
+    first = manager.start(record["project_id"], project["correct"], include_dense=False)
+    assert first["status"] in {"indexing", "ready"}
+    _wait(manager, record["project_id"], project["correct"])
+    current = manager.start(record["project_id"], project["head"], include_dense=False)
+    _wait(manager, record["project_id"], project["head"])
+
+    old_index = manager.ensure(record["project_id"], project["correct"])
+    new_index = manager.ensure(record["project_id"], project["head"])
+    old = search(old_index, "addition returns wrong result in add", "C", top_k=5)
+    new = search(new_index, "addition returns wrong result in add", "C", top_k=5)
+    assert old["scope"]["commit"] == project["correct"]
+    assert new["scope"]["commit"] == project["head"]
+    old_text = old_index.manifest["coverage"]
+    assert old["files"] and new["files"]
+    old_func = next(item for item in old["functions"] if item.get("qualified_name") == "add")
+    new_func = next(item for item in new["functions"] if item.get("qualified_name") == "add")
+    assert "a + b" in old_func["snippet"]
+    assert "a - b" in new_func["snippet"]
+    assert old_text["python_files"] >= 2
+    pack = evidence_pack(new, token_budget=1200)
+    assert "a - b" in pack["prompt"]
+    assert pack["files"]
+
+
+def test_worktree_is_explicit_and_stale(project: dict, tmp_path: Path):
+    projects = ProjectRegistry(tmp_path / "registry")
+    record = projects.register(str(project["root"]))
+    manager = IndexManager(projects=projects, data_dir=tmp_path / "indexes")
+    path = project["root"] / "sample" / "calculator.py"
+    path.write_text(path.read_text() + "\n# local uncommitted edit\n", encoding="utf-8")
+    manager.start(record["project_id"], "WORKTREE", include_dense=False)
+    _wait(manager, record["project_id"], "WORKTREE")
+    index = manager.ensure(record["project_id"], "WORKTREE")
+    result = search(index, "local uncommitted edit calculator", "B", top_k=5)
+    assert result["scope"]["source_kind"] == "worktree"
+    assert result["scope"]["worktree_dirty"] is True
+    path.write_text(path.read_text() + "# second edit\n", encoding="utf-8")
+    status = manager.status(record["project_id"], "WORKTREE")
+    assert status["status"] == "stale"
+    manager.start(record["project_id"], "WORKTREE", include_dense=False)
+    _wait(manager, record["project_id"], "WORKTREE")
+    rebuilt = manager.ensure(record["project_id"], "WORKTREE")
+    assert rebuilt.manifest["incremental"]["changed_files"] == ["sample/calculator.py"]
+    assert rebuilt.manifest["incremental"]["reused_files"] >= 2
+
+
+def test_missing_worktree_status_skips_content_hashing(project: dict, tmp_path: Path, monkeypatch):
+    projects = ProjectRegistry(tmp_path / "registry")
+    record = projects.register(str(project["root"]))
+    manager = IndexManager(projects=projects, data_dir=tmp_path / "indexes")
+    original_status = GitRepository.status
+
+    def status_without_hash(self, *args, **kwargs):
+        assert not kwargs.get("include_hashes"), "missing indexes do not need a worktree content scan"
+        return original_status(self, *args, **kwargs)
+
+    monkeypatch.setattr(GitRepository, "status", status_without_hash)
+    status = manager.status(record["project_id"], "WORKTREE")
+    assert status["status"] == "missing"
+
+
+def test_patch_apply_and_rollback_block_dirty(project: dict, tmp_path: Path):
+    projects = ProjectRegistry(tmp_path / "registry")
+    record = projects.register(str(project["root"]))
+    tasks = TaskStore(tmp_path / "tasks")
+    service = PatchService(tasks=tasks, projects=projects)
+    project_repo = projects.project(record["project_id"])
+    revision = project_repo["repository"].resolve("HEAD")
+    task = tasks.create(record["project_id"], {"issue": "fix add"}, revision)
+    workspace = tasks.task_dir(task["task_id"]) / "workspace"
+    prepare_workspace(project["root"], revision, workspace)
+    file = workspace / "sample" / "calculator.py"
+    file.write_text(file.read_text().replace("return a - b", "return a + b"), encoding="utf-8")
+    diff = subprocess.run(["git", "-C", str(workspace), "diff", "--binary"], capture_output=True, text=True).stdout
+    (tasks.task_dir(task["task_id"]) / "patch.diff").write_text(diff, encoding="utf-8")
+    tasks.update(task["task_id"], status="completed", outcome="repaired",
+                 final_patch={"files": ["sample/calculator.py"]})
+    target = project["root"] / "sample" / "calculator.py"
+    target.write_text(target.read_text() + "\n# user work\n", encoding="utf-8")
+    with pytest.raises(PatchError, match="uncommitted"):
+        service.apply(task["task_id"])
+    applied = service.apply(task["task_id"], allow_same_files_dirty=True, expected_head=project["head"])
+    assert applied["status"] == "applied"
+    assert "return a + b" in target.read_text()
+    rolled = service.rollback(task["task_id"], expected_head=project["head"])
+    assert rolled["status"] == "rolled_back"
+    assert "return a - b" in target.read_text()
+    assert "# user work" in target.read_text()
+
+
+def test_search_history_persists(tmp_path: Path):
+    store = SearchHistoryStore(tmp_path / "searches")
+    store.add("project", {
+        "query": "bug", "method": "D", "scope": {"revision": "HEAD", "commit": "abc", "source_kind": "commit"},
+        "files": [{"path": "a.py"}], "functions": [], "timing": {"total_ms": 1},
+    })
+    rows = store.list("project")
+    assert rows[0]["query"] == "bug"
+    assert rows[0]["file_count"] == 1
+
+
+def test_adaptive_repair_loop_uses_real_failure_feedback(project: dict, tmp_path: Path):
+    projects = ProjectRegistry(tmp_path / "registry")
+    record = projects.register(str(project["root"]))
+    bus = EventBus(tmp_path / "events")
+    manager = IndexManager(projects=projects, data_dir=tmp_path / "indexes", event_sink=lambda p, k, v: bus.emit(f"project:{p}", k, v))
+    manager.start(record["project_id"], project["head"], include_dense=False)
+    _wait(manager, record["project_id"], project["head"])
+    tasks = TaskStore(tmp_path / "tasks")
+    codex = RetryCodex()
+    repairs = RepairManager(projects=projects, indexes=manager, tasks=tasks, bus=bus, codex=codex)
+    request = {
+        "issue": "The add function subtracts numbers instead of adding them.",
+        "method": "D", "revision": project["head"], "top_k": 6,
+        "test_command": f"{shlex.quote(sys.executable)} -m pytest -q",
+        "target_tests": ["tests/test_calculator.py::test_add"],
+        "regression_tests": ["tests/test_calculator.py::test_divide"],
+        "max_attempts": 2, "codex_timeout_seconds": 120, "test_timeout_seconds": 120,
+        "context_budget_tokens": 1600,
+    }
+    task = repairs.create(record["project_id"], request)
+    final = _wait_task(tasks, task["task_id"])
+    assert final["status"] == "completed", final
+    assert final["outcome"] == "repaired", json.dumps(final, indent=2)
+    assert codex.calls == 2
+    assert codex.feedback_seen
+    assert final["attempts"][0]["decision"]["should_retrieve"] is True
+    assert final["attempts"][1]["test_status"] == "passed"
+    assert final["attempts"][1]["strict_subset_verified"] is True
+    assert final["final_patch"]["present"] is True
+    events = bus.read(f"task:{task['task_id']}")
+    assert any(event["type"] == "repair.retrieval.supplemental" for event in events)
+
+
+def test_fastapi_product_endpoints(project: dict, tmp_path: Path):
+    projects = ProjectRegistry(tmp_path / "registry")
+    indexes = IndexManager(projects=projects, data_dir=tmp_path / "indexes")
+    tasks = TaskStore(tmp_path / "tasks")
+    searches = SearchHistoryStore(tmp_path / "searches")
+    bus = EventBus(tmp_path / "events")
+    patches = PatchService(tasks=tasks, projects=projects)
+    repairs = RepairManager(projects=projects, indexes=indexes, tasks=tasks, bus=bus, codex=RetryCodex())
+    app = create_app(projects=projects, indexes=indexes, tasks=tasks, searches=searches,
+                     bus=bus, repairs=repairs, patches=patches)
+    client = TestClient(app)
+    registered = client.post("/api/projects/register", json={"path": str(project["root"])})
+    assert registered.status_code == 200, registered.text
+    project_id = registered.json()["project_id"]
+    started = client.post(f"/api/projects/{project_id}/index", json={
+        "revision": project["head"], "include_dense": False, "force": False,
+    })
+    assert started.status_code == 200, started.text
+    _wait(indexes, project_id, project["head"])
+    searched = client.post("/api/search", json={
+        "project_id": project_id, "query": "add returns wrong result",
+        "method": "C", "revision": project["head"], "top_k": 5,
+        "include_functions": True, "context_budget_tokens": 1500,
+    })
+    assert searched.status_code == 200, searched.text
+    assert searched.json()["functions"]
+    historical = client.get(f"/api/projects/{project_id}/file", params={
+        "revision": project["correct"], "path": "sample/calculator.py",
+    })
+    assert "return a + b" in historical.json()["content"]
+    history = client.get("/api/history", params={"project_id": project_id})
+    assert history.status_code == 200 and history.json()[0]["type"] == "search"
+    denied = client.post(f"/api/projects/{project_id}/repair", json={
+        "issue": "fix addition", "method": "D", "revision": project["head"],
+        "test_command": "python -m pytest -q", "target_tests": [], "regression_tests": [],
+    })
+    assert denied.status_code == 403
+
+
+def test_repair_cancellation(project: dict, tmp_path: Path):
+    projects = ProjectRegistry(tmp_path / "registry")
+    record = projects.register(str(project["root"]))
+    bus = EventBus(tmp_path / "events")
+    indexes = IndexManager(projects=projects, data_dir=tmp_path / "indexes")
+    indexes.start(record["project_id"], project["head"], include_dense=False)
+    _wait(indexes, record["project_id"], project["head"])
+    tasks = TaskStore(tmp_path / "tasks")
+    repairs = RepairManager(projects=projects, indexes=indexes, tasks=tasks, bus=bus, codex=SlowCodex())
+    task = repairs.create(record["project_id"], {
+        "issue": "Fix the addition behavior.", "method": "C", "revision": project["head"],
+        "max_attempts": 1, "test_command": None, "codex_timeout_seconds": 120,
+    })
+    deadline = time.time() + 10
+    while time.time() < deadline and tasks.get(task["task_id"]).get("phase") != "codex":
+        time.sleep(0.05)
+    repairs.cancel(task["task_id"])
+    final = _wait_task(tasks, task["task_id"])
+    assert final["status"] == "cancelled"
+    assert final["outcome"] == "cancelled"
+
+
+class RetryCodex:
+    def __init__(self) -> None:
+        self.calls = 0
+        self.feedback_seen = False
+
+    def preflight(self):
+        return {"available": True, "version": "fake-codex-for-test"}
+
+    def run(self, **kwargs):
+        self.calls += 1
+        self.feedback_seen = self.feedback_seen or bool(kwargs.get("feedback"))
+        workspace = kwargs["workspace"]
+        output_dir = kwargs["output_dir"]
+        output_dir.mkdir(parents=True, exist_ok=True)
+        if kwargs["attempt"] == 2:
+            path = workspace / "sample" / "calculator.py"
+            path.write_text(path.read_text().replace("return a - b", "return a + b"), encoding="utf-8")
+        capture = capture_patch(workspace)
+        (output_dir / "patch.diff").write_text(capture["patch"], encoding="utf-8")
+        (output_dir / "prompt.md").write_text("test prompt", encoding="utf-8")
+        return {
+            "attempt": kwargs["attempt"], "status": "completed", "exit_code": 0,
+            "seconds": 0.01, "patch": capture["patch"], "patch_path": str(output_dir / "patch.diff"),
+            "patch_files": capture["changed_files"], "patch_bytes": capture["patch_bytes"],
+            "patch_lines": capture["patch_lines"], "hard_timed_out": False, "soft_timed_out": False,
+            "usage": {"input_tokens": 100, "cached_input_tokens": 20, "output_tokens": 10,
+                      "reasoning_output_tokens": 3, "total_tokens": 110, "token_value_kind": "exact"},
+            "git_status": capture["git_status"],
+        }
+
+
+class SlowCodex:
+    def preflight(self):
+        return {"available": True, "version": "slow-fake"}
+
+    def run(self, **kwargs):
+        while not kwargs.get("cancel_check")():
+            time.sleep(0.05)
+        return {
+            "attempt": kwargs["attempt"], "status": "cancelled", "exit_code": None,
+            "seconds": 0.1, "patch": "", "patch_path": None, "patch_files": [],
+            "patch_bytes": 0, "patch_lines": 0, "cancelled": True,
+            "hard_timed_out": False, "soft_timed_out": False,
+            "usage": {"token_value_kind": "missing"},
+        }
+
+
+def _wait_task(tasks: TaskStore, task_id: str, timeout: float = 30) -> dict:
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        task = tasks.get(task_id)
+        if task.get("status") in {"completed", "failed", "cancelled", "rejected"}:
+            return task
+        time.sleep(0.05)
+    raise AssertionError("repair task timed out")
+
+
+def _wait(manager: IndexManager, project_id: str, revision: str, timeout: float = 30) -> None:
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        status = manager.status(project_id, revision)
+        if status["status"] in {"ready", "stale"}:
+            return
+        if status["status"] == "error":
+            raise AssertionError(status)
+        time.sleep(0.05)
+    raise AssertionError("index timed out")

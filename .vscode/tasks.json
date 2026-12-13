@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "codeir: compile extension",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "compile"],
+      "options": { "cwd": "${workspaceFolder}/vscode-extension" },
+      "problemMatcher": "$tsc",
+      "group": "build"
+    },
+    {
+      "label": "codeir: start backend (set CODEIR_PYTHON first)",
+      "type": "shell",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/start_codeir_backend.ps1", "-Port", "8765"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "codeir: package extension",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "package"],
+      "options": { "cwd": "${workspaceFolder}/vscode-extension" },
+      "problemMatcher": []
+    }
+  ]
+}

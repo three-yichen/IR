@@ -1,0 +1,178 @@
+{
+  "name": "codeir-intelligent-code-retrieval-repair",
+  "displayName": "CodeIR — Intelligent Code Retrieval & Repair",
+  "description": "Version-aware code search, Codex repair, real test verification, and safe patch review for Python Git projects.",
+  "version": "0.1.0",
+  "publisher": "codeir",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning",
+    "Testing"
+  ],
+  "keywords": [
+    "code retrieval",
+    "codex",
+    "repair",
+    "python",
+    "git"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onView:codeir.workbench"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeir",
+          "title": "CodeIR",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codeir": [
+        {
+          "id": "codeir.workbench",
+          "name": "Intelligent Retrieval & Repair",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codeir.openWorkbench",
+        "title": "CodeIR: Open Workbench"
+      },
+      {
+        "command": "codeir.connectBackend",
+        "title": "CodeIR: Connect or Start Backend"
+      },
+      {
+        "command": "codeir.restartBackend",
+        "title": "CodeIR: Restart Backend"
+      },
+      {
+        "command": "codeir.indexCurrentRevision",
+        "title": "CodeIR: Build or Update Index"
+      },
+      {
+        "command": "codeir.showBackendLogs",
+        "title": "CodeIR: Show Backend Logs"
+      },
+      {
+        "command": "codeir.openSettings",
+        "title": "CodeIR: Open Settings"
+      }
+    ],
+    "configuration": {
+      "title": "CodeIR",
+      "properties": {
+        "codeir.backend.url": {
+          "type": "string",
+          "default": "http://127.0.0.1:8765",
+          "description": "Local CodeIR backend URL. Only local HTTP addresses are supported by default."
+        },
+        "codeir.backend.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start the backend automatically when the configured local service is unavailable."
+        },
+        "codeir.backend.transport": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "wsl",
+            "direct"
+          ],
+          "default": "auto",
+          "description": "How a local backend process is launched. 'wsl' invokes wsl.exe; 'direct' runs the command in the VS Code host."
+        },
+        "codeir.backend.command": {
+          "type": "string",
+          "default": "",
+          "description": "Optional launch command, for example: python -m codeir.server --host 127.0.0.1 --port 8765"
+        },
+        "codeir.backend.cwd": {
+          "type": "string",
+          "default": "",
+          "description": "Backend repository/working directory. Defaults to the workspace folder containing codeir/server.py."
+        },
+        "codeir.backend.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Python executable used when auto-start discovers codeir/server.py."
+        },
+        "codeir.backend.pathStyle": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "windows",
+            "wsl"
+          ],
+          "default": "auto",
+          "description": "Convert workspace paths to the backend filesystem style."
+        },
+        "codeir.backend.apiToken": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Optional local API token. Keep it synchronized with `CODEIR_API_TOKEN`; the extension never writes it to logs."
+        },
+        "codeir.backend.dataDir": {
+          "type": "string",
+          "default": "",
+          "description": "Optional CodeIR data directory on the backend. Empty uses the backend default (~/.codeir)."
+        },
+        "codeir.codex.path": {
+          "type": "string",
+          "default": "",
+          "description": "Codex executable path on the backend host. Empty uses backend auto-detection."
+        },
+        "codeir.codex.model": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Codex model override. Empty preserves the backend default."
+        },
+        "codeir.dense.model": {
+          "type": "string",
+          "default": "",
+          "description": "Optional SentenceTransformer model path or name for dense indexing."
+        },
+        "codeir.defaultMethod": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "default": "D",
+          "description": "Default retrieval/repair strategy."
+        },
+        "codeir.test.command": {
+          "type": "string",
+          "default": "",
+          "description": "Optional default test command. Supports {targets}, {regression}, and {workspace} placeholders."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . --watch",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.7.2"
+  }
+}

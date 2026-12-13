@@ -1,0 +1,57 @@
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.activate = activate;
+exports.deactivate = deactivate;
+const vscode = __importStar(require("vscode"));
+const api_1 = require("./api");
+const backend_1 = require("./backend");
+const controller_1 = require("./controller");
+function activate(context) {
+    const api = new api_1.ApiClient();
+    const backend = new backend_1.BackendManager(api);
+    const controller = new controller_1.WorkbenchController(api, backend, context);
+    const provider = controller.createProvider();
+    context.subscriptions.push(vscode.window.registerWebviewViewProvider('codeir.workbench', provider, {
+        webviewOptions: { retainContextWhenHidden: true },
+    }), backend, controller, vscode.commands.registerCommand('codeir.openWorkbench', () => controller.reveal()), vscode.commands.registerCommand('codeir.connectBackend', () => controller.connect()), vscode.commands.registerCommand('codeir.restartBackend', async () => {
+        const state = await backend.restart();
+        void vscode.window.showInformationMessage(state.connected ? 'CodeIR backend reconnected.' : state.message);
+    }), vscode.commands.registerCommand('codeir.indexCurrentRevision', () => controller.indexCurrentRevision()), vscode.commands.registerCommand('codeir.showBackendLogs', () => backend.showLogs()), vscode.commands.registerCommand('codeir.openSettings', () => vscode.commands.executeCommand('workbench.action.openSettings', '@ext:codeir.codeir-intelligent-code-retrieval-repair')));
+}
+function deactivate() {
+    // Disposable subscriptions stop owned backend processes through BackendManager.dispose().
+}
+//# sourceMappingURL=extension.js.map
