@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -21,11 +22,45 @@ class CodexError(RuntimeError):
     pass
 
 
-def _codex_path(path: Path) -> str:
+WINDOWS_DRIVE_RE = re.compile(r"^[A-Za-z]:[\\/]")
+
+
+def is_windows_executable(executable: str) -> bool:
+    """True when the Codex binary is a Windows program, including via WSL interop."""
+    text = str(executable).replace("\\", "/").lower()
+    if text.startswith("/mnt/") and len(text) > 6 and text[5].isalpha() and text[6] == "/":
+        return True
+    return text.endswith((".exe", ".cmd", ".bat"))
+
+
+def backend_path_for_executable(path: Path | str, executable: str) -> str:
+    """Return a path that the Codex process itself can open.
+
+    A Linux Codex binary needs the native path. A Windows Codex binary launched from
+    WSL needs a Windows path: drive mounts become C:/... style paths and other
+    locations are translated with wslpath, for example the \\wsl.localhost form.
+    """
     text = str(path)
-    if text.startswith("/mnt/") and len(text) > 6:
+    if not is_windows_executable(executable):
+        return text
+    if WINDOWS_DRIVE_RE.match(text) or text.startswith("\\\\"):
+        return text
+    if text.startswith("/mnt/") and len(text) > 6 and text[5].isalpha() and text[6] == "/":
         return text[5].upper() + ":" + text[6:].replace("/", "\\")
-    return text
+    try:
+        proc = subprocess.run(["wslpath", "-w", text], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise CodexError(
+            f"Cannot translate workspace {text} for a Windows Codex binary: {type(exc).__name__}: {exc}. "
+            "Use a Linux Codex build or keep CodeIR data inside a Windows drive mount."
+        ) from None
+    translated = proc.stdout.strip()
+    if proc.returncode != 0 or not translated:
+        raise CodexError(
+            f"Cannot translate workspace {text} for a Windows Codex binary. "
+            "Use a Linux Codex build or keep CodeIR data inside a Windows drive mount."
+        )
+    return translated
 
 
 def build_prompt(issue: str, evidence_prompt: str, feedback: str | None, *, soft_timeout: int, hard_timeout: int) -> str:
@@ -52,8 +87,16 @@ class CodexRunner:
     def __init__(self, bus: EventBus | None = None) -> None:
         self.bus = bus or events
 
+    def executable(self) -> str | None:
+        configured = settings.codex_path
+        return configured if os.path.sep in configured else shutil.which(configured)
+
+    def uses_windows_path_mode(self) -> bool:
+        executable = self.executable()
+        return bool(executable) and is_windows_executable(executable)
+
     def preflight(self) -> dict:
-        executable = settings.codex_path if os.path.sep in settings.codex_path else shutil.which(settings.codex_path)
+        executable = self.executable()
         if not executable:
             return {"available": False, "version": "Codex executable was not found", "path": settings.codex_path, "model": settings.codex_model}
         try:
@@ -63,6 +106,9 @@ class CodexRunner:
                 "version": (result.stdout or result.stderr).strip(),
                 "path": executable,
                 "model": settings.codex_model,
+                "windows_binary": is_windows_executable(executable),
+                "workspace_path_mode": "windows" if is_windows_executable(executable) else "native",
+                "wslpath_available": shutil.which("wslpath") is not None,
             }
         except (OSError, subprocess.TimeoutExpired) as exc:
             return {"available": False, "version": f"{type(exc).__name__}: {exc}", "path": executable, "model": settings.codex_model}
@@ -89,13 +135,19 @@ class CodexRunner:
         output_dir.mkdir(parents=True, exist_ok=True)
         prompt = build_prompt(issue, evidence_prompt, feedback, soft_timeout=soft, hard_timeout=hard)
         (output_dir / "prompt.md").write_text(prompt, encoding="utf-8")
-        executable = settings.codex_path if os.path.sep in settings.codex_path else shutil.which(settings.codex_path)
+        executable = self.executable()
         if not executable:
             message = "Codex executable is not configured. Set CODEIR_CODEX or codeir.codexPath."
             self.bus.emit(f"task:{task_id}", "repair.codex.missing", {"attempt": attempt, "message": message})
             return self._missing_result(output_dir, prompt, message)
+        try:
+            codex_workspace = backend_path_for_executable(workspace, executable)
+        except CodexError as exc:
+            message = str(exc)
+            self.bus.emit(f"task:{task_id}", "repair.codex.failed", {"attempt": attempt, "message": message})
+            return self._missing_result(output_dir, prompt, message)
         cmd = [
-            executable, "exec", "--json", "-C", _codex_path(workspace),
+            executable, "exec", "--json", "-C", codex_workspace,
             "--skip-git-repo-check", "--model", settings.codex_model,
             "-s", "workspace-write", "-c", "sandbox_workspace_write.network_access=false",
             "-c", f'model_reasoning_effort="{settings.reasoning_effort}"', "-",

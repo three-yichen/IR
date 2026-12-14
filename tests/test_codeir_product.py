@@ -324,3 +324,78 @@ def _wait(manager: IndexManager, project_id: str, revision: str, timeout: float 
             raise AssertionError(status)
         time.sleep(0.05)
     raise AssertionError("index timed out")
+
+
+def test_codex_executable_path_translation(monkeypatch):
+    from types import SimpleNamespace
+
+    from codeir.codex import backend_path_for_executable, is_windows_executable
+
+    assert is_windows_executable('/usr/local/bin/codex') is False
+    assert is_windows_executable('/mnt/f/Tools/codex-bin/codex.exe') is True
+    assert is_windows_executable(r'C:\Tools\codex.exe') is True
+    assert backend_path_for_executable('/home/u/ws', '/usr/local/bin/codex') == '/home/u/ws'
+    assert backend_path_for_executable('/mnt/d/work/ws', '/mnt/f/Tools/codex-bin/codex.exe') == r'D:\work\ws'
+    calls = []
+
+    def fake_run(args, **kwargs):
+        calls.append(args)
+        return SimpleNamespace(returncode=0, stdout=r'\\wsl.localhost\Ubuntu\home\u\ws' + '\n')
+
+    monkeypatch.setattr('codeir.codex.subprocess.run', fake_run)
+    translated = backend_path_for_executable('/home/u/ws', '/mnt/f/Tools/codex-bin/codex.exe')
+    assert translated == r'\\wsl.localhost\Ubuntu\home\u\ws'
+    assert calls and calls[0][:2] == ['wslpath', '-w']
+
+
+def test_windows_codex_relocates_repair_workspace(project: dict, tmp_path: Path, monkeypatch):
+    from types import SimpleNamespace
+
+    from codeir.workspace import WorkspaceError
+
+    projects = ProjectRegistry(tmp_path / 'registry')
+    tasks = TaskStore(tmp_path / 'tasks')
+    window_root = tmp_path / 'winjobs'
+    monkeypatch.setattr(
+        'codeir.repair.settings',
+        SimpleNamespace(resolved_windows_work_root=lambda: window_root),
+    )
+    windows_manager = RepairManager(
+        projects=projects, tasks=tasks,
+        codex=SimpleNamespace(uses_windows_path_mode=lambda: True),
+    )
+    task_id = 'a' * 32
+    task_dir = tasks.root / task_id
+    assert windows_manager._workspace_path(task_id, task_dir) == window_root / task_id / 'workspace'
+    linux_manager = RepairManager(
+        projects=projects, tasks=tasks,
+        codex=SimpleNamespace(uses_windows_path_mode=lambda: False),
+    )
+    assert linux_manager._workspace_path(task_id, task_dir) == task_dir / 'workspace'
+    monkeypatch.setattr(
+        'codeir.repair.settings',
+        SimpleNamespace(resolved_windows_work_root=lambda: None),
+    )
+    with pytest.raises(WorkspaceError):
+        windows_manager._workspace_path(task_id, task_dir)
+
+
+def test_patch_file_content_reads_recorded_workspace(project: dict, tmp_path: Path):
+    projects = ProjectRegistry(tmp_path / 'registry')
+    record = projects.register(str(project['root']))
+    repository = projects.project(record['project_id'])['repository']
+    revision = repository.resolve(project['head'])
+    workspace = tmp_path / 'elsewhere' / 'workspace'
+    prepare_workspace(project['root'], revision, workspace)
+    tasks = TaskStore(tmp_path / 'tasks')
+    task = tasks.create(record['project_id'], {'issue': 'add returns wrong value'}, revision)
+    tasks.update(task['task_id'], workspace={'workspace': str(workspace), 'isolated': True})
+    (workspace / 'sample' / 'calculator.py').write_text(
+        'def add(a, b):\n    return a + b\n\ndef divide(a, b):\n    return a / b\n',
+        encoding='utf-8',
+    )
+    service = PatchService(tasks=tasks, projects=projects)
+    patched = service.file_content(task['task_id'], 'sample/calculator.py', 'patched')
+    base = service.file_content(task['task_id'], 'sample/calculator.py', 'base')
+    assert patched['exists'] and 'a + b' in patched['content']
+    assert base['exists'] and 'a - b' in base['content']

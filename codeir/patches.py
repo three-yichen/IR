@@ -40,7 +40,8 @@ class PatchService:
     def file_content(self, task_id: str, path: str, side: str) -> dict:
         task = self.tasks.get(task_id)
         relative = safe_relative_path(path)
-        workspace = self.tasks.task_dir(task_id) / "workspace"
+        recorded = (task.get("workspace") or {}).get("workspace")
+        workspace = Path(recorded) if recorded else self.tasks.task_dir(task_id) / "workspace"
         if side == "base":
             content = baseline_file(workspace, relative)
             label = "Before repair"

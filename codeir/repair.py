@@ -18,7 +18,7 @@ from codeir.search import evidence_pack, search, supplemental_query
 from codeir.tasks import TaskStore, task_store
 from codeir.testing import run_tests
 from codeir.util import atomic_write_json, now_iso, read_json
-from codeir.workspace import prepare_workspace
+from codeir.workspace import WorkspaceError, prepare_workspace
 from scripts.feedback.feedback import feedback_text
 from scripts.repair.attribution import classify
 from scripts.repair.control import RETRIEVE, decide_action
@@ -126,7 +126,7 @@ class RepairManager:
                 return self._cancel(task, task_dir, started)
 
             self._phase(task_id, "isolating", 20, "Creating isolated Git workspace")
-            workspace = task_dir / "workspace"
+            workspace = self._workspace_path(task_id, task_dir)
             workspace_info = prepare_workspace(project["path"], task["revision"], workspace)
             task = self.tasks.update(task_id, workspace=workspace_info)
             self.bus.emit(f"task:{task_id}", "repair.workspace.ready", workspace_info)
@@ -261,6 +261,26 @@ class RepairManager:
         except BaseException as exc:
             self._fail(task_id, task_dir, "error", f"{type(exc).__name__}: {exc}", started,
                        detail=traceback.format_exc(limit=8))
+
+    def _workspace_path(self, task_id: str, task_dir: Path) -> Path:
+        """Pick a workspace root the Codex process itself can operate in.
+
+        A native Codex build runs in the task directory. A Windows codex.exe needs a
+        Windows-visible path; WSL-only directories and UNC shares make its shell helper
+        fail, so the isolated workspace moves to the Windows work root.
+        """
+        local = task_dir / "workspace"
+        uses_windows = getattr(self.codex, "uses_windows_path_mode", None)
+        if not callable(uses_windows) or not uses_windows() or local.as_posix().startswith("/mnt/"):
+            return local
+        root = settings.resolved_windows_work_root()
+        if root is None:
+            raise WorkspaceError(
+                "Codex is a Windows executable but the CodeIR data directory is on the Linux "
+                "filesystem. Set CODEIR_WINDOWS_WORK_ROOT to a Windows-visible path such as "
+                "/mnt/c/Users/<you>/AppData/Local/CodeIR/jobs, or use a Linux Codex build."
+            )
+        return root / task_id / "workspace"
 
     def _ensure_index(self, task_id: str, project_id: str, revision: str):
         try:

@@ -13,6 +13,7 @@
 - 索引异步构建，持久化进度和覆盖范围，并通过 SSE 返回事件。索引缺失、解析失败、Dense 资产不可用和非 Git 目录都有明确状态或错误。
 - 保留完整修复闭环：问题描述、版本感知检索、Evidence Pack、隔离工作区、真实 Codex、真实测试、失败归因、反馈重试，以及 D 方法下有条件补充检索。
 - Codex 通过真实 `codex exec --json` 调用，保留 480 秒软时限、600 秒硬时限、取消、事件落盘和实时 Token 持久化。超时前已有 Patch 可被保留并继续测试。
+- 修复 Windows Codex 与 WSL 后端的路径边界：Windows `codex.exe` 不能把 UNC 或仅 WSL 可见的工作区作为进程 cwd，实测表现为 `helper_unknown_error: setup refresh had errors` 且任务完成但没有 Patch。现在按可执行文件类型翻译 `-C` 路径，并在 Windows Codex 下把隔离工作区放到 Windows 可见根目录（自动发现 `%LOCALAPPDATA%\CodeIR\jobs`，可用 `CODEIR_WINDOWS_WORK_ROOT` 覆盖）；Linux Codex 继续使用数据目录内的原生路径。
 - 后端异步修复任务支持进度、事件历史、取消、测试结果、Patch、Diff 文件、应用、拒绝和撤销。
 - Patch 只应用到用户明确确认的路径。应用前检查 HEAD、工作树指纹、脏文件和 `git apply --check`；应用时备份原文件；撤销拒绝覆盖应用后又被用户修改的文件。
 - 服务默认绑定 `127.0.0.1`，非本地绑定需要显式配置；可选本地 API Token 不写入日志或前端事件。Codex 与测试是受限操作，要求 VS Code 工作区信任头。
@@ -92,7 +93,7 @@ FastAPI 提供的真实接口包括：健康检查、诊断、元数据、项目
 ### 产品自动化测试
 
 ```text
-8 passed, 1 warning in 3.61s
+11 passed, 1 warning in 3.60s
 ```
 
 命令：
@@ -102,12 +103,12 @@ cd /mnt/f/IR/IR
 /home/three/ir-work/venvs/swerank/bin/python -m pytest -q tests/test_codeir_product.py
 ```
 
-覆盖 Git 发现、HEAD/WORKTREE 隔离、工作树 staleness、增量复用、文件/函数检索、Evidence Pack、API 端点、信任阻断、真实测试、自适应反馈/补充检索、取消、Patch 冲突、应用与撤销。新增的注册性能回归测试确认：没有 WORKTREE 索引时，状态查询不应执行工作树内容哈希。
+覆盖 Git 发现、HEAD/WORKTREE 隔离、工作树 staleness、增量复用、文件/函数检索、Evidence Pack、API 端点、信任阻断、真实测试、自适应反馈/补充检索、取消、Patch 冲突、应用与撤销。新增的注册性能回归测试确认：没有 WORKTREE 索引时，状态查询不应执行工作树内容哈希。 本轮新增回归测试覆盖 Windows Codex 可执行文件的路径翻译、Windows 可见修复工作区选择，以及 Patch Diff 从任务记录的工作区读取修改前/后内容。
 
 ### 原有检索与 Token 回归
 
 ```text
-42 passed, 1 warning, 14 subtests passed in 4.95s
+45 passed, 1 warning, 14 subtests passed in 5.46s
 ```
 
 命令：
@@ -140,21 +141,24 @@ smoke passed without invoking Codex
 
 ### 真实 Codex 端到端证据
 
-- Task：`149fd8ab97f942d08a880fbb224d30fa`
+- 本轮复核 Task：`665e5b3ca130441e9fde0a6b770facc6`
+- 环境：Windows Codex CLI（`codex-cli 0.177.4`）由 WSL 后端调用；修复工作区位于 Windows 可见目录 `C:\Users\30500\AppData\Local\CodeIR\jobs\665e5b3ca130441e9fde0a6b770facc6\workspace`
 - 策略：D，revision HEAD，隔离工作区
-- 结果：`repaired`
-- 轮数：1
-- 测试：2/2 通过，目标 `test_add` 与回归 `test_divide` 都配置并验证
-- 总耗时：61.83 秒；Codex 56.89 秒；测试 1.29 秒
-- Token：Input 63,114；Cached Input 49,867；Output 998；Total 64,112；记录完整度为 `exact`
+- 结果：`repaired`，1 轮完成
+- 测试：2/2 通过（目标 `test_add`、回归 `test_divide`）
+- 总耗时：173.64 秒；Codex 169.13 秒；测试 0.75 秒；检索 0.001 秒
+- Token：Input 59,415；Cached Input 47,703；Output 487；Total 59,902；记录完整度 `exact`
 - Patch：`sample_app/math_utils.py`，将 `left - right` 修为 `left + right`
-- 应用：真实应用成功；安全撤销后恢复为 `left - right`
+- Patch 读取：`/patch` 与实际 Diff 一致；Diff Editor 的 before/after 内容分别从基线和工作区读取
+- 应用与撤销：真实 `git apply` 成功，应用后为 `left + right`；安全撤销后恢复为 `left - right`
+
+- 上一轮 Task：`149fd8ab97f942d08a880fbb224d30fa`，同样以 D 方法 2/2 测试通过并完成应用/撤销（Input 63,114；Cached Input 49,867；Output 998；Total 64,112）。
 
 ### 扩展构建与打包
 
 - `npm run compile`：通过。
-- `npm run package`：通过，23 个文件，VSIX 44.89 KB。
-- VSIX 安装：成功。
+- `npm run package`：通过，23 个文件，VSIX 44.88 KB。
+- VSIX 安装：成功（VS Code 1.104.1，CLI 位于 `D:\Microsoft VS Code\_\bin\code.cmd`）。
 - 安装列表：`codeir.codeir-intelligent-code-retrieval-repair@0.1.0`。
 
 ## 尚未实际验证或存在验收边界
@@ -194,7 +198,7 @@ smoke passed without invoking Codex
 
 ### 5. 哪些功能尚未通过实际验证？
 
-最终 VSIX 重装后的人工历史虚拟文档跳转、原生 Diff 点击流程、完整 SSE UI 时间线，以及从已安装界面执行到应用/撤销的大项目人工全路径尚未点击验收。真实 Codex 未在大型任意项目上重跑；Dense 缺失的视觉降级未做人工故障注入。
+本轮已用自动化/API 复核真实 Codex 修复、Patch 读取、应用和安全撤销，并将 VSIX 重新安装到 VS Code 1.104.1。仍未点击验收：最终安装包内的人工 UI 全路径（历史虚拟文档跳转、原生 Diff、SSE 时间线、大项目从界面到应用/撤销）；真实 Codex 未在大型任意项目上重跑；Dense 缺失的视觉降级未做人工故障注入。
 
 ### 6. 前后端是否已经完整打通？
 
@@ -202,7 +206,7 @@ smoke passed without invoking Codex
 
 ### 7. 自动化测试和端到端测试结果是什么？
 
-产品测试 8/8 通过；产品加检索/Token/Git 回归 42 个测试和 14 个 subtests 通过；非 Codex 运行中后端冒烟通过；真实 Codex D 方法任务以 2/2 测试通过并生成、应用、撤销实际 Patch；SSE 与 Dense 成功路径已验证。
+产品测试 11/11 通过；产品加检索/Token/Git 回归 45 个测试和 14 个 subtests 通过；运行中后端冒烟通过；真实 Codex D 方法任务 665e5b3ca130441e9fde0a6b770facc6 以 1 轮、2/2 测试通过生成并应用、撤销实际 Patch；SSE 与 Dense 成功路径已验证。
 
 ### 8. VSIX 安装包在哪里？
 
@@ -218,7 +222,7 @@ $env:CODEIR_CODEX='/mnt/f/Tools/codex-bin/codex.exe'
 .\scripts\start_codeir_backend.ps1 -Port 8765
 
 # 2. 安装 VSIX。
-code --install-extension F:\IR\IR\vscode-extension\codeir-intelligent-code-retrieval-repair-0.1.0.vsix --force
+& 'D:\Microsoft VS Code\_\bin\code.cmd' --install-extension 'F:\IR\IR\vscode-extension\codeir-intelligent-code-retrieval-repair-0.1.0.vsix' --force
 
 # 3. 在 VS Code 中重载窗口，打开 CodeIR Activity Bar，选择 Workspace。
 ```

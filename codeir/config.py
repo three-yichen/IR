@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import shutil
+import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -36,6 +37,9 @@ class Settings:
         default_factory=lambda: os.environ.get("CODEIR_REASONING_EFFORT", "medium")
     )
     dense_model: str = field(default_factory=lambda: os.environ.get("CODEIR_DENSE_MODEL", ""))
+    windows_work_root: str = field(
+        default_factory=lambda: os.environ.get("CODEIR_WINDOWS_WORK_ROOT", "")
+    )
     dense_batch_size: int = field(
         default_factory=lambda: int(os.environ.get("CODEIR_DENSE_BATCH_SIZE", "24"))
     )
@@ -79,6 +83,22 @@ class Settings:
         except OSError:
             pass
 
+    def resolved_windows_work_root(self) -> Path | None:
+        """A Windows-visible directory for isolated workspaces used by a Windows Codex binary.
+
+        A native (Linux) Codex build can work inside the Linux filesystem. A Windows
+        codex.exe cannot: its shell helper fails when the working directory is a WSL-only
+        path or a UNC share. In that case the repair workspace must live on a mounted
+        Windows drive. CODEIR_WINDOWS_WORK_ROOT wins when set; otherwise the Windows
+        %LOCALAPPDATA% folder is discovered and translated with wslpath.
+        """
+        if self.windows_work_root:
+            return Path(self.windows_work_root).expanduser()
+        translated = _windows_local_appdata()
+        if translated is None:
+            return None
+        return translated / "CodeIR" / "jobs"
+
     def resolved_dense_model(self) -> str | None:
         """Return a configured model; only auto-detect known local assets."""
         if self.dense_model:
@@ -90,6 +110,31 @@ class Settings:
             if candidate.exists():
                 return str(candidate)
         return None
+
+
+def _windows_local_appdata() -> Path | None:
+    if not shutil.which("cmd.exe") or not shutil.which("wslpath"):
+        return None
+    try:
+        proc = subprocess.run(
+            ["cmd.exe", "/c", "echo", "%LOCALAPPDATA%"],
+            capture_output=True, text=True, timeout=30,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    windows_path = proc.stdout.strip()
+    if proc.returncode != 0 or not windows_path or windows_path.startswith("%"):
+        return None
+    try:
+        converted = subprocess.run(
+            ["wslpath", "-u", windows_path], capture_output=True, text=True, timeout=30,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    unix_path = converted.stdout.strip()
+    if converted.returncode != 0 or not unix_path:
+        return None
+    return Path(unix_path)
 
 
 settings = Settings()

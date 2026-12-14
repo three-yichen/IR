@@ -37,6 +37,8 @@ $env:CODEIR_CODEX='/mnt/f/Tools/codex-bin/codex.exe'
 
 The PowerShell script converts `F:\IR\IR` to `/mnt/f/IR/IR` through `wslpath`; no project path is hardcoded in application code. Use `CODEIR_DATA_DIR` (or `-DataDir`) to move indexes, tasks, patches, and event logs away from the default `~/.codeir`.
 
+When the configured Codex executable is a Windows program (`codex.exe`) while the backend runs in WSL, CodeIR runs each repair in an isolated clone on a Windows-visible path. The default location is `%LOCALAPPDATA%\CodeIR\jobs`, discovered once with `cmd.exe` and `wslpath`; set `CODEIR_WINDOWS_WORK_ROOT` (for example `/mnt/c/Users/you/AppData/Local/CodeIR/jobs`) to choose another Windows-visible directory. A Linux Codex build keeps workspaces under `CODEIR_DATA_DIR`, which needs no translation. Indexes, task records, and event logs always stay in `CODEIR_DATA_DIR`.
+
 Verify the service:
 
 ```powershell
@@ -77,6 +79,8 @@ Codex is invoked through its real CLI with `codex exec --json`. Install and auth
 ```
 
 Configure `CODEIR_CODEX` or `codeir.codex.path`, and optionally `CODEIR_CODEX_MODEL` or `codeir.codex.model`. CodeIR gives Codex a workspace-write sandbox with network access disabled for the repair process. The default request includes a 480-second soft limit and a hard stop at 600 seconds. Reaching the hard limit does not automatically discard a patch: any patch already present is captured, and tests can still run.
+
+A Windows `codex.exe` launched from WSL needs a real Windows working directory. CodeIR translates drive mounts directly (`/mnt/f/project` to `F:\project`) and moves isolated workspaces to the Windows work root described above when the data directory lives inside WSL. UNC WSL paths are used only for read-only translation; they are not used as a Codex working directory because the Windows shell helper cannot start there. `/api/diagnostics` reports `windows_binary`, `workspace_path_mode`, and `wslpath_available` so this configuration is easy to check.
 
 ## Open and index a user project
 
@@ -160,6 +164,7 @@ The automated suite covers Git discovery, version-separated indexes, worktree st
 | `not a Git repository` | Initialize/commit the project with Git or open the repository root. |
 | Wrong Windows path | Set `codeir.backend.pathStyle` to `wsl` or `windows`, matching where the backend runs. |
 | Codex unavailable | Set the backend-visible executable path and run `codex login status`. |
+| Codex runs but no patch appears, or events mention `helper_unknown_error` | The Windows Codex was pointed at a WSL-only or UNC workspace. Set `CODEIR_WINDOWS_WORK_ROOT` to a Windows-visible directory, or configure a Linux Codex build. Check `/api/diagnostics` for `workspace_path_mode`. |
 | Workspace untrusted | Trust the folder in VS Code; CodeIR will not run external processes otherwise. |
 | Dense unavailable | Configure `codeir.dense.model`; BM25 and structural retrieval continue with a visible warning. |
 | Index stale | Select the revision and run **Build / update**. Worktree updates are incremental. |
