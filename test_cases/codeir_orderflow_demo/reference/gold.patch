@@ -1,0 +1,60 @@
+diff --git a/src/orderflow/services/inventory_service.py b/src/orderflow/services/inventory_service.py
+index 044529a..cdf7408 100644
+--- a/src/orderflow/services/inventory_service.py
++++ b/src/orderflow/services/inventory_service.py
+@@ -18,9 +18,14 @@ class InventoryService:
+         for line in order.lines:
+             self.ledger.release(line.sku, line.quantity)
+ 
++    def release_outstanding(self, quantities: dict[str, int]) -> None:
++        for sku, quantity in quantities.items():
++            self.ledger.release(sku, quantity)
++
+     def commit_selection(self, quantities: dict[str, int]) -> None:
+         for sku, quantity in quantities.items():
+             self.ledger.ship(sku, quantity)
+ 
+     def available(self, sku: str) -> int:
+         return self.ledger.get(sku).available
++
+diff --git a/src/orderflow/services/order_service.py b/src/orderflow/services/order_service.py
+index dd66edc..3270272 100644
+--- a/src/orderflow/services/order_service.py
++++ b/src/orderflow/services/order_service.py
+@@ -49,7 +49,12 @@ class OrderService:
+         order = self.repository.get(order_id)
+         if not order.is_cancellable():
+             raise InvalidTransition(f"order {order.status.value} cannot be cancelled")
+-        self.inventory.release_reservation(order)
++        outstanding = (
++            self.shipping.outstanding_quantities(order)
++            if self.shipping is not None
++            else {line.sku: line.quantity for line in order.lines}
++        )
++        self.inventory.release_outstanding(outstanding)
+         order.status = OrderStatus.CANCELLED
+         self.repository.save(order)
+         if order.payment_status == PaymentStatus.CAPTURED:
+@@ -65,3 +70,4 @@ class OrderService:
+             OrderEvent("order.dispatched", order_id, {"quantities": shipment.quantities})
+         )
+         return shipment
++
+diff --git a/src/orderflow/services/shipping_service.py b/src/orderflow/services/shipping_service.py
+index 1023c73..7d53edd 100644
+--- a/src/orderflow/services/shipping_service.py
++++ b/src/orderflow/services/shipping_service.py
+@@ -20,7 +20,7 @@ class ShippingService:
+         order = self.repository.get(order_id)
+         if order.status not in {OrderStatus.PAID, OrderStatus.PARTIALLY_SHIPPED}:
+             raise InvalidTransition("only paid or partially shipped orders can be dispatched")
+-        requested = quantities or {line.sku: line.quantity for line in order.lines}
++        requested = quantities or self.outstanding_quantities(order)
+         outstanding = self.outstanding_quantities(order)
+         selection: dict[str, int] = {}
+         for sku, quantity in requested.items():
+@@ -76,3 +76,4 @@ class ShippingService:
+ 
+     def shipped_quantity(self, order_id: str, sku: str) -> int:
+         return self.shipped_quantities(order_id).get(sku, 0)
++

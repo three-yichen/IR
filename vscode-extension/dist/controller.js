@@ -102,7 +102,7 @@ class WorkbenchController {
                 commits: this.commits,
                 trust: vscode.workspace.isTrusted,
                 defaultMethod: vscode.workspace.getConfiguration('codeir').get('defaultMethod', 'D'),
-                defaultTestCommand: vscode.workspace.getConfiguration('codeir').get('test.command', ''),
+                defaultTestCommand: defaultTestCommand(),
             } });
         void this.connect();
     }
@@ -443,5 +443,13 @@ class WorkbenchController {
     async post(message) { await this.provider?.post(message); }
 }
 exports.WorkbenchController = WorkbenchController;
+function defaultTestCommand() {
+    const configured = vscode.workspace.getConfiguration('codeir').get('test.command', '').trim();
+    if (configured) {
+        return configured;
+    }
+    // A plain pytest invocation works for most Python projects opened as a folder.
+    return 'python -m pytest -q {targets} {regression}';
+}
 function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 //# sourceMappingURL=controller.js.map

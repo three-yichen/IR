@@ -77,7 +77,7 @@ export class WorkbenchController implements vscode.Disposable {
       commits: this.commits,
       trust: vscode.workspace.isTrusted,
       defaultMethod: vscode.workspace.getConfiguration('codeir').get<string>('defaultMethod', 'D'),
-      defaultTestCommand: vscode.workspace.getConfiguration('codeir').get<string>('test.command', ''),
+      defaultTestCommand: defaultTestCommand(),
     }});
     void this.connect();
   }
@@ -389,6 +389,13 @@ export class WorkbenchController implements vscode.Disposable {
   }
 
   private async post(message: Json): Promise<void> { await this.provider?.post(message); }
+}
+
+function defaultTestCommand(): string {
+  const configured = vscode.workspace.getConfiguration('codeir').get<string>('test.command', '').trim();
+  if (configured) { return configured; }
+  // A plain pytest invocation works for most Python projects opened as a folder.
+  return 'python -m pytest -q {targets} {regression}';
 }
 
 function sleep(ms: number): Promise<void> { return new Promise(resolve => setTimeout(resolve, ms)); }

@@ -1,0 +1,41 @@
+{
+  "base": {
+    "command": "python -m pytest -q",
+    "expected": {
+      "passed": 11,
+      "failed": 2
+    },
+    "failing_tests": [
+      "tests/test_cancellation.py::test_cancel_after_partial_dispatch_restores_only_unshipped_units",
+      "tests/test_cancellation.py::test_cancel_after_partial_dispatch_twice_is_rejected"
+    ],
+    "symptom": "warehouse on_hand is 50 instead of 46 after cancelling 10 units with 4 already dispatched"
+  },
+  "gold": {
+    "command": "python -m pytest -q",
+    "expected": {
+      "passed": 13,
+      "failed": 0
+    },
+    "patch": "reference/gold.patch"
+  },
+  "classification": {
+    "fail_to_pass": [
+      "tests/test_cancellation.py::test_cancel_after_partial_dispatch_restores_only_unshipped_units",
+      "tests/test_cancellation.py::test_cancel_after_partial_dispatch_twice_is_rejected"
+    ],
+    "pass_to_pass": [
+      "tests/test_orderflow.py::test_create_order_reserves_stock",
+      "tests/test_orderflow.py::test_pay_order_captures_payment",
+      "tests/test_orderflow.py::test_insufficient_stock_is_rejected",
+      "tests/test_orderflow.py::test_full_shipment_then_cancel_is_blocked",
+      "tests/test_orderflow.py::test_cancel_unshipped_order_restores_reservation",
+      "tests/test_orderflow.py::test_payment_failure_keeps_order_pending",
+      "tests/test_partial_shipping.py::test_partial_dispatch_updates_order_and_stock",
+      "tests/test_partial_shipping.py::test_second_dispatch_completes_outstanding_units",
+      "tests/test_partial_shipping.py::test_dispatch_more_than_outstanding_is_rejected",
+      "tests/test_partial_shipping.py::test_mark_delivered_tracks_shipment",
+      "tests/test_handlers.py::test_handler_creates_and_dispatches_order"
+    ]
+  }
+}

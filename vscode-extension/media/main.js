@@ -228,7 +228,7 @@
     const patchHtml = renderPatch(task);
     const timing = task.timing || {};
     els.repairOutput.innerHTML = '<div class="task-header"><div class="task-title"><h3>' + esc(task.request && task.request.issue ? task.request.issue : 'Repair task') + '</h3><p>Task ' + esc(String(task.task_id || '').slice(0, 10)) + ' · ' + esc(revisionLabel(app.project, task.request && task.request.revision)) + ' · ' + esc(fmtTime(task.created_at)) + '</p></div><span class="state-pill ' + stateClass(task.outcome || task.status) + '">' + esc(statusText(task.outcome || task.status)) + '</span></div>' +
-      '<div class="metric-row"><div class="metric"><span>Total</span><strong>' + esc(formatSeconds(timing.total_seconds)) + '</strong></div><div class="metric"><span>Codex</span><strong>' + esc(formatSeconds(timing.codex_seconds)) + '</strong></div><div class="metric"><span>Tests</span><strong>' + esc(formatSeconds(timing.test_seconds)) + '</strong></div></div>' +
+      '<div class="metric-row"><div class="metric"><span>Total</span><strong>' + esc(formatSeconds(timing.total_seconds)) + '</strong></div><div class="metric"><span>Retrieval</span><strong>' + esc(formatSeconds(timing.retrieval_seconds)) + '</strong></div><div class="metric"><span>Codex</span><strong>' + esc(formatSeconds(timing.codex_seconds)) + '</strong></div><div class="metric"><span>Tests</span><strong>' + esc(formatSeconds(timing.test_seconds)) + '</strong></div><div class="metric"><span>Retrievals</span><strong>' + esc(timing.retrieval_count != null ? timing.retrieval_count : '—') + '</strong></div><div class="metric"><span>Rounds</span><strong>' + esc((task.attempts || []).length || 0) + '</strong></div></div>' +
       (attempts || '<div class="empty-state compact"><p>Task is queued. Observable execution events will appear below.</p></div>') +
       '<div class="card card-pad"><div class="index-card-head"><h3>Execution timeline</h3><span class="hint">' + esc(app.events.length) + ' observable events</span></div>' + eventHtml + '</div>' + patchHtml;
   }
@@ -320,9 +320,42 @@
       const title = isRepair ? (item.request && item.request.issue || 'Repair task') : (item.query || 'Search');
       const outcome = isRepair ? (item.outcome || item.status || 'unknown') : item.method + ' · ' + item.file_count + ' files';
       const action = isRepair ? 'loadTask' : 'rerunSearch';
-      const id = isRepair ? item.task_id : item.search_id;
-      return '<button class="history-item" data-action="' + action + '" data-task-id="' + attr(item.task_id || '') + '" data-query="' + attr(item.query || '') + '" data-method="' + attr(item.method || 'D') + '" data-revision="' + attr(item.revision || 'HEAD') + '"><div class="history-item-head"><div style="min-width:0"><div class="history-item-title">' + esc(title) + '</div><div class="history-meta">' + esc(isRepair ? 'Repair' : 'Search') + ' · ' + esc(item.method || '') + ' · ' + esc(fmtTime(item.created_at)) + '</div></div><span class="history-outcome">' + esc(statusText(outcome)) + '</span></div></button>';
+      const meta = isRepair ? historyRepairMeta(item) : historySearchMeta(item);
+      return '<button class="history-item" data-action="' + action + '" data-task-id="' + attr(item.task_id || '') + '" data-query="' + attr(item.query || '') + '" data-method="' + attr(item.method || 'D') + '" data-revision="' + attr(item.revision || 'HEAD') + '"><div class="history-item-head"><div style="min-width:0"><div class="history-item-title">' + esc(title) + '</div><div class="history-meta">' + esc(meta) + '</div></div><span class="history-outcome">' + esc(statusText(outcome)) + '</span></div><div class="history-stats">' + historyStats(item) + '</div></button>';
     }).join('');
+  }
+
+  function historyRepairMeta(item) {
+    const parts = ['Repair', item.method ? 'Strategy ' + item.method : '', item.revision ? 'Revision ' + revisionLabel(app.project, item.revision) : '', fmtTime(item.created_at)];
+    return parts.filter(Boolean).join(' · ');
+  }
+  function historySearchMeta(item) {
+    const parts = ['Search', item.method || '', item.revision ? 'Revision ' + revisionLabel(app.project, item.revision) : '', fmtTime(item.created_at)];
+    return parts.filter(Boolean).join(' · ');
+  }
+  function historyStats(item) {
+    if (item.type !== 'repair') {
+      const timing = item.timing || {};
+      return '<span class="history-stat">' + esc(item.file_count || 0) + ' files</span><span class="history-stat">' + esc(item.function_count || 0) + ' functions</span>' + (timing.total_ms != null ? '<span class="history-stat">' + esc(Number(timing.total_ms).toFixed(0)) + ' ms</span>' : '');
+    }
+    const timing = item.timing || {};
+    const stats = [];
+    if (item.retrieval_count != null) stats.push('<span class="history-stat">' + esc(item.retrieval_count) + ' retrieval' + (Number(item.retrieval_count) === 1 ? '' : 's') + '</span>');
+    if (item.attempt_count != null) stats.push('<span class="history-stat">' + esc(item.attempt_count) + ' round' + (Number(item.attempt_count) === 1 ? '' : 's') + '</span>');
+    if (timing.total_seconds != null) stats.push('<span class="history-stat">' + esc(formatSeconds(timing.total_seconds)) + '</span>');
+    stats.push(historyUsageStat(item));
+    return stats.join('');
+  }
+  function historyUsageStat(item) {
+    const attempts = item.attempts || [];
+    const usages = attempts.map(attempt => attempt.usage || {});
+    if (!usages.length) return '<span class="history-stat muted">Usage unavailable</span>';
+    if (usages.some(usage => (usage.token_value_kind || 'missing') === 'missing')) {
+      return '<span class="history-stat muted">未获取完整用量</span>';
+    }
+    const total = usages.reduce((sum, usage) => sum + (Number(usage.total_tokens) || 0), 0);
+    const exact = usages.every(usage => usage.token_value_kind === 'exact');
+    return '<span class="history-stat">' + esc(formatNumber(total)) + ' tokens' + (exact ? '' : ' · lower bound') + '</span>';
   }
 
   function collectSearch() {

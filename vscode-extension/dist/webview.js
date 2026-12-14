@@ -121,9 +121,9 @@ class WorkbenchViewProvider {
           <div class="control-grid two">
             <label>Strategy<select id="repair-method"><option value="D" selected>D · Adaptive</option><option value="A">A · Native Codex</option><option value="B">B · File retrieval</option><option value="C">C · File + function</option><option value="E">E · Feedback retry</option></select></label>
             <label>Revision<select id="repair-revision"><option value="HEAD">Committed HEAD</option><option value="WORKTREE">Working tree</option></select></label>
-            <label class="wide">Test command<input id="repair-test-command" placeholder="python -m pytest -q"></label>
-            <label>Target tests<input id="repair-target-tests" placeholder="tests/test_x.py::test_bug"></label>
-            <label>Regression tests<input id="repair-regression-tests" placeholder="tests/test_x.py::test_existing"></label>
+            <label class="wide">Test command<input id="repair-test-command" placeholder="python -m pytest -q {targets} {regression}" title="Runs in the isolated workspace. {targets} and {regression} expand to the selectors below."></label>
+            <label>Target tests<input id="repair-target-tests" placeholder="tests/test_x.py::test_bug" title="One pytest selector per line or comma. Required for the conservative target verification label."></label>
+            <label>Regression tests<input id="repair-regression-tests" placeholder="tests/test_x.py::test_existing" title="One pytest selector per line or comma. Use normal business tests that must keep passing."></label>
             <label>Attempts<select id="repair-attempts"><option>1</option><option selected>2</option><option>3</option></select></label>
           </div>
           <details class="advanced"><summary>Timeouts and context</summary><div class="control-grid two"><label>Codex hard limit (s)<input id="repair-codex-timeout" type="number" value="600" min="30" max="3600"></label><label>Test timeout (s)<input id="repair-test-timeout" type="number" value="1200" min="10" max="7200"></label><label>Evidence token budget<input id="repair-context-budget" type="number" value="5000" min="500" max="50000"></label><label>Top K<input id="repair-topk" type="number" value="10" min="1" max="50"></label></div></details>

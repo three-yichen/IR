@@ -7,6 +7,7 @@ import asyncio
 import json
 import os
 import time
+import uuid
 from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException, Query, Request
@@ -32,6 +33,7 @@ from codeir.repair import CodexNotReady, RepairManager, repair_manager
 from codeir.search import METHOD_DESCRIPTIONS, METHOD_LABELS, METHODS, evidence_pack, search
 from codeir.tasks import SearchHistoryStore, TaskError, TaskStore, search_history, task_store
 from codeir.testing import run_tests
+from codeir.workspace import WorkspaceError, prepare_workspace
 from codeir.util import now_iso, read_json
 
 
@@ -310,7 +312,7 @@ def create_app(
     async def history(project_id: str | None = Query(None), limit: int = Query(40, ge=1, le=200)):
         task_rows = task_service.list(project_id, limit)
         search_rows = search_store.list(project_id, limit) if project_id else []
-        combined = [{**item, "type": "repair"} for item in task_rows] + search_rows
+        combined = [_history_row(item) for item in task_rows] + search_rows
         combined.sort(key=lambda item: item.get("created_at", ""), reverse=True)
         return combined[:limit]
 
@@ -324,7 +326,15 @@ def create_app(
         project = project_registry.project(project_id)
         revision_info = project["repository"].resolve(revision)
         output = settings.cache_dir / "tests" / f"manual-{int(time.time())}.log"
-        return run_tests(project["path"], command, timeout=timeout, output_path=output)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        workspace = Path(project["path"])
+        if revision_info["source_kind"] == "commit":
+            workspace = output.parent / f"snapshot-{uuid.uuid4().hex[:12]}"
+            try:
+                prepare_workspace(Path(project["path"]), revision_info, workspace)
+            except WorkspaceError as exc:
+                raise HTTPException(409, f"cannot create a revision snapshot for tests: {exc}") from None
+        return run_tests(workspace, command, timeout=timeout, output_path=output)
 
     return app
 
@@ -345,6 +355,22 @@ def _public_project(project: dict, indexes: IndexManager, *, include_status: boo
                 statuses[revision] = {"status": "error", "message": str(exc)}
         record["index"] = statuses
     return record
+
+
+def _history_row(task: dict) -> dict:
+    """Project a task into the compact row rendered by the History panel."""
+    request = task.get("request") or {}
+    revision = task.get("revision") or {}
+    return {
+        **task, "type": "repair",
+        "method": request.get("method") or "D",
+        "revision": request.get("revision") or revision.get("requested") or "HEAD",
+        "commit": revision.get("commit"),
+        "source_kind": revision.get("source_kind"),
+        "retrieval_count": (task.get("timing") or {}).get("retrieval_count"),
+        "attempt_count": len(task.get("attempts") or []),
+        "timing": task.get("timing"),
+    }
 
 
 def _summary(task: dict) -> dict:

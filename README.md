@@ -117,7 +117,7 @@ D is the default. On a failed attempt it classifies the observable failure as re
 3. Start the task and watch the observable timeline: indexing, retrieval, evidence pack, isolated workspace, Codex, patch capture, tests, attribution, decision, optional supplemental retrieval, and final status.
 4. Use **Cancel** to stop Codex or tests. Existing events, usage records, and any patch remain on disk.
 
-Test commands run inside the isolated attempt workspace. The command may use `{targets}`, `{regression}`, and `{workspace}` placeholders. Target and regression test lists are displayed and used for the conservative verification label. A normal test pass is labelled `repaired`; it is not called a SWE-bench strict success. `strict_subset_verified` is set only when a detected test runner passes at least as many tests as the configured target/regression selectors. `strict_swebench_success` remains `false` because this product does not assume a hidden F2P/P2P harness.
+Test commands run inside the isolated attempt workspace. The command may use `{targets}`, `{regression}`, and `{workspace}` placeholders. The Repair form pre-fills `python -m pytest -q {targets} {regression}` when no default is configured. The manual test endpoint runs the real working tree for `WORKTREE` and a disposable snapshot for a committed revision. Target and regression test lists are displayed and used for the conservative verification label. A normal test pass is labelled `repaired`; it is not called a SWE-bench strict success. `strict_subset_verified` is set only when a detected test runner passes at least as many tests as the configured target/regression selectors. `strict_swebench_success` remains `false` because this product does not assume a hidden F2P/P2P harness.
 
 The UI distinguishes patch generated and tests passed, patch generated without tests, tests passed without a patch, tests failed, environment error, test timeout, Codex timeout with/without a patch, Codex unavailable, and user cancellation.
 
@@ -129,7 +129,7 @@ Rejecting a patch leaves the task, diff, tests, events, and usage in History. Ap
 
 ## Efficiency and token accounting
 
-The extension shows retrieval, Codex, test, and total time; retrieval count; repair attempt count; input, cached-input, output, reasoning-output, and total tokens when available. Usage follows the existing `exact`, `lower_bound`, and `missing` rules. Missing usage is rendered as **未获取完整用量** and is never shown as zero or estimated.
+The extension shows retrieval, Codex, test, and total time; retrieval count; repair attempt count; input, cached-input, output, reasoning-output, and total tokens when available. The Repair summary shows retrieval, round, and timing metrics, and History cards show strategy, revision, retrieval count, rounds, timing, and token status. Usage follows the existing `exact`, `lower_bound`, and `missing` rules. Missing usage is rendered as **未获取完整用量** and is never shown as zero or estimated.
 
 ## API
 
@@ -171,6 +171,34 @@ The automated suite covers Git discovery, version-separated indexes, worktree st
 | Patch conflict | Refresh/rebase your worktree or choose the correct task/revision. CodeIR never forces an overwritten patch. |
 | Token usage missing | Inspect the task event stream; the UI intentionally shows missing usage rather than zero. |
 | Test pass is not a strict SWE-bench result | Supply the appropriate harness and target/regression configuration; the product keeps `strict_swebench_success=false`. |
+
+## Try the OrderFlow demonstration case
+
+A self-contained Python Git project is available at:
+
+    F:\IR\IR\test_cases\codeir_orderflow_demo\repository
+
+Open that repository folder in VS Code (not the parent case directory). It is a small
+order and inventory service with three meaningful commits. HEAD contains a real
+partial-shipping cancellation bug, while the tests are deterministic and need no
+network, database or payment provider.
+
+1. Open `test_cases/codeir_orderflow_demo/repository` and grant workspace trust.
+2. Open the CodeIR activity bar, connect, and build or reuse the HEAD index.
+3. Copy the customer report from `test_cases/codeir_orderflow_demo/issue.md` into Search.
+4. Use strategy D and inspect file and function evidence.
+5. In Repair, keep strategy D and the default `python -m pytest -q {targets} {regression}`
+   command, or use `python -m pytest -q`. Target and regression selectors are listed in
+   the case README.
+6. Review the generated native diff, apply it, and use safe undo.
+
+The reference answer lives in `test_cases/codeir_orderflow_demo/reference/`, outside the
+target repository, so it is never indexed or sent to Codex. Verify the case with:
+
+    python scripts/verify_orderflow_demo.py
+
+That script copies the repository to a temporary directory, applies the reference patch
+there, and checks Base (11 passed, 2 failed) and Gold (13 passed).
 
 ## Research background and frozen Stage 2 record
 

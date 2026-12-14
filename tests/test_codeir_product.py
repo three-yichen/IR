@@ -399,3 +399,62 @@ def test_patch_file_content_reads_recorded_workspace(project: dict, tmp_path: Pa
     base = service.file_content(task['task_id'], 'sample/calculator.py', 'base')
     assert patched['exists'] and 'a + b' in patched['content']
     assert base['exists'] and 'a - b' in base['content']
+
+
+def test_history_rows_expose_repair_stats(project: dict, tmp_path: Path):
+    projects = ProjectRegistry(tmp_path / 'registry')
+    record = projects.register(str(project['root']))
+    repository = projects.project(record['project_id'])['repository']
+    revision = repository.resolve(project['head'])
+    tasks = TaskStore(tmp_path / 'tasks')
+    task = tasks.create(
+        record['project_id'],
+        {'issue': 'cancellation restores too much stock', 'method': 'D', 'revision': project['head']},
+        revision,
+    )
+    tasks.update(
+        task['task_id'], outcome='repaired', status='completed',
+        attempts=[{'attempt': 1, 'usage': {'token_value_kind': 'exact', 'total_tokens': 120}}],
+        timing={'total_seconds': 12.5, 'retrieval_count': 2},
+    )
+    app = create_app(
+        projects=projects,
+        indexes=IndexManager(projects=projects, data_dir=tmp_path / 'indexes'),
+        tasks=tasks,
+        searches=SearchHistoryStore(tmp_path / 'searches'),
+    )
+    client = TestClient(app)
+    rows = client.get(f"/api/history?project_id={record['project_id']}").json()
+    row = next(item for item in rows if item.get('task_id') == task['task_id'])
+    assert row['type'] == 'repair'
+    assert row['method'] == 'D'
+    assert row['revision'] == project['head']
+    assert row['commit'] == project['head']
+    assert row['retrieval_count'] == 2
+    assert row['attempt_count'] == 1
+    assert row['timing']['total_seconds'] == 12.5
+
+
+def test_manual_test_endpoint_runs_worktree_and_commit(project: dict, tmp_path: Path):
+    projects = ProjectRegistry(tmp_path / 'registry')
+    record = projects.register(str(project['root']))
+    app = create_app(
+        projects=projects,
+        indexes=IndexManager(projects=projects, data_dir=tmp_path / 'indexes'),
+        tasks=TaskStore(tmp_path / 'tasks'),
+        searches=SearchHistoryStore(tmp_path / 'searches'),
+    )
+    client = TestClient(app)
+    command = f"{shlex.quote(sys.executable)} -m pytest -q"
+    for revision in ('WORKTREE', 'HEAD'):
+        response = client.post(
+            "/api/test/run",
+            params={'project_id': record['project_id'], 'revision': revision, 'command': command},
+            headers={'X-CodeIR-Workspace-Trusted': 'true'},
+        )
+        assert response.status_code == 200, response.text
+        result = response.json()
+        assert result['executed'] is True
+        assert result['tests_total'] >= 2
+        assert result['status'] == 'failed'
+        assert result['tests_failed'] >= 1
