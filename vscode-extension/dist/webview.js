@@ -121,7 +121,8 @@ class WorkbenchViewProvider {
           <div class="control-grid two">
             <label>Strategy<select id="repair-method"><option value="D" selected>D · Adaptive</option><option value="A">A · Native Codex</option><option value="B">B · File retrieval</option><option value="C">C · File + function</option><option value="E">E · Feedback retry</option></select></label>
             <label>Revision<select id="repair-revision"><option value="HEAD">Committed HEAD</option><option value="WORKTREE">Working tree</option></select></label>
-            <label class="wide">Test command<input id="repair-test-command" placeholder="python -m pytest -q {targets} {regression}" title="Runs in the isolated workspace. {targets} and {regression} expand to the selectors below."></label>
+            <label class="wide">Test command<input id="repair-test-command" placeholder="{python} -m pytest -q {targets} {regression}" title="Runs in the isolated workspace. {python} resolves to the validated project or backend interpreter; {targets} and {regression} expand to the selectors below."></label>
+            <label class="wide">Python path<input id="repair-test-python" placeholder="Project or backend interpreter; leave empty for automatic selection" title="Accepts Windows, WSL, relative project, or command paths. CodeIR validates Python and pytest before invoking Codex."></label>
             <label>Target tests<input id="repair-target-tests" placeholder="tests/test_x.py::test_bug" title="One pytest selector per line or comma. Required for the conservative target verification label."></label>
             <label>Regression tests<input id="repair-regression-tests" placeholder="tests/test_x.py::test_existing" title="One pytest selector per line or comma. Use normal business tests that must keep passing."></label>
             <label>Attempts<select id="repair-attempts"><option>1</option><option selected>2</option><option>3</option></select></label>

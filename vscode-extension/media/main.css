@@ -213,6 +213,14 @@ select { appearance: auto; }
 .patch-file { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .patch-file code { font-size: 9.3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .patch-actions { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 10px; border-top: 1px solid var(--border); }
+.retry-tests { display: grid; gap: 6px; padding: 9px 10px; border-top: 1px solid var(--border); }
+.retry-tests-head { display: flex; justify-content: space-between; gap: 8px; }
+.retry-row { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 7px; align-items: center; padding: 6px 7px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.retry-row code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; }
+.retry-tests { display: grid; gap: 6px; padding: 9px 10px; border-top: 1px solid var(--border); }
+.retry-tests-head { display: flex; justify-content: space-between; gap: 8px; }
+.retry-row { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 7px; align-items: center; padding: 6px 7px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.retry-row code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; }
 .diff-preview { margin: 0; max-height: 320px; overflow: auto; border-top: 1px solid var(--border); background: var(--vscode-editor-background); font: 9.3px/1.45 var(--vscode-editor-font-family, monospace); white-space: pre; }
 .diff-line { display: block; padding: 0 9px; min-height: 14px; }
 .diff-line.add { color: #7ee787; background: rgba(46,160,67,.13); }

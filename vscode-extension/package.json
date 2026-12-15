@@ -2,7 +2,7 @@
   "name": "codeir-intelligent-code-retrieval-repair",
   "displayName": "CodeIR — Intelligent Code Retrieval & Repair",
   "description": "Version-aware code search, Codex repair, real test verification, and safe patch review for Python Git projects.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "codeir",
   "license": "MIT",
   "engines": {
@@ -158,7 +158,12 @@
         "codeir.test.command": {
           "type": "string",
           "default": "",
-          "description": "Optional default test command. Supports {targets}, {regression}, and {workspace} placeholders."
+          "description": "Optional default test command. Supports {python}, {targets}, {regression}, and {workspace} placeholders."
+        },
+        "codeir.test.pythonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Python executable for repair and manual tests. Empty uses project config, then the backend Python."
         }
       }
     }

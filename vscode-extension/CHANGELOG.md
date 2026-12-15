@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Select and validate project, Windows/WSL, or backend Python environments before Codex runs.
+- Add Retry tests for an existing patch without invoking Codex again.
+- Normalize captured patch line endings to avoid CRLF/LF-only diffs.
+
 ## 0.1.0
 
 - Version-keyed workspace indexing and file/function retrieval.

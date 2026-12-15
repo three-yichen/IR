@@ -99,6 +99,7 @@ _PATCH_EXCLUDES = (
 
 
 def capture_patch(workspace: Path) -> dict:
+    _normalize_patch_line_endings(workspace)
     add_intent = run_command(["git", "-C", str(workspace), "add", "-N", "-A"], timeout=180)
     if add_intent["exit_code"] != 0:
         raise WorkspaceError(add_intent["stderr"] or "failed to prepare patch capture")
@@ -146,3 +147,50 @@ def baseline_file(workspace: Path, path: str) -> str | None:
     if b"\0" in result.stdout[:4096]:
         return None
     return result.stdout.decode("utf-8", errors="replace")
+
+
+def _normalize_patch_line_endings(workspace: Path) -> None:
+    """Keep generated text edits in the repository's existing line format."""
+    tracked = run_command(["git", "-C", str(workspace), "diff", "--name-only"], timeout=120)
+    untracked = run_command([
+        "git", "-C", str(workspace), "ls-files", "--others", "--exclude-standard",
+    ], timeout=120)
+    if tracked["exit_code"] != 0 or untracked["exit_code"] != 0:
+        return
+    paths = {
+        line.strip() for line in (tracked["stdout"] + "\n" + untracked["stdout"]).splitlines()
+        if line.strip()
+    }
+    root = workspace.resolve()
+    for relative_text in paths:
+        try:
+            relative = safe_relative_path(relative_text)
+        except ValueError:
+            continue
+        path = (root / relative).resolve()
+        try:
+            path.relative_to(root)
+        except ValueError:
+            continue
+        if not path.is_file() or path.is_symlink() or path.stat().st_size > 8 * 1024 * 1024:
+            continue
+        current = path.read_bytes()
+        if b"\0" in current[:4096]:
+            continue
+        baseline = subprocess.run(
+            ["git", "-C", str(workspace), "show", f"HEAD:{relative}"],
+            capture_output=True, timeout=60,
+        )
+        baseline_bytes = baseline.stdout if baseline.returncode == 0 else b""
+        if b"\0" in baseline_bytes[:4096]:
+            continue
+        crlf = baseline_bytes.count(b"\r\n")
+        lf = baseline_bytes.count(b"\n") - crlf
+        ending = b"\r\n" if crlf > lf else b"\n"
+        # Do not reinterpret lone CR bytes in source. Only CRLF is an
+        # unambiguous cross-platform line ending rewrite.
+        normalized = current.replace(b"\r\n", b"\n")
+        if ending == b"\r\n":
+            normalized = normalized.replace(b"\n", b"\r\n")
+        if normalized != current:
+            path.write_bytes(normalized)

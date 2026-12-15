@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -37,6 +38,13 @@ class Settings:
         default_factory=lambda: os.environ.get("CODEIR_REASONING_EFFORT", "medium")
     )
     dense_model: str = field(default_factory=lambda: os.environ.get("CODEIR_DENSE_MODEL", ""))
+    test_python_path: str = field(
+        default_factory=lambda: (
+            os.environ.get("CODEIR_TEST_PYTHON")
+            or os.environ.get("CODEIR_PYTHON")
+            or sys.executable
+        )
+    )
     windows_work_root: str = field(
         default_factory=lambda: os.environ.get("CODEIR_WINDOWS_WORK_ROOT", "")
     )

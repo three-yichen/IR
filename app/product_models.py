@@ -35,6 +35,7 @@ class RepairRequest(BaseModel):
     method: Method = "D"
     revision: str = "HEAD"
     test_command: str | None = None
+    test_python_path: str | None = None
     target_tests: list[str] = Field(default_factory=list)
     regression_tests: list[str] = Field(default_factory=list)
     max_attempts: int = Field(default=2, ge=1, le=3)
@@ -48,6 +49,24 @@ class RepairRequest(BaseModel):
         if value is not None and not value.strip():
             raise ValueError("test_command cannot be blank")
         return value.strip() if value else None
+
+    @field_validator("test_python_path")
+    @classmethod
+    def python_path_not_blank(cls, value: str | None) -> str | None:
+        return value.strip() if value and value.strip() else None
+
+
+class RetryTestsRequest(BaseModel):
+    test_command: str | None = None
+    test_python_path: str | None = None
+    target_tests: list[str] | None = None
+    regression_tests: list[str] | None = None
+    test_timeout_seconds: int = Field(default=1200, ge=10, le=7200)
+
+    @field_validator("test_command", "test_python_path")
+    @classmethod
+    def optional_path_or_command(cls, value: str | None) -> str | None:
+        return value.strip() if value and value.strip() else None
 
 
 class ApplyPatchRequest(BaseModel):

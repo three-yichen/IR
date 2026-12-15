@@ -171,6 +171,9 @@ class WorkbenchController {
                         await this.api.post(`/api/tasks/${encodeURIComponent(String(this.currentTask.task_id))}/cancel`);
                     }
                     break;
+                case 'retryTests':
+                    await this.retryTests(String(message.taskId || this.currentTask?.task_id || ''), message);
+                    break;
                 case 'pollTask':
                     if (message.taskId) {
                         await this.loadTask(String(message.taskId));
@@ -180,7 +183,7 @@ class WorkbenchController {
                     }
                     break;
                 case 'loadTask':
-                    await this.loadTask(String(message.taskId));
+                    await this.loadTask(String(message.taskId), true);
                     break;
                 case 'openLocation':
                     await (0, fileProvider_1.openCodeLocation)(this.fileProvider, {
@@ -298,6 +301,7 @@ class WorkbenchController {
             method: String(message.method || 'D'),
             revision: String(message.revision || 'HEAD'),
             test_command: String(message.testCommand || '').trim() || null,
+            test_python_path: String(message.testPythonPath || '').trim() || null,
             target_tests: split(message.targetTests),
             regression_tests: split(message.regressionTests),
             max_attempts: Number(message.maxAttempts || 2),
@@ -309,7 +313,7 @@ class WorkbenchController {
         const task = await this.api.post(`/api/projects/${encodeURIComponent(String(this.project.project_id))}/repair`, body);
         await this.attachTask(task);
     }
-    async loadTask(taskId) {
+    async loadTask(taskId, syncForm = false) {
         const task = await this.api.get(`/api/tasks/${encodeURIComponent(taskId)}`);
         const events = await this.api.get(`/api/tasks/${encodeURIComponent(taskId)}/events/history`);
         let patch;
@@ -328,9 +332,16 @@ class WorkbenchController {
             }
             catch { /* Test result is optional for cancelled or unavailable attempts. */ }
         }
+        const testRetries = [];
+        for (const retry of task.test_retries ?? []) {
+            const result = retry.test_result;
+            if (result) {
+                testRetries.push(result);
+            }
+        }
         this.currentTask = task;
         this.eventCursor = events.reduce((max, event) => Math.max(max, Number(event.seq || 0)), 0);
-        await this.post({ type: 'task', data: task, events, patch, tests });
+        await this.post({ type: 'task', data: task, events, patch, tests, testRetries, request: task.request, syncForm });
         if (!['completed', 'failed', 'cancelled', 'rejected'].includes(String(task.status))) {
             this.startStream(taskId);
         }
@@ -368,6 +379,24 @@ class WorkbenchController {
                 }
             }
         })();
+    }
+    async retryTests(taskId, message) {
+        if (!taskId) {
+            throw new Error('Load a repair task before retrying tests.');
+        }
+        if (!vscode.workspace.isTrusted) {
+            throw new Error('Workspace trust is required to run tests.');
+        }
+        const split = (value) => String(value || '').split(/[\n,]/).map(item => item.trim()).filter(Boolean);
+        const body = {
+            test_command: String(message.testCommand || '').trim() || null,
+            test_python_path: String(message.testPythonPath || '').trim() || null,
+            target_tests: split(message.targetTests),
+            regression_tests: split(message.regressionTests),
+            test_timeout_seconds: Number(message.testTimeout || 1200),
+        };
+        await this.api.post(`/api/tasks/${encodeURIComponent(taskId)}/tests/retry`, body);
+        await this.loadTask(taskId);
     }
     async applyPatch(taskId) {
         if (!vscode.workspace.isTrusted) {
@@ -449,7 +478,7 @@ function defaultTestCommand() {
         return configured;
     }
     // A plain pytest invocation works for most Python projects opened as a folder.
-    return 'python -m pytest -q {targets} {regression}';
+    return '{python} -m pytest -q {targets} {regression}';
 }
 function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 //# sourceMappingURL=controller.js.map

@@ -194,11 +194,15 @@ function buildBackendEnvironment(config: vscode.WorkspaceConfiguration, transpor
   const token = config.get<string>('backend.apiToken', '').trim();
   const dataDir = config.get<string>('backend.dataDir', '').trim();
   const codex = config.get<string>('codex.path', '').trim();
+  const backendPython = config.get<string>('backend.pythonPath', '').trim();
+  const testPython = config.get<string>('test.pythonPath', '').trim() || backendPython;
   const model = config.get<string>('codex.model', '').trim();
   const dense = config.get<string>('dense.model', '').trim();
   if (token) { entries.push(['CODEIR_API_TOKEN', token]); }
   if (dataDir) { entries.push(['CODEIR_DATA_DIR', transport === 'wsl' ? toWslPath(dataDir) : dataDir]); }
   if (codex) { entries.push(['CODEIR_CODEX', transport === 'wsl' ? toWslPath(codex) : codex]); }
+  if (backendPython) { entries.push(['CODEIR_PYTHON', transport === 'wsl' ? toWslPath(backendPython) : backendPython]); }
+  if (testPython) { entries.push(['CODEIR_TEST_PYTHON', transport === 'wsl' ? toWslPath(testPython) : testPython]); }
   if (model) { entries.push(['CODEIR_CODEX_MODEL', model]); }
   if (dense) { entries.push(['CODEIR_DENSE_MODEL', transport === 'wsl' ? toWslPath(dense) : dense]); }
   return entries.map(([key, value]) => `export ${key}=${shellQuote(value)}`).join('; ');

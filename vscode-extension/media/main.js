@@ -14,6 +14,7 @@
     events: restored.events || [],
     patch: restored.patch || null,
     tests: restored.tests || [],
+    testRetries: restored.testRetries || [],
     search: restored.search || null,
     searchLoading: false,
     busy: { connect: false, index: false, search: false, repair: false },
@@ -46,7 +47,8 @@
     vscode.setState({
       tab: app.tab, backend: app.backend, project: app.project, commits: app.commits,
       history: app.history, meta: app.meta, task: app.task, events: app.events.slice(-160),
-      patch: app.patch, tests: app.tests, search: app.search, trust: app.trust, defaults: app.defaults
+      patch: app.patch, tests: app.tests, testRetries: app.testRetries,
+      search: app.search, trust: app.trust, defaults: app.defaults
     });
   }
   function toast(message, level) {
@@ -273,7 +275,9 @@
       'task.created': 'Task created', 'repair.preparing': 'Preparing project and revision', 'repair.index.progress': 'Indexing revision',
       'repair.retrieval.finished': 'Initial retrieval completed', 'repair.workspace.ready': 'Isolated workspace ready',
       'repair.codex.finished': 'Codex attempt finished', 'repair.codex.soft_timeout': 'Codex soft time limit reached',
-      'repair.tests.finished': 'Test run finished', 'repair.decision': 'Failure-aware retry decision',
+      'repair.test_preflight': 'Python test environment checked', 'repair.tests.finished': 'Test run finished',
+      'repair.tests.retry_requested': 'Retry tests requested', 'repair.tests.retry_finished': 'Retry tests finished',
+      'repair.tests.retry_failed': 'Retry tests could not start', 'repair.decision': 'Failure-aware retry decision',
       'repair.retrieval.supplemental': 'Supplemental retrieval added', 'task.completed': 'Task completed',
       'task.failed': 'Task failed', 'task.cancelled': 'Task cancelled', 'task.cancel_requested': 'Cancellation requested'
     };
@@ -296,8 +300,20 @@
     const rolled = task.apply && task.apply.status === 'rolled_back';
     const rejected = task.patch_decision && task.patch_decision.decision === 'rejected';
     const files = (task.final_patch.files || []).map(file => '<div class="patch-file"><code>' + esc(file) + '</code><button class="ghost small" data-action="openDiff" data-task-id="' + attr(task.task_id) + '" data-file="' + attr(file) + '">Diff</button></div>').join('');
-    const actions = applied ? '<button class="danger small" data-action="rollbackPatch" data-task-id="' + attr(task.task_id) + '">Safe undo</button>' : rejected ? '<span class="hint">Patch rejected. Diff retained in history.</span>' : '<button class="primary small" data-action="applyPatch" data-task-id="' + attr(task.task_id) + '">Apply patch</button><button class="ghost small" data-action="rejectPatch" data-task-id="' + attr(task.task_id) + '">Reject</button>';
-    return '<div class="patch-panel"><div class="patch-head"><div><h3>Final patch</h3><p class="hint">' + esc(task.final_patch.lines || 0) + ' lines · ' + esc(task.final_patch.files ? task.final_patch.files.length : 0) + ' files' + (applied ? ' · applied with backup' : rolled ? ' · rolled back' : '') + '</p></div><span class="state-pill ' + (applied ? 'success' : rolled ? 'idle' : rejected ? 'failed' : '') + '">' + esc(applied ? 'Applied' : rolled ? 'Rolled back' : rejected ? 'Rejected' : 'Awaiting review') + '</span></div><div class="patch-file-list">' + files + '</div><div class="patch-actions">' + actions + '</div>' + renderDiff(patch.diff || '') + '</div>';
+    const retrying = Boolean(task.retry_requested_at);
+    const retryTests = '<button class="ghost small" data-action="retryTests" data-task-id="' + attr(task.task_id) + '"' + (retrying ? ' disabled' : '') + '>Retry tests</button>';
+    const actions = applied ? '<button class="danger small" data-action="rollbackPatch" data-task-id="' + attr(task.task_id) + '">Safe undo</button>' + retryTests : rejected ? '<span class="hint">Patch rejected. Diff retained in history.</span>' + retryTests : '<button class="primary small" data-action="applyPatch" data-task-id="' + attr(task.task_id) + '">Apply patch</button><button class="ghost small" data-action="rejectPatch" data-task-id="' + attr(task.task_id) + '">Reject</button>' + retryTests;
+    return '<div class="patch-panel"><div class="patch-head"><div><h3>Final patch</h3><p class="hint">' + esc(task.final_patch.lines || 0) + ' lines · ' + esc(task.final_patch.files ? task.final_patch.files.length : 0) + ' files' + (applied ? ' · applied with backup' : rolled ? ' · rolled back' : '') + '</p></div><span class="state-pill ' + (applied ? 'success' : rolled ? 'idle' : rejected ? 'failed' : '') + '">' + esc(applied ? 'Applied' : rolled ? 'Rolled back' : rejected ? 'Rejected' : 'Awaiting review') + '</span></div><div class="patch-file-list">' + files + '</div><div class="patch-actions">' + actions + '</div>' + renderTestRetries(task) + renderDiff(patch.diff || '') + '</div>';
+  }
+
+  function renderTestRetries(task) {
+    const retries = (task.test_retries || []).slice().reverse();
+    if (!retries.length) return '';
+    return '<div class="retry-tests"><div class="retry-tests-head"><strong>Test retries</strong><span class="hint">Existing patch reused; Codex was not invoked.</span></div>' + retries.map(item => {
+      const result = item.test_result || {};
+      const count = result.tests_total == null ? '' : String(result.tests_total) + ' tests · ' + String(result.tests_passed || 0) + ' passed · ' + String(result.tests_failed || 0) + ' failed';
+      return '<div class="retry-row"><span class="state-pill ' + stateClass(item.status || result.status) + '">' + esc(statusText(item.status || result.status)) + '</span><div><code>' + esc(item.python_path || 'automatic Python') + '</code><p class="hint">' + esc(count || item.error || item.test_command || '') + '</p></div><span class="hint">' + esc(fmtTime(item.created_at)) + '</span></div>';
+    }).join('') + '</div>';
   }
   function renderDiff(diff) {
     if (!diff) return '';
@@ -368,11 +384,24 @@
     return {
       type: 'repair', issue: $('repair-issue').value.trim(), method: $('repair-method').value,
       revision: $('repair-revision').value, testCommand: $('repair-test-command').value,
+      testPythonPath: $('repair-test-python').value,
       targetTests: $('repair-target-tests').value, regressionTests: $('repair-regression-tests').value,
       maxAttempts: Number($('repair-attempts').value), codexTimeout: Number($('repair-codex-timeout').value),
       testTimeout: Number($('repair-test-timeout').value), contextBudgetTokens: Number($('repair-context-budget').value),
       topK: Number($('repair-topk').value)
     };
+  }
+  function fillRepairForm(request) {
+    if (!request) return;
+    if (request.issue) $('repair-issue').value = request.issue;
+    const method = String(request.method || '').toUpperCase();
+    if (['A', 'B', 'C', 'D', 'E'].includes(method)) $('repair-method').value = method;
+    $('repair-revision').value = String(request.revision || 'HEAD').toUpperCase() === 'WORKTREE' ? 'WORKTREE' : 'HEAD';
+    $('repair-test-command').value = request.test_command || '';
+    $('repair-test-python').value = request.test_python_path || '';
+    $('repair-target-tests').value = (request.target_tests || []).join('\n');
+    $('repair-regression-tests').value = (request.regression_tests || []).join('\n');
+    if (request.test_timeout_seconds) $('repair-test-timeout').value = String(request.test_timeout_seconds);
   }
 
   document.querySelectorAll('.tab').forEach(node => node.addEventListener('click', () => setTab(node.dataset.tab)));
@@ -394,6 +423,16 @@
     if (action === 'rollbackPatch') { post('rollbackPatch', { taskId: target.dataset.taskId }); return; }
     if (action === 'rejectPatch') { post('rejectPatch', { taskId: target.dataset.taskId }); return; }
     if (action === 'openTestLog') { post('openTestLog', { taskId: target.dataset.taskId, attempt: Number(target.dataset.attempt || 1) }); return; }
+    if (action === 'retryTests') {
+      const config = collectRepair();
+      post('retryTests', {
+        taskId: target.dataset.taskId,
+        testCommand: config.testCommand, testPythonPath: config.testPythonPath,
+        targetTests: config.targetTests, regressionTests: config.regressionTests,
+        testTimeout: config.testTimeout,
+      });
+      return;
+    }
     if (action === 'loadTask') { post('loadTask', { taskId: target.dataset.taskId }); setTab('repair'); return; }
     if (action === 'rerunSearch') { $('search-query').value = target.dataset.query || ''; $('search-method').value = target.dataset.method || 'D'; $('search-revision').value = target.dataset.revision || 'HEAD'; setTab('search'); app.searchLoading = true; renderSearch(); post('search', collectSearch()); return; }
   });
@@ -437,7 +476,10 @@
       case 'trust': app.trust = Boolean(message.trusted); renderTrust(); save(); break;
       case 'searchLoading': app.searchLoading = Boolean(message.loading); els.searchButton.disabled = app.searchLoading; renderSearch(); break;
       case 'searchResults': app.search = message.data; app.searchLoading = false; els.searchButton.disabled = false; renderSearch(); save(); break;
-      case 'task': app.task = message.data; app.events = message.events || []; app.patch = message.patch || null; app.tests = message.tests || []; app.busy.repair = false; renderRepair(); save(); break;
+      case 'task':
+        app.task = message.data; app.events = message.events || []; app.patch = message.patch || null; app.tests = message.tests || []; app.testRetries = message.testRetries || []; app.busy.repair = false;
+        if (message.syncForm && message.request) fillRepairForm(message.request);
+        renderRepair(); save(); break;
       case 'taskEvent': if (!app.task || app.task.task_id === message.taskId) { app.events.push(message.event); app.events = app.events.slice(-220); renderRepair(); save(); } break;
       case 'history': app.history = message.data || []; renderHistory(); save(); break;
       case 'patchApplied': if (app.task) { app.task.apply = message.data; renderRepair(); save(); } toast('Patch applied. A rollback backup was recorded.', 'success'); break;

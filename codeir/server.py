@@ -18,6 +18,7 @@ from app.product_models import (
     IndexRequest,
     RegisterProjectRequest,
     RepairRequest,
+    RetryTestsRequest,
     RollbackRequest,
     SearchRequest as ProductSearchRequest,
 )
@@ -29,7 +30,7 @@ from codeir.gitrepo import GitError, git_version
 from codeir.indexing import IndexManager, IndexNotReady, index_manager
 from codeir.patches import PatchError, PatchService, patch_service
 from codeir.projects import ProjectError, ProjectRegistry, registry
-from codeir.repair import CodexNotReady, RepairManager, repair_manager
+from codeir.repair import CodexNotReady, RepairManager, TestRetryError, repair_manager
 from codeir.search import METHOD_DESCRIPTIONS, METHOD_LABELS, METHODS, evidence_pack, search
 from codeir.tasks import SearchHistoryStore, TaskError, TaskStore, search_history, task_store
 from codeir.testing import run_tests
@@ -94,6 +95,10 @@ def create_app(
     @app.exception_handler(GitError)
     async def git_error(_request: Request, exc: GitError):
         return JSONResponse({"detail": str(exc)}, status_code=400)
+
+    @app.exception_handler(TestRetryError)
+    async def test_retry_error(_request: Request, exc: TestRetryError):
+        return JSONResponse({"detail": str(exc)}, status_code=exc.status)
 
     @app.get("/", response_class=HTMLResponse)
     async def root():
@@ -276,6 +281,19 @@ def create_app(
         if result is None:
             raise HTTPException(404, "test result is not available for this attempt")
         return result
+
+    @app.get("/api/tasks/{task_id}/test-retries")
+    async def task_test_retries(task_id: str):
+        task = task_service.get(task_id)
+        return task.get("test_retries") or []
+
+    @app.post("/api/tasks/{task_id}/tests/retry")
+    async def retry_task_tests(
+        task_id: str, body: RetryTestsRequest,
+        trusted: str | None = Header(default=None, alias="x-codeir-workspace-trusted"),
+    ):
+        _require_trust(trusted)
+        return repairs.retry_tests(task_id, body.model_dump(exclude_unset=True))
 
     @app.get("/api/tasks/{task_id}/patch")
     async def task_patch(task_id: str):

@@ -458,3 +458,200 @@ def test_manual_test_endpoint_runs_worktree_and_commit(project: dict, tmp_path: 
         assert result['tests_total'] >= 2
         assert result['status'] == 'failed'
         assert result['tests_failed'] >= 1
+
+
+def test_python_path_translation_windows_wsl(monkeypatch):
+    from types import SimpleNamespace
+
+    from codeir import testing as testing_module
+
+    posix_host = SimpleNamespace(name="posix", sep="/", altsep=None, path=os.path, environ=os.environ)
+    monkeypatch.setattr(testing_module, "os", posix_host)
+    workspace = Path("/tmp/codeir-ws")
+    assert testing_module.backend_python_path(r"C:\Python\python.exe", workspace) == "/mnt/c/Python/python.exe"
+    assert testing_module.backend_python_path("/mnt/d/venvs/ir/bin/python", workspace) == "/mnt/d/venvs/ir/bin/python"
+    assert testing_module.backend_python_path(".venv/bin/python", workspace) == "/tmp/codeir-ws/.venv/bin/python"
+
+    windows_host = SimpleNamespace(name="nt", sep="\\", altsep="/", path=os.path, environ=os.environ)
+    monkeypatch.setattr(testing_module, "os", windows_host)
+    assert testing_module.backend_python_path("/mnt/d/venvs/ir/bin/python", Path(r"C:\ws")) == r"D:\venvs\ir\bin\python"
+    assert testing_module.backend_python_path(r"C:\Python\python.exe", Path(r"C:\ws")) == r"C:\Python\python.exe"
+
+
+def test_python_selection_prefers_project_and_backend_config(project: dict, tmp_path: Path, monkeypatch):
+    from types import SimpleNamespace
+
+    from codeir import testing as testing_module
+
+    workspace = tmp_path / "ws"
+    workspace.mkdir()
+    config = workspace / ".codeir.json"
+    config.write_text(json.dumps({"test_python_path": sys.executable}), encoding="utf-8")
+    selected = testing_module.resolve_test_python(workspace)
+    assert selected["available"] is True
+    assert selected["path"] == sys.executable
+    assert selected["source"] == "project configuration"
+    config.unlink()
+
+    (workspace / "pyproject.toml").write_text(
+        f"[tool.codeir]\npython_path = {json.dumps(sys.executable)}\n", encoding="utf-8",
+    )
+    selected = testing_module.resolve_test_python(workspace)
+    assert selected["available"] is True
+    assert selected["path"] == sys.executable
+    assert selected["source"] == "project configuration"
+    (workspace / "pyproject.toml").unlink()
+
+    venv_python = workspace / (".venv/Scripts/python.exe" if os.name == "nt" else ".venv/bin/python")
+    venv_python.parent.mkdir(parents=True)
+    venv_python.write_text("placeholder", encoding="utf-8")
+    backend_python = str(tmp_path / "backend-venv" / "python")
+    calls = []
+
+    def fake_validate(path, *, require_pytest):
+        calls.append((path, require_pytest))
+        if Path(path) == venv_python:
+            return {
+                "available": False, "path": path,
+                "error": "pytest is not installed in this Python environment",
+            }
+        return {
+            "available": True, "path": path, "error": None,
+            "python_version": "3.12.0", "pytest_version": "9.2.0",
+        }
+
+    monkeypatch.setattr(testing_module, "_validate_python", fake_validate)
+    monkeypatch.setattr(testing_module, "settings", SimpleNamespace(test_python_path=backend_python))
+    selected = testing_module.resolve_test_python(workspace)
+    assert selected["available"] is True
+    assert selected["path"] == backend_python
+    assert selected["source"] == "backend configuration"
+    assert calls[0] == (str(venv_python), True)
+
+
+def test_preflight_validates_python_and_collects_tests(project: dict, tmp_path: Path):
+    from codeir.testing import preflight_test_environment
+
+    ready = preflight_test_environment(
+        project["root"], "{python} -m pytest -q",
+        target_tests=["tests/test_calculator.py::test_add"],
+        regression_tests=["tests/test_calculator.py::test_divide"],
+    )
+    assert ready["available"] is True
+    assert ready["status"] == "ready"
+    assert ready["path"] == sys.executable
+    assert ready["collect_exit_code"] == 0
+    assert "2 tests collected" in str(ready.get("collect_output") or "")
+
+    missing = preflight_test_environment(
+        project["root"], "{python} -m pytest -q",
+        python_path=str(tmp_path / "no-such-python"),
+    )
+    assert missing["available"] is False
+    assert missing["status"] == "environment_error"
+    assert "no-such-python" in str(missing.get("error") or "")
+
+
+def test_preflight_blocks_codex_before_patch_generation(project: dict, tmp_path: Path):
+    projects = ProjectRegistry(tmp_path / "registry")
+    record = projects.register(str(project["root"]))
+    bus = EventBus(tmp_path / "events")
+    indexes = IndexManager(projects=projects, data_dir=tmp_path / "indexes")
+    indexes.start(record["project_id"], project["head"], include_dense=False)
+    _wait(indexes, record["project_id"], project["head"])
+    tasks = TaskStore(tmp_path / "tasks")
+    codex = RetryCodex()
+    repairs = RepairManager(projects=projects, indexes=indexes, tasks=tasks, bus=bus, codex=codex)
+    task = repairs.create(record["project_id"], {
+        "issue": "The add function subtracts numbers instead of adding them.",
+        "method": "C", "revision": project["head"], "top_k": 6,
+        "test_command": "{python} -m pytest -q {targets} {regression}",
+        "test_python_path": str(tmp_path / "missing-python"),
+        "target_tests": ["tests/test_calculator.py::test_add"],
+        "regression_tests": ["tests/test_calculator.py::test_divide"],
+        "max_attempts": 1, "codex_timeout_seconds": 120, "test_timeout_seconds": 120,
+        "context_budget_tokens": 1600,
+    })
+    final = _wait_task(tasks, task["task_id"])
+    assert codex.calls == 0
+    assert final["status"] == "failed"
+    assert final["outcome"] == "environment_error"
+    assert final["test_preflight"]["status"] == "environment_error"
+    assert (tasks.task_dir(task["task_id"]) / "test_preflight.json").exists()
+    events = bus.read(f"task:{task['task_id']}")
+    assert any(event["type"] == "repair.test_preflight" for event in events)
+
+
+def test_retry_tests_reuses_patch_without_codex(project: dict, tmp_path: Path):
+    projects = ProjectRegistry(tmp_path / "registry")
+    record = projects.register(str(project["root"]))
+    repository = projects.project(record["project_id"])["repository"]
+    revision = repository.resolve(project["head"])
+    tasks = TaskStore(tmp_path / "tasks")
+    bus = EventBus(tmp_path / "events")
+    codex = RetryCodex()
+    repairs = RepairManager(projects=projects, tasks=tasks, bus=bus, codex=codex)
+    task = tasks.create(record["project_id"], {
+        "issue": "The add function subtracts numbers instead of adding them.",
+        "method": "C", "revision": project["head"], "top_k": 6,
+        "test_command": "{python} -m pytest -q {targets} {regression}",
+        "target_tests": ["tests/test_calculator.py::test_add"],
+        "regression_tests": ["tests/test_calculator.py::test_divide"],
+        "test_timeout_seconds": 120,
+    }, revision)
+    task_dir = tasks.task_dir(task["task_id"])
+    scratch = tmp_path / "scratch"
+    prepare_workspace(project["root"], revision, scratch)
+    file = scratch / "sample" / "calculator.py"
+    file.write_text(file.read_text().replace("return a - b", "return a + b"), encoding="utf-8")
+    patch = capture_patch(scratch)
+    patch_path = task_dir / "patch.diff"
+    patch_path.write_text(patch["patch"], encoding="utf-8")
+    tasks.update(
+        task["task_id"], status="completed", outcome="environment_error", phase="completed",
+        final_patch={"path": str(patch_path), "present": True, "lines": patch["patch_lines"],
+                     "bytes": patch["patch_bytes"], "files": patch["changed_files"]},
+    )
+
+    app = create_app(projects=projects, tasks=tasks, repairs=repairs, bus=bus)
+    client = TestClient(app)
+    denied = client.post(f"/api/tasks/{task['task_id']}/tests/retry", json={})
+    assert denied.status_code == 403
+    response = client.post(
+        f"/api/tasks/{task['task_id']}/tests/retry",
+        headers={"X-CodeIR-Workspace-Trusted": "true"},
+        json={"test_python_path": sys.executable},
+    )
+    assert response.status_code == 200, response.text
+    final = _wait_task(tasks, task["task_id"])
+    assert codex.calls == 0
+    assert final["status"] == "completed", json.dumps(final, indent=2)
+    assert final["outcome"] == "repaired"
+    assert final["latest_test"]["status"] == "passed"
+    assert final["latest_test"]["tests_total"] >= 2
+    assert final["latest_test"]["python_path"] == sys.executable
+    assert len(final["test_retries"]) == 1 and final["test_retries"][0]["status"] == "passed"
+    assert patch_path.read_text(encoding="utf-8") == patch["patch"]
+    listed = client.get(f"/api/tasks/{task['task_id']}/test-retries").json()
+    assert len(listed) == 1 and listed[0]["status"] == "passed"
+
+
+def test_capture_patch_normalizes_crlf_to_baseline_lf(project: dict, tmp_path: Path):
+    projects = ProjectRegistry(tmp_path / "registry")
+    record = projects.register(str(project["root"]))
+    revision = projects.project(record["project_id"])["repository"].resolve(project["head"])
+    workspace = tmp_path / "crlf-workspace"
+    prepare_workspace(project["root"], revision, workspace)
+    path = workspace / "sample" / "calculator.py"
+    content = path.read_text(encoding="utf-8").replace("return a - b", "return a + b")
+    path.write_bytes(content.replace("\n", "\r\n").encode("utf-8"))
+    assert b"\r\n" in path.read_bytes()
+
+    capture = capture_patch(workspace)
+    assert "\r" not in capture["patch"]
+    assert capture["patch_lines"] < 14
+    assert "-    return a - b" in capture["patch"]
+    assert "+    return a + b" in capture["patch"]
+    assert "-def add(a, b):" not in capture["patch"]
+    assert b"\r\n" not in path.read_bytes()
+    assert capture["changed_files"] == ["sample/calculator.py"]

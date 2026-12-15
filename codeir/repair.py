@@ -6,6 +6,7 @@ import shutil
 import threading
 import time
 import traceback
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -16,8 +17,8 @@ from codeir.indexing import IndexManager, IndexNotReady, index_manager
 from codeir.projects import ProjectRegistry, registry
 from codeir.search import evidence_pack, search, supplemental_query
 from codeir.tasks import TaskStore, task_store
-from codeir.testing import run_tests
-from codeir.util import atomic_write_json, now_iso, read_json
+from codeir.testing import preflight_test_environment, run_tests
+from codeir.util import atomic_write_json, now_iso, read_json, run_command
 from codeir.workspace import WorkspaceError, prepare_workspace
 from scripts.feedback.feedback import feedback_text
 from scripts.repair.attribution import classify
@@ -68,6 +69,48 @@ class RepairManager:
         task = self.tasks.update(task_id, cancel_requested=True)
         self.bus.emit(f"task:{task_id}", "task.cancel_requested", {"task_id": task_id})
         return task
+
+    def retry_tests(self, task_id: str, changes: dict) -> dict:
+        """Re-run an existing patch without invoking Codex or retrieval again."""
+        task = self.tasks.get(task_id)
+        if task.get("status") not in {"completed", "failed"}:
+            raise TestRetryError("tests can only be retried after a task has finished", status=409)
+        if task.get("retry_requested_at"):
+            raise TestRetryError("a test retry is already running", status=409)
+        patch_file = self.tasks.task_dir(task_id) / "patch.diff"
+        if not patch_file.exists() or not patch_file.read_text(encoding="utf-8", errors="replace").strip():
+            raise TestRetryError("this task has no patch to verify")
+        request = dict(task.get("request") or {})
+        for key in ("test_command", "test_python_path", "target_tests", "regression_tests"):
+            if key in changes:
+                request[key] = changes[key]
+        if "test_timeout_seconds" in changes:
+            request["test_timeout_seconds"] = changes["test_timeout_seconds"]
+        retry_id = uuid.uuid4().hex
+        retries = list(task.get("test_retries") or [])
+        retry_record = {
+            "retry_id": retry_id, "status": "queued", "created_at": now_iso(),
+            "request": {
+                key: request.get(key) for key in (
+                    "test_command", "test_python_path", "target_tests",
+                    "regression_tests", "test_timeout_seconds",
+                )
+            },
+            "test_command": request.get("test_command"),
+            "test_python_path": request.get("test_python_path"),
+        }
+        retries.append(retry_record)
+        updated = self.tasks.update(
+            task_id, request=request, status="queued", phase="testing_retry", progress=98,
+            message="Retrying tests against the existing patch", test_retries=retries,
+            retry_requested_at=now_iso(), cancel_requested=False,
+        )
+        self.bus.emit(f"task:{task_id}", "repair.tests.retry_requested", {
+            "retry_id": retry_id, "test_command": request.get("test_command"),
+            "test_python_path": request.get("test_python_path"),
+        })
+        self.pool.submit(self._retry_tests, task_id, retry_id)
+        return updated
 
     def _cancelled_now(self, task_id: str) -> bool:
         with self._lock:
@@ -131,6 +174,29 @@ class RepairManager:
             task = self.tasks.update(task_id, workspace=workspace_info)
             self.bus.emit(f"task:{task_id}", "repair.workspace.ready", workspace_info)
 
+            self._phase(task_id, "preflight", 22, "Checking Python and pytest before Codex")
+            test_preflight = preflight_test_environment(
+                workspace, request.get("test_command"),
+                target_tests=request.get("target_tests") or [],
+                regression_tests=request.get("regression_tests") or [],
+                python_path=request.get("test_python_path"),
+                timeout=int(request.get("test_timeout_seconds", 1200)),
+            )
+            atomic_write_json(task_dir / "test_preflight.json", test_preflight)
+            self.bus.emit(f"task:{task_id}", "repair.test_preflight", {
+                "status": test_preflight.get("status"), "available": test_preflight.get("available"),
+                "python_path": test_preflight.get("path"), "source": test_preflight.get("source"),
+                "python_version": test_preflight.get("python_version"),
+                "pytest_version": test_preflight.get("pytest_version"),
+                "message": test_preflight.get("message") or test_preflight.get("error"),
+            })
+            task = self.tasks.update(task_id, test_preflight=test_preflight)
+            if not test_preflight.get("available"):
+                raise TestEnvironmentNotReady(
+                    test_preflight.get("error") or test_preflight.get("collect_output")
+                    or "Python test environment is unavailable"
+                )
+
             preflight = self.codex.preflight()
             if not preflight.get("available"):
                 raise CodexNotReady(preflight.get("version") or "Codex executable is unavailable")
@@ -174,6 +240,7 @@ class RepairManager:
                     regression_tests=request.get("regression_tests") or [],
                     timeout=int(request.get("test_timeout_seconds", 1200)),
                     output_path=attempt_dir / "tests.log",
+                    python_path=request.get("test_python_path"),
                     cancel_check=lambda: self._cancelled_now(task_id),
                 )
                 test_seconds = round(time.perf_counter() - test_started, 3)
@@ -254,6 +321,8 @@ class RepairManager:
             )
         except CodexNotReady as exc:
             self._fail(task_id, task_dir, "codex_unavailable", str(exc), started)
+        except TestEnvironmentNotReady as exc:
+            self._fail(task_id, task_dir, "environment_error", str(exc), started)
         except TaskCancelled:
             self._cancel(task, task_dir, started)
         except IndexNotReady as exc:
@@ -261,6 +330,142 @@ class RepairManager:
         except BaseException as exc:
             self._fail(task_id, task_dir, "error", f"{type(exc).__name__}: {exc}", started,
                        detail=traceback.format_exc(limit=8))
+
+    def _retry_tests(self, task_id: str, retry_id: str) -> None:
+        task = self.tasks.get(task_id)
+        task_dir = self.tasks.task_dir(task_id)
+        started = time.perf_counter()
+        try:
+            request = task.get("request") or {}
+            patch_file = task_dir / "patch.diff"
+            patch = patch_file.read_text(encoding="utf-8", errors="replace") if patch_file.exists() else ""
+            if not patch.strip():
+                raise TestRetryError("this task has no patch to verify")
+            workspace = self._retry_workspace(task, task_dir)
+            self._phase(task_id, "preflight", 98, "Checking the corrected test environment")
+            preflight = preflight_test_environment(
+                workspace, request.get("test_command"),
+                target_tests=request.get("target_tests") or [],
+                regression_tests=request.get("regression_tests") or [],
+                python_path=request.get("test_python_path"),
+                timeout=int(request.get("test_timeout_seconds", 1200)),
+            )
+            atomic_write_json(task_dir / "test_preflight.json", preflight)
+            self.tasks.update(task_id, test_preflight=preflight)
+            self.bus.emit(f"task:{task_id}", "repair.test_preflight", {
+                "retry_id": retry_id, "status": preflight.get("status"),
+                "available": preflight.get("available"), "python_path": preflight.get("path"),
+                "source": preflight.get("source"), "message": preflight.get("message") or preflight.get("error"),
+            })
+            if not preflight.get("available"):
+                raise TestEnvironmentNotReady(
+                    preflight.get("error") or preflight.get("collect_output") or "test environment is unavailable"
+                )
+            self._phase(task_id, "testing", 99, "Retrying tests against the existing patch")
+            retry_dir = task_dir / "test-retries" / retry_id
+            retry_dir.mkdir(parents=True, exist_ok=True)
+            test_result = run_tests(
+                workspace, request.get("test_command"),
+                target_tests=request.get("target_tests") or [],
+                regression_tests=request.get("regression_tests") or [],
+                timeout=int(request.get("test_timeout_seconds", 1200)),
+                output_path=retry_dir / "tests.log",
+                python_path=request.get("test_python_path"),
+                cancel_check=lambda: self._cancelled_now(task_id),
+            )
+            test_result["retry_id"] = retry_id
+            atomic_write_json(retry_dir / "tests.json", test_result)
+            self.bus.emit(f"task:{task_id}", "repair.tests.retry_finished", {
+                "retry_id": retry_id, "status": test_result.get("status"),
+                "tests_total": test_result.get("tests_total"),
+                "tests_passed": test_result.get("tests_passed"),
+                "tests_failed": test_result.get("tests_failed"),
+                "python_path": test_result.get("python_path"),
+                "python_source": test_result.get("python_source"),
+            })
+            task = self.tasks.get(task_id)
+            retries = list(task.get("test_retries") or [])
+            for item in retries:
+                if item.get("retry_id") == retry_id:
+                    item.update({
+                        "status": test_result.get("status"), "finished_at": now_iso(),
+                        "tests_total": test_result.get("tests_total"),
+                        "tests_passed": test_result.get("tests_passed"),
+                        "tests_failed": test_result.get("tests_failed"),
+                        "seconds": test_result.get("seconds"),
+                        "python_path": test_result.get("python_path"),
+                        "python_source": test_result.get("python_source"),
+                        "test_result": test_result,
+                    })
+            passed = test_result.get("status") == "passed"
+            if test_result.get("status") == "cancelled":
+                return self._cancel(task, task_dir, started)
+            status = test_result.get("status")
+            if passed:
+                outcome = "repaired"
+            elif status == "environment_error":
+                outcome = "environment_error"
+            elif status == "timeout":
+                outcome = "test_timeout"
+            elif status == "not_executed":
+                outcome = "patch_generated_unverified"
+            else:
+                outcome = "tests_failed"
+            self.tasks.update(
+                task_id, status="completed", phase="completed", progress=100,
+                outcome=outcome, latest_outcome=outcome, message=_outcome_message(outcome),
+                finished_at=now_iso(), test_retries=retries,
+                latest_test=test_result, retry_requested_at=None,
+                error=None, error_detail=None,
+            )
+            self.bus.emit(f"task:{task_id}", "task.completed", {
+                "task_id": task_id, "outcome": outcome, "retry_id": retry_id,
+                "patch": task.get("final_patch"),
+            })
+        except TestEnvironmentNotReady as exc:
+            self._retry_failed(task_id, retry_id, "environment_error", str(exc), started)
+        except TestRetryError as exc:
+            self._retry_failed(task_id, retry_id, "error", str(exc), started)
+        except BaseException as exc:
+            self._retry_failed(task_id, retry_id, "error", f"{type(exc).__name__}: {exc}", started)
+
+    def _retry_workspace(self, task: dict, task_dir: Path) -> Path:
+        recorded = (task.get("workspace") or {}).get("workspace")
+        workspace = Path(recorded) if recorded else self._workspace_path(task["task_id"], task_dir)
+        if workspace.exists():
+            shutil.rmtree(workspace)
+        project = self.projects.project(task["project_id"])
+        prepare_workspace(project["path"], task["revision"], workspace)
+        patch_file = task_dir / "patch.diff"
+        apply = run_command(
+            ["git", "-C", str(workspace), "apply", "--binary", "--whitespace=nowarn", str(patch_file)],
+            timeout=180,
+        )
+        if apply["exit_code"] != 0:
+            raise TestRetryError(apply["stderr"] or "existing patch no longer applies to its baseline")
+        return workspace
+
+    def _retry_failed(self, task_id: str, retry_id: str, outcome: str, message: str, started: float) -> None:
+        task = self.tasks.get(task_id)
+        retries = list(task.get("test_retries") or [])
+        for item in retries:
+            if item.get("retry_id") == retry_id:
+                item.update({
+                    "status": outcome, "finished_at": now_iso(), "error": message,
+                    "seconds": round(time.perf_counter() - started, 2),
+                    "test_result": {
+                        "status": outcome, "executed": False, "error": message,
+                        "retry_id": retry_id,
+                    },
+                })
+        self.tasks.update(
+            task_id, status="completed", phase="completed", progress=100,
+            outcome=outcome, latest_outcome=outcome, message=_outcome_message(outcome), test_retries=retries,
+            finished_at=now_iso(), retry_requested_at=None, latest_test_error=message,
+        )
+        self.bus.emit(f"task:{task_id}", "repair.tests.retry_failed", {
+            "retry_id": retry_id, "status": outcome, "message": message,
+        })
 
     def _workspace_path(self, task_id: str, task_dir: Path) -> Path:
         """Pick a workspace root the Codex process itself can operate in.
@@ -347,6 +552,7 @@ class RepairManager:
         self.tasks.update(
             task_id, status="cancelled", phase="cancelled", progress=100,
             outcome="cancelled", message="Cancelled by user", finished_at=now_iso(),
+            retry_requested_at=None,
             timing={"total_seconds": round(time.perf_counter() - started, 2)},
         )
         self.bus.emit(f"task:{task_id}", "task.cancelled", {"task_id": task_id})
@@ -435,6 +641,16 @@ def _merge_packs(first: dict, second: dict) -> dict:
 
 class CodexNotReady(RuntimeError):
     pass
+
+
+class TestEnvironmentNotReady(RuntimeError):
+    pass
+
+
+class TestRetryError(RuntimeError):
+    def __init__(self, message: str, *, status: int = 409):
+        super().__init__(message)
+        self.status = status
 
 
 class TaskCancelled(RuntimeError):

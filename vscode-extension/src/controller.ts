@@ -140,12 +140,15 @@ export class WorkbenchController implements vscode.Disposable {
         case 'cancelRepair':
           if (this.currentTask) { await this.api.post(`/api/tasks/${encodeURIComponent(String(this.currentTask.task_id))}/cancel`); }
           break;
+        case 'retryTests':
+          await this.retryTests(String(message.taskId || this.currentTask?.task_id || ''), message);
+          break;
         case 'pollTask':
           if (message.taskId) { await this.loadTask(String(message.taskId)); }
           else if (this.currentTask) { await this.loadTask(String(this.currentTask.task_id)); }
           break;
         case 'loadTask':
-          await this.loadTask(String(message.taskId));
+          await this.loadTask(String(message.taskId), true);
           break;
         case 'openLocation':
           await openCodeLocation(this.fileProvider, {
@@ -247,6 +250,7 @@ export class WorkbenchController implements vscode.Disposable {
       method: String(message.method || 'D'),
       revision: String(message.revision || 'HEAD'),
       test_command: String(message.testCommand || '').trim() || null,
+      test_python_path: String(message.testPythonPath || '').trim() || null,
       target_tests: split(message.targetTests),
       regression_tests: split(message.regressionTests),
       max_attempts: Number(message.maxAttempts || 2),
@@ -259,7 +263,7 @@ export class WorkbenchController implements vscode.Disposable {
     await this.attachTask(task);
   }
 
-  private async loadTask(taskId: string): Promise<void> {
+  private async loadTask(taskId: string, syncForm = false): Promise<void> {
     const task = await this.api.get<Json>(`/api/tasks/${encodeURIComponent(taskId)}`);
     const events = await this.api.get<Json[]>(`/api/tasks/${encodeURIComponent(taskId)}/events/history`);
     let patch: Json | undefined;
@@ -272,9 +276,14 @@ export class WorkbenchController implements vscode.Disposable {
         tests.push(await this.api.get<Json>(`/api/tasks/${encodeURIComponent(taskId)}/tests?attempt=${Number(attempt.attempt)}`));
       } catch { /* Test result is optional for cancelled or unavailable attempts. */ }
     }
+    const testRetries: Json[] = [];
+    for (const retry of (task.test_retries as Json[] | undefined) ?? []) {
+      const result = retry.test_result as Json | undefined;
+      if (result) { testRetries.push(result); }
+    }
     this.currentTask = task;
     this.eventCursor = events.reduce((max, event) => Math.max(max, Number(event.seq || 0)), 0);
-    await this.post({ type: 'task', data: task, events, patch, tests });
+    await this.post({ type: 'task', data: task, events, patch, tests, testRetries, request: task.request, syncForm });
     if (!['completed', 'failed', 'cancelled', 'rejected'].includes(String(task.status))) {
       this.startStream(taskId);
     }
@@ -311,6 +320,21 @@ export class WorkbenchController implements vscode.Disposable {
         }
       }
     })();
+  }
+
+  private async retryTests(taskId: string, message: Json): Promise<void> {
+    if (!taskId) { throw new Error('Load a repair task before retrying tests.'); }
+    if (!vscode.workspace.isTrusted) { throw new Error('Workspace trust is required to run tests.'); }
+    const split = (value: unknown): string[] => String(value || '').split(/[\n,]/).map(item => item.trim()).filter(Boolean);
+    const body = {
+      test_command: String(message.testCommand || '').trim() || null,
+      test_python_path: String(message.testPythonPath || '').trim() || null,
+      target_tests: split(message.targetTests),
+      regression_tests: split(message.regressionTests),
+      test_timeout_seconds: Number(message.testTimeout || 1200),
+    };
+    await this.api.post(`/api/tasks/${encodeURIComponent(taskId)}/tests/retry`, body);
+    await this.loadTask(taskId);
   }
 
   private async applyPatch(taskId: string): Promise<void> {
@@ -395,7 +419,7 @@ function defaultTestCommand(): string {
   const configured = vscode.workspace.getConfiguration('codeir').get<string>('test.command', '').trim();
   if (configured) { return configured; }
   // A plain pytest invocation works for most Python projects opened as a folder.
-  return 'python -m pytest -q {targets} {regression}';
+  return '{python} -m pytest -q {targets} {regression}';
 }
 
 function sleep(ms: number): Promise<void> { return new Promise(resolve => setTimeout(resolve, ms)); }

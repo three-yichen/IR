@@ -235,6 +235,8 @@ function buildBackendEnvironment(config, transport) {
     const token = config.get('backend.apiToken', '').trim();
     const dataDir = config.get('backend.dataDir', '').trim();
     const codex = config.get('codex.path', '').trim();
+    const backendPython = config.get('backend.pythonPath', '').trim();
+    const testPython = config.get('test.pythonPath', '').trim() || backendPython;
     const model = config.get('codex.model', '').trim();
     const dense = config.get('dense.model', '').trim();
     if (token) {
@@ -245,6 +247,12 @@ function buildBackendEnvironment(config, transport) {
     }
     if (codex) {
         entries.push(['CODEIR_CODEX', transport === 'wsl' ? toWslPath(codex) : codex]);
+    }
+    if (backendPython) {
+        entries.push(['CODEIR_PYTHON', transport === 'wsl' ? toWslPath(backendPython) : backendPython]);
+    }
+    if (testPython) {
+        entries.push(['CODEIR_TEST_PYTHON', transport === 'wsl' ? toWslPath(testPython) : testPython]);
     }
     if (model) {
         entries.push(['CODEIR_CODEX_MODEL', model]);
