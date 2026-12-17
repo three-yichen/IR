@@ -1,0 +1,16 @@
+{
+  "attempt": 1,
+  "action": "REVISE_PATCH",
+  "should_retrieve": false,
+  "reason": "patch-only retry; current evidence is retained",
+  "attribution": {
+    "category": "RETRIEVAL_GAP",
+    "confidence": 0.62,
+    "evidence": [
+      "source patch does not overlap supplied retrieval evidence",
+      "changed: lib/matplotlib/mpl-data/images/back-symbolic.svg, lib/matplotlib/mpl-data/images/filesave-symbolic.svg, lib/matplotlib/mpl-data/images/forward-symbolic.svg",
+      "retrieved: lib/matplotlib/backends/backend_cairo.py, lib/matplotlib/textpath.py, lib/matplotlib/legend.py"
+    ],
+    "suggested_action": "consider one bounded supplemental retrieval"
+  }
+}

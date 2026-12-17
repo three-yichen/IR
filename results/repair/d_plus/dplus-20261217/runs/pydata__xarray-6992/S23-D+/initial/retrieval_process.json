@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/three/ir-work/venvs/swerank/bin/python",
+    "-m",
+    "scripts.s23.stage2_3_retrieval",
+    "--case-id",
+    "pydata__xarray-6992",
+    "--method",
+    "function",
+    "--out",
+    "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/pydata__xarray-6992/S23-D+/initial",
+    "--budget",
+    "5000",
+    "--attempt",
+    "1"
+  ],
+  "exit_code": 0,
+  "seconds": 11.3,
+  "stdout_tail": "{\"qid\": \"pydata__xarray-6992\", \"method\": \"function\", \"delivered\": 13, \"estimated_tokens\": 4942, \"seconds\": 9.185}\n",
+  "stderr_tail": "<All keys matched successfully>\n",
+  "timed_out": false
+}

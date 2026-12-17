@@ -104,6 +104,27 @@ def feedback_text(struct: dict, rank1_changed: list[str], rank1_paths: list[str]
     return "\n".join(lines)
 
 
+def concise_feedback_text(struct: dict, rank1_changed: list[str]) -> str:
+    """Keep the actionable test signals without replaying the full traceback."""
+    lines = []
+    if struct.get("failing_tests"):
+        lines.append("Failing tests: " + ", ".join(struct["failing_tests"][:6]))
+    if struct.get("messages"):
+        lines.append("Failure messages: " + " | ".join(struct["messages"][:3]))
+    frames = struct.get("traceback_frames") or []
+    compact_frames = []
+    for frame in frames[-5:]:
+        label = f"{frame['file']}:{frame['line']} in {frame['function']}"
+        if label not in compact_frames:
+            compact_frames.append(label)
+    if compact_frames:
+        lines.append("Traceback: " + " | ".join(compact_frames))
+    if rank1_changed:
+        lines.append("Previous patch files: " + ", ".join(rank1_changed[:8]))
+    lines.append("Revise only the source patch and retain the supplied evidence.")
+    return "\n".join(lines)
+
+
 def identifiers(struct: dict) -> list[str]:
     ids: list[str] = []
     for fr in struct["traceback_frames"]:

@@ -1,0 +1,16 @@
+{
+  "bug_id": "pydata__xarray-6992",
+  "arm": "S23-D+",
+  "round": 1,
+  "invocation_id": "dplus-20261217:pydata__xarray-6992:S23-D+:a1:6f631254717340a7945c858e8886f320",
+  "batch_id": "dplus-20261217",
+  "started_at": "2026-12-17T16:58:57+0800",
+  "model": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "soft_timeout_seconds": 480,
+  "hard_timeout_seconds": 600,
+  "label": "S23-D+-a1",
+  "workspace": "/mnt/f/IR/.ir_agent_workspaces/pydata__xarray-6992/S23-D+-a1-d96c6780cec14094aa16eb2125ec8777/repo",
+  "strategy": "D+",
+  "prompt_sha256": "d85c0efe31b02551ae36131ae58c2a0346b25c513586ce421159e8fa7eb76700"
+}

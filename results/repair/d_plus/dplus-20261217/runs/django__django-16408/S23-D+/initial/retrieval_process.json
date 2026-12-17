@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/three/ir-work/venvs/swerank/bin/python",
+    "-m",
+    "scripts.s23.stage2_3_retrieval",
+    "--case-id",
+    "django__django-16408",
+    "--method",
+    "function",
+    "--out",
+    "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/django__django-16408/S23-D+/initial",
+    "--budget",
+    "5000",
+    "--attempt",
+    "1"
+  ],
+  "exit_code": 0,
+  "seconds": 22.89,
+  "stdout_tail": "{\"qid\": \"django__django-16408\", \"method\": \"function\", \"delivered\": 12, \"estimated_tokens\": 4958, \"seconds\": 19.283}\n",
+  "stderr_tail": "<All keys matched successfully>\n",
+  "timed_out": false
+}

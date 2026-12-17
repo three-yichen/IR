@@ -1,0 +1,548 @@
+{
+  "qid": "sphinx-doc__sphinx-7501",
+  "repo": "sphinx-doc/sphinx",
+  "arm": "S23-D+",
+  "definition": {
+    "name": "S23-D+",
+    "retrieval": "function",
+    "failure_feedback": true,
+    "supplemental_retrieval": "selective",
+    "context_optimized": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "workspace": "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a1-22cc3653ba8e4b18b60497fe94e194ac/repo",
+      "repair_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.repair",
+          "--qid",
+          "sphinx-doc__sphinx-7501",
+          "--source-tree",
+          "/mnt/f/IR/IR/.scratch/stage2_1_src/sphinx-doc__sphinx-7501",
+          "--issue-file",
+          "/home/three/ir-work/feedback/issues/sphinx-doc__sphinx-7501.md",
+          "--workspace",
+          "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a1-22cc3653ba8e4b18b60497fe94e194ac/repo",
+          "--label",
+          "S23-D+-a1",
+          "--out",
+          "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-1",
+          "--timeout",
+          "600",
+          "--soft-timeout",
+          "480",
+          "--keep-workspace",
+          "--invocation-id",
+          "dplus-20261217:sphinx-doc__sphinx-7501:S23-D+:a1:80e543ab280d4c48ad4d5675236f473c",
+          "--round",
+          "1",
+          "--arm",
+          "S23-D+",
+          "--batch-id",
+          "dplus-20261217",
+          "--retrieval",
+          "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/initial/retrieval_d_plus.json",
+          "--d-plus"
+        ],
+        "exit_code": 0,
+        "seconds": 607.66,
+        "stdout_tail": "{\n \"qid\": \"sphinx-doc__sphinx-7501\",\n \"label\": \"S23-D+-a1\",\n \"seconds\": 600.91,\n \"timed_out\": true,\n \"exit_code\": -9,\n \"codex_status\": \"timeout_with_patch\",\n \"invocation\": {\n  \"bug_id\": \"sphinx-doc__sphinx-7501\",\n  \"arm\": \"S23-D+\",\n  \"round\": 1,\n  \"invocation_id\": \"dplus-20261217:sphinx-doc__sphinx-7501:S23-D+:a1:80e543ab280d4c48ad4d5675236f473c\",\n  \"batch_id\": \"dplus-20261217\",\n  \"started_at\": \"2026-12-17T16:36:59+0800\",\n  \"model\": \"gpt-6-sol\",\n  \"reasoning_effort\": \"medium\",\n  \"soft_timeout_seconds\": 480,\n  \"hard_timeout_seconds\": 600,\n  \"label\": \"S23-D+-a1\",\n  \"workspace\": \"/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a1-22cc3653ba8e4b18b60497fe94e194ac/repo\",\n  \"strategy\": \"D+\",\n  \"prompt_sha256\": \"aa1703b66554f29eaf57e9dc1ea7e13ca4685389b4f2ae2828d2d1aa53251f97\"\n },\n \"soft_timed_out\": true,\n \"hard_terminated\": true,\n \"patch_before_timeout\": true,\n \"usage\": {\n  \"input_tokens\": null,\n  \"cached_input_tokens\": null,\n  \"cache_write_input_tokens\": null,\n  \"output_tokens\": null,\n  \"reasoning_output_tokens\": null,\n  \"total_tokens\": null,\n  \"turns\": 0,\n  \"turn_started\": 1,\n  \"tool_calls\": 46,\n  \"usage_status\": \"missing_turn_completed\",\n  \"token_value_kind\": \"missing\",\n  \"raw_events\": 112,\n  \"json_parse_errors\": 13,\n  \"event_path\": \"/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-1/codex_events.jsonl\"\n },\n \"usage_records\": [],\n \"changed_files\": [\n  \"sphinx/domains/std.py\"\n ],\n \"patch_paths\": [\n  \"sphinx/domain\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "repair": {
+        "qid": "sphinx-doc__sphinx-7501",
+        "label": "S23-D+-a1",
+        "seconds": 600.91,
+        "timed_out": true,
+        "exit_code": -9,
+        "codex_status": "timeout_with_patch",
+        "invocation": {
+          "bug_id": "sphinx-doc__sphinx-7501",
+          "arm": "S23-D+",
+          "round": 1,
+          "invocation_id": "dplus-20261217:sphinx-doc__sphinx-7501:S23-D+:a1:80e543ab280d4c48ad4d5675236f473c",
+          "batch_id": "dplus-20261217",
+          "started_at": "2026-12-17T16:36:59+0800",
+          "model": "gpt-6-sol",
+          "reasoning_effort": "medium",
+          "soft_timeout_seconds": 480,
+          "hard_timeout_seconds": 600,
+          "label": "S23-D+-a1",
+          "workspace": "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a1-22cc3653ba8e4b18b60497fe94e194ac/repo",
+          "strategy": "D+",
+          "prompt_sha256": "aa1703b66554f29eaf57e9dc1ea7e13ca4685389b4f2ae2828d2d1aa53251f97"
+        },
+        "soft_timed_out": true,
+        "hard_terminated": true,
+        "patch_before_timeout": true,
+        "usage": {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "cache_write_input_tokens": null,
+          "output_tokens": null,
+          "reasoning_output_tokens": null,
+          "total_tokens": null,
+          "turns": 0,
+          "turn_started": 1,
+          "tool_calls": 46,
+          "usage_status": "missing_turn_completed",
+          "token_value_kind": "missing",
+          "raw_events": 112,
+          "json_parse_errors": 13,
+          "event_path": "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-1/codex_events.jsonl"
+        },
+        "usage_records": [],
+        "changed_files": [
+          "sphinx/domains/std.py"
+        ],
+        "patch_paths": [
+          "sphinx/domains/std.py"
+        ],
+        "event_paths": [],
+        "git_status_paths": [
+          "sphinx/domains/std.py"
+        ],
+        "events_without_git_change": [],
+        "git_changes_without_event": [
+          "sphinx/domains/std.py"
+        ],
+        "excluded_generated_paths": [],
+        "worktree_dirty": true,
+        "patch_bytes": 540,
+        "patch_lines": 13,
+        "prompt_chars": 17038,
+        "evidence_mode": "ir",
+        "context_file_limit": 10,
+        "context_files": [
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/application.py:Sphinx.__init__",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/changes.py:ChangesBuilder.write",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/std.py:make_glossary_term",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.handle_page",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/quickstart.py:ask_user",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/c.py:CObject.handle_signature",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/_epub_base.py:EpubBuilder.build_content",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/cpp.py:CPPObject.handle_signature",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/__init__.py:Builder.read",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/ext/autosectionlabel.py:register_sections_as_label",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/transforms/i18n.py:Locale.apply",
+          "file:sphinx/writers/html.py:None:None"
+        ],
+        "context_delivery_error": false,
+        "feedback_applied": false,
+        "model": "gpt-6-sol",
+        "model_requested": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a1-22cc3653ba8e4b18b60497fe94e194ac/repo",
+        "patch_path": "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-1/patch.diff"
+      },
+      "api_equivalent_cost": {
+        "token_value_kind": "missing",
+        "usd": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "official": {
+        "qid": "sphinx-doc__sphinx-7501",
+        "label": "S23-D+-a1",
+        "repo": "sphinx-doc/sphinx",
+        "modules": "tests/test_domain_std.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_domain_std.py",
+          "-v",
+          "-p",
+          "no:cacheprovider",
+          "--tb=long"
+        ],
+        "image": "fb-sphinx39:latest",
+        "image_resolution": {
+          "requested": "fb-sphinx39:latest",
+          "resolved": "fb-sphinx39:latest",
+          "source": "pinned_environment",
+          "image_id": "sha256:de66812908c38c375c3cbd4b356a90b7be0afe838106cde4fd2623deb875507c",
+          "repo_digests": [
+            "fb-sphinx39@sha256:de66812908c38c375c3cbd4b356a90b7be0afe838106cde4fd2623deb875507c"
+          ]
+        },
+        "exit_code": 1,
+        "seconds": 27.46,
+        "timed_out": false,
+        "fail_to_pass": {
+          "tests/test_domain_std.py::test_glossary": "failed"
+        },
+        "pass_to_pass_ran": {
+          "tests/test_domain_std.py::test_process_doc_handle_figure_caption": "passed",
+          "tests/test_domain_std.py::test_process_doc_handle_table_title": "passed",
+          "tests/test_domain_std.py::test_get_full_qualified_name": "passed",
+          "tests/test_domain_std.py::test_glossary_warning": "passed",
+          "tests/test_domain_std.py::test_glossary_comment": "passed",
+          "tests/test_domain_std.py::test_glossary_comment2": "passed",
+          "tests/test_domain_std.py::test_glossary_sorted": "passed",
+          "tests/test_domain_std.py::test_glossary_alphanumeric": "passed",
+          "tests/test_domain_std.py::test_glossary_conflicted_labels": "passed",
+          "tests/test_domain_std.py::test_cmdoption": "passed",
+          "tests/test_domain_std.py::test_multiple_cmdoptions": "passed",
+          "tests/test_domain_std.py::test_disabled_docref": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": false,
+        "resolved": false,
+        "f2p_passed": 0,
+        "f2p_total": 1,
+        "p2p_ran": 12,
+        "log_path": "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-1/official/tests_S23-D+-a1.log",
+        "process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.evaluate",
+            "--qid",
+            "sphinx-doc__sphinx-7501",
+            "--tree",
+            "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a1-22cc3653ba8e4b18b60497fe94e194ac/repo",
+            "--base-tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_src/sphinx-doc__sphinx-7501",
+            "--label",
+            "S23-D+-a1",
+            "--out",
+            "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-1/official",
+            "--timeout",
+            "1200"
+          ],
+          "exit_code": 0,
+          "seconds": 32.41,
+          "stdout_tail": "{\n \"label\": \"S23-D+-a1\",\n \"exit_code\": 1,\n \"seconds\": 27.46,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 1,\n \"p2p_ran\": 12\n}\nf2p: {\n \"tests/test_domain_std.py::test_glossary\": \"failed\"\n}\n",
+          "stderr_tail": "",
+          "timed_out": false
+        }
+      },
+      "classification": {
+        "signals": {
+          "repo": "sphinx-doc/sphinx",
+          "failing_tests": [
+            "FAILED (tests/test_domain_std.py::test_glossary)"
+          ],
+          "exception_types": [],
+          "messages": [],
+          "traceback_frames": [],
+          "traceback_files": [],
+          "has_feedback": true
+        },
+        "profile": {
+          "patch_bytes": 540,
+          "changed_files": [
+            "sphinx/domains/std.py"
+          ],
+          "substantive_changes": [
+            "sphinx/domains/std.py"
+          ],
+          "noise_changes": [],
+          "test_changes": [],
+          "evidence_files": [
+            "sphinx/application.py",
+            "sphinx/builders/changes.py",
+            "sphinx/domains/std.py",
+            "sphinx/config.py",
+            "sphinx/cmd/make_mode.py",
+            "sphinx/builders/html/__init__.py",
+            "sphinx/cmd/quickstart.py",
+            "sphinx/domains/c.py",
+            "sphinx/builders/_epub_base.py",
+            "sphinx/domains/cpp.py",
+            "sphinx/builders/__init__.py",
+            "sphinx/ext/autosectionlabel.py",
+            "sphinx/transforms/i18n.py",
+            "sphinx/theming.py",
+            "tests/test_build_latex.py",
+            "sphinx/writers/html.py",
+            "sphinx/writers/html5.py",
+            "sphinx/environment/__init__.py",
+            "sphinx/domains/python.py",
+            "sphinx/writers/latex.py"
+          ],
+          "evidence_overlap": [
+            "sphinx/domains/std.py"
+          ],
+          "unseen_trace": [],
+          "changed_in_trace": [],
+          "failing_tests": [
+            "FAILED (tests/test_domain_std.py::test_glossary)"
+          ],
+          "p2p_regressions": [],
+          "f2p_passed": 0,
+          "f2p_total": 1,
+          "new_identifiers": [],
+          "timed_out": true,
+          "empty_patch": false,
+          "scratch_only": false,
+          "no_substantive_patch": false,
+          "f2p_regressed": true
+        },
+        "attribution": {
+          "category": "PATCH_ERROR",
+          "confidence": 0.85,
+          "evidence": [
+            "patch changed 1 source file(s)",
+            "patch overlaps supplied evidence: sphinx/domains/std.py"
+          ],
+          "suggested_action": "retain the current evidence and repair the patch; skip another retrieval"
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "workspace": "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a2-55e8c09ac4454d8a943d304c95c59c5a/repo",
+      "repair_process": {
+        "command": [
+          "/home/three/ir-work/venvs/swerank/bin/python",
+          "-m",
+          "scripts.feedback.repair",
+          "--qid",
+          "sphinx-doc__sphinx-7501",
+          "--source-tree",
+          "/mnt/f/IR/IR/.scratch/stage2_1_src/sphinx-doc__sphinx-7501",
+          "--issue-file",
+          "/home/three/ir-work/feedback/issues/sphinx-doc__sphinx-7501.md",
+          "--workspace",
+          "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a2-55e8c09ac4454d8a943d304c95c59c5a/repo",
+          "--label",
+          "S23-D+-a2",
+          "--out",
+          "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-2",
+          "--timeout",
+          "600",
+          "--soft-timeout",
+          "480",
+          "--keep-workspace",
+          "--invocation-id",
+          "dplus-20261217:sphinx-doc__sphinx-7501:S23-D+:a2:9090c21dcc3d490492174ef325f9ecd9",
+          "--round",
+          "2",
+          "--arm",
+          "S23-D+",
+          "--batch-id",
+          "dplus-20261217",
+          "--retrieval",
+          "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/initial/retrieval_d_plus.json",
+          "--feedback-file",
+          "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-1/feedback.txt",
+          "--apply-patch",
+          "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-1/patch.diff",
+          "--previous-workspace",
+          "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a1-22cc3653ba8e4b18b60497fe94e194ac/repo",
+          "--d-plus"
+        ],
+        "exit_code": 0,
+        "seconds": 608.05,
+        "stdout_tail": "{\n \"qid\": \"sphinx-doc__sphinx-7501\",\n \"label\": \"S23-D+-a2\",\n \"seconds\": 600.89,\n \"timed_out\": true,\n \"exit_code\": -9,\n \"codex_status\": \"timeout_with_patch\",\n \"invocation\": {\n  \"bug_id\": \"sphinx-doc__sphinx-7501\",\n  \"arm\": \"S23-D+\",\n  \"round\": 2,\n  \"invocation_id\": \"dplus-20261217:sphinx-doc__sphinx-7501:S23-D+:a2:9090c21dcc3d490492174ef325f9ecd9\",\n  \"batch_id\": \"dplus-20261217\",\n  \"started_at\": \"2026-12-17T16:47:40+0800\",\n  \"model\": \"gpt-6-sol\",\n  \"reasoning_effort\": \"medium\",\n  \"soft_timeout_seconds\": 480,\n  \"hard_timeout_seconds\": 600,\n  \"label\": \"S23-D+-a2\",\n  \"workspace\": \"/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a2-55e8c09ac4454d8a943d304c95c59c5a/repo\",\n  \"strategy\": \"D+\",\n  \"prompt_sha256\": \"aeeb6adc0199afdf322cee43b3b848c6b75b3a29218115917e7fce5ff2c75130\"\n },\n \"soft_timed_out\": true,\n \"hard_terminated\": true,\n \"patch_before_timeout\": true,\n \"usage\": {\n  \"input_tokens\": null,\n  \"cached_input_tokens\": null,\n  \"cache_write_input_tokens\": null,\n  \"output_tokens\": null,\n  \"reasoning_output_tokens\": null,\n  \"total_tokens\": null,\n  \"turns\": 0,\n  \"turn_started\": 1,\n  \"tool_calls\": 59,\n  \"usage_status\": \"missing_turn_completed\",\n  \"token_value_kind\": \"missing\",\n  \"raw_events\": 138,\n  \"json_parse_errors\": 16,\n  \"event_path\": \"/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-2/codex_events.jsonl\"\n },\n \"usage_records\": [],\n \"changed_files\": [\n  \"sphinx/domains/std.py\"\n ],\n \"patch_paths\": [\n  \"sphinx/domain\n",
+        "stderr_tail": "",
+        "timed_out": false
+      },
+      "repair": {
+        "qid": "sphinx-doc__sphinx-7501",
+        "label": "S23-D+-a2",
+        "seconds": 600.89,
+        "timed_out": true,
+        "exit_code": -9,
+        "codex_status": "timeout_with_patch",
+        "invocation": {
+          "bug_id": "sphinx-doc__sphinx-7501",
+          "arm": "S23-D+",
+          "round": 2,
+          "invocation_id": "dplus-20261217:sphinx-doc__sphinx-7501:S23-D+:a2:9090c21dcc3d490492174ef325f9ecd9",
+          "batch_id": "dplus-20261217",
+          "started_at": "2026-12-17T16:47:40+0800",
+          "model": "gpt-6-sol",
+          "reasoning_effort": "medium",
+          "soft_timeout_seconds": 480,
+          "hard_timeout_seconds": 600,
+          "label": "S23-D+-a2",
+          "workspace": "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a2-55e8c09ac4454d8a943d304c95c59c5a/repo",
+          "strategy": "D+",
+          "prompt_sha256": "aeeb6adc0199afdf322cee43b3b848c6b75b3a29218115917e7fce5ff2c75130"
+        },
+        "soft_timed_out": true,
+        "hard_terminated": true,
+        "patch_before_timeout": true,
+        "usage": {
+          "input_tokens": null,
+          "cached_input_tokens": null,
+          "cache_write_input_tokens": null,
+          "output_tokens": null,
+          "reasoning_output_tokens": null,
+          "total_tokens": null,
+          "turns": 0,
+          "turn_started": 1,
+          "tool_calls": 59,
+          "usage_status": "missing_turn_completed",
+          "token_value_kind": "missing",
+          "raw_events": 138,
+          "json_parse_errors": 16,
+          "event_path": "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-2/codex_events.jsonl"
+        },
+        "usage_records": [],
+        "changed_files": [
+          "sphinx/domains/std.py"
+        ],
+        "patch_paths": [
+          "sphinx/domains/std.py"
+        ],
+        "event_paths": [],
+        "git_status_paths": [
+          "sphinx/domains/std.py"
+        ],
+        "events_without_git_change": [],
+        "git_changes_without_event": [
+          "sphinx/domains/std.py"
+        ],
+        "excluded_generated_paths": [],
+        "worktree_dirty": true,
+        "patch_bytes": 540,
+        "patch_lines": 13,
+        "prompt_chars": 17261,
+        "evidence_mode": "ir",
+        "context_file_limit": 10,
+        "context_files": [
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/application.py:Sphinx.__init__",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/changes.py:ChangesBuilder.write",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/std.py:make_glossary_term",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.handle_page",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/quickstart.py:ask_user",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/c.py:CObject.handle_signature",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/_epub_base.py:EpubBuilder.build_content",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/cpp.py:CPPObject.handle_signature",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/__init__.py:Builder.read",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/ext/autosectionlabel.py:register_sections_as_label",
+          "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/transforms/i18n.py:Locale.apply",
+          "file:sphinx/writers/html.py:None:None"
+        ],
+        "context_delivery_error": false,
+        "feedback_applied": true,
+        "model": "gpt-6-sol",
+        "model_requested": "gpt-6-sol",
+        "reasoning_effort": "medium",
+        "workspace": "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a2-55e8c09ac4454d8a943d304c95c59c5a/repo",
+        "patch_path": "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-2/patch.diff"
+      },
+      "api_equivalent_cost": {
+        "token_value_kind": "missing",
+        "usd": null,
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "official": {
+        "qid": "sphinx-doc__sphinx-7501",
+        "label": "S23-D+-a2",
+        "repo": "sphinx-doc/sphinx",
+        "modules": "tests/test_domain_std.py",
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "tests/test_domain_std.py",
+          "-v",
+          "-p",
+          "no:cacheprovider",
+          "--tb=long"
+        ],
+        "image": "fb-sphinx39:latest",
+        "image_resolution": {
+          "requested": "fb-sphinx39:latest",
+          "resolved": "fb-sphinx39:latest",
+          "source": "pinned_environment",
+          "image_id": "sha256:de66812908c38c375c3cbd4b356a90b7be0afe838106cde4fd2623deb875507c",
+          "repo_digests": [
+            "fb-sphinx39@sha256:de66812908c38c375c3cbd4b356a90b7be0afe838106cde4fd2623deb875507c"
+          ]
+        },
+        "exit_code": 1,
+        "seconds": 17.46,
+        "timed_out": false,
+        "fail_to_pass": {
+          "tests/test_domain_std.py::test_glossary": "failed"
+        },
+        "pass_to_pass_ran": {
+          "tests/test_domain_std.py::test_process_doc_handle_figure_caption": "passed",
+          "tests/test_domain_std.py::test_process_doc_handle_table_title": "passed",
+          "tests/test_domain_std.py::test_get_full_qualified_name": "passed",
+          "tests/test_domain_std.py::test_glossary_warning": "passed",
+          "tests/test_domain_std.py::test_glossary_comment": "passed",
+          "tests/test_domain_std.py::test_glossary_comment2": "passed",
+          "tests/test_domain_std.py::test_glossary_sorted": "passed",
+          "tests/test_domain_std.py::test_glossary_alphanumeric": "passed",
+          "tests/test_domain_std.py::test_glossary_conflicted_labels": "passed",
+          "tests/test_domain_std.py::test_cmdoption": "passed",
+          "tests/test_domain_std.py::test_multiple_cmdoptions": "passed",
+          "tests/test_domain_std.py::test_disabled_docref": "passed"
+        },
+        "p2p_regressions": [],
+        "resolved_f2p": false,
+        "resolved": false,
+        "f2p_passed": 0,
+        "f2p_total": 1,
+        "p2p_ran": 12,
+        "log_path": "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-2/official/tests_S23-D+-a2.log",
+        "process": {
+          "command": [
+            "/home/three/ir-work/venvs/swerank/bin/python",
+            "-m",
+            "scripts.feedback.evaluate",
+            "--qid",
+            "sphinx-doc__sphinx-7501",
+            "--tree",
+            "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a2-55e8c09ac4454d8a943d304c95c59c5a/repo",
+            "--base-tree",
+            "/mnt/f/IR/IR/.scratch/stage2_1_src/sphinx-doc__sphinx-7501",
+            "--label",
+            "S23-D+-a2",
+            "--out",
+            "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-2/official",
+            "--timeout",
+            "1200"
+          ],
+          "exit_code": 0,
+          "seconds": 21.41,
+          "stdout_tail": "{\n \"label\": \"S23-D+-a2\",\n \"exit_code\": 1,\n \"seconds\": 17.46,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 1,\n \"p2p_ran\": 12\n}\nf2p: {\n \"tests/test_domain_std.py::test_glossary\": \"failed\"\n}\n",
+          "stderr_tail": "",
+          "timed_out": false
+        }
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "attempt": 1,
+      "action": "REVISE_PATCH",
+      "should_retrieve": false,
+      "reason": "relevant evidence is present; fix the previous patch",
+      "attribution": {
+        "category": "PATCH_ERROR",
+        "confidence": 0.85,
+        "evidence": [
+          "patch changed 1 source file(s)",
+          "patch overlaps supplied evidence: sphinx/domains/std.py"
+        ],
+        "suggested_action": "retain the current evidence and repair the patch; skip another retrieval"
+      }
+    },
+    {
+      "attempt": 2,
+      "decision": "STOP",
+      "reason": "maximum repair attempts reached"
+    }
+  ],
+  "resolved": false,
+  "pass_at_1": false,
+  "seconds": 1272.87,
+  "source": "/mnt/f/IR/IR/.scratch/stage2_1_src/sphinx-doc__sphinx-7501",
+  "issue_sha256": "d9558af32ba6cbcd6cb5c430f514ed0eebb29d72289dc90fcee26062ca9ff073",
+  "test_spec_sha256": "6b32b11e3a23d5a9e94548058bed7ada7ff81f3ad1c49d839be745e4592fb828"
+}

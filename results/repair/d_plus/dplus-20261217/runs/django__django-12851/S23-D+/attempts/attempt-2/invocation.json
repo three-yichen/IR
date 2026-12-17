@@ -1,0 +1,16 @@
+{
+  "bug_id": "django__django-12851",
+  "arm": "S23-D+",
+  "round": 2,
+  "invocation_id": "dplus-20261217:django__django-12851:S23-D+:a2:e1fc1452de114dc39aba5515669f686b",
+  "batch_id": "dplus-20261217",
+  "started_at": "2026-12-17T16:30:06+0800",
+  "model": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "soft_timeout_seconds": 480,
+  "hard_timeout_seconds": 600,
+  "label": "S23-D+-a2",
+  "workspace": "/mnt/f/IR/.ir_agent_workspaces/django__django-12851/S23-D+-a2-cdd32b9d403b40cdaf9cd86e0503ee8c/repo",
+  "strategy": "D+",
+  "prompt_sha256": "6439b3cce135a419bfd0d490b98dbc660e90bef8a61824df746d65f56bd66a17"
+}

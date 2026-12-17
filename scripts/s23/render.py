@@ -90,6 +90,62 @@ def render_item(item: EvidenceRecord, snippet_chars: int | None = None) -> str:
     return "\n".join(lines)
 
 
+def render_d_plus_evidence(records: list[EvidenceRecord], *, budget: int,
+                           attempt: int, snippet_chars: int = 600,
+                           prior_delivered: set[str] | None = None,
+                           mandatory_keys: set[str] | None = None,
+                           ) -> tuple[str, ContextLedger]:
+    """Render function evidence without repeating file-level code.
+
+    Function records are the delivery unit. File references are emitted only when no
+    callable record exists for that path, so the prompt cannot carry both a file
+    snippet and the same function body. Ordering prefers the pinned primary function
+    and its call relationships, then relevance.
+    """
+    prior = prior_delivered or set()
+    mandatory = mandatory_keys or set()
+    ledger = ContextLedger(attempt=attempt, token_budget=budget)
+    function_records = [item for item in records if item.evidence_kind != "file_reference"]
+    fallback_records = [item for item in records if item.evidence_kind == "file_reference"]
+    ordered = sorted(function_records, key=lambda item: (
+        evidence_key(item) not in mandatory,
+        evidence_key(item) in prior,
+        -len(item.relations),
+        -item.final_score,
+        item.path,
+        item.start_line or 0,
+    ))
+    covered_paths: set[str] = set()
+    blocks: list[str] = []
+    seen: set[str] = set()
+    for item in ordered + fallback_records:
+        key = evidence_key(item)
+        if key in seen or (item.path in covered_paths and item.evidence_kind == "file_reference"):
+            ledger.duplicate_keys.append(key)
+            continue
+        seen.add(key)
+        block = render_item(item, snippet_chars=snippet_chars)
+        tokens = estimate_tokens(block)
+        retained = ledger.estimated_tokens + tokens <= budget
+        ledger.items.append(LedgerItem(
+            evidence_key=key, path=item.path, function_id=item.function_id,
+            line_start=item.start_line, line_end=item.end_line,
+            source="new" if key not in prior else "retained",
+            estimated_tokens=tokens, retained=retained,
+            reason="fits context budget" if retained else "excluded by token budget",
+        ))
+        if retained:
+            blocks.append(block)
+            ledger.delivered_keys.append(key)
+            if item.evidence_kind != "file_reference":
+                covered_paths.add(item.path)
+        else:
+            ledger.omitted.append({"evidence_key": key, "estimated_tokens": tokens,
+                                   "reason": "token_budget"})
+    return ("\n\n".join(blocks) if blocks
+            else "(no evidence fits the configured context budget)", ledger)
+
+
 def render_evidence(records: list[EvidenceRecord], *, budget: int, attempt: int,
                     prior_delivered: set[str] | None = None,
                     include_full_file: bool = True,
@@ -141,7 +197,8 @@ def render_evidence(records: list[EvidenceRecord], *, budget: int, attempt: int,
 
 def render_repair_prompt(issue: str, evidence: str, feedback: str | None,
                          evidence_mode: str = "ir",
-                         task_label: str = "S23") -> str:
+                         task_label: str = "S23",
+                         optimized: bool = False) -> str:
     parts = ["You are fixing a real bug in the Python repository at the current working directory.",
              "", "## Issue report", issue.strip(), ""]
     if evidence_mode == "native":
@@ -156,4 +213,11 @@ def render_repair_prompt(issue: str, evidence: str, feedback: str | None,
               "Do not inspect installed packages outside this repository, search the machine for Python environments or build artifacts, build the project, or run its test suite.",
               "Use the supplied evidence to identify the target function and its callers/callees.",
               "Keep the change minimal and do not reformat unrelated code. When you are done, stop."]
+    if optimized:
+        parts += [
+            "Start with the supplied function evidence and inspect only the nearby call sites needed to resolve uncertainty.",
+            "Form the smallest source patch early, then save it before performing optional checks.",
+            "Do not repeat repository-wide searches already answered by the evidence, write long explanations, or create temporary examples, logs, or generated artifacts.",
+            "Do not modify tests to make them pass and do not leave unrelated files in the worktree.",
+        ]
     return "\n".join(parts)

@@ -1,0 +1,96 @@
+{
+  "qid": "sphinx-doc__sphinx-9128",
+  "label": "S23-D+-a1",
+  "seconds": 413.15,
+  "timed_out": false,
+  "exit_code": 0,
+  "codex_status": "normal_exit",
+  "invocation": {
+    "bug_id": "sphinx-doc__sphinx-9128",
+    "arm": "S23-D+",
+    "round": 1,
+    "invocation_id": "dplus-20261217:sphinx-doc__sphinx-9128:S23-D+:a1:4108c56c1fcb40f88b22469066babbed",
+    "batch_id": "dplus-20261217",
+    "started_at": "2026-12-17T17:44:22+0800",
+    "model": "gpt-6-sol",
+    "reasoning_effort": "medium",
+    "soft_timeout_seconds": 480,
+    "hard_timeout_seconds": 600,
+    "label": "S23-D+-a1",
+    "workspace": "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-9128/S23-D+-a1-2c788d916b78409dba20f5fe65b62c88/repo",
+    "strategy": "D+",
+    "prompt_sha256": "4a924b7222aad7793d9dfc6386cf16daa6b88df19359d1cd745b598d1f04e7bc"
+  },
+  "soft_timed_out": false,
+  "hard_terminated": false,
+  "patch_before_timeout": false,
+  "usage": {
+    "input_tokens": 790495,
+    "cached_input_tokens": 735058,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 16305,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 806800,
+    "token_value_kind": "exact",
+    "calls": 1,
+    "missing_calls": 0,
+    "lower_bound_calls": 0,
+    "exact_calls": 1
+  },
+  "usage_records": [
+    {
+      "invocation_id": "dplus-20261217:sphinx-doc__sphinx-9128:S23-D+:a1:4108c56c1fcb40f88b22469066babbed",
+      "sequence": 1,
+      "observed_at": "2026-12-17T17:51:05+0800",
+      "elapsed_seconds": 402.988,
+      "usage": {
+        "input_tokens": 790495,
+        "cached_input_tokens": 735058,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 16305,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "changed_files": [
+    "sphinx/domains/python.py"
+  ],
+  "patch_paths": [
+    "sphinx/domains/python.py"
+  ],
+  "event_paths": [],
+  "git_status_paths": [
+    "sphinx/domains/python.py"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    "sphinx/domains/python.py"
+  ],
+  "excluded_generated_paths": [],
+  "worktree_dirty": true,
+  "patch_bytes": 916,
+  "patch_lines": 18,
+  "prompt_chars": 17669,
+  "evidence_mode": "ir",
+  "context_file_limit": 10,
+  "context_files": [
+    "sphinx-doc/sphinx@dfdc7626b5dd06bff3d326e6efddc492ef00c471:sphinx/application.py:Sphinx.__init__",
+    "sphinx-doc/sphinx@dfdc7626b5dd06bff3d326e6efddc492ef00c471:sphinx/ext/autosummary/generate.py:generate_autosummary_docs",
+    "sphinx-doc/sphinx@dfdc7626b5dd06bff3d326e6efddc492ef00c471:sphinx/builders/__init__.py:Builder.build",
+    "sphinx-doc/sphinx@dfdc7626b5dd06bff3d326e6efddc492ef00c471:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.prepare_writing",
+    "sphinx-doc/sphinx@dfdc7626b5dd06bff3d326e6efddc492ef00c471:sphinx/environment/__init__.py:BuildEnvironment.get_outdated_files",
+    "sphinx-doc/sphinx@dfdc7626b5dd06bff3d326e6efddc492ef00c471:sphinx/ext/autosummary/__init__.py:Autosummary.get_items",
+    "sphinx-doc/sphinx@dfdc7626b5dd06bff3d326e6efddc492ef00c471:sphinx/builders/_epub_base.py:EpubBuilder.build_content",
+    "sphinx-doc/sphinx@dfdc7626b5dd06bff3d326e6efddc492ef00c471:sphinx/builders/singlehtml.py:SingleFileHTMLBuilder.write_additional_files",
+    "sphinx-doc/sphinx@dfdc7626b5dd06bff3d326e6efddc492ef00c471:sphinx/ext/autodoc/__init__.py:RuntimeInstanceAttributeMixin.import_object",
+    "sphinx-doc/sphinx@dfdc7626b5dd06bff3d326e6efddc492ef00c471:sphinx/builders/__init__.py:Builder.read",
+    "sphinx-doc/sphinx@dfdc7626b5dd06bff3d326e6efddc492ef00c471:sphinx/application.py:Sphinx._init_i18n"
+  ],
+  "context_delivery_error": false,
+  "feedback_applied": false,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-9128/S23-D+-a1-2c788d916b78409dba20f5fe65b62c88/repo",
+  "patch_path": "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-9128/S23-D+/attempts/attempt-1/patch.diff"
+}

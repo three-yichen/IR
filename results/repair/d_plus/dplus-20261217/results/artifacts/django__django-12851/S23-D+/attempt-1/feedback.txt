@@ -1,0 +1,5 @@
+Failing tests: test_if_equal (unittest.loader._FailedTest), (errors=1)
+Failure messages: ImportError: Failed to import test module: test_if_equal | ImportError: cannot import name 'IfEqualNode' from 'django.template.defaulttags' (/repo/django/template/defaulttags.py)
+Traceback: /usr/local/lib/python3.10/unittest/loader.py:154 in loadTestsFromName | tests/template_tests/syntax_tests/test_if_equal.py:2 in <module>
+Previous patch files: django/template/defaulttags.py
+Revise only the source patch and retain the supplied evidence.

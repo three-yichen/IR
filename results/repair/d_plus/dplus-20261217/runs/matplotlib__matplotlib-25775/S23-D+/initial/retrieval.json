@@ -1,0 +1,2227 @@
+{
+  "schema_version": 1,
+  "qid": "matplotlib__matplotlib-25775",
+  "method": "function",
+  "issue_sha256": "578ce3dec1c0cb6f7b835a71078aab6b5f977e93dada05a850cb2b2e13bdb364",
+  "prompt": "You are fixing a real bug in the Python repository at the current working directory.\n\n## Issue report\n[ENH]: Add get/set_antialiased to Text objects\n### Problem\n\nCurrently, Text objects always retrieve their antialiasing state via the global rcParams[\"text.antialias\"], unlike other artists for which this can be configured on a per-artist basis via `set_antialiased` (and read via `set_antialiased`).\n\n### Proposed solution\n\nAdd similar getters/setters on Text objects (also adjusting Annotations accordingly, if needed) and use that info in the drawing stage.\n\nShould be relatively easy to implement, except that the slight fiddling needed with backends requires some understanding of backend code (I think we need to replace the access to `rcParams[\"text.antialiased\"]` by going through the GraphicsContext state).\n\n## File + function + relationship evidence\n### lib/matplotlib/backends/backend_cairo.py\n- Evidence ID: `matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:RendererCairo.draw_text`\n- Function: `RendererCairo.draw_text`\n- Lines: 190-214\n- Signature: `def draw_text(self, gc, x, y, s, prop, angle, ismath=False, mtext=None)`\n- Parent class: `RendererCairo`\n- Module: `lib.matplotlib.backends.backend_cairo`\n- Relationships: calls _draw_mathtext; calls new_path; calls move_to; calls save; calls select_font_face; calls set_font_size; calls FontOptions; calls set_antialias\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 4, \"dense\": 3004, \"graph\": 4, \"path\": null, \"symbol\": 5, \"test\": null}\n```python\n    def draw_text(self, gc, x, y, s, prop, angle, ismath=False, mtext=None):\n        # docstring inherited\n\n        # Note: (x, y) are device/display coords, not user-coords, unlike other\n        # draw_* methods\n        if ismath:\n            self._draw_mathtext(gc, x, y, s, prop, angle)\n\n        else:\n            ctx = gc.ctx\n            ctx.new_path()\n            ctx.move_to(x, y)\n\n            ctx.save()\n            ctx.select_font_face(*_cairo_font_args_from_font_prop(prop))\n            ctx.set_font_size(self.points_to_pixels(prop.get_size_in_points()))\n            opts = cairo.FontOptions\n```\n\n### lib/matplotlib/textpath.py\n- Evidence ID: `matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/textpath.py:TextPath.__init__`\n- Function: `TextPath.__init__`\n- Lines: 298-358\n- Signature: `def __init__(self, xy, s, size=None, prop=None,`\n- Parent class: `TextPath`\n- Module: `lib.matplotlib.textpath`\n- Relationships: calls _from_any; calls set_size; calls _preprocess_math; calls __init__; calls get_size_in_points; calls Text; calls super; calls get_text_path\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 7, \"dense\": 513, \"graph\": 10, \"path\": null, \"symbol\": 88, \"test\": null}\n```python\n    def __init__(self, xy, s, size=None, prop=None,\n                 _interpolation_steps=1, usetex=False):\n        r\"\"\"\n        Create a path from the text. Note that it simply is a path,\n        not an artist. You need to use the `.PathPatch` (or other artists)\n        to draw this path onto the canvas.\n\n        Parameters\n        ----------\n        xy : tuple or array of two float values\n            Position of the text. For no offset, use ``xy=(0, 0)``.\n\n        s : str\n            The text to convert to a path.\n\n        size : float, optional\n            Font size in points. Defaults to t\n```\n\n### lib/matplotlib/legend.py\n- Evidence ID: `matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/legend.py:Legend.__init__`\n- Function: `Legend.__init__`\n- Lines: 347-673\n- Signature: `def __init__(`\n- Parent class: `Legend`\n- Module: `lib.matplotlib.legend`\n- Relationships: calls __init__; calls get_size_in_points; calls val_or_rc; calls zip; calls isinstance; calls set_bbox_to_anchor; calls FancyBboxPatch; calls _set_artist_props\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 33, \"dense\": 3990, \"graph\": 8, \"path\": null, \"symbol\": 14, \"test\": null}\n```python\n    def __init__(\n        self, parent, handles, labels,\n        *,\n        loc=None,\n        numpoints=None,      # number of points in the legend line\n        markerscale=None,    # relative size of legend markers vs. original\n        markerfirst=True,    # left/right ordering of legend marker and label\n        reverse=False,       # reverse ordering of legend marker and label\n        scatterpoints=None,  # number of scatter points\n        scatteryoffsets=None,\n        prop=None,           # properties for the legend texts\n        fontsize=None,       # keyword to set font size directly\n    \n```\n\n### lib/matplotlib/backend_bases.py\n- Evidence ID: `matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:GraphicsContextBase.set_antialiased`\n- Function: `GraphicsContextBase.set_antialiased`\n- Lines: 910-913\n- Signature: `def set_antialiased(self, b)`\n- Parent class: `GraphicsContextBase`\n- Module: `lib.matplotlib.backend_bases`\n- Relationships: calls int; calls bool\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 3, \"dense\": 3226, \"graph\": 1091, \"path\": null, \"symbol\": 42, \"test\": null}\n```python\n    def set_antialiased(self, b):\n        \"\"\"Set whether object should be drawn with antialiased rendering.\"\"\"\n        # Use ints to make life easier on extension code trying to read the gc.\n        self._antialiased = int(bool(b))\n```\n\n### lib/matplotlib/text.py\n- Evidence ID: `matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/text.py:Text._preprocess_math`\n- Function: `Text._preprocess_math`\n- Lines: 1248-1270\n- Signature: `def _preprocess_math(self, s)`\n- Parent class: `Text`\n- Module: `lib.matplotlib.text`\n- Relationships: calls get_usetex; calls get_parse_math; calls is_math_text; calls replace\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 14, \"dense\": 84, \"graph\": 2488, \"path\": null, \"symbol\": 269, \"test\": null}\n```python\n    def _preprocess_math(self, s):\n        \"\"\"\n        Return the string *s* after mathtext preprocessing, and the kind of\n        mathtext support needed.\n\n        - If *self* is configured to use TeX, return *s* unchanged except that\n          a single space gets escaped, and the flag \"TeX\".\n        - Otherwise, if *s* is mathtext (has an even number of unescaped dollar\n          signs) and ``parse_math`` is not set to False, return *s* and the\n          flag True.\n        - Otherwise, return *s* with dollar signs unescaped, and the flag\n          False.\n        \"\"\"\n        if self.get_usete\n```\n\n### lib/matplotlib/pyplot.py\n- Evidence ID: `matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/pyplot.py:_get_backend_mod`\n- Function: `_get_backend_mod`\n- Lines: 243-254\n- Signature: `def _get_backend_mod()`\n- Module: `lib.matplotlib.pyplot`\n- Relationships: calls switch_backend; calls _get\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 2, \"dense\": 5153, \"graph\": 99, \"path\": null, \"symbol\": 142, \"test\": null}\n```python\ndef _get_backend_mod():\n    \"\"\"\n    Ensure that a backend is selected and return it.\n\n    This is currently private, but may be made public in the future.\n    \"\"\"\n    if _backend_mod is None:\n        # Use rcParams._get(\"backend\") to avoid going through the fallback\n        # logic (which will (re)import pyplot and then call switch_backend if\n        # we need to resolve the auto sentinel)\n        switch_backend(rcParams._get(\"backend\"))\n    return _backend_mod\n```\n\n### lib/matplotlib/backends/_backend_pdf_ps.py\n- Evidence ID: `matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/_backend_pdf_ps.py:RendererPDFPSBase.get_text_width_height_descent`\n- Function: `RendererPDFPSBase.get_text_width_height_descent`\n- Lines: 109-133\n- Signature: `def get_text_width_height_descent(self, s, prop, ismath)`\n- Parent class: `RendererPDFPSBase`\n- Module: `lib.matplotlib.backends._backend_pdf_ps`\n- Relationships: calls get_text_width_height_descent; calls parse; calls super; calls _get_font_afm; calls get_str_bbox_and_descent; calls _get_font_ttf; calls set_text; calls get_width_height\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 169, \"dense\": 573, \"graph\": 7, \"path\": null, \"symbol\": 12, \"test\": null}\n```python\n    def get_text_width_height_descent(self, s, prop, ismath):\n        # docstring inherited\n        if ismath == \"TeX\":\n            return super().get_text_width_height_descent(s, prop, ismath)\n        elif ismath:\n            parse = self._text2path.mathtext_parser.parse(s, 72, prop)\n            return parse.width, parse.height, parse.depth\n        elif mpl.rcParams[self._use_afm_rc_name]:\n            font = self._get_font_afm(prop)\n            l, b, w, h, d = font.get_str_bbox_and_descent(s)\n            scale = prop.get_size_in_points() / 1000\n            w *= scale\n            h *= scale\n  \n```\n\n### lib/matplotlib/__init__.py\n- Evidence ID: `matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/__init__.py:RcParams._get`\n- Function: `RcParams._get`\n- Lines: 690-709\n- Signature: `def _get(self, key)`\n- Parent class: `RcParams`\n- Module: `lib.matplotlib.__init__`\n- Relationships: calls __getitem__\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 5, \"dense\": 5803, \"graph\": 157, \"path\": null, \"symbol\": 184, \"test\": null}\n```python\n    def _get(self, key):\n        \"\"\"\n        Directly read data bypassing deprecation, backend and validation\n        logic.\n\n        Notes\n        -----\n        As end user or downstream library you almost always should use\n        ``val = rcParams[key]`` and not ``_get()``.\n\n        There are only very few special cases that need direct data access.\n        These cases previously used ``dict.__getitem__(rcParams, key, val)``,\n        which is now deprecated and replaced by ``rcParams._get(key)``.\n\n        Even though private, we guarantee API stability for ``rcParams._get``,\n        i.e. it \n```\n\n### lib/matplotlib/backends/backend_agg.py\n- Evidence ID: `matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_agg.py:RendererAgg.get_text_width_height_descent`\n- Function: `RendererAgg.get_text_width_height_descent`\n- Lines: 221-240\n- Signature: `def get_text_width_height_descent(self, s, prop, ismath)`\n- Parent class: `RendererAgg`\n- Module: `lib.matplotlib.backends.backend_agg`\n- Relationships: calls check_in_list; calls _prepare_font; calls set_text; calls get_width_height; calls get_descent; calls get_text_width_height_descent; calls parse; calls get_hinting_flag\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 997, \"dense\": 142, \"graph\": 9, \"path\": null, \"symbol\": 13, \"test\": null}\n```python\n    def get_text_width_height_descent(self, s, prop, ismath):\n        # docstring inherited\n\n        _api.check_in_list([\"TeX\", True, False], ismath=ismath)\n        if ismath == \"TeX\":\n            return super().get_text_width_height_descent(s, prop, ismath)\n\n        if ismath:\n            ox, oy, width, height, descent, font_image = \\\n                self.mathtext_parser.parse(s, self.dpi, prop)\n            return width, height, descent\n\n        font = self._prepare_font(prop)\n        font.set_text(s, 0.0, flags=get_hinting_flag())\n        w, h = font.get_width_height()  # width and height of\n```\n\n### lib/matplotlib/patches.py\n- Evidence ID: `matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/patches.py:Patch.update_from`\n- Function: `Patch.update_from`\n- Lines: 235-252\n- Signature: `def update_from(self, other)`\n- Parent class: `Patch`\n- Module: `lib.matplotlib.patches`\n- Relationships: calls update_from; calls set_linewidth; calls set_transform; calls is_transform_set; calls get_data_transform; calls super\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 6, \"dense\": 1055, \"graph\": 48, \"path\": null, \"symbol\": 2161, \"test\": null}\n```python\n    def update_from(self, other):\n        # docstring inherited.\n        super().update_from(other)\n        # For some properties we don't need or don't want to go through the\n        # getters/setters, so we just copy them directly.\n        self._edgecolor = other._edgecolor\n        self._facecolor = other._facecolor\n        self._original_edgecolor = other._original_edgecolor\n        self._original_facecolor = other._original_facecolor\n        self._fill = other._fill\n        self._hatch = other._hatch\n        self._hatch_color = other._hatch_color\n        self._unscaled_dash_pattern = other\n```\n\n### lib/matplotlib/animation.py\n- Evidence ID: `matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/animation.py:Animation.save`\n- Function: `Animation.save`\n- Lines: 907-1095\n- Signature: `def save(self, filename, writer=None, fps=None, dpi=None, codec=None,`\n- Parent class: `Animation`\n- Module: `lib.matplotlib.animation`\n- Relationships: calls isinstance; calls info; calls get; calls _pre_composite_to_white; calls extend; calls dict; calls hasattr; calls writer_cls\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 29, \"dense\": 2201, \"graph\": 71, \"path\": null, \"symbol\": 104, \"test\": null}\n```python\n    def save(self, filename, writer=None, fps=None, dpi=None, codec=None,\n             bitrate=None, extra_args=None, metadata=None, extra_anim=None,\n             savefig_kwargs=None, *, progress_callback=None):\n        \"\"\"\n        Save the animation as a movie file by drawing every frame.\n\n        Parameters\n        ----------\n        filename : str\n            The output filename, e.g., :file:`mymovie.mp4`.\n\n        writer : `MovieWriter` or str, default: :rc:`animation.writer`\n            A `MovieWriter` instance to use or a key that identifies a\n            class to use, such as 'ffmpeg'.\n\n```\n\n### lib/matplotlib/backends/backend_cairo.py\n- Evidence ID: `matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:GraphicsContextCairo.set_antialiased`\n- Function: `GraphicsContextCairo.set_antialiased`\n- Lines: 311-313\n- Signature: `def set_antialiased(self, b)`\n- Parent class: `GraphicsContextCairo`\n- Module: `lib.matplotlib.backends.backend_cairo`\n- Relationships: calls set_antialias\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 1, \"dense\": 2948, \"graph\": 1068, \"path\": null, \"symbol\": 3, \"test\": null}\n```python\n    def set_antialiased(self, b):\n        self.ctx.set_antialias(\n            cairo.ANTIALIAS_DEFAULT if b else cairo.ANTIALIAS_NONE)\n```\n\n## Task\nThe current repository is the entire available experiment. Do not inspect parent directories, other runs, hidden test patches, or results from another arm.\nDo not inspect installed packages outside this repository, search the machine for Python environments or build artifacts, build the project, or run its test suite.\nUse the supplied evidence to identify the target function and its callers/callees.\nKeep the change minimal and do not reformat unrelated code. When you are done, stop.",
+  "context_ledger": {
+    "attempt": 1,
+    "token_budget": 5000,
+    "items": [
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:RendererCairo.draw_text",
+        "path": "lib/matplotlib/backends/backend_cairo.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:RendererCairo.draw_text",
+        "line_start": 190,
+        "line_end": 214,
+        "source": "new",
+        "estimated_tokens": 483,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/textpath.py:TextPath.__init__",
+        "path": "lib/matplotlib/textpath.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/textpath.py:TextPath.__init__",
+        "line_start": 298,
+        "line_end": 358,
+        "source": "new",
+        "estimated_tokens": 442,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/legend.py:Legend.__init__",
+        "path": "lib/matplotlib/legend.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/legend.py:Legend.__init__",
+        "line_start": 347,
+        "line_end": 673,
+        "source": "new",
+        "estimated_tokens": 432,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:GraphicsContextBase.set_antialiased",
+        "path": "lib/matplotlib/backend_bases.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:GraphicsContextBase.set_antialiased",
+        "line_start": 910,
+        "line_end": 913,
+        "source": "new",
+        "estimated_tokens": 303,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/text.py:Text._preprocess_math",
+        "path": "lib/matplotlib/text.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/text.py:Text._preprocess_math",
+        "line_start": 1248,
+        "line_end": 1270,
+        "source": "new",
+        "estimated_tokens": 423,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/pyplot.py:_get_backend_mod",
+        "path": "lib/matplotlib/pyplot.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/pyplot.py:_get_backend_mod",
+        "line_start": 243,
+        "line_end": 254,
+        "source": "new",
+        "estimated_tokens": 340,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/_backend_pdf_ps.py:RendererPDFPSBase.get_text_width_height_descent",
+        "path": "lib/matplotlib/backends/_backend_pdf_ps.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/_backend_pdf_ps.py:RendererPDFPSBase.get_text_width_height_descent",
+        "line_start": 109,
+        "line_end": 133,
+        "source": "new",
+        "estimated_tokens": 507,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/__init__.py:RcParams._get",
+        "path": "lib/matplotlib/__init__.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/__init__.py:RcParams._get",
+        "line_start": 690,
+        "line_end": 709,
+        "source": "new",
+        "estimated_tokens": 389,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_agg.py:RendererAgg.get_text_width_height_descent",
+        "path": "lib/matplotlib/backends/backend_agg.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_agg.py:RendererAgg.get_text_width_height_descent",
+        "line_start": 221,
+        "line_end": 240,
+        "source": "new",
+        "estimated_tokens": 496,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/patches.py:Patch.update_from",
+        "path": "lib/matplotlib/patches.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/patches.py:Patch.update_from",
+        "line_start": 235,
+        "line_end": 252,
+        "source": "new",
+        "estimated_tokens": 428,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/animation.py:Animation.save",
+        "path": "lib/matplotlib/animation.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/animation.py:Animation.save",
+        "line_start": 907,
+        "line_end": 1095,
+        "source": "new",
+        "estimated_tokens": 445,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:GraphicsContextCairo.set_antialiased",
+        "path": "lib/matplotlib/backends/backend_cairo.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:GraphicsContextCairo.set_antialiased",
+        "line_start": 311,
+        "line_end": 313,
+        "source": "new",
+        "estimated_tokens": 280,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:RendererCairo.get_text_width_height_descent",
+        "path": "lib/matplotlib/backends/backend_cairo.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:RendererCairo.get_text_width_height_descent",
+        "line_start": 246,
+        "line_end": 268,
+        "source": "new",
+        "estimated_tokens": 497,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/pyplot.py:switch_backend",
+        "path": "lib/matplotlib/pyplot.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/pyplot.py:switch_backend",
+        "line_start": 257,
+        "line_end": 401,
+        "source": "new",
+        "estimated_tokens": 434,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/text.py:Text.set_clip_on",
+        "path": "lib/matplotlib/text.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/text.py:Text.set_clip_on",
+        "line_start": 565,
+        "line_end": 568,
+        "source": "new",
+        "estimated_tokens": 255,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:GraphicsContextBase.get_antialiased",
+        "path": "lib/matplotlib/backend_bases.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:GraphicsContextBase.get_antialiased",
+        "line_start": 816,
+        "line_end": 818,
+        "source": "new",
+        "estimated_tokens": 260,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:RendererBase.get_text_width_height_descent",
+        "path": "lib/matplotlib/backend_bases.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:RendererBase.get_text_width_height_descent",
+        "line_start": 637,
+        "line_end": 666,
+        "source": "new",
+        "estimated_tokens": 488,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/__init__.py:rc_params_from_file",
+        "path": "lib/matplotlib/__init__.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/__init__.py:rc_params_from_file",
+        "line_start": 924,
+        "line_end": 957,
+        "source": "new",
+        "estimated_tokens": 439,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/textpath.py:TextToPath.get_text_width_height_descent",
+        "path": "lib/matplotlib/textpath.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/textpath.py:TextToPath.get_text_width_height_descent",
+        "line_start": 48,
+        "line_end": 70,
+        "source": "new",
+        "estimated_tokens": 468,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:RendererBase._iter_collection",
+        "path": "lib/matplotlib/backend_bases.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:RendererBase._iter_collection",
+        "line_start": 373,
+        "line_end": 449,
+        "source": "new",
+        "estimated_tokens": 472,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:lib/matplotlib/_mathtext.py:None:None",
+        "path": "lib/matplotlib/_mathtext.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 106,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:lib/matplotlib/artist.py:None:None",
+        "path": "lib/matplotlib/artist.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 103,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:lib/matplotlib/collections.py:None:None",
+        "path": "lib/matplotlib/collections.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 108,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:lib/matplotlib/axes/_base.py:None:None",
+        "path": "lib/matplotlib/axes/_base.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 107,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:lib/matplotlib/backends/backend_pdf.py:None:None",
+        "path": "lib/matplotlib/backends/backend_pdf.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 117,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:lib/matplotlib/axis.py:None:None",
+        "path": "lib/matplotlib/axis.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 101,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:lib/matplotlib/path.py:None:None",
+        "path": "lib/matplotlib/path.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 101,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/tests/test_backends_interactive.py:_test_interactive_impl",
+        "path": "lib/matplotlib/tests/test_backends_interactive.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/tests/test_backends_interactive.py:_test_interactive_impl",
+        "line_start": 105,
+        "line_end": 192,
+        "source": "new",
+        "estimated_tokens": 409,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/tests/test_sphinxext.py:test_tinypages",
+        "path": "lib/matplotlib/tests/test_sphinxext.py",
+        "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/tests/test_sphinxext.py:test_tinypages",
+        "line_start": 36,
+        "line_end": 122,
+        "source": "new",
+        "estimated_tokens": 400,
+        "retained": false,
+        "reason": "excluded by token budget"
+      }
+    ],
+    "omitted": [
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:RendererCairo.get_text_width_height_descent",
+        "estimated_tokens": 497,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/pyplot.py:switch_backend",
+        "estimated_tokens": 434,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/text.py:Text.set_clip_on",
+        "estimated_tokens": 255,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:GraphicsContextBase.get_antialiased",
+        "estimated_tokens": 260,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:RendererBase.get_text_width_height_descent",
+        "estimated_tokens": 488,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/__init__.py:rc_params_from_file",
+        "estimated_tokens": 439,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/textpath.py:TextToPath.get_text_width_height_descent",
+        "estimated_tokens": 468,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:RendererBase._iter_collection",
+        "estimated_tokens": 472,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:lib/matplotlib/_mathtext.py:None:None",
+        "estimated_tokens": 106,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:lib/matplotlib/artist.py:None:None",
+        "estimated_tokens": 103,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:lib/matplotlib/collections.py:None:None",
+        "estimated_tokens": 108,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:lib/matplotlib/axes/_base.py:None:None",
+        "estimated_tokens": 107,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:lib/matplotlib/backends/backend_pdf.py:None:None",
+        "estimated_tokens": 117,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:lib/matplotlib/axis.py:None:None",
+        "estimated_tokens": 101,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:lib/matplotlib/path.py:None:None",
+        "estimated_tokens": 101,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/tests/test_backends_interactive.py:_test_interactive_impl",
+        "estimated_tokens": 409,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/tests/test_sphinxext.py:test_tinypages",
+        "estimated_tokens": 400,
+        "reason": "token_budget"
+      }
+    ],
+    "delivered_keys": [
+      "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:RendererCairo.draw_text",
+      "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/textpath.py:TextPath.__init__",
+      "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/legend.py:Legend.__init__",
+      "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:GraphicsContextBase.set_antialiased",
+      "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/text.py:Text._preprocess_math",
+      "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/pyplot.py:_get_backend_mod",
+      "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/_backend_pdf_ps.py:RendererPDFPSBase.get_text_width_height_descent",
+      "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/__init__.py:RcParams._get",
+      "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_agg.py:RendererAgg.get_text_width_height_descent",
+      "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/patches.py:Patch.update_from",
+      "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/animation.py:Animation.save",
+      "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:GraphicsContextCairo.set_antialiased"
+    ],
+    "duplicate_keys": [],
+    "estimated_tokens": 4968,
+    "delivered_tokens": 4968,
+    "repeated_evidence": 0,
+    "token_estimation": "deterministic_conservative_proxy"
+  },
+  "functions": [
+    {
+      "path": "lib/matplotlib/backends/backend_cairo.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:RendererCairo.draw_text",
+      "qualified_name": "RendererCairo.draw_text",
+      "parent_class": "RendererCairo",
+      "parent_module": "lib.matplotlib.backends.backend_cairo",
+      "start_line": 190,
+      "end_line": 214,
+      "signature": "def draw_text(self, gc, x, y, s, prop, angle, ismath=False, mtext=None)",
+      "snippet": "    def draw_text(self, gc, x, y, s, prop, angle, ismath=False, mtext=None):\n        # docstring inherited\n\n        # Note: (x, y) are device/display coords, not user-coords, unlike other\n        # draw_* methods\n        if ismath:\n            self._draw_mathtext(gc, x, y, s, prop, angle)\n\n        else:\n            ctx = gc.ctx\n            ctx.new_path()\n            ctx.move_to(x, y)\n\n            ctx.save()\n            ctx.select_font_face(*_cairo_font_args_from_font_prop(prop))\n            ctx.set_font_size(self.points_to_pixels(prop.get_size_in_points()))\n            opts = cairo.FontOptions()\n            opts.set_antialias(\n                cairo.ANTIALIAS_DEFAULT if mpl.rcParams[\"text.antialiased\"]\n                else cairo.ANTIALIAS_NONE)\n            ctx.set_font_options(opts)\n            if angle:\n                ctx.rotate(np.deg2rad(-angle))\n            ctx.show_text(s)\n            ctx.restore()",
+      "relations": [
+        "calls _draw_mathtext",
+        "calls new_path",
+        "calls move_to",
+        "calls save",
+        "calls select_font_face",
+        "calls set_font_size",
+        "calls FontOptions",
+        "calls set_antialias"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 37.768889,
+        "dense": 0.181443,
+        "symbol": 15.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 28.5
+      },
+      "ranks": {
+        "bm25": 4,
+        "dense": 3004,
+        "symbol": 5,
+        "path": null,
+        "test": null,
+        "graph": 4
+      },
+      "final_score": 0.00989787,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/backends/backend_cairo.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:GraphicsContextCairo.set_antialiased",
+      "qualified_name": "GraphicsContextCairo.set_antialiased",
+      "parent_class": "GraphicsContextCairo",
+      "parent_module": "lib.matplotlib.backends.backend_cairo",
+      "start_line": 311,
+      "end_line": 313,
+      "signature": "def set_antialiased(self, b)",
+      "snippet": "    def set_antialiased(self, b):\n        self.ctx.set_antialias(\n            cairo.ANTIALIAS_DEFAULT if b else cairo.ANTIALIAS_NONE)",
+      "relations": [
+        "calls set_antialias"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 40.449889,
+        "dense": 0.183643,
+        "symbol": 16.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 2.5
+      },
+      "ranks": {
+        "bm25": 1,
+        "dense": 2948,
+        "symbol": 3,
+        "path": null,
+        "test": null,
+        "graph": 1068
+      },
+      "final_score": 0.00871297,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/textpath.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/textpath.py:TextPath.__init__",
+      "qualified_name": "TextPath.__init__",
+      "parent_class": "TextPath",
+      "parent_module": "lib.matplotlib.textpath",
+      "start_line": 298,
+      "end_line": 358,
+      "signature": "def __init__(self, xy, s, size=None, prop=None,",
+      "snippet": "    def __init__(self, xy, s, size=None, prop=None,\n                 _interpolation_steps=1, usetex=False):\n        r\"\"\"\n        Create a path from the text. Note that it simply is a path,\n        not an artist. You need to use the `.PathPatch` (or other artists)\n        to draw this path onto the canvas.\n\n        Parameters\n        ----------\n        xy : tuple or array of two float values\n            Position of the text. For no offset, use ``xy=(0, 0)``.\n\n        s : str\n            The text to convert to a path.\n\n        size : float, optional\n            Font size in points. Defaults to the size specified via the font\n            properties *prop*.\n\n        prop : `matplotlib.font_manager.FontProperties`, optional\n            Font property. If not provided, will use a default\n            ``FontProperties`` with parameters from the\n            :ref:`rcParams<customizing-with-dynamic-rc-settings>`.\n\n        _interpolation_steps : int, optional\n            (Currently ignored)\n\n        usetex : bool, default: False\n            Whether to use tex rendering.\n\n        Examples\n        --------\n        The following creates a path from the string \"ABC\" with Helvetica\n        font face; and another path from the latex fraction 1/2::\n\n            from matplotlib.text import TextPath\n            from matplotlib.font_manager import FontProperties\n\n            fp = FontProperties(family=\"Helvetica\", style=\"italic\")\n            path1 = TextPath((12, 12), \"ABC\", size=12, prop=fp)\n            path2 = TextPath((0, 0), r\"$\\frac{1}{2}$\", size=12, usetex=True)\n\n        Also see :doc:`/gallery/text_labels_and_annotations/demo_text_path`.\n        \"\"\"\n        # Circular import.\n        from matplotlib.text import Text\n\n        prop = FontProperties._from_any(prop)\n        if size is None:\n            size = prop.get_size_in_points()\n\n        self._xy = xy\n        self.set_size(size)\n\n        self._cached_vertices = None\n        s, ismath = Text(usetex=usetex)._preprocess_math(s)\n        super().__init__(\n            *text_to_path.get_text_path(prop, s, ismath=ismath),\n            _interpolation_steps=_interpolation_steps,\n            readonly=True)\n        self._should_simplify = False",
+      "relations": [
+        "calls _from_any",
+        "calls set_size",
+        "calls _preprocess_math",
+        "calls __init__",
+        "calls get_size_in_points",
+        "calls Text",
+        "calls super",
+        "calls get_text_path"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 34.828408,
+        "dense": 0.305874,
+        "symbol": 11.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 17.5
+      },
+      "ranks": {
+        "bm25": 7,
+        "dense": 513,
+        "symbol": 88,
+        "path": null,
+        "test": null,
+        "graph": 10
+      },
+      "final_score": 0.0079503,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/legend.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/legend.py:Legend.__init__",
+      "qualified_name": "Legend.__init__",
+      "parent_class": "Legend",
+      "parent_module": "lib.matplotlib.legend",
+      "start_line": 347,
+      "end_line": 673,
+      "signature": "def __init__(",
+      "snippet": "    def __init__(\n        self, parent, handles, labels,\n        *,\n        loc=None,\n        numpoints=None,      # number of points in the legend line\n        markerscale=None,    # relative size of legend markers vs. original\n        markerfirst=True,    # left/right ordering of legend marker and label\n        reverse=False,       # reverse ordering of legend marker and label\n        scatterpoints=None,  # number of scatter points\n        scatteryoffsets=None,\n        prop=None,           # properties for the legend texts\n        fontsize=None,       # keyword to set font size directly\n        labelcolor=None,     # keyword to set the text color\n\n        # spacing & pad defined as a fraction of the font-size\n        borderpad=None,      # whitespace inside the legend border\n        labelspacing=None,   # vertical space between the legend entries\n        handlelength=None,   # length of the legend handles\n        handleheight=None,   # height of the legend handles\n        handletextpad=None,  # pad between the legend handle and text\n        borderaxespad=None,  # pad between the axes and legend border\n        columnspacing=None,  # spacing between columns\n\n        ncols=1,     # number of columns\n        mode=None,  # horizontal distribution of columns: None or \"expand\"\n\n        fancybox=None,  # True: fancy box, False: rounded box, None: rcParam\n        shadow=None,\n        title=None,           # legend title\n        title_fontsize=None,  # legend title font size\n        framealpha=None,      # set frame alpha\n        edgecolor=None,       # frame patch edgecolor\n        facecolor=None,       # frame patch facecolor\n\n        bbox_to_anchor=None,  # bbox to which the legend will be anchored\n        bbox_transform=None,  # transform for the bbox\n        frameon=None,         # draw frame\n        handler_map=None,\n        title_fontproperties=None,  # properties for the legend title\n        alignment=\"center\",       # control the alignment within the legend box\n        ncol=1,  # synonym for ncols (backward compatibility)\n        draggable=False  # whether the legend can be dragged with the mouse\n    ):\n        \"\"\"\n        Parameters\n        ----------\n        parent : `~matplotlib.axes.Axes` or `.Figure`\n            The artist that contains the legend.\n\n        handles : list of `.Artist`\n            A list of Artists (lines, patches) to be added to the le",
+      "relations": [
+        "calls __init__",
+        "calls get_size_in_points",
+        "calls val_or_rc",
+        "calls zip",
+        "calls isinstance",
+        "calls set_bbox_to_anchor",
+        "calls FancyBboxPatch",
+        "calls _set_artist_props"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 25.816276,
+        "dense": 0.157094,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 19.75
+      },
+      "ranks": {
+        "bm25": 33,
+        "dense": 3990,
+        "symbol": 14,
+        "path": null,
+        "test": null,
+        "graph": 8
+      },
+      "final_score": 0.00770952,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/backend_bases.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:GraphicsContextBase.set_antialiased",
+      "qualified_name": "GraphicsContextBase.set_antialiased",
+      "parent_class": "GraphicsContextBase",
+      "parent_module": "lib.matplotlib.backend_bases",
+      "start_line": 910,
+      "end_line": 913,
+      "signature": "def set_antialiased(self, b)",
+      "snippet": "    def set_antialiased(self, b):\n        \"\"\"Set whether object should be drawn with antialiased rendering.\"\"\"\n        # Use ints to make life easier on extension code trying to read the gc.\n        self._antialiased = int(bool(b))",
+      "relations": [
+        "calls int",
+        "calls bool"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 37.937052,
+        "dense": 0.176284,
+        "symbol": 12.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 2.25
+      },
+      "ranks": {
+        "bm25": 3,
+        "dense": 3226,
+        "symbol": 42,
+        "path": null,
+        "test": null,
+        "graph": 1091
+      },
+      "final_score": 0.00759357,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/text.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/text.py:Text._preprocess_math",
+      "qualified_name": "Text._preprocess_math",
+      "parent_class": "Text",
+      "parent_module": "lib.matplotlib.text",
+      "start_line": 1248,
+      "end_line": 1270,
+      "signature": "def _preprocess_math(self, s)",
+      "snippet": "    def _preprocess_math(self, s):\n        \"\"\"\n        Return the string *s* after mathtext preprocessing, and the kind of\n        mathtext support needed.\n\n        - If *self* is configured to use TeX, return *s* unchanged except that\n          a single space gets escaped, and the flag \"TeX\".\n        - Otherwise, if *s* is mathtext (has an even number of unescaped dollar\n          signs) and ``parse_math`` is not set to False, return *s* and the\n          flag True.\n        - Otherwise, return *s* with dollar signs unescaped, and the flag\n          False.\n        \"\"\"\n        if self.get_usetex():\n            if s == \" \":\n                s = r\"\\ \"\n            return s, \"TeX\"\n        elif not self.get_parse_math():\n            return s, False\n        elif cbook.is_math_text(s):\n            return s, True\n        else:\n            return s.replace(r\"\\$\", \"$\"), False",
+      "relations": [
+        "calls get_usetex",
+        "calls get_parse_math",
+        "calls is_math_text",
+        "calls replace"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 30.598448,
+        "dense": 0.463272,
+        "symbol": 9.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 1.0
+      },
+      "ranks": {
+        "bm25": 14,
+        "dense": 84,
+        "symbol": 269,
+        "path": null,
+        "test": null,
+        "graph": 2488
+      },
+      "final_score": 0.00673319,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/pyplot.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/pyplot.py:_get_backend_mod",
+      "qualified_name": "_get_backend_mod",
+      "parent_class": null,
+      "parent_module": "lib.matplotlib.pyplot",
+      "start_line": 243,
+      "end_line": 254,
+      "signature": "def _get_backend_mod()",
+      "snippet": "def _get_backend_mod():\n    \"\"\"\n    Ensure that a backend is selected and return it.\n\n    This is currently private, but may be made public in the future.\n    \"\"\"\n    if _backend_mod is None:\n        # Use rcParams._get(\"backend\") to avoid going through the fallback\n        # logic (which will (re)import pyplot and then call switch_backend if\n        # we need to resolve the auto sentinel)\n        switch_backend(rcParams._get(\"backend\"))\n    return _backend_mod",
+      "relations": [
+        "calls switch_backend",
+        "calls _get"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 39.179751,
+        "dense": 0.137116,
+        "symbol": 10.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 6.75
+      },
+      "ranks": {
+        "bm25": 2,
+        "dense": 5153,
+        "symbol": 142,
+        "path": null,
+        "test": null,
+        "graph": 99
+      },
+      "final_score": 0.00672255,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/backends/backend_cairo.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:RendererCairo.get_text_width_height_descent",
+      "qualified_name": "RendererCairo.get_text_width_height_descent",
+      "parent_class": "RendererCairo",
+      "parent_module": "lib.matplotlib.backends.backend_cairo",
+      "start_line": 246,
+      "end_line": 268,
+      "signature": "def get_text_width_height_descent(self, s, prop, ismath)",
+      "snippet": "    def get_text_width_height_descent(self, s, prop, ismath):\n        # docstring inherited\n\n        if ismath == 'TeX':\n            return super().get_text_width_height_descent(s, prop, ismath)\n\n        if ismath:\n            width, height, descent, *_ = \\\n                self._text2path.mathtext_parser.parse(s, self.dpi, prop)\n            return width, height, descent\n\n        ctx = self.text_ctx\n        # problem - scale remembers last setting and font can become\n        # enormous causing program to crash\n        # save/restore prevents the problem\n        ctx.save()\n        ctx.select_font_face(*_cairo_font_args_from_font_prop(prop))\n        ctx.set_font_size(self.points_to_pixels(prop.get_size_in_points()))\n\n        y_bearing, w, h = ctx.text_extents(s)[1:4]\n        ctx.restore()\n\n        return w, h, h + y_bearing",
+      "relations": [
+        "calls save",
+        "calls select_font_face",
+        "calls set_font_size",
+        "calls restore",
+        "calls get_text_width_height_descent",
+        "calls parse",
+        "calls points_to_pixels",
+        "calls text_extents"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 18.779214,
+        "dense": 0.181643,
+        "symbol": 16.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 30.0
+      },
+      "ranks": {
+        "bm25": 152,
+        "dense": 3001,
+        "symbol": 4,
+        "path": null,
+        "test": null,
+        "graph": 3
+      },
+      "final_score": 0.00659088,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/pyplot.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/pyplot.py:switch_backend",
+      "qualified_name": "switch_backend",
+      "parent_class": null,
+      "parent_module": "lib.matplotlib.pyplot",
+      "start_line": 257,
+      "end_line": 401,
+      "signature": "def switch_backend(newbackend)",
+      "snippet": "def switch_backend(newbackend):\n    \"\"\"\n    Set the pyplot backend.\n\n    Switching to an interactive backend is possible only if no event loop for\n    another interactive backend has started.  Switching to and from\n    non-interactive backends is always possible.\n\n    If the new backend is different than the current backend then all open\n    Figures will be closed via ``plt.close('all')``.\n\n    Parameters\n    ----------\n    newbackend : str\n        The case-insensitive name of the backend to use.\n\n    \"\"\"\n    global _backend_mod\n    # make sure the init is pulled up so we can assign to it later\n    import matplotlib.backends\n\n    if newbackend is rcsetup._auto_backend_sentinel:\n        current_framework = cbook._get_running_interactive_framework()\n        mapping = {'qt': 'qtagg',\n                   'gtk3': 'gtk3agg',\n                   'gtk4': 'gtk4agg',\n                   'wx': 'wxagg',\n                   'tk': 'tkagg',\n                   'macosx': 'macosx',\n                   'headless': 'agg'}\n\n        best_guess = mapping.get(current_framework, None)\n        if best_guess is not None:\n            candidates = [best_guess]\n        else:\n            candidates = []\n        candidates += [\n            \"macosx\", \"qtagg\", \"gtk4agg\", \"gtk3agg\", \"tkagg\", \"wxagg\"]\n\n        # Don't try to fallback on the cairo-based backends as they each have\n        # an additional dependency (pycairo) over the agg-based backend, and\n        # are of worse quality.\n        for candidate in candidates:\n            try:\n                switch_backend(candidate)\n            except ImportError:\n                continue\n            else:\n                rcParamsOrig['backend'] = candidate\n                return\n        else:\n            # Switching to Agg should always succeed; if it doesn't, let the\n            # exception propagate out.\n            switch_backend(\"agg\")\n            rcParamsOrig[\"backend\"] = \"agg\"\n            return\n    # have to escape the switch on access logic\n    old_backend = dict.__getitem__(rcParams, 'backend')\n\n    backend_mod = importlib.import_module(\n        cbook._backend_module_name(newbackend))\n\n    required_framework = backend_mod.FigureCanvas.required_interactive_framework\n    if required_framework is not None:\n        current_framework = cbook._get_running_interactive_framework()\n        if (current_framework and required_framework\n                ",
+      "relations": [
+        "calls __getitem__",
+        "calls import_module",
+        "calls getattr",
+        "calls getattr_static",
+        "calls debug",
+        "calls install_repl_displayhook",
+        "calls _get_running_interactive_framework",
+        "calls get"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 33.182061,
+        "dense": 0.123816,
+        "symbol": 7.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 30.25
+      },
+      "ranks": {
+        "bm25": 9,
+        "dense": 5554,
+        "symbol": 651,
+        "path": null,
+        "test": null,
+        "graph": 2
+      },
+      "final_score": 0.00649611,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/backends/_backend_pdf_ps.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/_backend_pdf_ps.py:RendererPDFPSBase.get_text_width_height_descent",
+      "qualified_name": "RendererPDFPSBase.get_text_width_height_descent",
+      "parent_class": "RendererPDFPSBase",
+      "parent_module": "lib.matplotlib.backends._backend_pdf_ps",
+      "start_line": 109,
+      "end_line": 133,
+      "signature": "def get_text_width_height_descent(self, s, prop, ismath)",
+      "snippet": "    def get_text_width_height_descent(self, s, prop, ismath):\n        # docstring inherited\n        if ismath == \"TeX\":\n            return super().get_text_width_height_descent(s, prop, ismath)\n        elif ismath:\n            parse = self._text2path.mathtext_parser.parse(s, 72, prop)\n            return parse.width, parse.height, parse.depth\n        elif mpl.rcParams[self._use_afm_rc_name]:\n            font = self._get_font_afm(prop)\n            l, b, w, h, d = font.get_str_bbox_and_descent(s)\n            scale = prop.get_size_in_points() / 1000\n            w *= scale\n            h *= scale\n            d *= scale\n            return w, h, d\n        else:\n            font = self._get_font_ttf(prop)\n            font.set_text(s, 0.0, flags=ft2font.LOAD_NO_HINTING)\n            w, h = font.get_width_height()\n            d = font.get_descent()\n            scale = 1 / 64\n            w *= scale\n            h *= scale\n            d *= scale\n            return w, h, d",
+      "relations": [
+        "calls get_text_width_height_descent",
+        "calls parse",
+        "calls super",
+        "calls _get_font_afm",
+        "calls get_str_bbox_and_descent",
+        "calls _get_font_ttf",
+        "calls set_text",
+        "calls get_width_height"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 18.458619,
+        "dense": 0.279306,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 22.25
+      },
+      "ranks": {
+        "bm25": 169,
+        "dense": 573,
+        "symbol": 12,
+        "path": null,
+        "test": null,
+        "graph": 7
+      },
+      "final_score": 0.00639961,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/__init__.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/__init__.py:RcParams._get",
+      "qualified_name": "RcParams._get",
+      "parent_class": "RcParams",
+      "parent_module": "lib.matplotlib.__init__",
+      "start_line": 690,
+      "end_line": 709,
+      "signature": "def _get(self, key)",
+      "snippet": "    def _get(self, key):\n        \"\"\"\n        Directly read data bypassing deprecation, backend and validation\n        logic.\n\n        Notes\n        -----\n        As end user or downstream library you almost always should use\n        ``val = rcParams[key]`` and not ``_get()``.\n\n        There are only very few special cases that need direct data access.\n        These cases previously used ``dict.__getitem__(rcParams, key, val)``,\n        which is now deprecated and replaced by ``rcParams._get(key)``.\n\n        Even though private, we guarantee API stability for ``rcParams._get``,\n        i.e. it is subject to Matplotlib's API and deprecation policy.\n\n        :meta public:\n        \"\"\"\n        return dict.__getitem__(self, key)",
+      "relations": [
+        "calls __getitem__"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 37.557993,
+        "dense": 0.113066,
+        "symbol": 9.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 5.75
+      },
+      "ranks": {
+        "bm25": 5,
+        "dense": 5803,
+        "symbol": 184,
+        "path": null,
+        "test": null,
+        "graph": 157
+      },
+      "final_score": 0.00613648,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/text.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/text.py:Text.set_clip_on",
+      "qualified_name": "Text.set_clip_on",
+      "parent_class": "Text",
+      "parent_module": "lib.matplotlib.text",
+      "start_line": 565,
+      "end_line": 568,
+      "signature": "def set_clip_on(self, b)",
+      "snippet": "    def set_clip_on(self, b):\n        # docstring inherited.\n        super().set_clip_on(b)\n        self._update_clip_properties()",
+      "relations": [
+        "calls set_clip_on",
+        "calls _update_clip_properties",
+        "calls super"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 6.205965,
+        "dense": 0.465172,
+        "symbol": 13.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 3.0
+      },
+      "ranks": {
+        "bm25": 2261,
+        "dense": 15,
+        "symbol": 28,
+        "path": null,
+        "test": null,
+        "graph": 956
+      },
+      "final_score": 0.00611235,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/backends/backend_agg.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_agg.py:RendererAgg.get_text_width_height_descent",
+      "qualified_name": "RendererAgg.get_text_width_height_descent",
+      "parent_class": "RendererAgg",
+      "parent_module": "lib.matplotlib.backends.backend_agg",
+      "start_line": 221,
+      "end_line": 240,
+      "signature": "def get_text_width_height_descent(self, s, prop, ismath)",
+      "snippet": "    def get_text_width_height_descent(self, s, prop, ismath):\n        # docstring inherited\n\n        _api.check_in_list([\"TeX\", True, False], ismath=ismath)\n        if ismath == \"TeX\":\n            return super().get_text_width_height_descent(s, prop, ismath)\n\n        if ismath:\n            ox, oy, width, height, descent, font_image = \\\n                self.mathtext_parser.parse(s, self.dpi, prop)\n            return width, height, descent\n\n        font = self._prepare_font(prop)\n        font.set_text(s, 0.0, flags=get_hinting_flag())\n        w, h = font.get_width_height()  # width and height of unrotated string\n        d = font.get_descent()\n        w /= 64.0  # convert from subpixels\n        h /= 64.0\n        d /= 64.0\n        return w, h, d",
+      "relations": [
+        "calls check_in_list",
+        "calls _prepare_font",
+        "calls set_text",
+        "calls get_width_height",
+        "calls get_descent",
+        "calls get_text_width_height_descent",
+        "calls parse",
+        "calls get_hinting_flag"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 10.462891,
+        "dense": 0.34022,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 18.25
+      },
+      "ranks": {
+        "bm25": 997,
+        "dense": 142,
+        "symbol": 13,
+        "path": null,
+        "test": null,
+        "graph": 9
+      },
+      "final_score": 0.00608833,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/patches.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/patches.py:Patch.update_from",
+      "qualified_name": "Patch.update_from",
+      "parent_class": "Patch",
+      "parent_module": "lib.matplotlib.patches",
+      "start_line": 235,
+      "end_line": 252,
+      "signature": "def update_from(self, other)",
+      "snippet": "    def update_from(self, other):\n        # docstring inherited.\n        super().update_from(other)\n        # For some properties we don't need or don't want to go through the\n        # getters/setters, so we just copy them directly.\n        self._edgecolor = other._edgecolor\n        self._facecolor = other._facecolor\n        self._original_edgecolor = other._original_edgecolor\n        self._original_facecolor = other._original_facecolor\n        self._fill = other._fill\n        self._hatch = other._hatch\n        self._hatch_color = other._hatch_color\n        self._unscaled_dash_pattern = other._unscaled_dash_pattern\n        self.set_linewidth(other._linewidth)  # also sets scaled dashes\n        self.set_transform(other.get_data_transform())\n        # If the transform of other needs further initialization, then it will\n        # be the case for this artist too.\n        self._transformSet = other.is_transform_set()",
+      "relations": [
+        "calls update_from",
+        "calls set_linewidth",
+        "calls set_transform",
+        "calls is_transform_set",
+        "calls get_data_transform",
+        "calls super"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 35.190063,
+        "dense": 0.257569,
+        "symbol": 4.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 8.0
+      },
+      "ranks": {
+        "bm25": 6,
+        "dense": 1055,
+        "symbol": 2161,
+        "path": null,
+        "test": null,
+        "graph": 48
+      },
+      "final_score": 0.00597867,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/backend_bases.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:GraphicsContextBase.get_antialiased",
+      "qualified_name": "GraphicsContextBase.get_antialiased",
+      "parent_class": "GraphicsContextBase",
+      "parent_module": "lib.matplotlib.backend_bases",
+      "start_line": 816,
+      "end_line": 818,
+      "signature": "def get_antialiased(self)",
+      "snippet": "    def get_antialiased(self):\n        \"\"\"Return whether the object should try to do antialiased rendering.\"\"\"\n        return self._antialiased",
+      "relations": [],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 24.711563,
+        "dense": 0.176384,
+        "symbol": 12.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 0.5
+      },
+      "ranks": {
+        "bm25": 36,
+        "dense": 3188,
+        "symbol": 40,
+        "path": null,
+        "test": null,
+        "graph": 2765
+      },
+      "final_score": 0.00592098,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/backend_bases.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:RendererBase.get_text_width_height_descent",
+      "qualified_name": "RendererBase.get_text_width_height_descent",
+      "parent_class": "RendererBase",
+      "parent_module": "lib.matplotlib.backend_bases",
+      "start_line": 637,
+      "end_line": 666,
+      "signature": "def get_text_width_height_descent(self, s, prop, ismath)",
+      "snippet": "    def get_text_width_height_descent(self, s, prop, ismath):\n        \"\"\"\n        Get the width, height, and descent (offset from the bottom to the baseline), in\n        display coords, of the string *s* with `.FontProperties` *prop*.\n\n        Whitespace at the start and the end of *s* is included in the reported width.\n        \"\"\"\n        fontsize = prop.get_size_in_points()\n\n        if ismath == 'TeX':\n            # todo: handle properties\n            return self.get_texmanager().get_text_width_height_descent(\n                s, fontsize, renderer=self)\n\n        dpi = self.points_to_pixels(72)\n        if ismath:\n            dims = self._text2path.mathtext_parser.parse(s, dpi, prop)\n            return dims[0:3]  # return width, height, descent\n\n        flags = self._text2path._get_hinting_flag()\n        font = self._text2path._get_font(prop)\n        font.set_size(fontsize, dpi)\n        # the width and height of unrotated string\n        font.set_text(s, 0.0, flags=flags)\n        w, h = font.get_width_height()\n        d = font.get_descent()\n        w /= 64.0  # convert from subpixels\n        h /= 64.0\n        d /= 64.0\n        return w, h, d",
+      "relations": [
+        "calls get_size_in_points",
+        "calls points_to_pixels",
+        "calls _get_hinting_flag",
+        "calls _get_font",
+        "calls set_size",
+        "calls set_text",
+        "calls get_width_height",
+        "calls get_descent"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 8.699277,
+        "dense": 0.173684,
+        "symbol": 16.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 30.5
+      },
+      "ranks": {
+        "bm25": 1400,
+        "dense": 3422,
+        "symbol": 2,
+        "path": null,
+        "test": null,
+        "graph": 1
+      },
+      "final_score": 0.00586349,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/__init__.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/__init__.py:rc_params_from_file",
+      "qualified_name": "rc_params_from_file",
+      "parent_class": null,
+      "parent_module": "lib.matplotlib.__init__",
+      "start_line": 924,
+      "end_line": 957,
+      "signature": "def rc_params_from_file(fname, fail_on_error=False, use_default_template=True)",
+      "snippet": "def rc_params_from_file(fname, fail_on_error=False, use_default_template=True):\n    \"\"\"\n    Construct a `RcParams` from file *fname*.\n\n    Parameters\n    ----------\n    fname : str or path-like\n        A file with Matplotlib rc settings.\n    fail_on_error : bool\n        If True, raise an error when the parser fails to convert a parameter.\n    use_default_template : bool\n        If True, initialize with default parameters before updating with those\n        in the given file. If False, the configuration class only contains the\n        parameters specified in the file. (Useful for updating dicts.)\n    \"\"\"\n    config_from_file = _rc_params_in_file(fname, fail_on_error=fail_on_error)\n\n    if not use_default_template:\n        return config_from_file\n\n    with _api.suppress_matplotlib_deprecation_warning():\n        config = RcParams({**rcParamsDefault, **config_from_file})\n\n    if \"\".join(config['text.latex.preamble']):\n        _log.info(\"\"\"\n*****************************************************************\nYou have the following UNSUPPORTED LaTeX preamble customizations:\n%s\nPlease do not ask for support with these customizations active.\n*****************************************************************\n\"\"\", '\\n'.join(config['text.latex.preamble']))\n    _log.debug('loaded rc file %s', fname)\n\n    return config",
+      "relations": [
+        "calls _rc_params_in_file",
+        "calls join",
+        "calls debug",
+        "calls suppress_matplotlib_deprecation_warning",
+        "calls RcParams",
+        "calls info"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 18.998917,
+        "dense": 0.111666,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 8.75
+      },
+      "ranks": {
+        "bm25": 144,
+        "dense": 5921,
+        "symbol": 9,
+        "path": null,
+        "test": null,
+        "graph": 32
+      },
+      "final_score": 0.00568116,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/animation.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/animation.py:Animation.save",
+      "qualified_name": "Animation.save",
+      "parent_class": "Animation",
+      "parent_module": "lib.matplotlib.animation",
+      "start_line": 907,
+      "end_line": 1095,
+      "signature": "def save(self, filename, writer=None, fps=None, dpi=None, codec=None,",
+      "snippet": "    def save(self, filename, writer=None, fps=None, dpi=None, codec=None,\n             bitrate=None, extra_args=None, metadata=None, extra_anim=None,\n             savefig_kwargs=None, *, progress_callback=None):\n        \"\"\"\n        Save the animation as a movie file by drawing every frame.\n\n        Parameters\n        ----------\n        filename : str\n            The output filename, e.g., :file:`mymovie.mp4`.\n\n        writer : `MovieWriter` or str, default: :rc:`animation.writer`\n            A `MovieWriter` instance to use or a key that identifies a\n            class to use, such as 'ffmpeg'.\n\n        fps : int, optional\n            Movie frame rate (per second).  If not set, the frame rate from the\n            animation's frame interval.\n\n        dpi : float, default: :rc:`savefig.dpi`\n            Controls the dots per inch for the movie frames.  Together with\n            the figure's size in inches, this controls the size of the movie.\n\n        codec : str, default: :rc:`animation.codec`.\n            The video codec to use.  Not all codecs are supported by a given\n            `MovieWriter`.\n\n        bitrate : int, default: :rc:`animation.bitrate`\n            The bitrate of the movie, in kilobits per second.  Higher values\n            means higher quality movies, but increase the file size.  A value\n            of -1 lets the underlying movie encoder select the bitrate.\n\n        extra_args : list of str or None, optional\n            Extra command-line arguments passed to the underlying movie\n            encoder.  The default, None, means to use\n            :rc:`animation.[name-of-encoder]_args` for the builtin writers.\n\n        metadata : dict[str, str], default: {}\n            Dictionary of keys and values for metadata to include in\n            the output file. Some keys that may be of use include:\n            title, artist, genre, subject, copyright, srcform, comment.\n\n        extra_anim : list, default: []\n            Additional `Animation` objects that should be included\n            in the saved movie file. These need to be from the same\n            `.Figure` instance. Also, animation frames will\n            just be simply combined, so there should be a 1:1 correspondence\n            between the frames from the different animations.\n\n        savefig_kwargs : dict, default: {}\n            Keyword arguments passed to each `~.Figure.savefig` call used to\n ",
+      "relations": [
+        "calls isinstance",
+        "calls info",
+        "calls get",
+        "calls _pre_composite_to_white",
+        "calls extend",
+        "calls dict",
+        "calls hasattr",
+        "calls writer_cls"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 26.585569,
+        "dense": 0.209312,
+        "symbol": 10.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 7.0
+      },
+      "ranks": {
+        "bm25": 29,
+        "dense": 2201,
+        "symbol": 104,
+        "path": null,
+        "test": null,
+        "graph": 71
+      },
+      "final_score": 0.00564637,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/textpath.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/textpath.py:TextToPath.get_text_width_height_descent",
+      "qualified_name": "TextToPath.get_text_width_height_descent",
+      "parent_class": "TextToPath",
+      "parent_module": "lib.matplotlib.textpath",
+      "start_line": 48,
+      "end_line": 70,
+      "signature": "def get_text_width_height_descent(self, s, prop, ismath)",
+      "snippet": "    def get_text_width_height_descent(self, s, prop, ismath):\n        fontsize = prop.get_size_in_points()\n\n        if ismath == \"TeX\":\n            return TexManager().get_text_width_height_descent(s, fontsize)\n\n        scale = fontsize / self.FONT_SCALE\n\n        if ismath:\n            prop = prop.copy()\n            prop.set_size(self.FONT_SCALE)\n            width, height, descent, *_ = \\\n                self.mathtext_parser.parse(s, 72, prop)\n            return width * scale, height * scale, descent * scale\n\n        font = self._get_font(prop)\n        font.set_text(s, 0.0, flags=LOAD_NO_HINTING)\n        w, h = font.get_width_height()\n        w /= 64.0  # convert from subpixels\n        h /= 64.0\n        d = font.get_descent()\n        d /= 64.0\n        return w * scale, h * scale, d * scale",
+      "relations": [
+        "calls get_size_in_points",
+        "calls _get_font",
+        "calls set_text",
+        "calls get_width_height",
+        "calls get_descent",
+        "calls get_text_width_height_descent",
+        "calls copy",
+        "calls set_size"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 7.554525,
+        "dense": 0.309674,
+        "symbol": 17.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 28.5
+      },
+      "ranks": {
+        "bm25": 1741,
+        "dense": 500,
+        "symbol": 1,
+        "path": null,
+        "test": null,
+        "graph": 5
+      },
+      "final_score": 0.00561116,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/backend_bases.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:RendererBase._iter_collection",
+      "qualified_name": "RendererBase._iter_collection",
+      "parent_class": "RendererBase",
+      "parent_module": "lib.matplotlib.backend_bases",
+      "start_line": 373,
+      "end_line": 449,
+      "signature": "def _iter_collection(self, gc, path_ids, offsets, offset_trans, facecolors,",
+      "snippet": "    def _iter_collection(self, gc, path_ids, offsets, offset_trans, facecolors,\n                         edgecolors, linewidths, linestyles,\n                         antialiaseds, urls, offset_position):\n        \"\"\"\n        Helper method (along with `_iter_collection_raw_paths`) to implement\n        `draw_path_collection` in a memory-efficient manner.\n\n        This method yields all of the path, offset and graphics context\n        combinations to draw the path collection.  The caller should already\n        have looped over the results of `_iter_collection_raw_paths` to draw\n        this collection.\n\n        The arguments should be the same as that passed into\n        `draw_path_collection`, with the exception of *path_ids*, which is a\n        list of arbitrary objects that the backend will use to reference one of\n        the paths created in the `_iter_collection_raw_paths` stage.\n\n        Each yielded result is of the form::\n\n           xo, yo, path_id, gc, rgbFace\n\n        where *xo*, *yo* is an offset; *path_id* is one of the elements of\n        *path_ids*; *gc* is a graphics context and *rgbFace* is a color to\n        use for filling the path.\n        \"\"\"\n        Npaths = len(path_ids)\n        Noffsets = len(offsets)\n        N = max(Npaths, Noffsets)\n        Nfacecolors = len(facecolors)\n        Nedgecolors = len(edgecolors)\n        Nlinewidths = len(linewidths)\n        Nlinestyles = len(linestyles)\n        Nurls = len(urls)\n\n        if (Nfacecolors == 0 and Nedgecolors == 0) or Npaths == 0:\n            return\n\n        gc0 = self.new_gc()\n        gc0.copy_properties(gc)\n\n        def cycle_or_default(seq, default=None):\n            # Cycle over *seq* if it is not empty; else always yield *default*.\n            return (itertools.cycle(seq) if len(seq)\n                    else itertools.repeat(default))\n\n        pathids = cycle_or_default(path_ids)\n        toffsets = cycle_or_default(offset_trans.transform(offsets), (0, 0))\n        fcs = cycle_or_default(facecolors)\n        ecs = cycle_or_default(edgecolors)\n        lws = cycle_or_default(linewidths)\n        lss = cycle_or_default(linestyles)\n        aas = cycle_or_default(antialiaseds)\n        urls = cycle_or_default(urls)\n\n        if Nedgecolors == 0:\n            gc0.set_linewidth(0.0)\n\n        for pathid, (xo, yo), fc, ec, lw, ls, aa, url in itertools.islice(\n                zip(pathids, toffsets, fcs, e",
+      "relations": [
+        "calls len",
+        "calls max",
+        "calls new_gc",
+        "calls copy_properties",
+        "calls cycle_or_default",
+        "calls islice",
+        "calls restore",
+        "calls transform"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 30.504652,
+        "dense": 0.168984,
+        "symbol": 4.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 7.0
+      },
+      "ranks": {
+        "bm25": 16,
+        "dense": 3561,
+        "symbol": 2012,
+        "path": null,
+        "test": null,
+        "graph": 74
+      },
+      "final_score": 0.00560189,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/tests/test_backends_interactive.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/tests/test_backends_interactive.py:_test_interactive_impl",
+      "qualified_name": "_test_interactive_impl",
+      "parent_class": null,
+      "parent_module": "lib.matplotlib.tests.test_backends_interactive",
+      "start_line": 105,
+      "end_line": 192,
+      "signature": "def _test_interactive_impl()",
+      "snippet": "def _test_interactive_impl():\n    import importlib.util\n    import io\n    import json\n    import sys\n    from unittest import TestCase\n\n    import matplotlib as mpl\n    from matplotlib import pyplot as plt\n    from matplotlib.backend_bases import KeyEvent\n    mpl.rcParams.update({\n        \"webagg.open_in_browser\": False,\n        \"webagg.port_retries\": 1,\n    })\n\n    mpl.rcParams.update(json.loads(sys.argv[1]))\n    backend = plt.rcParams[\"backend\"].lower()\n    assert_equal = TestCase().assertEqual\n    assert_raises = TestCase().assertRaises\n\n    if backend.endswith(\"agg\") and not backend.startswith((\"gtk\", \"web\")):\n        # Force interactive framework setup.\n        plt.figure()\n\n        # Check that we cannot switch to a backend using another interactive\n        # framework, but can switch to a backend using cairo instead of agg,\n        # or a non-interactive backend.  In the first case, we use tkagg as\n        # the \"other\" interactive backend as it is (essentially) guaranteed\n        # to be present.  Moreover, don't test switching away from gtk3 (as\n        # Gtk.main_level() is not set up at this point yet) and webagg (which\n        # uses no interactive framework).\n\n        if backend != \"tkagg\":\n            with assert_raises(ImportError):\n                mpl.use(\"tkagg\", force=True)\n\n        def check_alt_backend(alt_backend):\n            mpl.use(alt_backend, force=True)\n            fig = plt.figure()\n            assert_equal(\n                type(fig.canvas).__module__,\n                f\"matplotlib.backends.backend_{alt_backend}\")\n\n        if importlib.util.find_spec(\"cairocffi\"):\n            check_alt_backend(backend[:-3] + \"cairo\")\n        check_alt_backend(\"svg\")\n    mpl.use(backend, force=True)\n\n    fig, ax = plt.subplots()\n    assert_equal(\n        type(f",
+      "relations": [
+        "calls update",
+        "calls lower",
+        "calls use",
+        "calls subplots",
+        "calls assert_equal",
+        "calls plot",
+        "calls new_timer",
+        "calls add_callback"
+      ],
+      "rationale": [
+        "public test or API usage provides compatibility evidence"
+      ],
+      "signals": {
+        "test": 20.0
+      },
+      "ranks": {
+        "test": 1
+      },
+      "final_score": 0.002800945,
+      "evidence_kind": "test"
+    },
+    {
+      "path": "lib/matplotlib/tests/test_sphinxext.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/tests/test_sphinxext.py:test_tinypages",
+      "qualified_name": "test_tinypages",
+      "parent_class": null,
+      "parent_module": "lib.matplotlib.tests.test_sphinxext",
+      "start_line": 36,
+      "end_line": 122,
+      "signature": "def test_tinypages(tmp_path)",
+      "snippet": "def test_tinypages(tmp_path):\n    shutil.copytree(Path(__file__).parent / 'tinypages', tmp_path,\n                    dirs_exist_ok=True)\n    html_dir = tmp_path / '_build' / 'html'\n    img_dir = html_dir / '_images'\n    doctree_dir = tmp_path / 'doctrees'\n    # Build the pages with warnings turned into errors\n    cmd = [sys.executable, '-msphinx', '-W', '-b', 'html',\n           '-d', str(doctree_dir),\n           str(Path(__file__).parent / 'tinypages'), str(html_dir)]\n    # On CI, gcov emits warnings (due to agg headers being included with the\n    # same name in multiple extension modules -- but we don't care about their\n    # coverage anyways); hide them using GCOV_ERROR_FILE.\n    proc = subprocess_run_for_testing(\n        cmd, capture_output=True, text=True,\n        env={**os.environ, \"MPLBACKEND\": \"\", \"GCOV_ERROR_FILE\": os.devnull}\n    )\n    out = proc.stdout\n    err = proc.stderr\n\n    # Build the pages with warnings turned into errors\n    build_sphinx_html(tmp_path, doctree_dir, html_dir)\n\n    def plot_file(num):\n        return img_dir / f'some_plots-{num}.png'\n\n    def plot_directive_file(num):\n        # This is always next to the doctree dir.\n        return doctree_dir.parent / 'plot_directive' / f'some_plots-{num}.png'\n\n    range_10, range_6, range_4 = [plot_file(i) for i in range(1, 4)]\n    # Plot 5 is range(6) plot\n    assert filecmp.cmp(range_6, plot_file(5))\n    # Plot 7 is range(4) plot\n    assert filecmp.cmp(range_4, plot_file(7))\n    # Plot 11 is range(10) plot\n    assert filecmp.cmp(range_10, plot_file(11))\n    # Plot 12 uses the old range(10) figure and the new range(6) figure\n    assert filecmp.cmp(range_10, plot_file('12_00'))\n    assert filecmp.cmp(range_6, plot_file('12_01'))\n    # Plot 13 shows close-figs in action\n    assert filecmp.cmp(range_4, pl",
+      "relations": [
+        "calls copytree",
+        "calls subprocess_run_for_testing",
+        "calls build_sphinx_html",
+        "calls cmp",
+        "calls read_bytes",
+        "calls replace",
+        "calls write_bytes",
+        "calls str"
+      ],
+      "rationale": [
+        "public test or API usage provides compatibility evidence"
+      ],
+      "signals": {
+        "test": 19.0
+      },
+      "ranks": {
+        "test": 2
+      },
+      "final_score": 0.0014004725,
+      "evidence_kind": "test"
+    },
+    {
+      "path": "lib/matplotlib/_mathtext.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "lib/matplotlib/_mathtext.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "lib/matplotlib/artist.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "lib/matplotlib/artist.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "lib/matplotlib/collections.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "lib/matplotlib/collections.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "lib/matplotlib/axes/_base.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "lib/matplotlib/axes/_base.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "lib/matplotlib/backends/backend_pdf.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "lib/matplotlib/backends/backend_pdf.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "lib/matplotlib/axis.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "lib/matplotlib/axis.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "lib/matplotlib/path.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "lib/matplotlib/path.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    }
+  ],
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "lib/matplotlib/backends/backend_cairo.py",
+      "score": 0.00989787,
+      "snippet": "# lines 38-53\ndef _append_path(ctx, path, transform, clip=None):\n    for points, code in path.iter_segments(\n            transform, remove_nans=True, clip=clip):\n        if code == Path.MOVETO:\n            ctx.move_to(*points)\n        elif code == Path.CLOSEPOLY:\n            ctx.close_path()\n        elif code == Path.LINETO:\n            ctx.line_to(*points)\n        elif code == Path.CURVE3:\n            cur = np.asarray(ctx.get_current_point())\n            a = points[:2]\n            b = points[-2:]\n            ctx.curve_to(*(cur / 3 + a * 2 / 3), *(a * 2 / 3 + b / 3), *b)\n        elif code == Path.CURVE4:\n            ctx.curve_to(*points)\n\n# lines 56-73\ndef _cairo_font_args_from_font_prop(prop):\n    \"\"\"\n    Convert a `.FontProperties` or a `.FontEntry` to arguments that can be\n    passed to `.Context.select_font_face`.\n    \"\"\"\n    def attr(field):\n        try:\n            return getattr(prop, f\"get_{field}\")()\n        except AttributeError:\n            return getattr(prop, field)\n\n    name = attr(\"name\")\n    slant = getattr(cairo, f\"FONT_SLANT_{attr('style').upper()}\")\n    weight = attr(\"weight\")\n    weight = (cairo.FONT_WEIGHT_NORMAL\n              if font_manager.weight_dict.get(weight, weight) < 550\n              else cairo.FONT_WEIGHT_BOLD)\n    return name, slant, weight\n\n# lines 61-65\n    def attr(field):\n        try:\n            return getattr(prop, f\"get_{field}\")()\n        except AttributeError:\n            return getattr(prop, field)"
+    },
+    {
+      "rank": 2,
+      "path": "lib/matplotlib/textpath.py",
+      "score": 0.0079503,
+      "snippet": "# lines 26-28\n    def __init__(self):\n        self.mathtext_parser = MathTextParser('path')\n        self._texmanager = None\n\n# lines 30-37\n    def _get_font(self, prop):\n        \"\"\"\n        Find the `FT2Font` matching font properties *prop*, with its size set.\n        \"\"\"\n        filenames = _fontManager._find_fonts_by_props(prop)\n        font = get_font(filenames)\n        font.set_size(self.FONT_SCALE, self.DPI)\n        return font\n\n# lines 39-40\n    def _get_hinting_flag(self):\n        return LOAD_NO_HINTING"
+    },
+    {
+      "rank": 3,
+      "path": "lib/matplotlib/legend.py",
+      "score": 0.00770952,
+      "snippet": "# lines 55-75\n    def __init__(self, legend, use_blit=False, update=\"loc\"):\n        \"\"\"\n        Wrapper around a `.Legend` to support mouse dragging.\n\n        Parameters\n        ----------\n        legend : `.Legend`\n            The `.Legend` instance to wrap.\n        use_blit : bool, optional\n            Use blitting for faster image composition. For details see\n            :ref:`func-animation`.\n        update : {'loc', 'bbox'}, optional\n            If \"loc\", update the *loc* parameter of the legend upon finalizing.\n            If \"bbox\", update the *bbox_to_anchor* parameter.\n        \"\"\"\n        self.legend = legend\n\n        _api.check_in_list([\"loc\", \"bbox\"], update=update)\n        self._update = update\n\n        super().__init__(legend, legend._legend_box, use_blit=use_blit)\n\n# lines 77-81\n    def finalize_offset(self):\n        if self._update == \"loc\":\n            self._update_loc(self.get_loc_in_canvas())\n        elif self._update == \"bbox\":\n            self._update_bbox_to_anchor(self.get_loc_in_canvas())\n\n# lines 83-91\n    def _update_loc(self, loc_in_canvas):\n        bbox = self.legend.get_bbox_to_anchor()\n        # if bbox has zero width or height, the transformation is\n        # ill-defined. Fall back to the default bbox_to_anchor.\n        if bbox.width == 0 or bbox.height == 0:\n            self.legend.set_bbox_to_anchor(None)\n            bbox = self.legend.get_bbox_to_anchor()\n        _bbox_transform = BboxTransformFrom(bbox)\n        self.legend._loc = tuple(_bbox_transform.transform(loc_in_canvas))"
+    },
+    {
+      "rank": 4,
+      "path": "lib/matplotlib/backend_bases.py",
+      "score": 0.00759357,
+      "snippet": "# lines 94-117\ndef _safe_pyplot_import():\n    \"\"\"\n    Import and return ``pyplot``, correctly setting the backend if one is\n    already forced.\n    \"\"\"\n    try:\n        import matplotlib.pyplot as plt\n    except ImportError:  # Likely due to a framework mismatch.\n        current_framework = cbook._get_running_interactive_framework()\n        if current_framework is None:\n            raise  # No, something else went wrong, likely with the install...\n        backend_mapping = {\n            'qt': 'qtagg',\n            'gtk3': 'gtk3agg',\n            'gtk4': 'gtk4agg',\n            'wx': 'wxagg',\n            'tk': 'tkagg',\n            'macosx': 'macosx',\n            'headless': 'agg',\n        }\n        backend = backend_mapping[current_framework]\n        rcParams[\"backend\"] = mpl.rcParamsOrig[\"backend\"] = backend\n        import matplotlib.pyplot as plt  # Now this should succeed.\n    return plt\n\n# lines 120-136\ndef register_backend(format, backend, description=None):\n    \"\"\"\n    Register a backend for saving to a given file format.\n\n    Parameters\n    ----------\n    format : str\n        File extension\n    backend : module string or canvas class\n        Backend for handling file output\n    description : str, default: \"\"\n        Description of the file type.\n    \"\"\"\n    if description is None:\n        description = ''\n    _default_backends[format] = backend\n    _default_filetypes[format] = description\n\n# lines 139-150\ndef get_registered_canvas_class(format):\n    \"\"\"\n    Return the registered default canvas for given file format.\n    Handles deferred import of required backend.\n    \"\"\"\n    if format not in _default_backends:\n        return None\n    backend_class = _default_backends[format]\n    if isinstance(backend_class, str):\n        backend_class = importlib.import_module(backend_class).FigureCanvas\n        _default_backends[format] = backend_class\n    return backend_class"
+    },
+    {
+      "rank": 5,
+      "path": "lib/matplotlib/text.py",
+      "score": 0.00673319,
+      "snippet": "# lines 26-62\ndef _get_textbox(text, renderer):\n    \"\"\"\n    Calculate the bounding box of the text.\n\n    The bbox position takes text rotation into account, but the width and\n    height are those of the unrotated box (unlike `.Text.get_window_extent`).\n    \"\"\"\n    # TODO : This function may move into the Text class as a method. As a\n    # matter of fact, the information from the _get_textbox function\n    # should be available during the Text._get_layout() call, which is\n    # called within the _get_textbox. So, it would better to move this\n    # function as a method with some refactoring of _get_layout method.\n\n    projected_xs = []\n    projected_ys = []\n\n    theta = np.deg2rad(text.get_rotation())\n    tr = Affine2D().rotate(-theta)\n\n    _, parts, d = text._get_layout(renderer)\n\n    for t, wh, x, y in parts:\n        w, h = wh\n\n        xt1, yt1 = tr.transform((x, y))\n        yt1 -= d\n        xt2, yt2 = xt1 + w, yt1 + h\n\n        projected_xs.extend([xt1, xt2])\n        projected_ys.extend([yt1, yt2])\n\n    xt_box, yt_box = min(projected_xs), min(projected_ys)\n    w_box, h_box = max(projected_xs) - xt_box, max(projected_ys) - yt_box\n\n    x_box, y_box = Affine2D().rotate(theta).transform((xt_box, yt_b\n\n# lines 65-70\ndef _get_text_metrics_with_cache(renderer, text, fontprop, ismath, dpi):\n    \"\"\"Call ``renderer.get_text_width_height_descent``, caching the results.\"\"\"\n    # Cached based on a copy of fontprop so that later in-place mutations of\n    # the passed-in argument do not mess up the cache.\n    return _get_text_metrics_with_cache_impl(\n        weakref.ref(renderer), text, fontprop.copy(), ismath, dpi)\n\n# lines 74-77\ndef _get_text_metrics_with_cache_impl(\n        renderer_ref, text, fontprop, ismath, dpi):\n    # dpi is unused, but participates in cache invalidation (via the renderer).\n    return renderer_ref().get_text_width_height_descent(text, fontprop, ismath)"
+    },
+    {
+      "rank": 6,
+      "path": "lib/matplotlib/pyplot.py",
+      "score": 0.00672255,
+      "snippet": "# lines 143-157\ndef _copy_docstring_and_deprecators(method, func=None):\n    if func is None:\n        return functools.partial(_copy_docstring_and_deprecators, method)\n    decorators = [_docstring.copy(method)]\n    # Check whether the definition of *method* includes @_api.rename_parameter\n    # or @_api.make_keyword_only decorators; if so, propagate them to the\n    # pyplot wrapper as well.\n    while getattr(method, \"__wrapped__\", None) is not None:\n        decorator = _api.deprecation.DECORATORS.get(method)\n        if decorator:\n            decorators.append(decorator)\n        method = method.__wrapped__\n    for decorator in decorators[::-1]:\n        func = decorator(func)\n    return func\n\n# lines 168-170\ndef _draw_all_if_interactive():\n    if matplotlib.is_interactive():\n        draw_all()\n\n# lines 173-207\ndef install_repl_displayhook():\n    \"\"\"\n    Connect to the display hook of the current shell.\n\n    The display hook gets called when the read-evaluate-print-loop (REPL) of\n    the shell has finished the execution of a command. We use this callback\n    to be able to automatically update a figure in interactive mode.\n\n    This works both with IPython and with vanilla python shells.\n    \"\"\"\n    global _REPL_DISPLAYHOOK\n\n    if _REPL_DISPLAYHOOK is _ReplDisplayHook.IPYTHON:\n        return\n\n    # See if we have IPython hooks around, if so use them.\n    # Use ``sys.modules.get(name)`` rather than ``name in sys.modules`` as\n    # entries can also have been explicitly set to None.\n    mod_ipython = sys.modules.get(\"IPython\")\n    if not mod_ipython:\n        _REPL_DISPLAYHOOK = _ReplDisplayHook.PLAIN\n        return\n    ip = mod_ipython.get_ipython()\n    if not ip:\n        _REPL_DISPLAYHOOK = _ReplDisplayHook.PLAIN\n        return\n\n    ip.events.register(\"post_execute\", _draw_all_if_interactive)\n    _REPL_DISPLAYHOOK = _ReplDisplayHook.IPYTHON\n\n    from IPython.core.pylabtools import backend2gui  # type: ignore\n    # trigger IPython's eventloop integration, if available\n    ipython_gui_name = "
+    },
+    {
+      "rank": 7,
+      "path": "lib/matplotlib/backends/_backend_pdf_ps.py",
+      "score": 0.00639961,
+      "snippet": "# lines 17-19\ndef _cached_get_afm_from_fname(fname):\n    with open(fname, \"rb\") as fh:\n        return AFM(fh)\n\n# lines 22-57\ndef get_glyphs_subset(fontfile, characters):\n    \"\"\"\n    Subset a TTF font\n\n    Reads the named fontfile and restricts the font to the characters.\n    Returns a serialization of the subset font as file-like object.\n\n    Parameters\n    ----------\n    symbol : str\n        Path to the font file\n    characters : str\n        Continuous set of characters to include in subset\n    \"\"\"\n\n    options = subset.Options(glyph_names=True, recommended_glyphs=True)\n\n    # Prevent subsetting extra tables.\n    options.drop_tables += [\n        'FFTM',  # FontForge Timestamp.\n        'PfEd',  # FontForge personal table.\n        'BDF',  # X11 BDF header.\n        'meta',  # Metadata stores design/supported languages (meaningless for subsets).\n    ]\n\n    # if fontfile is a ttc, specify font number\n    if fontfile.endswith(\".ttc\"):\n        options.font_number = 0\n\n    with subset.load_font(fontfile, options) as font:\n        subsetter = subset.Subsetter(options=options)\n        subsetter.populate(text=characters)\n        subsetter.subset(font)\n        fh = BytesIO()\n        font.save(fh, reorderTables=False)\n        return fh\n\n# lines 68-69\n    def __init__(self):\n        self.used = {}"
+    },
+    {
+      "rank": 8,
+      "path": "lib/matplotlib/__init__.py",
+      "score": 0.00613648,
+      "snippet": "# lines 189-210\ndef _parse_to_version_info(version_str):\n    \"\"\"\n    Parse a version string to a namedtuple analogous to sys.version_info.\n\n    See:\n    https://packaging.pypa.io/en/latest/version.html#packaging.version.parse\n    https://docs.python.org/3/library/sys.html#sys.version_info\n    \"\"\"\n    v = parse_version(version_str)\n    if v.pre is None and v.post is None and v.dev is None:\n        return _VersionInfo(v.major, v.minor, v.micro, 'final', 0)\n    elif v.dev is not None:\n        return _VersionInfo(v.major, v.minor, v.micro, 'alpha', v.dev)\n    elif v.pre is not None:\n        releaselevel = {\n            'a': 'alpha',\n            'b': 'beta',\n            'rc': 'candidate'}.get(v.pre[0], 'alpha')\n        return _VersionInfo(v.major, v.minor, v.micro, releaselevel, v.pre[1])\n    else:\n        # fallback for v.post: guess-next-dev scheme from setuptools_scm\n        return _VersionInfo(v.major, v.minor, v.micro + 1, 'alpha', v.post)\n\n# lines 213-230\ndef _get_version():\n    \"\"\"Return the version string used for __version__.\"\"\"\n    # Only shell out to a git subprocess if really needed, i.e. when we are in\n    # a matplotlib git repo but not in a shallow clone, such as those used by\n    # CI, as the latter would trigger a warning from setuptools_scm.\n    root = Path(__file__).resolve().parents[2]\n    if ((root / \".matplotlib-repo\").exists()\n            and (root / \".git\").exists()\n            and not (root / \".git/shallow\").exists()):\n        import setuptools_scm\n        return setuptools_scm.get_version(\n            root=root,\n            version_scheme=\"release-branch-semver\",\n            local_scheme=\"node-and-date\",\n            fallback_version=_version.version,\n        )\n    else:  # Get the version from the _version.py setuptools_scm file.\n        return _version.version\n\n# lines 240-256\ndef _check_versions():\n\n    # Quickfix to ensure Microsoft Visual C++ redistributable\n    # DLLs are loaded before importing kiwisolver\n    from . import ft2font\n\n    for modname, minver in [\n            (\"cycler\", \"0.10\"),\n            (\"dateutil\", \"2.7\"),\n            (\"kiwisolver\", \"1.0.1\"),\n            (\"numpy\", \"1.21\"),\n            (\"pyparsing\", \"2.3.1\"),\n    ]:\n        module = importlib.import_module(modname)\n        if parse_version(module.__version__) < parse_version(minver):\n            raise ImportError(f\"Matplotlib requires {modname}>={minver}; \"\n                              f\"you have {module.__version__}\")"
+    },
+    {
+      "rank": 9,
+      "path": "lib/matplotlib/backends/backend_agg.py",
+      "score": 0.00608833,
+      "snippet": "# lines 43-56\ndef get_hinting_flag():\n    mapping = {\n        'default': LOAD_DEFAULT,\n        'no_autohint': LOAD_NO_AUTOHINT,\n        'force_autohint': LOAD_FORCE_AUTOHINT,\n        'no_hinting': LOAD_NO_HINTING,\n        True: LOAD_FORCE_AUTOHINT,\n        False: LOAD_NO_HINTING,\n        'either': LOAD_DEFAULT,\n        'native': LOAD_NO_AUTOHINT,\n        'auto': LOAD_FORCE_AUTOHINT,\n        'none': LOAD_NO_HINTING,\n    }\n    return mapping[mpl.rcParams['text.hinting']]\n\n# lines 78-90\n    def __init__(self, width, height, dpi):\n        super().__init__()\n\n        self.dpi = dpi\n        self.width = width\n        self.height = height\n        self._renderer = _RendererAgg(int(width), int(height), dpi)\n        self._filter_renderers = []\n\n        self._update_methods()\n        self.mathtext_parser = MathTextParser('Agg')\n\n        self.bbox = Bbox.from_bounds(0, 0, self.width, self.height)\n\n# lines 92-95\n    def __getstate__(self):\n        # We only want to preserve the init keywords of the Renderer.\n        # Anything else can be re-created.\n        return {'width': self.width, 'height': self.height, 'dpi': self.dpi}"
+    },
+    {
+      "rank": 10,
+      "path": "lib/matplotlib/patches.py",
+      "score": 0.00597867,
+      "snippet": "# lines 48-99\n    def __init__(self, *,\n                 edgecolor=None,\n                 facecolor=None,\n                 color=None,\n                 linewidth=None,\n                 linestyle=None,\n                 antialiased=None,\n                 hatch=None,\n                 fill=True,\n                 capstyle=None,\n                 joinstyle=None,\n                 **kwargs):\n        \"\"\"\n        The following kwarg properties are supported\n\n        %(Patch:kwdoc)s\n        \"\"\"\n        super().__init__()\n\n        if linestyle is None:\n            linestyle = \"solid\"\n        if capstyle is None:\n            capstyle = CapStyle.butt\n        if joinstyle is None:\n            joinstyle = JoinStyle.miter\n\n        self._hatch_color = colors.to_rgba(mpl.rcParams['hatch.color'])\n        self._fill = True  # needed for set_facecolor call\n        if color is not None:\n            if edgecolor is not None or facecolor is not None:\n                _api.warn_external(\n                    \"Setting the 'color' property will override \"\n                    \"the edgecolor or facecolor properties.\")\n            self.set_color(color)\n        else:\n            self.set_edgecolor(edgecolor)\n            self.set_\n\n# lines 101-113\n    def get_verts(self):\n        \"\"\"\n        Return a copy of the vertices used in this patch.\n\n        If the patch contains Bézier curves, the curves will be interpolated by\n        line segments.  To access the curves as curves, use `get_path`.\n        \"\"\"\n        trans = self.get_transform()\n        path = self.get_path()\n        polygons = path.to_polygons(trans)\n        if len(polygons):\n            return polygons[0]\n        return []\n\n# lines 115-125\n    def _process_radius(self, radius):\n        if radius is not None:\n            return radius\n        if isinstance(self._picker, Number):\n            _radius = self._picker\n        else:\n            if self.get_edgecolor()[3] == 0:\n                _radius = 0\n            else:\n                _radius = self.get_linewidth()\n        return _radius"
+    }
+  ],
+  "ranked_files": [
+    {
+      "rank": 1,
+      "path": "lib/matplotlib/backends/backend_cairo.py",
+      "score": 0.00989787
+    },
+    {
+      "rank": 2,
+      "path": "lib/matplotlib/backends/backend_cairo.py",
+      "score": 0.00871297
+    },
+    {
+      "rank": 3,
+      "path": "lib/matplotlib/textpath.py",
+      "score": 0.0079503
+    },
+    {
+      "rank": 4,
+      "path": "lib/matplotlib/legend.py",
+      "score": 0.00770952
+    },
+    {
+      "rank": 5,
+      "path": "lib/matplotlib/backend_bases.py",
+      "score": 0.00759357
+    },
+    {
+      "rank": 6,
+      "path": "lib/matplotlib/text.py",
+      "score": 0.00673319
+    },
+    {
+      "rank": 7,
+      "path": "lib/matplotlib/pyplot.py",
+      "score": 0.00672255
+    },
+    {
+      "rank": 8,
+      "path": "lib/matplotlib/backends/backend_cairo.py",
+      "score": 0.00659088
+    },
+    {
+      "rank": 9,
+      "path": "lib/matplotlib/pyplot.py",
+      "score": 0.00649611
+    },
+    {
+      "rank": 10,
+      "path": "lib/matplotlib/backends/_backend_pdf_ps.py",
+      "score": 0.00639961
+    },
+    {
+      "rank": 11,
+      "path": "lib/matplotlib/__init__.py",
+      "score": 0.00613648
+    },
+    {
+      "rank": 12,
+      "path": "lib/matplotlib/text.py",
+      "score": 0.00611235
+    },
+    {
+      "rank": 13,
+      "path": "lib/matplotlib/backends/backend_agg.py",
+      "score": 0.00608833
+    },
+    {
+      "rank": 14,
+      "path": "lib/matplotlib/patches.py",
+      "score": 0.00597867
+    },
+    {
+      "rank": 15,
+      "path": "lib/matplotlib/backend_bases.py",
+      "score": 0.00592098
+    },
+    {
+      "rank": 16,
+      "path": "lib/matplotlib/backend_bases.py",
+      "score": 0.00586349
+    },
+    {
+      "rank": 17,
+      "path": "lib/matplotlib/__init__.py",
+      "score": 0.00568116
+    },
+    {
+      "rank": 18,
+      "path": "lib/matplotlib/animation.py",
+      "score": 0.00564637
+    },
+    {
+      "rank": 19,
+      "path": "lib/matplotlib/textpath.py",
+      "score": 0.00561116
+    },
+    {
+      "rank": 20,
+      "path": "lib/matplotlib/backend_bases.py",
+      "score": 0.00560189
+    },
+    {
+      "rank": 21,
+      "path": "lib/matplotlib/tests/test_backends_interactive.py",
+      "score": 0.002800945
+    },
+    {
+      "rank": 22,
+      "path": "lib/matplotlib/tests/test_sphinxext.py",
+      "score": 0.0014004725
+    },
+    {
+      "rank": 23,
+      "path": "lib/matplotlib/_mathtext.py",
+      "score": 0.0
+    },
+    {
+      "rank": 24,
+      "path": "lib/matplotlib/artist.py",
+      "score": 0.0
+    },
+    {
+      "rank": 25,
+      "path": "lib/matplotlib/collections.py",
+      "score": 0.0
+    },
+    {
+      "rank": 26,
+      "path": "lib/matplotlib/axes/_base.py",
+      "score": 0.0
+    },
+    {
+      "rank": 27,
+      "path": "lib/matplotlib/backends/backend_pdf.py",
+      "score": 0.0
+    },
+    {
+      "rank": 28,
+      "path": "lib/matplotlib/axis.py",
+      "score": 0.0
+    },
+    {
+      "rank": 29,
+      "path": "lib/matplotlib/path.py",
+      "score": 0.0
+    }
+  ],
+  "ranked_paths": [
+    "lib/matplotlib/backends/backend_cairo.py",
+    "lib/matplotlib/textpath.py",
+    "lib/matplotlib/legend.py",
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/text.py",
+    "lib/matplotlib/pyplot.py",
+    "lib/matplotlib/backends/_backend_pdf_ps.py",
+    "lib/matplotlib/__init__.py",
+    "lib/matplotlib/backends/backend_agg.py",
+    "lib/matplotlib/patches.py",
+    "lib/matplotlib/animation.py",
+    "lib/matplotlib/tests/test_backends_interactive.py",
+    "lib/matplotlib/tests/test_sphinxext.py",
+    "lib/matplotlib/_mathtext.py",
+    "lib/matplotlib/artist.py",
+    "lib/matplotlib/collections.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/backends/backend_pdf.py",
+    "lib/matplotlib/axis.py",
+    "lib/matplotlib/path.py"
+  ],
+  "delivered_evidence": [
+    {
+      "path": "lib/matplotlib/backends/backend_cairo.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:RendererCairo.draw_text",
+      "qualified_name": "RendererCairo.draw_text",
+      "parent_class": "RendererCairo",
+      "parent_module": "lib.matplotlib.backends.backend_cairo",
+      "start_line": 190,
+      "end_line": 214,
+      "signature": "def draw_text(self, gc, x, y, s, prop, angle, ismath=False, mtext=None)",
+      "snippet": "    def draw_text(self, gc, x, y, s, prop, angle, ismath=False, mtext=None):\n        # docstring inherited\n\n        # Note: (x, y) are device/display coords, not user-coords, unlike other\n        # draw_* methods\n        if ismath:\n            self._draw_mathtext(gc, x, y, s, prop, angle)\n\n        else:\n            ctx = gc.ctx\n            ctx.new_path()\n            ctx.move_to(x, y)\n\n            ctx.save()\n            ctx.select_font_face(*_cairo_font_args_from_font_prop(prop))\n            ctx.set_font_size(self.points_to_pixels(prop.get_size_in_points()))\n            opts = cairo.FontOptions()\n            opts.set_antialias(\n                cairo.ANTIALIAS_DEFAULT if mpl.rcParams[\"text.antialiased\"]\n                else cairo.ANTIALIAS_NONE)\n            ctx.set_font_options(opts)\n            if angle:\n                ctx.rotate(np.deg2rad(-angle))\n            ctx.show_text(s)\n            ctx.restore()",
+      "relations": [
+        "calls _draw_mathtext",
+        "calls new_path",
+        "calls move_to",
+        "calls save",
+        "calls select_font_face",
+        "calls set_font_size",
+        "calls FontOptions",
+        "calls set_antialias"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 37.768889,
+        "dense": 0.181443,
+        "symbol": 15.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 28.5
+      },
+      "ranks": {
+        "bm25": 4,
+        "dense": 3004,
+        "symbol": 5,
+        "path": null,
+        "test": null,
+        "graph": 4
+      },
+      "final_score": 0.00989787,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/backends/backend_cairo.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:GraphicsContextCairo.set_antialiased",
+      "qualified_name": "GraphicsContextCairo.set_antialiased",
+      "parent_class": "GraphicsContextCairo",
+      "parent_module": "lib.matplotlib.backends.backend_cairo",
+      "start_line": 311,
+      "end_line": 313,
+      "signature": "def set_antialiased(self, b)",
+      "snippet": "    def set_antialiased(self, b):\n        self.ctx.set_antialias(\n            cairo.ANTIALIAS_DEFAULT if b else cairo.ANTIALIAS_NONE)",
+      "relations": [
+        "calls set_antialias"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 40.449889,
+        "dense": 0.183643,
+        "symbol": 16.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 2.5
+      },
+      "ranks": {
+        "bm25": 1,
+        "dense": 2948,
+        "symbol": 3,
+        "path": null,
+        "test": null,
+        "graph": 1068
+      },
+      "final_score": 0.00871297,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/textpath.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/textpath.py:TextPath.__init__",
+      "qualified_name": "TextPath.__init__",
+      "parent_class": "TextPath",
+      "parent_module": "lib.matplotlib.textpath",
+      "start_line": 298,
+      "end_line": 358,
+      "signature": "def __init__(self, xy, s, size=None, prop=None,",
+      "snippet": "    def __init__(self, xy, s, size=None, prop=None,\n                 _interpolation_steps=1, usetex=False):\n        r\"\"\"\n        Create a path from the text. Note that it simply is a path,\n        not an artist. You need to use the `.PathPatch` (or other artists)\n        to draw this path onto the canvas.\n\n        Parameters\n        ----------\n        xy : tuple or array of two float values\n            Position of the text. For no offset, use ``xy=(0, 0)``.\n\n        s : str\n            The text to convert to a path.\n\n        size : float, optional\n            Font size in points. Defaults to the size specified via the font\n            properties *prop*.\n\n        prop : `matplotlib.font_manager.FontProperties`, optional\n            Font property. If not provided, will use a default\n            ``FontProperties`` with parameters from the\n            :ref:`rcParams<customizing-with-dynamic-rc-settings>`.\n\n        _interpolation_steps : int, optional\n            (Currently ignored)\n\n        usetex : bool, default: False\n            Whether to use tex rendering.\n\n        Examples\n        --------\n        The following creates a path from the string \"ABC\" with Helvetica\n        font face; and another path from the latex fraction 1/2::\n\n            from matplotlib.text import TextPath\n            from matplotlib.font_manager import FontProperties\n\n            fp = FontProperties(family=\"Helvetica\", style=\"italic\")\n            path1 = TextPath((12, 12), \"ABC\", size=12, prop=fp)\n            path2 = TextPath((0, 0), r\"$\\frac{1}{2}$\", size=12, usetex=True)\n\n        Also see :doc:`/gallery/text_labels_and_annotations/demo_text_path`.\n        \"\"\"\n        # Circular import.\n        from matplotlib.text import Text\n\n        prop = FontProperties._from_any(prop)\n        if size is None:\n            size = prop.get_size_in_points()\n\n        self._xy = xy\n        self.set_size(size)\n\n        self._cached_vertices = None\n        s, ismath = Text(usetex=usetex)._preprocess_math(s)\n        super().__init__(\n            *text_to_path.get_text_path(prop, s, ismath=ismath),\n            _interpolation_steps=_interpolation_steps,\n            readonly=True)\n        self._should_simplify = False",
+      "relations": [
+        "calls _from_any",
+        "calls set_size",
+        "calls _preprocess_math",
+        "calls __init__",
+        "calls get_size_in_points",
+        "calls Text",
+        "calls super",
+        "calls get_text_path"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 34.828408,
+        "dense": 0.305874,
+        "symbol": 11.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 17.5
+      },
+      "ranks": {
+        "bm25": 7,
+        "dense": 513,
+        "symbol": 88,
+        "path": null,
+        "test": null,
+        "graph": 10
+      },
+      "final_score": 0.0079503,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/legend.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/legend.py:Legend.__init__",
+      "qualified_name": "Legend.__init__",
+      "parent_class": "Legend",
+      "parent_module": "lib.matplotlib.legend",
+      "start_line": 347,
+      "end_line": 673,
+      "signature": "def __init__(",
+      "snippet": "    def __init__(\n        self, parent, handles, labels,\n        *,\n        loc=None,\n        numpoints=None,      # number of points in the legend line\n        markerscale=None,    # relative size of legend markers vs. original\n        markerfirst=True,    # left/right ordering of legend marker and label\n        reverse=False,       # reverse ordering of legend marker and label\n        scatterpoints=None,  # number of scatter points\n        scatteryoffsets=None,\n        prop=None,           # properties for the legend texts\n        fontsize=None,       # keyword to set font size directly\n        labelcolor=None,     # keyword to set the text color\n\n        # spacing & pad defined as a fraction of the font-size\n        borderpad=None,      # whitespace inside the legend border\n        labelspacing=None,   # vertical space between the legend entries\n        handlelength=None,   # length of the legend handles\n        handleheight=None,   # height of the legend handles\n        handletextpad=None,  # pad between the legend handle and text\n        borderaxespad=None,  # pad between the axes and legend border\n        columnspacing=None,  # spacing between columns\n\n        ncols=1,     # number of columns\n        mode=None,  # horizontal distribution of columns: None or \"expand\"\n\n        fancybox=None,  # True: fancy box, False: rounded box, None: rcParam\n        shadow=None,\n        title=None,           # legend title\n        title_fontsize=None,  # legend title font size\n        framealpha=None,      # set frame alpha\n        edgecolor=None,       # frame patch edgecolor\n        facecolor=None,       # frame patch facecolor\n\n        bbox_to_anchor=None,  # bbox to which the legend will be anchored\n        bbox_transform=None,  # transform for the bbox\n        frameon=None,         # draw frame\n        handler_map=None,\n        title_fontproperties=None,  # properties for the legend title\n        alignment=\"center\",       # control the alignment within the legend box\n        ncol=1,  # synonym for ncols (backward compatibility)\n        draggable=False  # whether the legend can be dragged with the mouse\n    ):\n        \"\"\"\n        Parameters\n        ----------\n        parent : `~matplotlib.axes.Axes` or `.Figure`\n            The artist that contains the legend.\n\n        handles : list of `.Artist`\n            A list of Artists (lines, patches) to be added to the le",
+      "relations": [
+        "calls __init__",
+        "calls get_size_in_points",
+        "calls val_or_rc",
+        "calls zip",
+        "calls isinstance",
+        "calls set_bbox_to_anchor",
+        "calls FancyBboxPatch",
+        "calls _set_artist_props"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 25.816276,
+        "dense": 0.157094,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 19.75
+      },
+      "ranks": {
+        "bm25": 33,
+        "dense": 3990,
+        "symbol": 14,
+        "path": null,
+        "test": null,
+        "graph": 8
+      },
+      "final_score": 0.00770952,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/backend_bases.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:GraphicsContextBase.set_antialiased",
+      "qualified_name": "GraphicsContextBase.set_antialiased",
+      "parent_class": "GraphicsContextBase",
+      "parent_module": "lib.matplotlib.backend_bases",
+      "start_line": 910,
+      "end_line": 913,
+      "signature": "def set_antialiased(self, b)",
+      "snippet": "    def set_antialiased(self, b):\n        \"\"\"Set whether object should be drawn with antialiased rendering.\"\"\"\n        # Use ints to make life easier on extension code trying to read the gc.\n        self._antialiased = int(bool(b))",
+      "relations": [
+        "calls int",
+        "calls bool"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 37.937052,
+        "dense": 0.176284,
+        "symbol": 12.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 2.25
+      },
+      "ranks": {
+        "bm25": 3,
+        "dense": 3226,
+        "symbol": 42,
+        "path": null,
+        "test": null,
+        "graph": 1091
+      },
+      "final_score": 0.00759357,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/text.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/text.py:Text._preprocess_math",
+      "qualified_name": "Text._preprocess_math",
+      "parent_class": "Text",
+      "parent_module": "lib.matplotlib.text",
+      "start_line": 1248,
+      "end_line": 1270,
+      "signature": "def _preprocess_math(self, s)",
+      "snippet": "    def _preprocess_math(self, s):\n        \"\"\"\n        Return the string *s* after mathtext preprocessing, and the kind of\n        mathtext support needed.\n\n        - If *self* is configured to use TeX, return *s* unchanged except that\n          a single space gets escaped, and the flag \"TeX\".\n        - Otherwise, if *s* is mathtext (has an even number of unescaped dollar\n          signs) and ``parse_math`` is not set to False, return *s* and the\n          flag True.\n        - Otherwise, return *s* with dollar signs unescaped, and the flag\n          False.\n        \"\"\"\n        if self.get_usetex():\n            if s == \" \":\n                s = r\"\\ \"\n            return s, \"TeX\"\n        elif not self.get_parse_math():\n            return s, False\n        elif cbook.is_math_text(s):\n            return s, True\n        else:\n            return s.replace(r\"\\$\", \"$\"), False",
+      "relations": [
+        "calls get_usetex",
+        "calls get_parse_math",
+        "calls is_math_text",
+        "calls replace"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 30.598448,
+        "dense": 0.463272,
+        "symbol": 9.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 1.0
+      },
+      "ranks": {
+        "bm25": 14,
+        "dense": 84,
+        "symbol": 269,
+        "path": null,
+        "test": null,
+        "graph": 2488
+      },
+      "final_score": 0.00673319,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/pyplot.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/pyplot.py:_get_backend_mod",
+      "qualified_name": "_get_backend_mod",
+      "parent_class": null,
+      "parent_module": "lib.matplotlib.pyplot",
+      "start_line": 243,
+      "end_line": 254,
+      "signature": "def _get_backend_mod()",
+      "snippet": "def _get_backend_mod():\n    \"\"\"\n    Ensure that a backend is selected and return it.\n\n    This is currently private, but may be made public in the future.\n    \"\"\"\n    if _backend_mod is None:\n        # Use rcParams._get(\"backend\") to avoid going through the fallback\n        # logic (which will (re)import pyplot and then call switch_backend if\n        # we need to resolve the auto sentinel)\n        switch_backend(rcParams._get(\"backend\"))\n    return _backend_mod",
+      "relations": [
+        "calls switch_backend",
+        "calls _get"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 39.179751,
+        "dense": 0.137116,
+        "symbol": 10.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 6.75
+      },
+      "ranks": {
+        "bm25": 2,
+        "dense": 5153,
+        "symbol": 142,
+        "path": null,
+        "test": null,
+        "graph": 99
+      },
+      "final_score": 0.00672255,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/backends/_backend_pdf_ps.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/_backend_pdf_ps.py:RendererPDFPSBase.get_text_width_height_descent",
+      "qualified_name": "RendererPDFPSBase.get_text_width_height_descent",
+      "parent_class": "RendererPDFPSBase",
+      "parent_module": "lib.matplotlib.backends._backend_pdf_ps",
+      "start_line": 109,
+      "end_line": 133,
+      "signature": "def get_text_width_height_descent(self, s, prop, ismath)",
+      "snippet": "    def get_text_width_height_descent(self, s, prop, ismath):\n        # docstring inherited\n        if ismath == \"TeX\":\n            return super().get_text_width_height_descent(s, prop, ismath)\n        elif ismath:\n            parse = self._text2path.mathtext_parser.parse(s, 72, prop)\n            return parse.width, parse.height, parse.depth\n        elif mpl.rcParams[self._use_afm_rc_name]:\n            font = self._get_font_afm(prop)\n            l, b, w, h, d = font.get_str_bbox_and_descent(s)\n            scale = prop.get_size_in_points() / 1000\n            w *= scale\n            h *= scale\n            d *= scale\n            return w, h, d\n        else:\n            font = self._get_font_ttf(prop)\n            font.set_text(s, 0.0, flags=ft2font.LOAD_NO_HINTING)\n            w, h = font.get_width_height()\n            d = font.get_descent()\n            scale = 1 / 64\n            w *= scale\n            h *= scale\n            d *= scale\n            return w, h, d",
+      "relations": [
+        "calls get_text_width_height_descent",
+        "calls parse",
+        "calls super",
+        "calls _get_font_afm",
+        "calls get_str_bbox_and_descent",
+        "calls _get_font_ttf",
+        "calls set_text",
+        "calls get_width_height"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 18.458619,
+        "dense": 0.279306,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 22.25
+      },
+      "ranks": {
+        "bm25": 169,
+        "dense": 573,
+        "symbol": 12,
+        "path": null,
+        "test": null,
+        "graph": 7
+      },
+      "final_score": 0.00639961,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/__init__.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/__init__.py:RcParams._get",
+      "qualified_name": "RcParams._get",
+      "parent_class": "RcParams",
+      "parent_module": "lib.matplotlib.__init__",
+      "start_line": 690,
+      "end_line": 709,
+      "signature": "def _get(self, key)",
+      "snippet": "    def _get(self, key):\n        \"\"\"\n        Directly read data bypassing deprecation, backend and validation\n        logic.\n\n        Notes\n        -----\n        As end user or downstream library you almost always should use\n        ``val = rcParams[key]`` and not ``_get()``.\n\n        There are only very few special cases that need direct data access.\n        These cases previously used ``dict.__getitem__(rcParams, key, val)``,\n        which is now deprecated and replaced by ``rcParams._get(key)``.\n\n        Even though private, we guarantee API stability for ``rcParams._get``,\n        i.e. it is subject to Matplotlib's API and deprecation policy.\n\n        :meta public:\n        \"\"\"\n        return dict.__getitem__(self, key)",
+      "relations": [
+        "calls __getitem__"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 37.557993,
+        "dense": 0.113066,
+        "symbol": 9.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 5.75
+      },
+      "ranks": {
+        "bm25": 5,
+        "dense": 5803,
+        "symbol": 184,
+        "path": null,
+        "test": null,
+        "graph": 157
+      },
+      "final_score": 0.00613648,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/backends/backend_agg.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_agg.py:RendererAgg.get_text_width_height_descent",
+      "qualified_name": "RendererAgg.get_text_width_height_descent",
+      "parent_class": "RendererAgg",
+      "parent_module": "lib.matplotlib.backends.backend_agg",
+      "start_line": 221,
+      "end_line": 240,
+      "signature": "def get_text_width_height_descent(self, s, prop, ismath)",
+      "snippet": "    def get_text_width_height_descent(self, s, prop, ismath):\n        # docstring inherited\n\n        _api.check_in_list([\"TeX\", True, False], ismath=ismath)\n        if ismath == \"TeX\":\n            return super().get_text_width_height_descent(s, prop, ismath)\n\n        if ismath:\n            ox, oy, width, height, descent, font_image = \\\n                self.mathtext_parser.parse(s, self.dpi, prop)\n            return width, height, descent\n\n        font = self._prepare_font(prop)\n        font.set_text(s, 0.0, flags=get_hinting_flag())\n        w, h = font.get_width_height()  # width and height of unrotated string\n        d = font.get_descent()\n        w /= 64.0  # convert from subpixels\n        h /= 64.0\n        d /= 64.0\n        return w, h, d",
+      "relations": [
+        "calls check_in_list",
+        "calls _prepare_font",
+        "calls set_text",
+        "calls get_width_height",
+        "calls get_descent",
+        "calls get_text_width_height_descent",
+        "calls parse",
+        "calls get_hinting_flag"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 10.462891,
+        "dense": 0.34022,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 18.25
+      },
+      "ranks": {
+        "bm25": 997,
+        "dense": 142,
+        "symbol": 13,
+        "path": null,
+        "test": null,
+        "graph": 9
+      },
+      "final_score": 0.00608833,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/patches.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/patches.py:Patch.update_from",
+      "qualified_name": "Patch.update_from",
+      "parent_class": "Patch",
+      "parent_module": "lib.matplotlib.patches",
+      "start_line": 235,
+      "end_line": 252,
+      "signature": "def update_from(self, other)",
+      "snippet": "    def update_from(self, other):\n        # docstring inherited.\n        super().update_from(other)\n        # For some properties we don't need or don't want to go through the\n        # getters/setters, so we just copy them directly.\n        self._edgecolor = other._edgecolor\n        self._facecolor = other._facecolor\n        self._original_edgecolor = other._original_edgecolor\n        self._original_facecolor = other._original_facecolor\n        self._fill = other._fill\n        self._hatch = other._hatch\n        self._hatch_color = other._hatch_color\n        self._unscaled_dash_pattern = other._unscaled_dash_pattern\n        self.set_linewidth(other._linewidth)  # also sets scaled dashes\n        self.set_transform(other.get_data_transform())\n        # If the transform of other needs further initialization, then it will\n        # be the case for this artist too.\n        self._transformSet = other.is_transform_set()",
+      "relations": [
+        "calls update_from",
+        "calls set_linewidth",
+        "calls set_transform",
+        "calls is_transform_set",
+        "calls get_data_transform",
+        "calls super"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 35.190063,
+        "dense": 0.257569,
+        "symbol": 4.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 8.0
+      },
+      "ranks": {
+        "bm25": 6,
+        "dense": 1055,
+        "symbol": 2161,
+        "path": null,
+        "test": null,
+        "graph": 48
+      },
+      "final_score": 0.00597867,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "lib/matplotlib/animation.py",
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/animation.py:Animation.save",
+      "qualified_name": "Animation.save",
+      "parent_class": "Animation",
+      "parent_module": "lib.matplotlib.animation",
+      "start_line": 907,
+      "end_line": 1095,
+      "signature": "def save(self, filename, writer=None, fps=None, dpi=None, codec=None,",
+      "snippet": "    def save(self, filename, writer=None, fps=None, dpi=None, codec=None,\n             bitrate=None, extra_args=None, metadata=None, extra_anim=None,\n             savefig_kwargs=None, *, progress_callback=None):\n        \"\"\"\n        Save the animation as a movie file by drawing every frame.\n\n        Parameters\n        ----------\n        filename : str\n            The output filename, e.g., :file:`mymovie.mp4`.\n\n        writer : `MovieWriter` or str, default: :rc:`animation.writer`\n            A `MovieWriter` instance to use or a key that identifies a\n            class to use, such as 'ffmpeg'.\n\n        fps : int, optional\n            Movie frame rate (per second).  If not set, the frame rate from the\n            animation's frame interval.\n\n        dpi : float, default: :rc:`savefig.dpi`\n            Controls the dots per inch for the movie frames.  Together with\n            the figure's size in inches, this controls the size of the movie.\n\n        codec : str, default: :rc:`animation.codec`.\n            The video codec to use.  Not all codecs are supported by a given\n            `MovieWriter`.\n\n        bitrate : int, default: :rc:`animation.bitrate`\n            The bitrate of the movie, in kilobits per second.  Higher values\n            means higher quality movies, but increase the file size.  A value\n            of -1 lets the underlying movie encoder select the bitrate.\n\n        extra_args : list of str or None, optional\n            Extra command-line arguments passed to the underlying movie\n            encoder.  The default, None, means to use\n            :rc:`animation.[name-of-encoder]_args` for the builtin writers.\n\n        metadata : dict[str, str], default: {}\n            Dictionary of keys and values for metadata to include in\n            the output file. Some keys that may be of use include:\n            title, artist, genre, subject, copyright, srcform, comment.\n\n        extra_anim : list, default: []\n            Additional `Animation` objects that should be included\n            in the saved movie file. These need to be from the same\n            `.Figure` instance. Also, animation frames will\n            just be simply combined, so there should be a 1:1 correspondence\n            between the frames from the different animations.\n\n        savefig_kwargs : dict, default: {}\n            Keyword arguments passed to each `~.Figure.savefig` call used to\n ",
+      "relations": [
+        "calls isinstance",
+        "calls info",
+        "calls get",
+        "calls _pre_composite_to_white",
+        "calls extend",
+        "calls dict",
+        "calls hasattr",
+        "calls writer_cls"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 26.585569,
+        "dense": 0.209312,
+        "symbol": 10.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 7.0
+      },
+      "ranks": {
+        "bm25": 29,
+        "dense": 2201,
+        "symbol": 104,
+        "path": null,
+        "test": null,
+        "graph": 71
+      },
+      "final_score": 0.00564637,
+      "evidence_kind": "function"
+    }
+  ],
+  "metadata": {
+    "weights": {
+      "bm25": 0.3,
+      "dense": 0.25,
+      "symbol": 0.2,
+      "path": 0.1,
+      "graph": 0.1,
+      "test": 0.02,
+      "rerank": 0.05,
+      "rrf_k": 60,
+      "file_candidates": 50,
+      "function_candidates": 20,
+      "dense_files": 12,
+      "dense_functions_per_file": 12,
+      "dense_function_limit": 96,
+      "test_candidates": 3,
+      "graph_hops": 1
+    },
+    "files_considered": 51,
+    "coarse_file_ranking": false,
+    "functions_considered": 9789,
+    "signal_candidates": {
+      "bm25": 5327,
+      "dense": 6811,
+      "symbol": 4364,
+      "path": 67,
+      "test": 122,
+      "graph": 3475
+    },
+    "function_dense": {
+      "mode": "file_proxy",
+      "reason": "bounded function embeddings did not improve dev localization"
+    }
+  },
+  "provenance": {
+    "manifest_sha256": "e522d78098bceb29afd9fe83e4add7c0e5d222e8440209a48c0cd337036a5af3",
+    "function_index_sha256": "b78fb5fc71296397107c129778e0aec70e1ddefac62ad87b26e913d37a20e725",
+    "dense_matrix_sha256": "6e2aeae1dfc0a2aedf3b6ba2cf4142625e33917b3c1a762fa60f9b7b7f5bb966",
+    "model": "/home/three/ir-work/models/SweRankEmbed-Small",
+    "sequence_length": 256
+  },
+  "timing": {
+    "total_seconds": 8.331
+  }
+}

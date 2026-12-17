@@ -20,7 +20,7 @@
     busy: { connect: false, index: false, search: false, repair: false },
     trust: Boolean(restored.trust),
     liveIndex: null,
-    defaults: restored.defaults || { method: 'D', testCommand: '' },
+    defaults: restored.defaults || { method: 'D+', testCommand: '' },
     toastTimer: null
   };
 
@@ -222,7 +222,7 @@
     renderRepairState();
     const task = app.task;
     if (!task) {
-      els.repairOutput.innerHTML = '<div class="empty-state compact"><span class="empty-mark">D</span><h2>Adaptive repair</h2><p>D retrieves initial evidence, runs Codex in isolation, verifies with your tests, attributes failure, and only retrieves again when the failure supports it.</p></div>';
+      els.repairOutput.innerHTML = '<div class="empty-state compact"><span class="empty-mark">D+</span><h2>Selective adaptive repair</h2><p>D+ uses deduplicated function evidence and concise test feedback. It retrieves again only when the failure provides a strong missing-evidence signal.</p></div>';
       return;
     }
     const attempts = (task.attempts || []).map(attempt => renderAttempt(task, attempt)).join('');
@@ -230,7 +230,7 @@
     const patchHtml = renderPatch(task);
     const timing = task.timing || {};
     els.repairOutput.innerHTML = '<div class="task-header"><div class="task-title"><h3>' + esc(task.request && task.request.issue ? task.request.issue : 'Repair task') + '</h3><p>Task ' + esc(String(task.task_id || '').slice(0, 10)) + ' · ' + esc(revisionLabel(app.project, task.request && task.request.revision)) + ' · ' + esc(fmtTime(task.created_at)) + '</p></div><span class="state-pill ' + stateClass(task.outcome || task.status) + '">' + esc(statusText(task.outcome || task.status)) + '</span></div>' +
-      '<div class="metric-row"><div class="metric"><span>Total</span><strong>' + esc(formatSeconds(timing.total_seconds)) + '</strong></div><div class="metric"><span>Retrieval</span><strong>' + esc(formatSeconds(timing.retrieval_seconds)) + '</strong></div><div class="metric"><span>Codex</span><strong>' + esc(formatSeconds(timing.codex_seconds)) + '</strong></div><div class="metric"><span>Tests</span><strong>' + esc(formatSeconds(timing.test_seconds)) + '</strong></div><div class="metric"><span>Retrievals</span><strong>' + esc(timing.retrieval_count != null ? timing.retrieval_count : '—') + '</strong></div><div class="metric"><span>Rounds</span><strong>' + esc((task.attempts || []).length || 0) + '</strong></div></div>' +
+      '<div class="metric-row"><div class="metric"><span>Total</span><strong>' + esc(formatSeconds(timing.total_seconds)) + '</strong></div><div class="metric"><span>Retrieval</span><strong>' + esc(formatSeconds(timing.retrieval_seconds)) + '</strong></div><div class="metric"><span>Codex</span><strong>' + esc(formatSeconds(timing.codex_seconds)) + '</strong></div><div class="metric"><span>Tests</span><strong>' + esc(formatSeconds(timing.test_seconds)) + '</strong></div><div class="metric"><span>API equivalent</span><strong>' + esc(timing.cost && timing.cost.usd != null ? '$' + Number(timing.cost.usd).toFixed(4) : 'Not reported') + '</strong></div><div class="metric"><span>Retrievals</span><strong>' + esc(timing.retrieval_count != null ? timing.retrieval_count : '—') + '</strong></div><div class="metric"><span>Rounds</span><strong>' + esc((task.attempts || []).length || 0) + '</strong></div></div>' +
       (attempts || '<div class="empty-state compact"><p>Task is queued. Observable execution events will appear below.</p></div>') +
       '<div class="card card-pad"><div class="index-card-head"><h3>Execution timeline</h3><span class="hint">' + esc(app.events.length) + ' observable events</span></div>' + eventHtml + '</div>' + patchHtml;
   }
@@ -241,16 +241,16 @@
     const attribution = attempt.attribution || {};
     const status = attempt.test_status || 'not run';
     const files = (attempt.patch_files || []).map(p => '<code>' + esc(p) + '</code>').join('<br>') || '<span class="hint">No patch files</span>';
-    return '<div class="attempt-card"><div class="attempt-head"><div><h3>Attempt ' + esc(attempt.attempt) + '</h3><p class="hint">Codex: ' + esc(statusText(attempt.codex_status)) + ' · Tests: ' + esc(statusText(status)) + '</p></div><span class="state-pill ' + stateClass(attempt.outcome || status) + '">' + esc(statusText(attempt.outcome || status)) + '</span></div><div class="attempt-body"><div class="metric-row"><div class="metric"><span>Codex</span><strong>' + esc(formatSeconds(attempt.codex_seconds)) + '</strong></div><div class="metric"><span>Tests</span><strong>' + esc(formatSeconds(attempt.test_seconds)) + '</strong></div><div class="metric"><span>Patch</span><strong>' + esc(attempt.patch_lines || 0) + ' lines</strong></div></div>' + renderUsage(usage) + '<div class="attribution-box"><strong>' + (attribution.category ? 'Failure attribution' : 'Verification') + '</strong><br>' + (attribution.category ? esc(attribution.category + ' · ' + Math.round(Number(attribution.confidence || 0) * 100) + '% · ' + (attribution.suggested_action || '')) : esc(task.outcome === 'repaired' ? 'Configured tests confirmed the generated patch.' : 'No failure attribution was needed.')) + '</div>' + (decision.reason ? '<div class="decision-box"><strong>Decision:</strong> ' + esc(decision.action || '') + '<br>' + esc(decision.reason) + '</div>' : '') + '<div><p class="hint">Changed files</p><div class="hint mono">' + files + '</div></div><div class="button-row"><button class="ghost small" data-action="openTestLog" data-task-id="' + attr(task.task_id) + '" data-attempt="' + attr(attempt.attempt) + '">View test log</button>' + (attempt.patch_files && attempt.patch_files.length ? '<button class="ghost small" data-action="openDiff" data-task-id="' + attr(task.task_id) + '" data-file="' + attr(attempt.patch_files[0]) + '">Open diff</button>' : '') + '</div></div></div>';
+    return '<div class="attempt-card"><div class="attempt-head"><div><h3>Attempt ' + esc(attempt.attempt) + '</h3><p class="hint">Codex: ' + esc(statusText(attempt.codex_status)) + ' · Tests: ' + esc(statusText(status)) + '</p></div><span class="state-pill ' + stateClass(attempt.outcome || status) + '">' + esc(statusText(attempt.outcome || status)) + '</span></div><div class="attempt-body"><div class="metric-row"><div class="metric"><span>Codex</span><strong>' + esc(formatSeconds(attempt.codex_seconds)) + '</strong></div><div class="metric"><span>Tests</span><strong>' + esc(formatSeconds(attempt.test_seconds)) + '</strong></div><div class="metric"><span>Patch</span><strong>' + esc(attempt.patch_lines || 0) + ' lines</strong></div></div>' + renderUsage(usage, attempt.cost) + '<div class="attribution-box"><strong>' + (attribution.category ? 'Failure attribution' : 'Verification') + '</strong><br>' + (attribution.category ? esc(attribution.category + ' · ' + Math.round(Number(attribution.confidence || 0) * 100) + '% · ' + (attribution.suggested_action || '')) : esc(task.outcome === 'repaired' ? 'Configured tests confirmed the generated patch.' : 'No failure attribution was needed.')) + '</div>' + (decision.reason ? '<div class="decision-box"><strong>Decision:</strong> ' + esc(decision.action || '') + '<br>' + esc(decision.reason) + '</div>' : '') + '<div><p class="hint">Changed files</p><div class="hint mono">' + files + '</div></div><div class="button-row"><button class="ghost small" data-action="openTestLog" data-task-id="' + attr(task.task_id) + '" data-attempt="' + attr(attempt.attempt) + '">View test log</button>' + (attempt.patch_files && attempt.patch_files.length ? '<button class="ghost small" data-action="openDiff" data-task-id="' + attr(task.task_id) + '" data-file="' + attr(attempt.patch_files[0]) + '">Open diff</button>' : '') + '</div></div></div>';
   }
 
-  function renderUsage(usage) {
+  function renderUsage(usage, cost) {
     const kind = usage.token_value_kind || 'missing';
     if (kind === 'missing') {
       return '<div class="warning-box">Token usage: 未获取完整用量. No zero or estimate is substituted.</div>';
     }
     const label = kind === 'exact' ? 'Exact usage' : 'Lower-bound usage';
-    return '<div class="metric-row"><div class="metric"><span>' + label + ' · input</span><strong>' + esc(formatNumber(usage.input_tokens)) + '</strong></div><div class="metric"><span>Cached input</span><strong>' + esc(formatNumber(usage.cached_input_tokens)) + '</strong></div><div class="metric"><span>Output</span><strong>' + esc(formatNumber(usage.output_tokens)) + '</strong></div></div>';
+    return '<div class="metric-row"><div class="metric"><span>' + label + ' · input</span><strong>' + esc(formatNumber(usage.input_tokens)) + '</strong></div><div class="metric"><span>Cached input</span><strong>' + esc(formatNumber(usage.cached_input_tokens)) + '</strong></div><div class="metric"><span>Output</span><strong>' + esc(formatNumber(usage.output_tokens)) + '</strong></div><div class="metric"><span>API equivalent</span><strong>' + esc(cost && cost.usd != null ? '$' + Number(cost.usd).toFixed(4) : 'Not reported') + '</strong></div></div>';
   }
 
   function formatNumber(value) { return value == null ? 'Not reported' : String(value); }
@@ -337,7 +337,7 @@
       const outcome = isRepair ? (item.outcome || item.status || 'unknown') : item.method + ' · ' + item.file_count + ' files';
       const action = isRepair ? 'loadTask' : 'rerunSearch';
       const meta = isRepair ? historyRepairMeta(item) : historySearchMeta(item);
-      return '<button class="history-item" data-action="' + action + '" data-task-id="' + attr(item.task_id || '') + '" data-query="' + attr(item.query || '') + '" data-method="' + attr(item.method || 'D') + '" data-revision="' + attr(item.revision || 'HEAD') + '"><div class="history-item-head"><div style="min-width:0"><div class="history-item-title">' + esc(title) + '</div><div class="history-meta">' + esc(meta) + '</div></div><span class="history-outcome">' + esc(statusText(outcome)) + '</span></div><div class="history-stats">' + historyStats(item) + '</div></button>';
+      return '<button class="history-item" data-action="' + action + '" data-task-id="' + attr(item.task_id || '') + '" data-query="' + attr(item.query || '') + '" data-method="' + attr(item.method || 'D+') + '" data-revision="' + attr(item.revision || 'HEAD') + '"><div class="history-item-head"><div style="min-width:0"><div class="history-item-title">' + esc(title) + '</div><div class="history-meta">' + esc(meta) + '</div></div><span class="history-outcome">' + esc(statusText(outcome)) + '</span></div><div class="history-stats">' + historyStats(item) + '</div></button>';
     }).join('');
   }
 
@@ -395,7 +395,7 @@
     if (!request) return;
     if (request.issue) $('repair-issue').value = request.issue;
     const method = String(request.method || '').toUpperCase();
-    if (['A', 'B', 'C', 'D', 'E'].includes(method)) $('repair-method').value = method;
+    if (['A', 'B', 'C', 'D', 'E', 'D+'].includes(method)) $('repair-method').value = method;
     $('repair-revision').value = String(request.revision || 'HEAD').toUpperCase() === 'WORKTREE' ? 'WORKTREE' : 'HEAD';
     $('repair-test-command').value = request.test_command || '';
     $('repair-test-python').value = request.test_python_path || '';
@@ -434,7 +434,7 @@
       return;
     }
     if (action === 'loadTask') { post('loadTask', { taskId: target.dataset.taskId }); setTab('repair'); return; }
-    if (action === 'rerunSearch') { $('search-query').value = target.dataset.query || ''; $('search-method').value = target.dataset.method || 'D'; $('search-revision').value = target.dataset.revision || 'HEAD'; setTab('search'); app.searchLoading = true; renderSearch(); post('search', collectSearch()); return; }
+    if (action === 'rerunSearch') { $('search-query').value = target.dataset.query || ''; $('search-method').value = target.dataset.method || 'D+'; $('search-revision').value = target.dataset.revision || 'HEAD'; setTab('search'); app.searchLoading = true; renderSearch(); post('search', collectSearch()); return; }
   });
 
   $('search-form').addEventListener('submit', event => {
@@ -463,9 +463,9 @@
           app.project = message.data.project || app.project;
           app.commits = message.data.commits || app.commits;
           app.trust = Boolean(message.data.trust);
-          app.defaults = { method: message.data.defaultMethod || 'D', testCommand: message.data.defaultTestCommand || '' };
-          if (!$('search-method').value) $('search-method').value = app.defaults.method;
-          if (!$('repair-method').value) $('repair-method').value = app.defaults.method;
+          app.defaults = { method: message.data.defaultMethod || 'D+', testCommand: message.data.defaultTestCommand || '' };
+          $('search-method').value = app.defaults.method;
+          $('repair-method').value = app.defaults.method;
           if (!$('repair-test-command').value) $('repair-test-command').value = app.defaults.testCommand;
           renderAll();
         }

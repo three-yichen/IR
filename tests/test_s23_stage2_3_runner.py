@@ -10,14 +10,33 @@ from scripts.feedback.repair import add_runtime_budget, render_context
 from scripts.repair.run_stage2_3_experiment import (
     is_completed_row,
     normalize_infrastructure_error, provenance,
-    classify_failure, merge_evidence, randomized_work, rerender_merged_evidence,
-    run_work_item,
+    classify_failure, merge_evidence, order_work_by_queue, randomized_work,
+    rerender_merged_evidence, run_work_item, select_pending_work,
 )
 from scripts.s23.stage2_3_retrieval import file_context_rows
 from scripts.s23.experiment import write_json
+from scripts.s23.token_usage import api_equivalent_cost
+from scripts.s23.evaluate_patch_official import safe_container_run_id
 
 
 class Stage23RunnerTests(unittest.TestCase):
+    def test_official_container_name_normalizes_plus_labels(self):
+        self.assertEqual(safe_container_run_id("case-S23-D+-a1"),
+                         "case-S23-D--a1")
+
+    def test_attempt_cost_preserves_exact_usage_and_never_imputes_missing_values(self):
+        exact = api_equivalent_cost({
+            "token_value_kind": "exact", "input_tokens": 1_000_000,
+            "cached_input_tokens": 400_000, "output_tokens": 100_000,
+        })
+        self.assertAlmostEqual(exact["usd"], 3.1)
+        self.assertEqual(exact["noncached_input_tokens"], 600_000)
+        missing = api_equivalent_cost({
+            "token_value_kind": "missing", "input_tokens": None,
+            "cached_input_tokens": None, "output_tokens": None,
+        })
+        self.assertIsNone(missing["usd"])
+
     def test_manifest_lock_is_reentrant_for_nested_queue_publication(self):
         from scripts.repair.run_stage2_3_experiment import MANIFEST_LOCK
         with MANIFEST_LOCK:
@@ -77,6 +96,36 @@ class Stage23RunnerTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertNotEqual(first, [(task, arm) for task in tasks for arm in arms])
         self.assertEqual(len(first), 15)
+
+    def test_pause_boundary_selects_only_existing_work(self):
+        tasks = [{"qid": "a"}, {"qid": "b"}, {"qid": "c"}]
+        work = randomized_work(tasks, ["S23-A", "S23-B"], 20261206)
+        queue = {"items": [
+            {"ordinal": index, "qid": task["qid"], "arm": arm}
+            for index, (task, arm) in enumerate(work, 1)
+        ], "pause_after_ordinal": 3}
+        selected = select_pending_work(work, set(), queue)
+        self.assertEqual(
+            [(task["qid"], arm) for task, arm in selected],
+            [(item["qid"], item["arm"]) for item in queue["items"][:3]],
+        )
+
+    def test_resume_preserves_durable_queue_order(self):
+        tasks = [{"qid": "a"}, {"qid": "b"}, {"qid": "c"}]
+        work = randomized_work(tasks, ["S23-A", "S23-B"], 20261206)
+        queue = {"items": [
+            {"qid": "c", "arm": "S23-B"},
+            {"qid": "a", "arm": "S23-A"},
+            {"qid": "b", "arm": "S23-A"},
+            {"qid": "a", "arm": "S23-B"},
+            {"qid": "c", "arm": "S23-A"},
+            {"qid": "b", "arm": "S23-B"},
+        ]}
+        ordered = order_work_by_queue(work, queue)
+        self.assertEqual(
+            [(task["qid"], arm) for task, arm in ordered],
+            [(item["qid"], item["arm"]) for item in queue["items"]],
+        )
 
     def test_worker_exception_is_infrastructure_not_repair_failure(self):
         row = normalize_infrastructure_error(

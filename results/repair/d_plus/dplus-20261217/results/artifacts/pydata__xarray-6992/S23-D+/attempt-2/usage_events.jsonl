@@ -1,0 +1,1 @@
+{"invocation_id": "dplus-20261217:pydata__xarray-6992:S23-D+:a2:5c403c580bd04635bcfe794cdb259090", "sequence": 1, "observed_at": "2026-12-17T17:19:08+0800", "elapsed_seconds": 582.132, "usage": {"input_tokens": 1347533, "cached_input_tokens": 1262687, "cache_write_input_tokens": 0, "output_tokens": 16183, "reasoning_output_tokens": 0}}

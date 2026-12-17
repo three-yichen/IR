@@ -9,6 +9,34 @@ KEYS = ("input_tokens", "cached_input_tokens", "cache_write_input_tokens",
         "output_tokens", "reasoning_output_tokens", "total_tokens")
 
 
+def api_equivalent_cost(usage: dict) -> dict:
+    """Compute API-equivalent cost without imputing missing usage.
+
+    Codex input totals include cached input, so the non-cached component is
+    ``input - cached``. This is a price equivalence, not a provider bill.
+    """
+    kind = usage.get("token_value_kind") or "missing"
+    input_tokens = usage.get("input_tokens")
+    cached = usage.get("cached_input_tokens")
+    output = usage.get("output_tokens")
+    if kind == "missing" or None in (input_tokens, cached, output):
+        return {"token_value_kind": "missing", "usd": None,
+                "input_tokens": input_tokens, "cached_input_tokens": cached,
+                "output_tokens": output}
+    input_count = int(input_tokens)
+    cached_count = int(cached)
+    output_count = int(output)
+    noncached = max(0, input_count - cached_count)
+    usd = (noncached * 2.5 + cached_count * 0.25 + output_count * 15.0) / 1_000_000
+    return {
+        "token_value_kind": kind, "usd": round(usd, 9),
+        "noncached_input_tokens": noncached, "cached_input_tokens": cached_count,
+        "output_tokens": output_count,
+        "pricing_per_million": {"noncached_input": 2.5, "cached_input": 0.25,
+                                "output": 15.0},
+    }
+
+
 def normalize_usage(events_path: Path) -> dict:
     totals = {key: 0 for key in KEYS}
     observed = {key: False for key in KEYS}

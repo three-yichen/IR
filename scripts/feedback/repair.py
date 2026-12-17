@@ -80,9 +80,11 @@ def prepare_workspace(src: Path, dst: Path, apply_patch: bool,
 
 
 def render_context(retrieval: dict | None, max_files: int = MAX_CONTEXT_FILES,
-                   context_optimized: bool = True) -> str:
+                   context_optimized: bool = True, d_plus: bool = False) -> str:
     if retrieval is None:
         return ""
+    if d_plus and retrieval.get("prompt"):
+        return str(retrieval["prompt"])
     if context_optimized and retrieval.get("prompt"):
         # Stage 2.3 retrieval carries jointly rendered file/function/relationship
         # evidence and an exact ledger. Inject the rendered block verbatim so a
@@ -127,6 +129,18 @@ def add_runtime_budget(text: str, soft_timeout: int, hard_timeout: int) -> str:
         "Stop after completing the requested repair."
     )
     return text.rstrip() + "\n\n## Runtime budget\n" + note
+
+
+def add_d_plus_budget(text: str, soft_timeout: int, hard_timeout: int) -> str:
+    """Make the final patch deadline concrete before the fixed hard timeout."""
+    finish_at = max(30, min(soft_timeout, hard_timeout - 60))
+    note = (
+        f"Target a complete minimal patch within {finish_at} seconds, before the "
+        f"{soft_timeout}-second soft budget and {hard_timeout}-second hard timeout. "
+        "Save the best working source patch first. Spend any remaining time on a "
+        "focused check, then stop. Do not produce a narrative report or temporary files."
+    )
+    return text.rstrip() + "\n\n## D+ execution budget\n" + note
 
 
 class InvocationRecorder:
@@ -346,6 +360,31 @@ def prompt(issue: str, context: str, feedback: str | None, evidence_mode: str = 
     return "\n".join(parts)
 
 
+def prompt_d_plus(issue: str, context: str, feedback: str | None,
+                  evidence_mode: str = "ir") -> str:
+    """D+ prompt prioritizes supplied evidence and early, minimal patch delivery."""
+    parts = [
+        "You are fixing a real bug in the Python repository at the current working directory.",
+        "", "## Issue report", issue.strip(), "",
+    ]
+    if evidence_mode == "ir":
+        parts += ["## File + function + relationship evidence",
+                  context.strip() if context.strip() else "(no candidates)", ""]
+    else:
+        parts += ["## Code search",
+                  "No external IR candidates are supplied. Use normal repository search.", ""]
+    if feedback:
+        parts += ["## Concise real test feedback", feedback.strip(), ""]
+    parts += [
+        "## Task",
+        "Begin from the supplied evidence and inspect only nearby call sites needed to resolve uncertainty.",
+        "Write the smallest source patch early and save it before optional checks.",
+        "Do not repeat broad searches, modify tests, create examples or temporary files, or output a long report.",
+        "Treat the current repository as the entire experiment. Stop when the source patch is ready.",
+    ]
+    return "\n".join(parts)
+
+
 def codex_usage(events_path: Path) -> dict:
     return normalize_usage(events_path)
 
@@ -519,6 +558,8 @@ def main() -> None:
                     help="leave the attempt workspace for official test evaluation")
     ap.add_argument("--no-context-optimization", action="store_true",
                     help="S23-G ablation: pass the full ranked file context")
+    ap.add_argument("--d-plus", action="store_true",
+                    help="Use the frozen D+ evidence and feedback contract")
     args = ap.parse_args()
 
     out = Path(args.out)
@@ -538,20 +579,25 @@ def main() -> None:
             print("failed to apply previous patch:", applied.stderr)
             raise SystemExit(4)
 
+    # Each formal attempt starts from Base. The previous failure is conveyed by
+    # its saved diff and concise test result; copying the entire old worktree can
+    # import generated files and unrelated edits into the next patch.
     retrieval = read_json(Path(args.retrieval)) if args.retrieval else None
     issue = Path(args.issue_file).read_text()
     feedback = Path(args.feedback_file).read_text() if args.feedback_file else None
     context_limit = max(0, args.context_files)
-    text = prompt(issue, render_context(retrieval, context_limit,
-                                       not args.no_context_optimization), feedback,
-                  evidence_mode="ir" if retrieval else "native")
+    prompt_builder = prompt_d_plus if args.d_plus else prompt
+    text = prompt_builder(issue, render_context(retrieval, context_limit,
+                                                not args.no_context_optimization,
+                                                d_plus=args.d_plus), feedback,
+                          evidence_mode="ir" if retrieval else "native")
     if retrieval and retrieval.get("prompt"):
         if args.no_context_optimization:
             # S23-G keeps the complete ranked file context and deliberately drops
             # the optimized function-level pack. This is a paired ablation, not a
             # second definition of the main system.
-            text = prompt(issue, render_context(retrieval, context_limit, False), feedback,
-                          evidence_mode="ir")
+            text = prompt_builder(issue, render_context(retrieval, context_limit, False),
+                                  feedback, evidence_mode="ir")
         else:
             # The renderer already enforces the evidence token budget and includes
             # the shared task instructions. Preserve it verbatim and append only
@@ -569,7 +615,8 @@ def main() -> None:
         # The ablation changes context granularity, not failure feedback. Keep
         # the real test result in this arm so C and G differ only by evidence pack.
         text += "\n\n## Result of your previous attempt (real test run)\n" + feedback.strip()
-    text = add_runtime_budget(text, args.soft_timeout, args.timeout)
+    text = (add_d_plus_budget(text, args.soft_timeout, args.timeout)
+            if args.d_plus else add_runtime_budget(text, args.soft_timeout, args.timeout))
     (out / "prompt.md").write_text(text)
 
     invocation_id = args.invocation_id or uuid.uuid4().hex
@@ -581,6 +628,7 @@ def main() -> None:
         "soft_timeout_seconds": args.soft_timeout,
         "hard_timeout_seconds": args.timeout,
         "label": args.label, "workspace": str(workspace),
+        "strategy": "D+" if args.d_plus else (args.arm or "D"),
         "prompt_sha256": hashlib.sha256(text.encode()).hexdigest(),
     }
     recorder = InvocationRecorder(out, invocation, args.soft_timeout, args.timeout)

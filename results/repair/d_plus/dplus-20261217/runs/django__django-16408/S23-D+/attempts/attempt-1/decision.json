@@ -1,0 +1,16 @@
+{
+  "attempt": 1,
+  "action": "REVISE_PATCH",
+  "should_retrieve": false,
+  "reason": "patch-only retry; current evidence is retained",
+  "attribution": {
+    "category": "RETRIEVAL_GAP",
+    "confidence": 0.62,
+    "evidence": [
+      "source patch does not overlap supplied retrieval evidence",
+      "changed: docs/_theme/djangodocs-epub/static/docicons-behindscenes.png, docs/_theme/djangodocs-epub/static/docicons-note.png, docs/_theme/djangodocs-epub/static/docicons-philosophy.png",
+      "retrieved: django__django-16408/django/db/models/query.py, django__django-16408/django/db/models/deletion.py, django__django-16408/django/test/testcases.py"
+    ],
+    "suggested_action": "consider one bounded supplemental retrieval"
+  }
+}

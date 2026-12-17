@@ -1,0 +1,16 @@
+{
+  "bug_id": "sphinx-doc__sphinx-7501",
+  "arm": "S23-D+",
+  "round": 1,
+  "invocation_id": "dplus-20261217:sphinx-doc__sphinx-7501:S23-D+:a1:80e543ab280d4c48ad4d5675236f473c",
+  "batch_id": "dplus-20261217",
+  "started_at": "2026-12-17T16:36:59+0800",
+  "model": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "soft_timeout_seconds": 480,
+  "hard_timeout_seconds": 600,
+  "label": "S23-D+-a1",
+  "workspace": "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a1-22cc3653ba8e4b18b60497fe94e194ac/repo",
+  "strategy": "D+",
+  "prompt_sha256": "aa1703b66554f29eaf57e9dc1ea7e13ca4685389b4f2ae2828d2d1aa53251f97"
+}

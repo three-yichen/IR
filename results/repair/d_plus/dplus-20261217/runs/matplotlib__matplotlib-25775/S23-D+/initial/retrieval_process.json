@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/three/ir-work/venvs/swerank/bin/python",
+    "-m",
+    "scripts.s23.stage2_3_retrieval",
+    "--case-id",
+    "matplotlib__matplotlib-25775",
+    "--method",
+    "function",
+    "--out",
+    "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/matplotlib__matplotlib-25775/S23-D+/initial",
+    "--budget",
+    "5000",
+    "--attempt",
+    "1"
+  ],
+  "exit_code": 0,
+  "seconds": 9.84,
+  "stdout_tail": "{\"qid\": \"matplotlib__matplotlib-25775\", \"method\": \"function\", \"delivered\": 12, \"estimated_tokens\": 4968, \"seconds\": 8.331}\n",
+  "stderr_tail": "<All keys matched successfully>\n",
+  "timed_out": false
+}

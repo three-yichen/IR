@@ -1,0 +1,2086 @@
+{
+  "schema_version": 1,
+  "qid": "django__django-16408",
+  "method": "function",
+  "issue_sha256": "2e22f169145221375db1ae4ede3f1bb6fdd7894b642afb9bbf58081c606894b0",
+  "prompt": "You are fixing a real bug in the Python repository at the current working directory.\n\n## Issue report\nMulti-level FilteredRelation with select_related() may set wrong related object.\nDescription\n\t\ntest case:\n# add to known_related_objects.tests.ExistingRelatedInstancesTests\n\tdef test_wrong_select_related(self):\n\t\twith self.assertNumQueries(3):\n\t\t\tp = list(PoolStyle.objects.annotate(\n\t\t\t\ttournament_pool=FilteredRelation('pool__tournament__pool'),\n\t\t\t\t).select_related('tournament_pool'))\n\t\t\tself.assertEqual(p[0].pool.tournament, p[0].tournament_pool.tournament)\nresult:\n======================================================================\nFAIL: test_wrong_select_related (known_related_objects.tests.ExistingRelatedInstancesTests.test_wrong_select_related)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n File \"D:\\Work\\django\\tests\\known_related_objects\\tests.py\", line 171, in test_wrong_select_related\n\tself.assertEqual(p[0].pool.tournament, p[0].tournament_pool.tournament)\nAssertionError: <Tournament: Tournament object (1)> != <PoolStyle: PoolStyle object (1)>\n----------------------------------------------------------------------\n\n## File + function + relationship evidence\n### django__django-16408/django/db/models/query.py\n- Evidence ID: `django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:prefetch_related_objects`\n- Function: `prefetch_related_objects`\n- Lines: 2207-2358\n- Signature: `def prefetch_related_objects(model_instances, *related_lookups)`\n- Module: `django__django-16408.django.db.models.query`\n- Relationships: calls set; calls normalize_prefetch_lookups; calls reversed; calls pop; calls split; calls enumerate; calls get_current_prefetch_to; calls get_prefetcher\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 2, \"dense\": null, \"graph\": 2, \"path\": null, \"symbol\": 7, \"test\": null}\n```python\ndef prefetch_related_objects(model_instances, *related_lookups):\n    \"\"\"\n    Populate prefetched object caches for a list of model instances based on\n    the lookups/Prefetch instances given.\n    \"\"\"\n    if not model_instances:\n        return  # nothing to do\n\n    # We need to be able to dynamically add to the list of prefetch_related\n    # lookups that we look up (see below).  So we need some book keeping to\n    # ensure we don't do duplicate work.\n    done_queries = {}  # dictionary of things like 'foo__bar': [results]\n\n    auto_lookups = set()  # we add to this as we go through.\n    followe\n```\n\n### django__django-16408/django/db/models/deletion.py\n- Evidence ID: `django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/deletion.py:Collector.collect`\n- Function: `Collector.collect`\n- Lines: 247-401\n- Signature: `def collect(`\n- Parent class: `Collector`\n- Module: `django__django-16408.django.db.models.deletion`\n- Relationships: calls can_fast_delete; calls add; calls defaultdict; calls get_candidate_relations_to_delete; calls items; calls append; calls values; calls set\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 4, \"dense\": null, \"graph\": 5, \"path\": null, \"symbol\": 31, \"test\": null}\n```python\n    def collect(\n        self,\n        objs,\n        source=None,\n        nullable=False,\n        collect_related=True,\n        source_attr=None,\n        reverse_dependency=False,\n        keep_parents=False,\n        fail_on_restricted=True,\n    ):\n        \"\"\"\n        Add 'objs' to the collection of objects to be deleted as well as all\n        parent instances.  'objs' must be a homogeneous iterable collection of\n        model instances (e.g. a QuerySet).  If 'collect_related' is True,\n        related objects will be handled by their respective on_delete handler.\n\n        If the call is the res\n```\n\n### django__django-16408/django/test/testcases.py\n- Evidence ID: `django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:TransactionTestCase.assertQuerySetEqual`\n- Function: `TransactionTestCase.assertQuerySetEqual`\n- Lines: 1161-1175\n- Signature: `def assertQuerySetEqual(self, qs, values, transform=None, ordered=True, msg=None)`\n- Parent class: `TransactionTestCase`\n- Module: `django__django-16408.django.test.testcases`\n- Relationships: calls list; calls assertEqual; calls map; calls assertDictEqual; calls hasattr; calls ValueError; calls Counter; calls len\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion; test or API usage shares issue symbols\n- Signal ranks: {\"bm25\": 23, \"dense\": null, \"graph\": 57, \"path\": null, \"symbol\": 2, \"test\": 16}\n```python\n    def assertQuerySetEqual(self, qs, values, transform=None, ordered=True, msg=None):\n        values = list(values)\n        items = qs\n        if transform is not None:\n            items = map(transform, items)\n        if not ordered:\n            return self.assertDictEqual(Counter(items), Counter(values), msg=msg)\n        # For example qs.iterator() could be passed as qs, but it does not\n        # have 'ordered' attribute.\n        if len(values) > 1 and hasattr(qs, \"ordered\") and not qs.ordered:\n            raise ValueError(\n                \"Trying to compare non-ordered queryset against mor\n```\n\n### django__django-16408/django/db/models/sql/compiler.py\n- Evidence ID: `django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/compiler.py:SQLCompiler.get_related_selections`\n- Function: `SQLCompiler.get_related_selections`\n- Lines: 1112-1337\n- Signature: `def get_related_selections(`\n- Parent class: `SQLCompiler`\n- Module: `django__django-16408.django.db.models.sql.compiler`\n- Relationships: calls set; calls chain; calls get_meta; calls get_initial_alias; calls isinstance; calls add; calls append; calls setup_joins\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 42, \"dense\": null, \"graph\": 10, \"path\": null, \"symbol\": 26, \"test\": null}\n```python\n    def get_related_selections(\n        self,\n        select,\n        select_mask,\n        opts=None,\n        root_alias=None,\n        cur_depth=1,\n        requested=None,\n        restricted=None,\n    ):\n        \"\"\"\n        Fill in the information needed for a select_related query. The current\n        depth is measured as the number of connections away from the root model\n        (for example, cur_depth=1 means we are looking at models with direct\n        connections to the root model).\n        \"\"\"\n\n        def _get_field_choices():\n            direct_choices = (f.name for f in opts.fields if \n```\n\n### django__django-16408/django/db/models/sql/query.py\n- Evidence ID: `django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/query.py:Query.names_to_path`\n- Function: `Query.names_to_path`\n- Lines: 1605-1719\n- Signature: `def names_to_path(self, names, opts, allow_many=True, fail_on_missing=False)`\n- Parent class: `Query`\n- Module: `django__django-16408.django.db.models.sql.query`\n- Relationships: calls enumerate; calls hasattr; calls get_field; calls get_path_to_parent; calls extend; calls append; calls FieldError; calls sorted\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 9, \"dense\": null, \"graph\": 14, \"path\": null, \"symbol\": 183, \"test\": null}\n```python\n    def names_to_path(self, names, opts, allow_many=True, fail_on_missing=False):\n        \"\"\"\n        Walk the list of names and turns them into PathInfo tuples. A single\n        name in 'names' can generate multiple PathInfos (m2m, for example).\n\n        'names' is the path of names to travel, 'opts' is the model Options we\n        start the name resolving from, 'allow_many' is as for setup_joins().\n        If fail_on_missing is set to True, then a name that can't be resolved\n        will generate a FieldError.\n\n        Return a list of PathInfo tuples. In addition return the final field\n    \n```\n\n### django__django-16408/django/test/runner.py\n- Evidence ID: `django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/runner.py:reorder_tests`\n- Function: `reorder_tests`\n- Lines: 1144-1180\n- Signature: `def reorder_tests(tests, classes, reverse=False, shuffler=None)`\n- Module: `django__django-16408.django.test.runner`\n- Relationships: calls defaultdict; calls zip; calls add; calls list; calls range; calls isinstance; calls from_iterable; calls reorder_test_bin\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 3, \"dense\": null, \"graph\": 43, \"path\": null, \"symbol\": 192, \"test\": null}\n```python\ndef reorder_tests(tests, classes, reverse=False, shuffler=None):\n    \"\"\"\n    Reorder an iterable of tests, grouping by the given TestCase classes.\n\n    This function also removes any duplicates and reorders so that tests of the\n    same type are consecutive.\n\n    The result is returned as an iterator. `classes` is a sequence of types.\n    Tests that are instances of `classes[0]` are grouped first, followed by\n    instances of `classes[1]`, etc. Tests that are not instances of any of the\n    classes are grouped last.\n\n    If `reverse` is True, the tests within each `classes` group are reversed,\n```\n\n### django__django-16408/django/db/models/fields/related_descriptors.py\n- Evidence ID: `django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager`\n- Function: `create_forward_many_to_many_manager`\n- Lines: 978-1506\n- Signature: `def create_forward_many_to_many_manager(superclass, rel, reverse)`\n- Module: `django__django-16408.django.db.models.fields.related_descriptors`\n- Relationships: calls __init__; calls get_field; calls get_foreign_related_value; calls getattr; calls create_forward_many_to_many_manager; calls manager_class; calls create; calls _add_hints\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 127, \"dense\": null, \"graph\": 1, \"path\": null, \"symbol\": 5, \"test\": null}\n```python\ndef create_forward_many_to_many_manager(superclass, rel, reverse):\n    \"\"\"\n    Create a manager for the either side of a many-to-many relation.\n\n    This manager subclasses another manager, generally the default manager of\n    the related model, and adds behaviors specific to many-to-many relations.\n    \"\"\"\n\n    class ManyRelatedManager(superclass, AltersData):\n        def __init__(self, instance=None):\n            super().__init__()\n\n            self.instance = instance\n\n            if not reverse:\n                self.model = rel.model\n                self.query_field_name = rel.field.relate\n```\n\n### django__django-16408/django/db/models/query.py\n- Evidence ID: `django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:QuerySet._annotate`\n- Function: `QuerySet._annotate`\n- Lines: 1586-1638\n- Signature: `def _annotate(self, args, kwargs, select=True)`\n- Parent class: `QuerySet`\n- Module: `django__django-16408.django.db.models.query`\n- Relationships: calls _validate_values_are_expressions; calls update; calls _chain; calls items; calls set; calls isinstance; calls tuple; calls from_iterable\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 17, \"dense\": null, \"graph\": 36, \"path\": null, \"symbol\": 18, \"test\": null}\n```python\n    def _annotate(self, args, kwargs, select=True):\n        self._validate_values_are_expressions(\n            args + tuple(kwargs.values()), method_name=\"annotate\"\n        )\n        annotations = {}\n        for arg in args:\n            # The default_alias property may raise a TypeError.\n            try:\n                if arg.default_alias in kwargs:\n                    raise ValueError(\n                        \"The named annotation '%s' conflicts with the \"\n                        \"default name for another annotation.\" % arg.default_alias\n                    )\n            except TypeError:\n \n```\n\n### django__django-16408/django/test/testcases.py\n- Evidence ID: `django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertXMLEqual`\n- Function: `SimpleTestCase.assertXMLEqual`\n- Lines: 942-963\n- Signature: `def assertXMLEqual(self, xml1, xml2, msg=None)`\n- Parent class: `SimpleTestCase`\n- Module: `django__django-16408.django.test.testcases`\n- Relationships: calls compare_xml; calls fail; calls _truncateMessage; calls _formatMessage; calls join; calls safe_repr; calls ndiff; calls splitlines\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 6, \"dense\": null, \"graph\": 146, \"path\": null, \"symbol\": 34, \"test\": null}\n```python\n    def assertXMLEqual(self, xml1, xml2, msg=None):\n        \"\"\"\n        Assert that two XML snippets are semantically the same.\n        Whitespace in most cases is ignored and attribute ordering is not\n        significant. The arguments must be valid XML.\n        \"\"\"\n        try:\n            result = compare_xml(xml1, xml2)\n        except Exception as e:\n            standardMsg = \"First or second argument is not valid XML\\n%s\" % e\n            self.fail(self._formatMessage(msg, standardMsg))\n        else:\n            if not result:\n                standardMsg = \"%s != %s\" % (\n                  \n```\n\n### django__django-16408/django/test/testcases.py\n- Evidence ID: `django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertHTMLEqual`\n- Function: `SimpleTestCase.assertHTMLEqual`\n- Lines: 850-872\n- Signature: `def assertHTMLEqual(self, html1, html2, msg=None)`\n- Parent class: `SimpleTestCase`\n- Module: `django__django-16408.django.test.testcases`\n- Relationships: calls assert_and_parse_html; calls _truncateMessage; calls fail; calls join; calls _formatMessage; calls safe_repr; calls ndiff; calls splitlines\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 20, \"dense\": null, \"graph\": 160, \"path\": null, \"symbol\": 21, \"test\": null}\n```python\n    def assertHTMLEqual(self, html1, html2, msg=None):\n        \"\"\"\n        Assert that two HTML snippets are semantically the same.\n        Whitespace in most cases is ignored, and attribute ordering is not\n        significant. The arguments must be valid HTML.\n        \"\"\"\n        dom1 = assert_and_parse_html(\n            self, html1, msg, \"First argument is not valid HTML:\"\n        )\n        dom2 = assert_and_parse_html(\n            self, html2, msg, \"Second argument is not valid HTML:\"\n        )\n\n        if dom1 != dom2:\n            standardMsg = \"%s != %s\" % (safe_repr(dom1, True), safe_rep\n```\n\n### django__django-16408/django/db/models/fields/related.py\n- Evidence ID: `file:django__django-16408/django/db/models/fields/related.py:None:None`\n- File-level fallback: no function record was parsed\n- Module: `django__django-16408/django/db/models/fields/related.py`\n- Why relevant: file-level candidate retained after function reranking\n- File reference only; the relevant callable was not retained.\n\n## Task\nThe current repository is the entire available experiment. Do not inspect parent directories, other runs, hidden test patches, or results from another arm.\nDo not inspect installed packages outside this repository, search the machine for Python environments or build artifacts, build the project, or run its test suite.\nUse the supplied evidence to identify the target function and its callers/callees.\nKeep the change minimal and do not reformat unrelated code. When you are done, stop.\nStart with the supplied function evidence and inspect only the nearby call sites needed to resolve uncertainty.\nForm the smallest source patch early, then save it before performing optional checks.\nDo not repeat repository-wide searches already answered by the evidence, write long explanations, or create temporary examples, logs, or generated artifacts.\nDo not modify tests to make them pass and do not leave unrelated files in the worktree.",
+  "context_ledger": {
+    "attempt": 1,
+    "token_budget": 5000,
+    "items": [
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:prefetch_related_objects",
+        "path": "django__django-16408/django/db/models/query.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:prefetch_related_objects",
+        "line_start": 2207,
+        "line_end": 2358,
+        "source": "new",
+        "estimated_tokens": 476,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/deletion.py:Collector.collect",
+        "path": "django__django-16408/django/db/models/deletion.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/deletion.py:Collector.collect",
+        "line_start": 247,
+        "line_end": 401,
+        "source": "new",
+        "estimated_tokens": 463,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:TransactionTestCase.assertQuerySetEqual",
+        "path": "django__django-16408/django/test/testcases.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:TransactionTestCase.assertQuerySetEqual",
+        "line_start": 1161,
+        "line_end": 1175,
+        "source": "new",
+        "estimated_tokens": 505,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/compiler.py:SQLCompiler.get_related_selections",
+        "path": "django__django-16408/django/db/models/sql/compiler.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/compiler.py:SQLCompiler.get_related_selections",
+        "line_start": 1112,
+        "line_end": 1337,
+        "source": "new",
+        "estimated_tokens": 479,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/query.py:Query.names_to_path",
+        "path": "django__django-16408/django/db/models/sql/query.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/query.py:Query.names_to_path",
+        "line_start": 1605,
+        "line_end": 1719,
+        "source": "new",
+        "estimated_tokens": 482,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/runner.py:reorder_tests",
+        "path": "django__django-16408/django/test/runner.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/runner.py:reorder_tests",
+        "line_start": 1144,
+        "line_end": 1180,
+        "source": "new",
+        "estimated_tokens": 456,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager",
+        "path": "django__django-16408/django/db/models/fields/related_descriptors.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager",
+        "line_start": 978,
+        "line_end": 1506,
+        "source": "new",
+        "estimated_tokens": 512,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:QuerySet._annotate",
+        "path": "django__django-16408/django/db/models/query.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:QuerySet._annotate",
+        "line_start": 1586,
+        "line_end": 1638,
+        "source": "new",
+        "estimated_tokens": 472,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertXMLEqual",
+        "path": "django__django-16408/django/test/testcases.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertXMLEqual",
+        "line_start": 942,
+        "line_end": 963,
+        "source": "new",
+        "estimated_tokens": 478,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertHTMLEqual",
+        "path": "django__django-16408/django/test/testcases.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertHTMLEqual",
+        "line_start": 850,
+        "line_end": 872,
+        "source": "new",
+        "estimated_tokens": 483,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/compiler.py:SQLCompiler.get_group_by",
+        "path": "django__django-16408/django/db/models/sql/compiler.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/compiler.py:SQLCompiler.get_group_by",
+        "line_start": 85,
+        "line_end": 186,
+        "source": "new",
+        "estimated_tokens": 482,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/tests/defer_regress/tests.py:DeferRegressionTest.test_basic",
+        "path": "django__django-16408/tests/defer_regress/tests.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/tests/defer_regress/tests.py:DeferRegressionTest.test_basic",
+        "line_start": 29,
+        "line_end": 105,
+        "source": "new",
+        "estimated_tokens": 427,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertFormSetError",
+        "path": "django__django-16408/django/test/testcases.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertFormSetError",
+        "line_start": 614,
+        "line_end": 652,
+        "source": "new",
+        "estimated_tokens": 491,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/tests/known_related_objects/tests.py:ExistingRelatedInstancesTests.test_reverse_fk_select_related_multiple",
+        "path": "django__django-16408/tests/known_related_objects/tests.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/tests/known_related_objects/tests.py:ExistingRelatedInstancesTests.test_reverse_fk_select_related_multiple",
+        "line_start": 155,
+        "line_end": 166,
+        "source": "new",
+        "estimated_tokens": 440,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:_AssertNumQueriesContext.__exit__",
+        "path": "django__django-16408/django/test/testcases.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:_AssertNumQueriesContext.__exit__",
+        "line_start": 91,
+        "line_end": 108,
+        "source": "new",
+        "estimated_tokens": 468,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:QuerySet.select_related",
+        "path": "django__django-16408/django/db/models/query.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:QuerySet.select_related",
+        "line_start": 1522,
+        "line_end": 1544,
+        "source": "new",
+        "estimated_tokens": 467,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertJSONEqual",
+        "path": "django__django-16408/django/test/testcases.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertJSONEqual",
+        "line_start": 908,
+        "line_end": 923,
+        "source": "new",
+        "estimated_tokens": 457,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertXMLNotEqual",
+        "path": "django__django-16408/django/test/testcases.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertXMLNotEqual",
+        "line_start": 965,
+        "line_end": 982,
+        "source": "new",
+        "estimated_tokens": 458,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertJSONNotEqual",
+        "path": "django__django-16408/django/test/testcases.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertJSONNotEqual",
+        "line_start": 925,
+        "line_end": 940,
+        "source": "new",
+        "estimated_tokens": 461,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase._assert_form_error",
+        "path": "django__django-16408/django/test/testcases.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase._assert_form_error",
+        "line_start": 568,
+        "line_end": 588,
+        "source": "new",
+        "estimated_tokens": 465,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:TransactionTestCase.assertNumQueries",
+        "path": "django__django-16408/django/test/testcases.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:TransactionTestCase.assertNumQueries",
+        "line_start": 1177,
+        "line_end": 1185,
+        "source": "new",
+        "estimated_tokens": 375,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:TransactionTestCase.assertQuerysetEqual",
+        "path": "django__django-16408/django/test/testcases.py",
+        "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:TransactionTestCase.assertQuerysetEqual",
+        "line_start": 1153,
+        "line_end": 1159,
+        "source": "new",
+        "estimated_tokens": 350,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:django__django-16408/django/db/models/fields/related.py:None:None",
+        "path": "django__django-16408/django/db/models/fields/related.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 134,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "file:django__django-16408/django/contrib/contenttypes/fields.py:None:None",
+        "path": "django__django-16408/django/contrib/contenttypes/fields.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 137,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:django__django-16408/django/contrib/admin/tests.py:None:None",
+        "path": "django__django-16408/django/contrib/admin/tests.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 129,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:django__django-16408/django/contrib/admin/options.py:None:None",
+        "path": "django__django-16408/django/contrib/admin/options.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 131,
+        "retained": false,
+        "reason": "excluded by token budget"
+      }
+    ],
+    "omitted": [
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/compiler.py:SQLCompiler.get_group_by",
+        "estimated_tokens": 482,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/tests/defer_regress/tests.py:DeferRegressionTest.test_basic",
+        "estimated_tokens": 427,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertFormSetError",
+        "estimated_tokens": 491,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/tests/known_related_objects/tests.py:ExistingRelatedInstancesTests.test_reverse_fk_select_related_multiple",
+        "estimated_tokens": 440,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:_AssertNumQueriesContext.__exit__",
+        "estimated_tokens": 468,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:QuerySet.select_related",
+        "estimated_tokens": 467,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertJSONEqual",
+        "estimated_tokens": 457,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertXMLNotEqual",
+        "estimated_tokens": 458,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertJSONNotEqual",
+        "estimated_tokens": 461,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase._assert_form_error",
+        "estimated_tokens": 465,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:TransactionTestCase.assertNumQueries",
+        "estimated_tokens": 375,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:TransactionTestCase.assertQuerysetEqual",
+        "estimated_tokens": 350,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:django__django-16408/django/contrib/contenttypes/fields.py:None:None",
+        "estimated_tokens": 137,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:django__django-16408/django/contrib/admin/tests.py:None:None",
+        "estimated_tokens": 129,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:django__django-16408/django/contrib/admin/options.py:None:None",
+        "estimated_tokens": 131,
+        "reason": "token_budget"
+      }
+    ],
+    "delivered_keys": [
+      "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:prefetch_related_objects",
+      "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/deletion.py:Collector.collect",
+      "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:TransactionTestCase.assertQuerySetEqual",
+      "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/compiler.py:SQLCompiler.get_related_selections",
+      "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/query.py:Query.names_to_path",
+      "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/runner.py:reorder_tests",
+      "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager",
+      "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:QuerySet._annotate",
+      "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertXMLEqual",
+      "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertHTMLEqual",
+      "file:django__django-16408/django/db/models/fields/related.py:None:None"
+    ],
+    "duplicate_keys": [],
+    "estimated_tokens": 4940,
+    "delivered_tokens": 4940,
+    "repeated_evidence": 0,
+    "token_estimation": "deterministic_conservative_proxy"
+  },
+  "functions": [
+    {
+      "path": "django__django-16408/django/db/models/query.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:prefetch_related_objects",
+      "qualified_name": "prefetch_related_objects",
+      "parent_class": null,
+      "parent_module": "django__django-16408.django.db.models.query",
+      "start_line": 2207,
+      "end_line": 2358,
+      "signature": "def prefetch_related_objects(model_instances, *related_lookups)",
+      "snippet": "def prefetch_related_objects(model_instances, *related_lookups):\n    \"\"\"\n    Populate prefetched object caches for a list of model instances based on\n    the lookups/Prefetch instances given.\n    \"\"\"\n    if not model_instances:\n        return  # nothing to do\n\n    # We need to be able to dynamically add to the list of prefetch_related\n    # lookups that we look up (see below).  So we need some book keeping to\n    # ensure we don't do duplicate work.\n    done_queries = {}  # dictionary of things like 'foo__bar': [results]\n\n    auto_lookups = set()  # we add to this as we go through.\n    followed_descriptors = set()  # recursion protection\n\n    all_lookups = normalize_prefetch_lookups(reversed(related_lookups))\n    while all_lookups:\n        lookup = all_lookups.pop()\n        if lookup.prefetch_to in done_queries:\n            if lookup.queryset is not None:\n                raise ValueError(\n                    \"'%s' lookup was already seen with a different queryset. \"\n                    \"You may need to adjust the ordering of your lookups.\"\n                    % lookup.prefetch_to\n                )\n\n            continue\n\n        # Top level, the list of objects to decorate is the result cache\n        # from the primary QuerySet. It won't be for deeper levels.\n        obj_list = model_instances\n\n        through_attrs = lookup.prefetch_through.split(LOOKUP_SEP)\n        for level, through_attr in enumerate(through_attrs):\n            # Prepare main instances\n            if not obj_list:\n                break\n\n            prefetch_to = lookup.get_current_prefetch_to(level)\n            if prefetch_to in done_queries:\n                # Skip any prefetching, and any object preparation\n                obj_list = done_queries[prefetch_to]\n                continue\n\n            # Prepare objects:\n            good_objects = True\n            for obj in obj_list:\n                # Since prefetching can re-use instances, it is possible to have\n                # the same instance multiple times in obj_list, so obj might\n                # already be prepared.\n                if not hasattr(obj, \"_prefetched_objects_cache\"):\n                    try:\n                        obj._prefetched_objects_cache = {}\n                    except (AttributeError, TypeError):\n                        # Must be an immutable object from\n                        # values_list(flat=True), for exa",
+      "relations": [
+        "calls set",
+        "calls normalize_prefetch_lookups",
+        "calls reversed",
+        "calls pop",
+        "calls split",
+        "calls enumerate",
+        "calls get_current_prefetch_to",
+        "calls get_prefetcher"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 41.667377,
+        "dense": 0.0,
+        "symbol": 18.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 65.0
+      },
+      "ranks": {
+        "bm25": 2,
+        "dense": null,
+        "symbol": 7,
+        "path": null,
+        "test": null,
+        "graph": 2
+      },
+      "final_score": 0.00971991,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/db/models/deletion.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/deletion.py:Collector.collect",
+      "qualified_name": "Collector.collect",
+      "parent_class": "Collector",
+      "parent_module": "django__django-16408.django.db.models.deletion",
+      "start_line": 247,
+      "end_line": 401,
+      "signature": "def collect(",
+      "snippet": "    def collect(\n        self,\n        objs,\n        source=None,\n        nullable=False,\n        collect_related=True,\n        source_attr=None,\n        reverse_dependency=False,\n        keep_parents=False,\n        fail_on_restricted=True,\n    ):\n        \"\"\"\n        Add 'objs' to the collection of objects to be deleted as well as all\n        parent instances.  'objs' must be a homogeneous iterable collection of\n        model instances (e.g. a QuerySet).  If 'collect_related' is True,\n        related objects will be handled by their respective on_delete handler.\n\n        If the call is the result of a cascade, 'source' should be the model\n        that caused it and 'nullable' should be set to True, if the relation\n        can be null.\n\n        If 'reverse_dependency' is True, 'source' will be deleted before the\n        current model, rather than after. (Needed for cascading to parent\n        models, the one case in which the cascade follows the forwards\n        direction of an FK rather than the reverse direction.)\n\n        If 'keep_parents' is True, data of parent model's will be not deleted.\n\n        If 'fail_on_restricted' is False, error won't be raised even if it's\n        prohibited to delete such objects due to RESTRICT, that defers\n        restricted object checking in recursive calls where the top-level call\n        may need to collect more objects to determine whether restricted ones\n        can be deleted.\n        \"\"\"\n        if self.can_fast_delete(objs):\n            self.fast_deletes.append(objs)\n            return\n        new_objs = self.add(\n            objs, source, nullable, reverse_dependency=reverse_dependency\n        )\n        if not new_objs:\n            return\n\n        model = new_objs[0].__class__\n\n        if not keep_parents:\n            # Recursively collect concrete model's parent models, but not their\n            # related objects. These will be found by meta.get_fields()\n            concrete_model = model._meta.concrete_model\n            for ptr in concrete_model._meta.parents.values():\n                if ptr:\n                    parent_objs = [getattr(obj, ptr.name) for obj in new_objs]\n                    self.collect(\n                        parent_objs,\n                        source=model,\n                        source_attr=ptr.remote_field.related_name,\n                        collect_related=False,\n                        ",
+      "relations": [
+        "calls can_fast_delete",
+        "calls add",
+        "calls defaultdict",
+        "calls get_candidate_relations_to_delete",
+        "calls items",
+        "calls append",
+        "calls values",
+        "calls set"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 37.277772,
+        "dense": 0.0,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 51.0
+      },
+      "ranks": {
+        "bm25": 4,
+        "dense": null,
+        "symbol": 31,
+        "path": null,
+        "test": null,
+        "graph": 5
+      },
+      "final_score": 0.00871545,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/testcases.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:TransactionTestCase.assertQuerySetEqual",
+      "qualified_name": "TransactionTestCase.assertQuerySetEqual",
+      "parent_class": "TransactionTestCase",
+      "parent_module": "django__django-16408.django.test.testcases",
+      "start_line": 1161,
+      "end_line": 1175,
+      "signature": "def assertQuerySetEqual(self, qs, values, transform=None, ordered=True, msg=None)",
+      "snippet": "    def assertQuerySetEqual(self, qs, values, transform=None, ordered=True, msg=None):\n        values = list(values)\n        items = qs\n        if transform is not None:\n            items = map(transform, items)\n        if not ordered:\n            return self.assertDictEqual(Counter(items), Counter(values), msg=msg)\n        # For example qs.iterator() could be passed as qs, but it does not\n        # have 'ordered' attribute.\n        if len(values) > 1 and hasattr(qs, \"ordered\") and not qs.ordered:\n            raise ValueError(\n                \"Trying to compare non-ordered queryset against more than one \"\n                \"ordered value.\"\n            )\n        return self.assertEqual(list(items), values, msg=msg)",
+      "relations": [
+        "calls list",
+        "calls assertEqual",
+        "calls map",
+        "calls assertDictEqual",
+        "calls hasattr",
+        "calls ValueError",
+        "calls Counter",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 29.302999,
+        "dense": 0.0,
+        "symbol": 23.0,
+        "path": 0.0,
+        "test": 0.160256,
+        "graph": 27.25
+      },
+      "ranks": {
+        "bm25": 23,
+        "dense": null,
+        "symbol": 2,
+        "path": null,
+        "test": 16,
+        "graph": 57
+      },
+      "final_score": 0.00825843,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/db/models/query.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:QuerySet.select_related",
+      "qualified_name": "QuerySet.select_related",
+      "parent_class": "QuerySet",
+      "parent_module": "django__django-16408.django.db.models.query",
+      "start_line": 1522,
+      "end_line": 1544,
+      "signature": "def select_related(self, *fields)",
+      "snippet": "    def select_related(self, *fields):\n        \"\"\"\n        Return a new QuerySet instance that will select related objects.\n\n        If fields are specified, they must be ForeignKey fields and only those\n        related objects are included in the selection.\n\n        If select_related(None) is called, clear the list.\n        \"\"\"\n        self._not_support_combined_queries(\"select_related\")\n        if self._fields is not None:\n            raise TypeError(\n                \"Cannot call select_related() after .values() or .values_list()\"\n            )\n\n        obj = self._chain()\n        if fields == (None,):\n            obj.query.select_related = False\n        elif fields:\n            obj.query.add_select_related(fields)\n        else:\n            obj.query.select_related = True\n        return obj",
+      "relations": [
+        "calls _not_support_combined_queries",
+        "calls _chain",
+        "calls TypeError",
+        "calls add_select_related"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 34.097185,
+        "dense": 0.0,
+        "symbol": 19.0,
+        "path": 0.0,
+        "test": 0.174242,
+        "graph": 5.25
+      },
+      "ranks": {
+        "bm25": 7,
+        "dense": null,
+        "symbol": 6,
+        "path": null,
+        "test": 7,
+        "graph": 1802
+      },
+      "final_score": 0.00817113,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/testcases.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:TransactionTestCase.assertNumQueries",
+      "qualified_name": "TransactionTestCase.assertNumQueries",
+      "parent_class": "TransactionTestCase",
+      "parent_module": "django__django-16408.django.test.testcases",
+      "start_line": 1177,
+      "end_line": 1185,
+      "signature": "def assertNumQueries(self, num, func=None, *args, using=DEFAULT_DB_ALIAS, **kwargs)",
+      "snippet": "    def assertNumQueries(self, num, func=None, *args, using=DEFAULT_DB_ALIAS, **kwargs):\n        conn = connections[using]\n\n        context = _AssertNumQueriesContext(self, num, conn)\n        if func is None:\n            return context\n\n        with context:\n            func(*args, **kwargs)",
+      "relations": [
+        "calls _AssertNumQueriesContext",
+        "calls func"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 31.933584,
+        "dense": 0.0,
+        "symbol": 21.0,
+        "path": 0.0,
+        "test": 0.174242,
+        "graph": 4.25
+      },
+      "ranks": {
+        "bm25": 12,
+        "dense": null,
+        "symbol": 3,
+        "path": null,
+        "test": 8,
+        "graph": 2392
+      },
+      "final_score": 0.00796707,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/db/models/query.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:QuerySet._annotate",
+      "qualified_name": "QuerySet._annotate",
+      "parent_class": "QuerySet",
+      "parent_module": "django__django-16408.django.db.models.query",
+      "start_line": 1586,
+      "end_line": 1638,
+      "signature": "def _annotate(self, args, kwargs, select=True)",
+      "snippet": "    def _annotate(self, args, kwargs, select=True):\n        self._validate_values_are_expressions(\n            args + tuple(kwargs.values()), method_name=\"annotate\"\n        )\n        annotations = {}\n        for arg in args:\n            # The default_alias property may raise a TypeError.\n            try:\n                if arg.default_alias in kwargs:\n                    raise ValueError(\n                        \"The named annotation '%s' conflicts with the \"\n                        \"default name for another annotation.\" % arg.default_alias\n                    )\n            except TypeError:\n                raise TypeError(\"Complex annotations require an alias\")\n            annotations[arg.default_alias] = arg\n        annotations.update(kwargs)\n\n        clone = self._chain()\n        names = self._fields\n        if names is None:\n            names = set(\n                chain.from_iterable(\n                    (field.name, field.attname)\n                    if hasattr(field, \"attname\")\n                    else (field.name,)\n                    for field in self.model._meta.get_fields()\n                )\n            )\n\n        for alias, annotation in annotations.items():\n            if alias in names:\n                raise ValueError(\n                    \"The annotation '%s' conflicts with a field on \"\n                    \"the model.\" % alias\n                )\n            if isinstance(annotation, FilteredRelation):\n                clone.query.add_filtered_relation(annotation, alias)\n            else:\n                clone.query.add_annotation(\n                    annotation,\n                    alias,\n                    select=select,\n                )\n        for alias, annotation in clone.query.annotations.items():\n            if alias in annotations and annotation.contains_aggregate:\n                if clone._fields is None:\n                    clone.query.group_by = True\n                else:\n                    clone.query.set_group_by()\n                break\n\n        return clone",
+      "relations": [
+        "calls _validate_values_are_expressions",
+        "calls update",
+        "calls _chain",
+        "calls items",
+        "calls set",
+        "calls isinstance",
+        "calls tuple",
+        "calls from_iterable"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 30.215845,
+        "dense": 0.0,
+        "symbol": 16.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 30.5
+      },
+      "ranks": {
+        "bm25": 17,
+        "dense": null,
+        "symbol": 18,
+        "path": null,
+        "test": null,
+        "graph": 36
+      },
+      "final_score": 0.00773793,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/testcases.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:_AssertNumQueriesContext.__exit__",
+      "qualified_name": "_AssertNumQueriesContext.__exit__",
+      "parent_class": "_AssertNumQueriesContext",
+      "parent_module": "django__django-16408.django.test.testcases",
+      "start_line": 91,
+      "end_line": 108,
+      "signature": "def __exit__(self, exc_type, exc_value, traceback)",
+      "snippet": "    def __exit__(self, exc_type, exc_value, traceback):\n        super().__exit__(exc_type, exc_value, traceback)\n        if exc_type is not None:\n            return\n        executed = len(self)\n        self.test_case.assertEqual(\n            executed,\n            self.num,\n            \"%d queries executed, %d expected\\nCaptured queries were:\\n%s\"\n            % (\n                executed,\n                self.num,\n                \"\\n\".join(\n                    \"%d. %s\" % (i, query[\"sql\"])\n                    for i, query in enumerate(self.captured_queries, start=1)\n                ),\n            ),\n        )",
+      "relations": [
+        "calls __exit__",
+        "calls len",
+        "calls assertEqual",
+        "calls super",
+        "calls join",
+        "calls enumerate"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 42.288636,
+        "dense": 0.0,
+        "symbol": 13.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 23.25
+      },
+      "ranks": {
+        "bm25": 1,
+        "dense": null,
+        "symbol": 56,
+        "path": null,
+        "test": null,
+        "graph": 92
+      },
+      "final_score": 0.00751799,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/testcases.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertFormSetError",
+      "qualified_name": "SimpleTestCase.assertFormSetError",
+      "parent_class": "SimpleTestCase",
+      "parent_module": "django__django-16408.django.test.testcases",
+      "start_line": 614,
+      "end_line": 652,
+      "signature": "def assertFormSetError(self, formset, form_index, field, errors, msg_prefix=\"\")",
+      "snippet": "    def assertFormSetError(self, formset, form_index, field, errors, msg_prefix=\"\"):\n        \"\"\"\n        Similar to assertFormError() but for formsets.\n\n        Use form_index=None to check the formset's non-form errors (in that\n        case, you must also use field=None).\n        Otherwise use an integer to check the formset's n-th form for errors.\n\n        Other parameters are the same as assertFormError().\n        \"\"\"\n        if form_index is None and field is not None:\n            raise ValueError(\"You must use field=None with form_index=None.\")\n\n        if msg_prefix:\n            msg_prefix += \": \"\n        errors = to_list(errors)\n\n        if not formset.is_bound:\n            self.fail(\n                f\"{msg_prefix}The formset {formset!r} is not bound, it will never have \"\n                f\"any errors.\"\n            )\n        if form_index is not None and form_index >= formset.total_form_count():\n            form_count = formset.total_form_count()\n            form_or_forms = \"forms\" if form_count > 1 else \"form\"\n            self.fail(\n                f\"{msg_prefix}The formset {formset!r} only has {form_count} \"\n                f\"{form_or_forms}.\"\n            )\n        if form_index is not None:\n            form_repr = f\"form {form_index} of formset {formset!r}\"\n            self._assert_form_error(\n                formset.forms[form_index], field, errors, msg_prefix, form_repr\n            )\n        else:\n            failure_message = f\"The non-form errors of formset {formset!r} don't match.\"\n            self.assertEqual(\n                formset.non_form_errors(), errors, msg_prefix + failure_message\n            )",
+      "relations": [
+        "calls to_list",
+        "calls ValueError",
+        "calls fail",
+        "calls total_form_count",
+        "calls _assert_form_error",
+        "calls assertEqual",
+        "calls non_form_errors"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 26.451102,
+        "dense": 0.0,
+        "symbol": 27.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 24.0
+      },
+      "ranks": {
+        "bm25": 34,
+        "dense": null,
+        "symbol": 1,
+        "path": null,
+        "test": null,
+        "graph": 82
+      },
+      "final_score": 0.00738882,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/testcases.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertXMLEqual",
+      "qualified_name": "SimpleTestCase.assertXMLEqual",
+      "parent_class": "SimpleTestCase",
+      "parent_module": "django__django-16408.django.test.testcases",
+      "start_line": 942,
+      "end_line": 963,
+      "signature": "def assertXMLEqual(self, xml1, xml2, msg=None)",
+      "snippet": "    def assertXMLEqual(self, xml1, xml2, msg=None):\n        \"\"\"\n        Assert that two XML snippets are semantically the same.\n        Whitespace in most cases is ignored and attribute ordering is not\n        significant. The arguments must be valid XML.\n        \"\"\"\n        try:\n            result = compare_xml(xml1, xml2)\n        except Exception as e:\n            standardMsg = \"First or second argument is not valid XML\\n%s\" % e\n            self.fail(self._formatMessage(msg, standardMsg))\n        else:\n            if not result:\n                standardMsg = \"%s != %s\" % (\n                    safe_repr(xml1, True),\n                    safe_repr(xml2, True),\n                )\n                diff = \"\\n\" + \"\\n\".join(\n                    difflib.ndiff(xml1.splitlines(), xml2.splitlines())\n                )\n                standardMsg = self._truncateMessage(standardMsg, diff)\n                self.fail(self._formatMessage(msg, standardMsg))",
+      "relations": [
+        "calls compare_xml",
+        "calls fail",
+        "calls _truncateMessage",
+        "calls _formatMessage",
+        "calls join",
+        "calls safe_repr",
+        "calls ndiff",
+        "calls splitlines"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 34.854968,
+        "dense": 0.0,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 20.25
+      },
+      "ranks": {
+        "bm25": 6,
+        "dense": null,
+        "symbol": 34,
+        "path": null,
+        "test": null,
+        "graph": 146
+      },
+      "final_score": 0.00737239,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/testcases.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertJSONEqual",
+      "qualified_name": "SimpleTestCase.assertJSONEqual",
+      "parent_class": "SimpleTestCase",
+      "parent_module": "django__django-16408.django.test.testcases",
+      "start_line": 908,
+      "end_line": 923,
+      "signature": "def assertJSONEqual(self, raw, expected_data, msg=None)",
+      "snippet": "    def assertJSONEqual(self, raw, expected_data, msg=None):\n        \"\"\"\n        Assert that the JSON fragments raw and expected_data are equal.\n        Usual JSON non-significant whitespace rules apply as the heavyweight\n        is delegated to the json library.\n        \"\"\"\n        try:\n            data = json.loads(raw)\n        except json.JSONDecodeError:\n            self.fail(\"First argument is not valid JSON: %r\" % raw)\n        if isinstance(expected_data, str):\n            try:\n                expected_data = json.loads(expected_data)\n            except ValueError:\n                self.fail(\"Second argument is not valid JSON: %r\" % expected_data)\n        self.assertEqual(data, expected_data, msg=msg)",
+      "relations": [
+        "calls isinstance",
+        "calls assertEqual",
+        "calls loads",
+        "calls fail"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 29.500628,
+        "dense": 0.0,
+        "symbol": 18.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 18.25
+      },
+      "ranks": {
+        "bm25": 21,
+        "dense": null,
+        "symbol": 10,
+        "path": null,
+        "test": null,
+        "graph": 190
+      },
+      "final_score": 0.00716977,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/testcases.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertXMLNotEqual",
+      "qualified_name": "SimpleTestCase.assertXMLNotEqual",
+      "parent_class": "SimpleTestCase",
+      "parent_module": "django__django-16408.django.test.testcases",
+      "start_line": 965,
+      "end_line": 982,
+      "signature": "def assertXMLNotEqual(self, xml1, xml2, msg=None)",
+      "snippet": "    def assertXMLNotEqual(self, xml1, xml2, msg=None):\n        \"\"\"\n        Assert that two XML snippets are not semantically equivalent.\n        Whitespace in most cases is ignored and attribute ordering is not\n        significant. The arguments must be valid XML.\n        \"\"\"\n        try:\n            result = compare_xml(xml1, xml2)\n        except Exception as e:\n            standardMsg = \"First or second argument is not valid XML\\n%s\" % e\n            self.fail(self._formatMessage(msg, standardMsg))\n        else:\n            if result:\n                standardMsg = \"%s == %s\" % (\n                    safe_repr(xml1, True),\n                    safe_repr(xml2, True),\n                )\n                self.fail(self._formatMessage(msg, standardMsg))",
+      "relations": [
+        "calls compare_xml",
+        "calls fail",
+        "calls _formatMessage",
+        "calls safe_repr"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 36.578817,
+        "dense": 0.0,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 13.25
+      },
+      "ranks": {
+        "bm25": 5,
+        "dense": null,
+        "symbol": 35,
+        "path": null,
+        "test": null,
+        "graph": 422
+      },
+      "final_score": 0.00713618,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/db/models/sql/compiler.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/compiler.py:SQLCompiler.get_related_selections",
+      "qualified_name": "SQLCompiler.get_related_selections",
+      "parent_class": "SQLCompiler",
+      "parent_module": "django__django-16408.django.db.models.sql.compiler",
+      "start_line": 1112,
+      "end_line": 1337,
+      "signature": "def get_related_selections(",
+      "snippet": "    def get_related_selections(\n        self,\n        select,\n        select_mask,\n        opts=None,\n        root_alias=None,\n        cur_depth=1,\n        requested=None,\n        restricted=None,\n    ):\n        \"\"\"\n        Fill in the information needed for a select_related query. The current\n        depth is measured as the number of connections away from the root model\n        (for example, cur_depth=1 means we are looking at models with direct\n        connections to the root model).\n        \"\"\"\n\n        def _get_field_choices():\n            direct_choices = (f.name for f in opts.fields if f.is_relation)\n            reverse_choices = (\n                f.field.related_query_name()\n                for f in opts.related_objects\n                if f.field.unique\n            )\n            return chain(\n                direct_choices, reverse_choices, self.query._filtered_relations\n            )\n\n        related_klass_infos = []\n        if not restricted and cur_depth > self.query.max_depth:\n            # We've recursed far enough; bail out.\n            return related_klass_infos\n\n        if not opts:\n            opts = self.query.get_meta()\n            root_alias = self.query.get_initial_alias()\n\n        # Setup for the case when only particular related fields should be\n        # included in the related selection.\n        fields_found = set()\n        if requested is None:\n            restricted = isinstance(self.query.select_related, dict)\n            if restricted:\n                requested = self.query.select_related\n\n        def get_related_klass_infos(klass_info, related_klass_infos):\n            klass_info[\"related_klass_infos\"] = related_klass_infos\n\n        for f in opts.fields:\n            fields_found.add(f.name)\n\n            if restricted:\n                next = requested.get(f.name, {})\n                if not f.is_relation:\n                    # If a non-related field is used like a relation,\n                    # or if a single non-relational field is given.\n                    if next or f.name in requested:\n                        raise FieldError(\n                            \"Non-relational field given in select_related: '%s'. \"\n                            \"Choices are: %s\"\n                            % (\n                                f.name,\n                                \", \".join(_get_field_choices()) or \"(none)\",\n                         ",
+      "relations": [
+        "calls set",
+        "calls chain",
+        "calls get_meta",
+        "calls get_initial_alias",
+        "calls isinstance",
+        "calls add",
+        "calls append",
+        "calls setup_joins"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 25.605694,
+        "dense": 0.0,
+        "symbol": 15.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 39.0
+      },
+      "ranks": {
+        "bm25": 42,
+        "dense": null,
+        "symbol": 26,
+        "path": null,
+        "test": null,
+        "graph": 10
+      },
+      "final_score": 0.00690859,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/testcases.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertJSONNotEqual",
+      "qualified_name": "SimpleTestCase.assertJSONNotEqual",
+      "parent_class": "SimpleTestCase",
+      "parent_module": "django__django-16408.django.test.testcases",
+      "start_line": 925,
+      "end_line": 940,
+      "signature": "def assertJSONNotEqual(self, raw, expected_data, msg=None)",
+      "snippet": "    def assertJSONNotEqual(self, raw, expected_data, msg=None):\n        \"\"\"\n        Assert that the JSON fragments raw and expected_data are not equal.\n        Usual JSON non-significant whitespace rules apply as the heavyweight\n        is delegated to the json library.\n        \"\"\"\n        try:\n            data = json.loads(raw)\n        except json.JSONDecodeError:\n            self.fail(\"First argument is not valid JSON: %r\" % raw)\n        if isinstance(expected_data, str):\n            try:\n                expected_data = json.loads(expected_data)\n            except json.JSONDecodeError:\n                self.fail(\"Second argument is not valid JSON: %r\" % expected_data)\n        self.assertNotEqual(data, expected_data, msg=msg)",
+      "relations": [
+        "calls isinstance",
+        "calls assertNotEqual",
+        "calls loads",
+        "calls fail"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 29.351508,
+        "dense": 0.0,
+        "symbol": 18.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 13.5
+      },
+      "ranks": {
+        "bm25": 22,
+        "dense": null,
+        "symbol": 11,
+        "path": null,
+        "test": null,
+        "graph": 419
+      },
+      "final_score": 0.0068862,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/testcases.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertHTMLEqual",
+      "qualified_name": "SimpleTestCase.assertHTMLEqual",
+      "parent_class": "SimpleTestCase",
+      "parent_module": "django__django-16408.django.test.testcases",
+      "start_line": 850,
+      "end_line": 872,
+      "signature": "def assertHTMLEqual(self, html1, html2, msg=None)",
+      "snippet": "    def assertHTMLEqual(self, html1, html2, msg=None):\n        \"\"\"\n        Assert that two HTML snippets are semantically the same.\n        Whitespace in most cases is ignored, and attribute ordering is not\n        significant. The arguments must be valid HTML.\n        \"\"\"\n        dom1 = assert_and_parse_html(\n            self, html1, msg, \"First argument is not valid HTML:\"\n        )\n        dom2 = assert_and_parse_html(\n            self, html2, msg, \"Second argument is not valid HTML:\"\n        )\n\n        if dom1 != dom2:\n            standardMsg = \"%s != %s\" % (safe_repr(dom1, True), safe_repr(dom2, True))\n            diff = \"\\n\" + \"\\n\".join(\n                difflib.ndiff(\n                    str(dom1).splitlines(),\n                    str(dom2).splitlines(),\n                )\n            )\n            standardMsg = self._truncateMessage(standardMsg, diff)\n            self.fail(self._formatMessage(msg, standardMsg))",
+      "relations": [
+        "calls assert_and_parse_html",
+        "calls _truncateMessage",
+        "calls fail",
+        "calls join",
+        "calls _formatMessage",
+        "calls safe_repr",
+        "calls ndiff",
+        "calls splitlines"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 29.685201,
+        "dense": 0.0,
+        "symbol": 16.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 19.5
+      },
+      "ranks": {
+        "bm25": 20,
+        "dense": null,
+        "symbol": 21,
+        "path": null,
+        "test": null,
+        "graph": 160
+      },
+      "final_score": 0.00687546,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/db/models/sql/query.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/query.py:Query.names_to_path",
+      "qualified_name": "Query.names_to_path",
+      "parent_class": "Query",
+      "parent_module": "django__django-16408.django.db.models.sql.query",
+      "start_line": 1605,
+      "end_line": 1719,
+      "signature": "def names_to_path(self, names, opts, allow_many=True, fail_on_missing=False)",
+      "snippet": "    def names_to_path(self, names, opts, allow_many=True, fail_on_missing=False):\n        \"\"\"\n        Walk the list of names and turns them into PathInfo tuples. A single\n        name in 'names' can generate multiple PathInfos (m2m, for example).\n\n        'names' is the path of names to travel, 'opts' is the model Options we\n        start the name resolving from, 'allow_many' is as for setup_joins().\n        If fail_on_missing is set to True, then a name that can't be resolved\n        will generate a FieldError.\n\n        Return a list of PathInfo tuples. In addition return the final field\n        (the last used join field) and target (which is a field guaranteed to\n        contain the same value as the final field). Finally, return those names\n        that weren't found (which are likely transforms and the final lookup).\n        \"\"\"\n        path, names_with_path = [], []\n        for pos, name in enumerate(names):\n            cur_names_with_path = (name, [])\n            if name == \"pk\":\n                name = opts.pk.name\n\n            field = None\n            filtered_relation = None\n            try:\n                if opts is None:\n                    raise FieldDoesNotExist\n                field = opts.get_field(name)\n            except FieldDoesNotExist:\n                if name in self.annotation_select:\n                    field = self.annotation_select[name].output_field\n                elif name in self._filtered_relations and pos == 0:\n                    filtered_relation = self._filtered_relations[name]\n                    if LOOKUP_SEP in filtered_relation.relation_name:\n                        parts = filtered_relation.relation_name.split(LOOKUP_SEP)\n                        filtered_relation_path, field, _, _ = self.names_to_path(\n                            parts,\n                            opts,\n                            allow_many,\n                            fail_on_missing,\n                        )\n                        path.extend(filtered_relation_path[:-1])\n                    else:\n                        field = opts.get_field(filtered_relation.relation_name)\n            if field is not None:\n                # Fields that contain one-to-many relations with a generic\n                # model (like a GenericForeignKey) cannot generate reverse\n                # relations and therefore cannot be used for reverse querying.\n               ",
+      "relations": [
+        "calls enumerate",
+        "calls hasattr",
+        "calls get_field",
+        "calls get_path_to_parent",
+        "calls extend",
+        "calls append",
+        "calls FieldError",
+        "calls sorted"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 33.677709,
+        "dense": 0.0,
+        "symbol": 9.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 38.0
+      },
+      "ranks": {
+        "bm25": 9,
+        "dense": null,
+        "symbol": 183,
+        "path": null,
+        "test": null,
+        "graph": 14
+      },
+      "final_score": 0.00672921,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/runner.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/runner.py:reorder_tests",
+      "qualified_name": "reorder_tests",
+      "parent_class": null,
+      "parent_module": "django__django-16408.django.test.runner",
+      "start_line": 1144,
+      "end_line": 1180,
+      "signature": "def reorder_tests(tests, classes, reverse=False, shuffler=None)",
+      "snippet": "def reorder_tests(tests, classes, reverse=False, shuffler=None):\n    \"\"\"\n    Reorder an iterable of tests, grouping by the given TestCase classes.\n\n    This function also removes any duplicates and reorders so that tests of the\n    same type are consecutive.\n\n    The result is returned as an iterator. `classes` is a sequence of types.\n    Tests that are instances of `classes[0]` are grouped first, followed by\n    instances of `classes[1]`, etc. Tests that are not instances of any of the\n    classes are grouped last.\n\n    If `reverse` is True, the tests within each `classes` group are reversed,\n    but without reversing the order of `classes` itself.\n\n    The `shuffler` argument is an optional instance of this module's `Shuffler`\n    class. If provided, tests will be shuffled within each `classes` group, but\n    keeping tests with other tests of their TestCase class. Reversing is\n    applied after shuffling to allow reversing the same random order.\n    \"\"\"\n    # Each bin maps TestCase class to OrderedSet of tests. This permits tests\n    # to be grouped by TestCase class even if provided non-consecutively.\n    bins = [defaultdict(OrderedSet) for i in range(len(classes) + 1)]\n    *class_bins, last_bin = bins\n\n    for test in tests:\n        for test_bin, test_class in zip(class_bins, classes):\n            if isinstance(test, test_class):\n                break\n        else:\n            test_bin = last_bin\n        test_bin[type(test)].add(test)\n\n    for test_bin in bins:\n        # Call list() since reorder_test_bin()'s input must support reversed().\n        tests = list(itertools.chain.from_iterable(test_bin.values()))\n        yield from reorder_test_bin(tests, shuffler=shuffler, reverse=reverse)",
+      "relations": [
+        "calls defaultdict",
+        "calls zip",
+        "calls add",
+        "calls list",
+        "calls range",
+        "calls isinstance",
+        "calls from_iterable",
+        "calls reorder_test_bin"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 38.648697,
+        "dense": 0.0,
+        "symbol": 9.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 28.75
+      },
+      "ranks": {
+        "bm25": 3,
+        "dense": null,
+        "symbol": 192,
+        "path": null,
+        "test": null,
+        "graph": 43
+      },
+      "final_score": 0.00672522,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/db/models/fields/related_descriptors.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager",
+      "qualified_name": "create_forward_many_to_many_manager",
+      "parent_class": null,
+      "parent_module": "django__django-16408.django.db.models.fields.related_descriptors",
+      "start_line": 978,
+      "end_line": 1506,
+      "signature": "def create_forward_many_to_many_manager(superclass, rel, reverse)",
+      "snippet": "def create_forward_many_to_many_manager(superclass, rel, reverse):\n    \"\"\"\n    Create a manager for the either side of a many-to-many relation.\n\n    This manager subclasses another manager, generally the default manager of\n    the related model, and adds behaviors specific to many-to-many relations.\n    \"\"\"\n\n    class ManyRelatedManager(superclass, AltersData):\n        def __init__(self, instance=None):\n            super().__init__()\n\n            self.instance = instance\n\n            if not reverse:\n                self.model = rel.model\n                self.query_field_name = rel.field.related_query_name()\n                self.prefetch_cache_name = rel.field.name\n                self.source_field_name = rel.field.m2m_field_name()\n                self.target_field_name = rel.field.m2m_reverse_field_name()\n                self.symmetrical = rel.symmetrical\n            else:\n                self.model = rel.related_model\n                self.query_field_name = rel.field.name\n                self.prefetch_cache_name = rel.field.related_query_name()\n                self.source_field_name = rel.field.m2m_reverse_field_name()\n                self.target_field_name = rel.field.m2m_field_name()\n                self.symmetrical = False\n\n            self.through = rel.through\n            self.reverse = reverse\n\n            self.source_field = self.through._meta.get_field(self.source_field_name)\n            self.target_field = self.through._meta.get_field(self.target_field_name)\n\n            self.core_filters = {}\n            self.pk_field_names = {}\n            for lh_field, rh_field in self.source_field.related_fields:\n                core_filter_key = \"%s__%s\" % (self.query_field_name, rh_field.name)\n                self.core_filters[core_filter_key] = getattr(instance, rh_field.attname)\n                self.pk_field_names[lh_field.name] = rh_field.name\n\n            self.related_val = self.source_field.get_foreign_related_value(instance)\n            if None in self.related_val:\n                raise ValueError(\n                    '\"%r\" needs to have a value for field \"%s\" before '\n                    \"this many-to-many relationship can be used.\"\n                    % (instance, self.pk_field_names[self.source_field_name])\n                )\n            # Even if this relation is not to pk, we require still pk value.\n            # The wish is that the instance has be",
+      "relations": [
+        "calls __init__",
+        "calls get_field",
+        "calls get_foreign_related_value",
+        "calls getattr",
+        "calls create_forward_many_to_many_manager",
+        "calls manager_class",
+        "calls create",
+        "calls _add_hints"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 20.103938,
+        "dense": 0.0,
+        "symbol": 19.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 82.75
+      },
+      "ranks": {
+        "bm25": 127,
+        "dense": null,
+        "symbol": 5,
+        "path": null,
+        "test": null,
+        "graph": 1
+      },
+      "final_score": 0.00653231,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/testcases.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:TransactionTestCase.assertQuerysetEqual",
+      "qualified_name": "TransactionTestCase.assertQuerysetEqual",
+      "parent_class": "TransactionTestCase",
+      "parent_module": "django__django-16408.django.test.testcases",
+      "start_line": 1153,
+      "end_line": 1159,
+      "signature": "def assertQuerysetEqual(self, *args, **kw)",
+      "snippet": "    def assertQuerysetEqual(self, *args, **kw):\n        warnings.warn(\n            \"assertQuerysetEqual() is deprecated in favor of assertQuerySetEqual().\",\n            category=RemovedInDjango51Warning,\n            stacklevel=2,\n        )\n        return self.assertQuerySetEqual(*args, **kw)",
+      "relations": [
+        "calls warn",
+        "calls assertQuerySetEqual"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 29.069423,
+        "dense": 0.0,
+        "symbol": 18.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 4.25
+      },
+      "ranks": {
+        "bm25": 26,
+        "dense": null,
+        "symbol": 12,
+        "path": null,
+        "test": null,
+        "graph": 2393
+      },
+      "final_score": 0.00649936,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/testcases.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase._assert_form_error",
+      "qualified_name": "SimpleTestCase._assert_form_error",
+      "parent_class": "SimpleTestCase",
+      "parent_module": "django__django-16408.django.test.testcases",
+      "start_line": 568,
+      "end_line": 588,
+      "signature": "def _assert_form_error(self, form, field, errors, msg_prefix, form_repr)",
+      "snippet": "    def _assert_form_error(self, form, field, errors, msg_prefix, form_repr):\n        if not form.is_bound:\n            self.fail(\n                f\"{msg_prefix}The {form_repr} is not bound, it will never have any \"\n                f\"errors.\"\n            )\n\n        if field is not None and field not in form.fields:\n            self.fail(\n                f\"{msg_prefix}The {form_repr} does not contain the field {field!r}.\"\n            )\n        if field is None:\n            field_errors = form.non_field_errors()\n            failure_message = f\"The non-field errors of {form_repr} don't match.\"\n        else:\n            field_errors = form.errors.get(field, [])\n            failure_message = (\n                f\"The errors of field {field!r} on {form_repr} don't match.\"\n            )\n\n        self.assertEqual(field_errors, errors, msg_prefix + failure_message)",
+      "relations": [
+        "calls assertEqual",
+        "calls fail",
+        "calls non_field_errors",
+        "calls get"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 25.526698,
+        "dense": 0.0,
+        "symbol": 18.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 18.25
+      },
+      "ranks": {
+        "bm25": 43,
+        "dense": null,
+        "symbol": 8,
+        "path": null,
+        "test": null,
+        "graph": 189
+      },
+      "final_score": 0.00644688,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/db/models/sql/compiler.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/compiler.py:SQLCompiler.get_group_by",
+      "qualified_name": "SQLCompiler.get_group_by",
+      "parent_class": "SQLCompiler",
+      "parent_module": "django__django-16408.django.db.models.sql.compiler",
+      "start_line": 85,
+      "end_line": 186,
+      "signature": "def get_group_by(self, select, order_by)",
+      "snippet": "    def get_group_by(self, select, order_by):\n        \"\"\"\n        Return a list of 2-tuples of form (sql, params).\n\n        The logic of what exactly the GROUP BY clause contains is hard\n        to describe in other words than \"if it passes the test suite,\n        then it is correct\".\n        \"\"\"\n        # Some examples:\n        #     SomeModel.objects.annotate(Count('somecol'))\n        #     GROUP BY: all fields of the model\n        #\n        #    SomeModel.objects.values('name').annotate(Count('somecol'))\n        #    GROUP BY: name\n        #\n        #    SomeModel.objects.annotate(Count('somecol')).values('name')\n        #    GROUP BY: all cols of the model\n        #\n        #    SomeModel.objects.values('name', 'pk')\n        #    .annotate(Count('somecol')).values('pk')\n        #    GROUP BY: name, pk\n        #\n        #    SomeModel.objects.values('name').annotate(Count('somecol')).values('pk')\n        #    GROUP BY: name, pk\n        #\n        # In fact, the self.query.group_by is the minimal set to GROUP BY. It\n        # can't be ever restricted to a smaller set, but additional columns in\n        # HAVING, ORDER BY, and SELECT clauses are added to it. Unfortunately\n        # the end result is that it is impossible to force the query to have\n        # a chosen GROUP BY clause - you can almost do this by using the form:\n        #     .values(*wanted_cols).annotate(AnAggregate())\n        # but any later annotations, extra selects, values calls that\n        # refer some column outside of the wanted_cols, order_by, or even\n        # filter calls can alter the GROUP BY clause.\n\n        # The query.group_by is either None (no GROUP BY at all), True\n        # (group by select fields), or a list of expressions to be added\n        # to the group by.\n        if self.query.group_by is None:\n            return []\n        expressions = []\n        group_by_refs = set()\n        if self.query.group_by is not True:\n            # If the group by is set to a list (by .values() call most likely),\n            # then we need to add everything in it to the GROUP BY clause.\n            # Backwards compatibility hack for setting query.group_by. Remove\n            # when we have public API way of forcing the GROUP BY clause.\n            # Converts string references to expressions.\n            for expr in self.query.group_by:\n                if not hasattr(expr, \"as_sql\"):\n      ",
+      "relations": [
+        "calls set",
+        "calls enumerate",
+        "calls collapse_group_by",
+        "calls extend",
+        "calls get_group_by_cols",
+        "calls append",
+        "calls make_hashable",
+        "calls isinstance"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 32.462078,
+        "dense": 0.0,
+        "symbol": 6.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 42.75
+      },
+      "ranks": {
+        "bm25": 10,
+        "dense": null,
+        "symbol": 577,
+        "path": null,
+        "test": null,
+        "graph": 8
+      },
+      "final_score": 0.00626829,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/tests/known_related_objects/tests.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/tests/known_related_objects/tests.py:ExistingRelatedInstancesTests.test_reverse_fk_select_related_multiple",
+      "qualified_name": "ExistingRelatedInstancesTests.test_reverse_fk_select_related_multiple",
+      "parent_class": "ExistingRelatedInstancesTests",
+      "parent_module": "django__django-16408.tests.known_related_objects.tests",
+      "start_line": 155,
+      "end_line": 166,
+      "signature": "def test_reverse_fk_select_related_multiple(self)",
+      "snippet": "    def test_reverse_fk_select_related_multiple(self):\n        with self.assertNumQueries(1):\n            ps = list(\n                PoolStyle.objects.annotate(\n                    pool_1=FilteredRelation(\"pool\"),\n                    pool_2=FilteredRelation(\"another_pool\"),\n                )\n                .select_related(\"pool_1\", \"pool_2\")\n                .order_by(\"-pk\")\n            )\n            self.assertIs(ps[0], ps[0].pool_1.poolstyle)\n            self.assertIs(ps[0], ps[0].pool_2.another_style)",
+      "relations": [
+        "calls assertNumQueries",
+        "calls list",
+        "calls assertIs",
+        "calls order_by",
+        "calls select_related",
+        "calls annotate",
+        "calls FilteredRelation"
+      ],
+      "rationale": [
+        "public test or API usage provides compatibility evidence"
+      ],
+      "signals": {
+        "test": 20.0
+      },
+      "ranks": {
+        "test": 1
+      },
+      "final_score": 0.003134145,
+      "evidence_kind": "test"
+    },
+    {
+      "path": "django__django-16408/tests/defer_regress/tests.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/tests/defer_regress/tests.py:DeferRegressionTest.test_basic",
+      "qualified_name": "DeferRegressionTest.test_basic",
+      "parent_class": "DeferRegressionTest",
+      "parent_module": "django__django-16408.tests.defer_regress.tests",
+      "start_line": 29,
+      "end_line": 105,
+      "signature": "def test_basic(self)",
+      "snippet": "    def test_basic(self):\n        # Deferred fields should really be deferred and not accidentally use\n        # the field's default value just because they aren't passed to __init__\n\n        Item.objects.create(name=\"first\", value=42)\n        obj = Item.objects.only(\"name\", \"other_value\").get(name=\"first\")\n        # Accessing \"name\" doesn't trigger a new database query. Accessing\n        # \"value\" or \"text\" should.\n        with self.assertNumQueries(0):\n            self.assertEqual(obj.name, \"first\")\n            self.assertEqual(obj.other_value, 0)\n\n        with self.assertNumQueries(1):\n            self.assertEqual(obj.value, 42)\n\n        with self.assertNumQueries(1):\n            self.assertEqual(obj.text, \"xyzzy\")\n\n        with self.assertNumQueries(0):\n            self.assertEqual(obj.text, \"xyzzy\")\n\n        # Regression test for #10695. Make sure different instances don't\n        # inadvertently share data in the deferred descriptor objects.\n        i = Item.objects.create(name=\"no I'm first\", value=37)\n        items = Item.objects.only(\"value\").order_by(\"-value\")\n        self.assertEqual(items[0].name, \"first\")\n        self.assertEqual(items[1].name, \"no I'm first\")\n\n        RelatedItem.objects.create(item=i)\n        r = RelatedItem.objects.defer(\"item\").get()\n        self.assertEqual(r.item_id, i.id)\n        self.assertEqual(r.item, i)\n\n        # Some further checks for select_related() and inherited model\n        # behavior (regression for #10710).\n        c1 = Child.objects.create(name=\"c1\", value=42)\n        c2 = Child.objects.create(name=\"c2\", value=37)\n        Leaf.objects.create(name=\"l1\", child=c1, second_child=c2)\n\n        obj = Leaf.objects.only(\"name\", \"child\").select_related()[0]\n        self.assertEqual(obj.child.name, \"c1\")\n\n        self.assertQuery",
+      "relations": [
+        "calls create",
+        "calls get",
+        "calls order_by",
+        "calls assertEqual",
+        "calls assertQuerySetEqual",
+        "calls ctype",
+        "calls assertTrue",
+        "calls select_related"
+      ],
+      "rationale": [
+        "public test or API usage provides compatibility evidence"
+      ],
+      "signals": {
+        "test": 19.0
+      },
+      "ranks": {
+        "test": 2
+      },
+      "final_score": 0.0015670725,
+      "evidence_kind": "test"
+    },
+    {
+      "path": "django__django-16408/django/db/models/fields/related.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "django__django-16408/django/db/models/fields/related.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "django__django-16408/django/contrib/contenttypes/fields.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "django__django-16408/django/contrib/contenttypes/fields.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "django__django-16408/django/contrib/admin/tests.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "django__django-16408/django/contrib/admin/tests.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "django__django-16408/django/contrib/admin/options.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "django__django-16408/django/contrib/admin/options.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    }
+  ],
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "django__django-16408/django/db/models/query.py",
+      "score": 0.00971991,
+      "snippet": "# lines 46-51\n    def __init__(\n        self, queryset, chunked_fetch=False, chunk_size=GET_ITERATOR_CHUNK_SIZE\n    ):\n        self.queryset = queryset\n        self.chunked_fetch = chunked_fetch\n        self.chunk_size = chunk_size\n\n# lines 53-67\n    async def _async_generator(self):\n        # Generators don't actually start running until the first time you call\n        # next() on them, so make the generator object in the async thread and\n        # then repeatedly dispatch to it in a sync thread.\n        sync_generator = self.__iter__()\n\n        def next_slice(gen):\n            return list(islice(gen, self.chunk_size))\n\n        while True:\n            chunk = await sync_to_async(next_slice)(sync_generator)\n            for item in chunk:\n                yield item\n            if len(chunk) < self.chunk_size:\n                break\n\n# lines 59-60\n        def next_slice(gen):\n            return list(islice(gen, self.chunk_size))"
+    },
+    {
+      "rank": 2,
+      "path": "django__django-16408/django/db/models/deletion.py",
+      "score": 0.00871545,
+      "snippet": "# lines 11-13\n    def __init__(self, msg, protected_objects):\n        self.protected_objects = protected_objects\n        super().__init__(msg, protected_objects)\n\n# lines 17-19\n    def __init__(self, msg, restricted_objects):\n        self.restricted_objects = restricted_objects\n        super().__init__(msg, restricted_objects)\n\n# lines 22-31\ndef CASCADE(collector, field, sub_objs, using):\n    collector.collect(\n        sub_objs,\n        source=field.remote_field.model,\n        source_attr=field.name,\n        nullable=field.null,\n        fail_on_restricted=False,\n    )\n    if field.null and not connections[using].features.can_defer_constraint_checks:\n        collector.add_field_update(field, None, sub_objs)"
+    },
+    {
+      "rank": 3,
+      "path": "django__django-16408/django/test/testcases.py",
+      "score": 0.00825843,
+      "snippet": "# lines 69-73\ndef to_list(value):\n    \"\"\"Put value into a list if it's not already one.\"\"\"\n    if not isinstance(value, list):\n        value = [value]\n    return value\n\n# lines 76-82\ndef assert_and_parse_html(self, html, user_msg, msg):\n    try:\n        dom = parse_html(html)\n    except HTMLParseError as e:\n        standardMsg = \"%s\\n%s\" % (msg, e)\n        self.fail(self._formatMessage(user_msg, standardMsg))\n    return dom\n\n# lines 86-89\n    def __init__(self, test_case, num, connection):\n        self.test_case = test_case\n        self.num = num\n        super().__init__(connection)"
+    },
+    {
+      "rank": 4,
+      "path": "django__django-16408/django/db/models/sql/compiler.py",
+      "score": 0.00690859,
+      "snippet": "# lines 37-52\n    def __init__(self, query, connection, using, elide_empty=True):\n        self.query = query\n        self.connection = connection\n        self.using = using\n        # Some queries, e.g. coalesced aggregation, need to be executed even if\n        # they would return an empty result set.\n        self.elide_empty = elide_empty\n        self.quote_cache = {\"*\": \"*\"}\n        # The select, klass_info, and annotations are needed by QuerySet.iterator()\n        # these are set as a side-effect of executing the query. Note that we calculate\n        # separately a list of extra select columns needed for grammatical correctness\n        # of the query, but these columns are not included in self.select.\n        self.select = None\n        self.annotation_col_map = None\n        self.klass_info = None\n        self._meta_ordering = None\n\n# lines 54-59\n    def __repr__(self):\n        return (\n            f\"<{self.__class__.__qualname__} \"\n            f\"model={self.query.model.__qualname__} \"\n            f\"connection={self.connection!r} using={self.using!r}>\"\n        )\n\n# lines 61-67\n    def setup_query(self, with_col_aliases=False):\n        if all(self.query.alias_refcount[a] == 0 for a in self.query.alias_map):\n            self.query.get_initial_alias()\n        self.select, self.klass_info, self.annotation_col_map = self.get_select(\n            with_col_aliases=with_col_aliases,\n        )\n        self.col_count = len(self.select)"
+    },
+    {
+      "rank": 5,
+      "path": "django__django-16408/django/db/models/sql/query.py",
+      "score": 0.00672921,
+      "snippet": "# lines 58-65\ndef get_field_names_from_opts(opts):\n    if opts is None:\n        return set()\n    return set(\n        chain.from_iterable(\n            (f.name, f.attname) if f.concrete else (f.name,) for f in opts.get_fields()\n        )\n    )\n\n# lines 68-73\ndef get_children_from_q(q):\n    for child in q.children:\n        if isinstance(child, Node):\n            yield from get_children_from_q(child)\n        else:\n            yield child\n\n# lines 85-95\n    def __init__(self, sql, using, params=()):\n        self.params = params\n        self.sql = sql\n        self.using = using\n        self.cursor = None\n\n        # Mirror some properties of a normal query so that\n        # the compiler can be used to process results.\n        self.low_mark, self.high_mark = 0, None  # Used for offset/limit\n        self.extra_select = {}\n        self.annotation_select = {}"
+    },
+    {
+      "rank": 6,
+      "path": "django__django-16408/django/test/runner.py",
+      "score": 0.00672522,
+      "snippet": "# lines 45-49\n    def __init__(self, stream, descriptions, verbosity):\n        self.logger = logging.getLogger(\"django.db.backends\")\n        self.logger.setLevel(logging.DEBUG)\n        self.debug_sql_stream = None\n        super().__init__(stream, descriptions, verbosity)\n\n# lines 51-55\n    def startTest(self, test):\n        self.debug_sql_stream = StringIO()\n        self.handler = logging.StreamHandler(self.debug_sql_stream)\n        self.logger.addHandler(self.handler)\n        super().startTest(test)\n\n# lines 57-63\n    def stopTest(self, test):\n        super().stopTest(test)\n        self.logger.removeHandler(self.handler)\n        if self.showAll:\n            self.debug_sql_stream.seek(0)\n            self.stream.write(self.debug_sql_stream.read())\n            self.stream.writeln(self.separator2)"
+    },
+    {
+      "rank": 7,
+      "path": "django__django-16408/django/db/models/fields/related_descriptors.py",
+      "score": 0.00653231,
+      "snippet": "# lines 86-91\n    def __set__(self, instance, value):\n        if instance.__dict__.get(self.field.attname) != value and self.field.is_cached(\n            instance\n        ):\n            self.field.delete_cached_value(instance)\n        instance.__dict__[self.field.attname] = value\n\n# lines 94-112\ndef _filter_prefetch_queryset(queryset, field_name, instances):\n    predicate = Q(**{f\"{field_name}__in\": instances})\n    db = queryset._db or DEFAULT_DB_ALIAS\n    if queryset.query.is_sliced:\n        if not connections[db].features.supports_over_clause:\n            raise NotSupportedError(\n                \"Prefetching from a limited queryset is only supported on backends \"\n                \"that support window functions.\"\n            )\n        low_mark, high_mark = queryset.query.low_mark, queryset.query.high_mark\n        order_by = [\n            expr for expr, _ in queryset.query.get_compiler(using=db).get_order_by()\n        ]\n        window = Window(RowNumber(), partition_by=field_name, order_by=order_by)\n        predicate &= GreaterThan(window, low_mark)\n        if high_mark is not None:\n            predicate &= LessThanOrEqual(window, high_mark)\n        queryset.query.clear_limits()\n    return queryset.filter(predicate)\n\n# lines 128-129\n    def __init__(self, field_with_rel):\n        self.field = field_with_rel"
+    },
+    {
+      "rank": 8,
+      "path": "django__django-16408/tests/known_related_objects/tests.py",
+      "score": 0.003134145,
+      "snippet": "# lines 9-29\n    def setUpTestData(cls):\n        cls.t1 = Tournament.objects.create(name=\"Tourney 1\")\n        cls.t2 = Tournament.objects.create(name=\"Tourney 2\")\n        cls.o1 = Organiser.objects.create(name=\"Organiser 1\")\n        cls.p1 = Pool.objects.create(\n            name=\"T1 Pool 1\", tournament=cls.t1, organiser=cls.o1\n        )\n        cls.p2 = Pool.objects.create(\n            name=\"T1 Pool 2\", tournament=cls.t1, organiser=cls.o1\n        )\n        cls.p3 = Pool.objects.create(\n            name=\"T2 Pool 1\", tournament=cls.t2, organiser=cls.o1\n        )\n        cls.p4 = Pool.objects.create(\n            name=\"T2 Pool 2\", tournament=cls.t2, organiser=cls.o1\n        )\n        cls.ps1 = PoolStyle.objects.create(name=\"T1 Pool 2 Style\", pool=cls.p2)\n        cls.ps2 = PoolStyle.objects.create(name=\"T2 Pool 1 Style\", pool=cls.p3)\n        cls.ps3 = PoolStyle.objects.create(\n            name=\"T1 Pool 1/3 Style\", pool=cls.p1, another_pool=cls.p3\n        )\n\n# lines 31-35\n    def test_foreign_key(self):\n        with self.assertNumQueries(2):\n            tournament = Tournament.objects.get(pk=self.t1.pk)\n            pool = tournament.pool_set.all()[0]\n            self.assertIs(tournament, pool.tournament)\n\n# lines 37-43\n    def test_foreign_key_prefetch_related(self):\n        with self.assertNumQueries(2):\n            tournament = Tournament.objects.prefetch_related(\"pool_set\").get(\n                pk=self.t1.pk\n            )\n            pool = tournament.pool_set.all()[0]\n            self.assertIs(tournament, pool.tournament)"
+    },
+    {
+      "rank": 9,
+      "path": "django__django-16408/tests/defer_regress/tests.py",
+      "score": 0.0015670725,
+      "snippet": "# lines 29-105\n    def test_basic(self):\n        # Deferred fields should really be deferred and not accidentally use\n        # the field's default value just because they aren't passed to __init__\n\n        Item.objects.create(name=\"first\", value=42)\n        obj = Item.objects.only(\"name\", \"other_value\").get(name=\"first\")\n        # Accessing \"name\" doesn't trigger a new database query. Accessing\n        # \"value\" or \"text\" should.\n        with self.assertNumQueries(0):\n            self.assertEqual(obj.name, \"first\")\n            self.assertEqual(obj.other_value, 0)\n\n        with self.assertNumQueries(1):\n            self.assertEqual(obj.value, 42)\n\n        with self.assertNumQueries(1):\n            self.assertEqual(obj.text, \"xyzzy\")\n\n        with self.assertNumQueries(0):\n            self.assertEqual(obj.text, \"xyzzy\")\n\n        # Regression test for #10695. Make sure different instances don't\n        # inadvertently share data in the deferred descriptor objects.\n        i = Item.objects.create(name=\"no I'm first\", value=37)\n        items = Item.objects.only(\"value\").order_by(\"-value\")\n        self.assertEqual(items[0].name, \"first\")\n        self.assertEqual(items[1].name, \"no I'm first\")\n\n       \n\n# lines 107-114\n    def test_ticket_16409(self):\n        # Regression for #16409 - make sure defer() and only() work with annotate()\n        self.assertIsInstance(\n            list(SimpleItem.objects.annotate(Count(\"feature\")).defer(\"name\")), list\n        )\n        self.assertIsInstance(\n            list(SimpleItem.objects.annotate(Count(\"feature\")).only(\"name\")), list\n        )\n\n# lines 116-123\n    def test_ticket_23270(self):\n        d = Derived.objects.create(text=\"foo\", other_text=\"bar\")\n        with self.assertNumQueries(1):\n            obj = Base.objects.select_related(\"derived\").defer(\"text\")[0]\n            self.assertIsInstance(obj.derived, Derived)\n            self.assertEqual(\"bar\", obj.derived.other_text)\n            self.assertNotIn(\"text\", obj.__dict__)\n            self.assertEqual(d.pk, obj.derived.base_ptr_id)"
+    },
+    {
+      "rank": 10,
+      "path": "django__django-16408/django/db/models/fields/related.py",
+      "score": 0.0,
+      "snippet": "# lines 43-65\ndef resolve_relation(scope_model, relation):\n    \"\"\"\n    Transform relation into a model or fully-qualified model string of the form\n    \"app_label.ModelName\", relative to scope_model.\n\n    The relation argument can be:\n      * RECURSIVE_RELATIONSHIP_CONSTANT, i.e. the string \"self\", in which case\n        the model argument will be returned.\n      * A bare model name without an app_label, in which case scope_model's\n        app_label will be prepended.\n      * An \"app_label.ModelName\" string.\n      * A model class, which will be returned unchanged.\n    \"\"\"\n    # Check for recursive relations\n    if relation == RECURSIVE_RELATIONSHIP_CONSTANT:\n        relation = scope_model\n\n    # Look for an \"app.Model\" relation\n    if isinstance(relation, str):\n        if \".\" not in relation:\n            relation = \"%s.%s\" % (scope_model._meta.app_label, relation)\n\n    return relation\n\n# lines 68-86\ndef lazy_related_operation(function, model, *related_models, **kwargs):\n    \"\"\"\n    Schedule `function` to be called once `model` and all `related_models`\n    have been imported and registered with the app registry. `function` will\n    be called with the newly-loaded model classes as its positional arguments,\n    plus any optional keyword arguments.\n\n    The `model` argument must be a model class. Each subsequent positional\n    argument is another model, or a reference to another model - see\n    `resolve_relation()` for the various forms these may take. Any relative\n    references will be resolved relative to `model`.\n\n    This is a convenience wrapper for `Apps.lazy_model_operation` - the app\n    registry model used is the one found in `model._meta.apps`.\n    \"\"\"\n    models = [model] + [resolve_relation(model, rel) for rel in related_models]\n    model_keys = (make_model_tuple(m) for m in models)\n    apps = model._meta.apps\n    return apps.lazy_model_operation(partial(function, **kwargs), *model_keys)\n\n# lines 98-108\n    def __init__(\n        self,\n        related_name=None,\n        related_query_name=None,\n        limit_choices_to=None,\n        **kwargs,\n    ):\n        self._related_name = related_name\n        self._related_query_name = related_query_name\n        self._limit_choices_to = limit_choices_to\n        super().__init__(**kwargs)"
+    }
+  ],
+  "ranked_files": [
+    {
+      "rank": 1,
+      "path": "django__django-16408/django/db/models/query.py",
+      "score": 0.00971991
+    },
+    {
+      "rank": 2,
+      "path": "django__django-16408/django/db/models/deletion.py",
+      "score": 0.00871545
+    },
+    {
+      "rank": 3,
+      "path": "django__django-16408/django/test/testcases.py",
+      "score": 0.00825843
+    },
+    {
+      "rank": 4,
+      "path": "django__django-16408/django/db/models/query.py",
+      "score": 0.00817113
+    },
+    {
+      "rank": 5,
+      "path": "django__django-16408/django/test/testcases.py",
+      "score": 0.00796707
+    },
+    {
+      "rank": 6,
+      "path": "django__django-16408/django/db/models/query.py",
+      "score": 0.00773793
+    },
+    {
+      "rank": 7,
+      "path": "django__django-16408/django/test/testcases.py",
+      "score": 0.00751799
+    },
+    {
+      "rank": 8,
+      "path": "django__django-16408/django/test/testcases.py",
+      "score": 0.00738882
+    },
+    {
+      "rank": 9,
+      "path": "django__django-16408/django/test/testcases.py",
+      "score": 0.00737239
+    },
+    {
+      "rank": 10,
+      "path": "django__django-16408/django/test/testcases.py",
+      "score": 0.00716977
+    },
+    {
+      "rank": 11,
+      "path": "django__django-16408/django/test/testcases.py",
+      "score": 0.00713618
+    },
+    {
+      "rank": 12,
+      "path": "django__django-16408/django/db/models/sql/compiler.py",
+      "score": 0.00690859
+    },
+    {
+      "rank": 13,
+      "path": "django__django-16408/django/test/testcases.py",
+      "score": 0.0068862
+    },
+    {
+      "rank": 14,
+      "path": "django__django-16408/django/test/testcases.py",
+      "score": 0.00687546
+    },
+    {
+      "rank": 15,
+      "path": "django__django-16408/django/db/models/sql/query.py",
+      "score": 0.00672921
+    },
+    {
+      "rank": 16,
+      "path": "django__django-16408/django/test/runner.py",
+      "score": 0.00672522
+    },
+    {
+      "rank": 17,
+      "path": "django__django-16408/django/db/models/fields/related_descriptors.py",
+      "score": 0.00653231
+    },
+    {
+      "rank": 18,
+      "path": "django__django-16408/django/test/testcases.py",
+      "score": 0.00649936
+    },
+    {
+      "rank": 19,
+      "path": "django__django-16408/django/test/testcases.py",
+      "score": 0.00644688
+    },
+    {
+      "rank": 20,
+      "path": "django__django-16408/django/db/models/sql/compiler.py",
+      "score": 0.00626829
+    },
+    {
+      "rank": 21,
+      "path": "django__django-16408/tests/known_related_objects/tests.py",
+      "score": 0.003134145
+    },
+    {
+      "rank": 22,
+      "path": "django__django-16408/tests/defer_regress/tests.py",
+      "score": 0.0015670725
+    },
+    {
+      "rank": 23,
+      "path": "django__django-16408/django/db/models/fields/related.py",
+      "score": 0.0
+    },
+    {
+      "rank": 24,
+      "path": "django__django-16408/django/contrib/contenttypes/fields.py",
+      "score": 0.0
+    },
+    {
+      "rank": 25,
+      "path": "django__django-16408/django/contrib/admin/tests.py",
+      "score": 0.0
+    },
+    {
+      "rank": 26,
+      "path": "django__django-16408/django/contrib/admin/options.py",
+      "score": 0.0
+    }
+  ],
+  "ranked_paths": [
+    "django__django-16408/django/db/models/query.py",
+    "django__django-16408/django/db/models/deletion.py",
+    "django__django-16408/django/test/testcases.py",
+    "django__django-16408/django/db/models/sql/compiler.py",
+    "django__django-16408/django/db/models/sql/query.py",
+    "django__django-16408/django/test/runner.py",
+    "django__django-16408/django/db/models/fields/related_descriptors.py",
+    "django__django-16408/tests/known_related_objects/tests.py",
+    "django__django-16408/tests/defer_regress/tests.py",
+    "django__django-16408/django/db/models/fields/related.py",
+    "django__django-16408/django/contrib/contenttypes/fields.py",
+    "django__django-16408/django/contrib/admin/tests.py",
+    "django__django-16408/django/contrib/admin/options.py"
+  ],
+  "delivered_evidence": [
+    {
+      "path": "django__django-16408/django/db/models/query.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:prefetch_related_objects",
+      "qualified_name": "prefetch_related_objects",
+      "parent_class": null,
+      "parent_module": "django__django-16408.django.db.models.query",
+      "start_line": 2207,
+      "end_line": 2358,
+      "signature": "def prefetch_related_objects(model_instances, *related_lookups)",
+      "snippet": "def prefetch_related_objects(model_instances, *related_lookups):\n    \"\"\"\n    Populate prefetched object caches for a list of model instances based on\n    the lookups/Prefetch instances given.\n    \"\"\"\n    if not model_instances:\n        return  # nothing to do\n\n    # We need to be able to dynamically add to the list of prefetch_related\n    # lookups that we look up (see below).  So we need some book keeping to\n    # ensure we don't do duplicate work.\n    done_queries = {}  # dictionary of things like 'foo__bar': [results]\n\n    auto_lookups = set()  # we add to this as we go through.\n    followed_descriptors = set()  # recursion protection\n\n    all_lookups = normalize_prefetch_lookups(reversed(related_lookups))\n    while all_lookups:\n        lookup = all_lookups.pop()\n        if lookup.prefetch_to in done_queries:\n            if lookup.queryset is not None:\n                raise ValueError(\n                    \"'%s' lookup was already seen with a different queryset. \"\n                    \"You may need to adjust the ordering of your lookups.\"\n                    % lookup.prefetch_to\n                )\n\n            continue\n\n        # Top level, the list of objects to decorate is the result cache\n        # from the primary QuerySet. It won't be for deeper levels.\n        obj_list = model_instances\n\n        through_attrs = lookup.prefetch_through.split(LOOKUP_SEP)\n        for level, through_attr in enumerate(through_attrs):\n            # Prepare main instances\n            if not obj_list:\n                break\n\n            prefetch_to = lookup.get_current_prefetch_to(level)\n            if prefetch_to in done_queries:\n                # Skip any prefetching, and any object preparation\n                obj_list = done_queries[prefetch_to]\n                continue\n\n            # Prepare objects:\n            good_objects = True\n            for obj in obj_list:\n                # Since prefetching can re-use instances, it is possible to have\n                # the same instance multiple times in obj_list, so obj might\n                # already be prepared.\n                if not hasattr(obj, \"_prefetched_objects_cache\"):\n                    try:\n                        obj._prefetched_objects_cache = {}\n                    except (AttributeError, TypeError):\n                        # Must be an immutable object from\n                        # values_list(flat=True), for exa",
+      "relations": [
+        "calls set",
+        "calls normalize_prefetch_lookups",
+        "calls reversed",
+        "calls pop",
+        "calls split",
+        "calls enumerate",
+        "calls get_current_prefetch_to",
+        "calls get_prefetcher"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 41.667377,
+        "dense": 0.0,
+        "symbol": 18.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 65.0
+      },
+      "ranks": {
+        "bm25": 2,
+        "dense": null,
+        "symbol": 7,
+        "path": null,
+        "test": null,
+        "graph": 2
+      },
+      "final_score": 0.00971991,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/db/models/deletion.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/deletion.py:Collector.collect",
+      "qualified_name": "Collector.collect",
+      "parent_class": "Collector",
+      "parent_module": "django__django-16408.django.db.models.deletion",
+      "start_line": 247,
+      "end_line": 401,
+      "signature": "def collect(",
+      "snippet": "    def collect(\n        self,\n        objs,\n        source=None,\n        nullable=False,\n        collect_related=True,\n        source_attr=None,\n        reverse_dependency=False,\n        keep_parents=False,\n        fail_on_restricted=True,\n    ):\n        \"\"\"\n        Add 'objs' to the collection of objects to be deleted as well as all\n        parent instances.  'objs' must be a homogeneous iterable collection of\n        model instances (e.g. a QuerySet).  If 'collect_related' is True,\n        related objects will be handled by their respective on_delete handler.\n\n        If the call is the result of a cascade, 'source' should be the model\n        that caused it and 'nullable' should be set to True, if the relation\n        can be null.\n\n        If 'reverse_dependency' is True, 'source' will be deleted before the\n        current model, rather than after. (Needed for cascading to parent\n        models, the one case in which the cascade follows the forwards\n        direction of an FK rather than the reverse direction.)\n\n        If 'keep_parents' is True, data of parent model's will be not deleted.\n\n        If 'fail_on_restricted' is False, error won't be raised even if it's\n        prohibited to delete such objects due to RESTRICT, that defers\n        restricted object checking in recursive calls where the top-level call\n        may need to collect more objects to determine whether restricted ones\n        can be deleted.\n        \"\"\"\n        if self.can_fast_delete(objs):\n            self.fast_deletes.append(objs)\n            return\n        new_objs = self.add(\n            objs, source, nullable, reverse_dependency=reverse_dependency\n        )\n        if not new_objs:\n            return\n\n        model = new_objs[0].__class__\n\n        if not keep_parents:\n            # Recursively collect concrete model's parent models, but not their\n            # related objects. These will be found by meta.get_fields()\n            concrete_model = model._meta.concrete_model\n            for ptr in concrete_model._meta.parents.values():\n                if ptr:\n                    parent_objs = [getattr(obj, ptr.name) for obj in new_objs]\n                    self.collect(\n                        parent_objs,\n                        source=model,\n                        source_attr=ptr.remote_field.related_name,\n                        collect_related=False,\n                        ",
+      "relations": [
+        "calls can_fast_delete",
+        "calls add",
+        "calls defaultdict",
+        "calls get_candidate_relations_to_delete",
+        "calls items",
+        "calls append",
+        "calls values",
+        "calls set"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 37.277772,
+        "dense": 0.0,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 51.0
+      },
+      "ranks": {
+        "bm25": 4,
+        "dense": null,
+        "symbol": 31,
+        "path": null,
+        "test": null,
+        "graph": 5
+      },
+      "final_score": 0.00871545,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/testcases.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:TransactionTestCase.assertQuerySetEqual",
+      "qualified_name": "TransactionTestCase.assertQuerySetEqual",
+      "parent_class": "TransactionTestCase",
+      "parent_module": "django__django-16408.django.test.testcases",
+      "start_line": 1161,
+      "end_line": 1175,
+      "signature": "def assertQuerySetEqual(self, qs, values, transform=None, ordered=True, msg=None)",
+      "snippet": "    def assertQuerySetEqual(self, qs, values, transform=None, ordered=True, msg=None):\n        values = list(values)\n        items = qs\n        if transform is not None:\n            items = map(transform, items)\n        if not ordered:\n            return self.assertDictEqual(Counter(items), Counter(values), msg=msg)\n        # For example qs.iterator() could be passed as qs, but it does not\n        # have 'ordered' attribute.\n        if len(values) > 1 and hasattr(qs, \"ordered\") and not qs.ordered:\n            raise ValueError(\n                \"Trying to compare non-ordered queryset against more than one \"\n                \"ordered value.\"\n            )\n        return self.assertEqual(list(items), values, msg=msg)",
+      "relations": [
+        "calls list",
+        "calls assertEqual",
+        "calls map",
+        "calls assertDictEqual",
+        "calls hasattr",
+        "calls ValueError",
+        "calls Counter",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 29.302999,
+        "dense": 0.0,
+        "symbol": 23.0,
+        "path": 0.0,
+        "test": 0.160256,
+        "graph": 27.25
+      },
+      "ranks": {
+        "bm25": 23,
+        "dense": null,
+        "symbol": 2,
+        "path": null,
+        "test": 16,
+        "graph": 57
+      },
+      "final_score": 0.00825843,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/db/models/query.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/query.py:QuerySet._annotate",
+      "qualified_name": "QuerySet._annotate",
+      "parent_class": "QuerySet",
+      "parent_module": "django__django-16408.django.db.models.query",
+      "start_line": 1586,
+      "end_line": 1638,
+      "signature": "def _annotate(self, args, kwargs, select=True)",
+      "snippet": "    def _annotate(self, args, kwargs, select=True):\n        self._validate_values_are_expressions(\n            args + tuple(kwargs.values()), method_name=\"annotate\"\n        )\n        annotations = {}\n        for arg in args:\n            # The default_alias property may raise a TypeError.\n            try:\n                if arg.default_alias in kwargs:\n                    raise ValueError(\n                        \"The named annotation '%s' conflicts with the \"\n                        \"default name for another annotation.\" % arg.default_alias\n                    )\n            except TypeError:\n                raise TypeError(\"Complex annotations require an alias\")\n            annotations[arg.default_alias] = arg\n        annotations.update(kwargs)\n\n        clone = self._chain()\n        names = self._fields\n        if names is None:\n            names = set(\n                chain.from_iterable(\n                    (field.name, field.attname)\n                    if hasattr(field, \"attname\")\n                    else (field.name,)\n                    for field in self.model._meta.get_fields()\n                )\n            )\n\n        for alias, annotation in annotations.items():\n            if alias in names:\n                raise ValueError(\n                    \"The annotation '%s' conflicts with a field on \"\n                    \"the model.\" % alias\n                )\n            if isinstance(annotation, FilteredRelation):\n                clone.query.add_filtered_relation(annotation, alias)\n            else:\n                clone.query.add_annotation(\n                    annotation,\n                    alias,\n                    select=select,\n                )\n        for alias, annotation in clone.query.annotations.items():\n            if alias in annotations and annotation.contains_aggregate:\n                if clone._fields is None:\n                    clone.query.group_by = True\n                else:\n                    clone.query.set_group_by()\n                break\n\n        return clone",
+      "relations": [
+        "calls _validate_values_are_expressions",
+        "calls update",
+        "calls _chain",
+        "calls items",
+        "calls set",
+        "calls isinstance",
+        "calls tuple",
+        "calls from_iterable"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 30.215845,
+        "dense": 0.0,
+        "symbol": 16.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 30.5
+      },
+      "ranks": {
+        "bm25": 17,
+        "dense": null,
+        "symbol": 18,
+        "path": null,
+        "test": null,
+        "graph": 36
+      },
+      "final_score": 0.00773793,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/testcases.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertXMLEqual",
+      "qualified_name": "SimpleTestCase.assertXMLEqual",
+      "parent_class": "SimpleTestCase",
+      "parent_module": "django__django-16408.django.test.testcases",
+      "start_line": 942,
+      "end_line": 963,
+      "signature": "def assertXMLEqual(self, xml1, xml2, msg=None)",
+      "snippet": "    def assertXMLEqual(self, xml1, xml2, msg=None):\n        \"\"\"\n        Assert that two XML snippets are semantically the same.\n        Whitespace in most cases is ignored and attribute ordering is not\n        significant. The arguments must be valid XML.\n        \"\"\"\n        try:\n            result = compare_xml(xml1, xml2)\n        except Exception as e:\n            standardMsg = \"First or second argument is not valid XML\\n%s\" % e\n            self.fail(self._formatMessage(msg, standardMsg))\n        else:\n            if not result:\n                standardMsg = \"%s != %s\" % (\n                    safe_repr(xml1, True),\n                    safe_repr(xml2, True),\n                )\n                diff = \"\\n\" + \"\\n\".join(\n                    difflib.ndiff(xml1.splitlines(), xml2.splitlines())\n                )\n                standardMsg = self._truncateMessage(standardMsg, diff)\n                self.fail(self._formatMessage(msg, standardMsg))",
+      "relations": [
+        "calls compare_xml",
+        "calls fail",
+        "calls _truncateMessage",
+        "calls _formatMessage",
+        "calls join",
+        "calls safe_repr",
+        "calls ndiff",
+        "calls splitlines"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 34.854968,
+        "dense": 0.0,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 20.25
+      },
+      "ranks": {
+        "bm25": 6,
+        "dense": null,
+        "symbol": 34,
+        "path": null,
+        "test": null,
+        "graph": 146
+      },
+      "final_score": 0.00737239,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/db/models/sql/compiler.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/compiler.py:SQLCompiler.get_related_selections",
+      "qualified_name": "SQLCompiler.get_related_selections",
+      "parent_class": "SQLCompiler",
+      "parent_module": "django__django-16408.django.db.models.sql.compiler",
+      "start_line": 1112,
+      "end_line": 1337,
+      "signature": "def get_related_selections(",
+      "snippet": "    def get_related_selections(\n        self,\n        select,\n        select_mask,\n        opts=None,\n        root_alias=None,\n        cur_depth=1,\n        requested=None,\n        restricted=None,\n    ):\n        \"\"\"\n        Fill in the information needed for a select_related query. The current\n        depth is measured as the number of connections away from the root model\n        (for example, cur_depth=1 means we are looking at models with direct\n        connections to the root model).\n        \"\"\"\n\n        def _get_field_choices():\n            direct_choices = (f.name for f in opts.fields if f.is_relation)\n            reverse_choices = (\n                f.field.related_query_name()\n                for f in opts.related_objects\n                if f.field.unique\n            )\n            return chain(\n                direct_choices, reverse_choices, self.query._filtered_relations\n            )\n\n        related_klass_infos = []\n        if not restricted and cur_depth > self.query.max_depth:\n            # We've recursed far enough; bail out.\n            return related_klass_infos\n\n        if not opts:\n            opts = self.query.get_meta()\n            root_alias = self.query.get_initial_alias()\n\n        # Setup for the case when only particular related fields should be\n        # included in the related selection.\n        fields_found = set()\n        if requested is None:\n            restricted = isinstance(self.query.select_related, dict)\n            if restricted:\n                requested = self.query.select_related\n\n        def get_related_klass_infos(klass_info, related_klass_infos):\n            klass_info[\"related_klass_infos\"] = related_klass_infos\n\n        for f in opts.fields:\n            fields_found.add(f.name)\n\n            if restricted:\n                next = requested.get(f.name, {})\n                if not f.is_relation:\n                    # If a non-related field is used like a relation,\n                    # or if a single non-relational field is given.\n                    if next or f.name in requested:\n                        raise FieldError(\n                            \"Non-relational field given in select_related: '%s'. \"\n                            \"Choices are: %s\"\n                            % (\n                                f.name,\n                                \", \".join(_get_field_choices()) or \"(none)\",\n                         ",
+      "relations": [
+        "calls set",
+        "calls chain",
+        "calls get_meta",
+        "calls get_initial_alias",
+        "calls isinstance",
+        "calls add",
+        "calls append",
+        "calls setup_joins"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 25.605694,
+        "dense": 0.0,
+        "symbol": 15.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 39.0
+      },
+      "ranks": {
+        "bm25": 42,
+        "dense": null,
+        "symbol": 26,
+        "path": null,
+        "test": null,
+        "graph": 10
+      },
+      "final_score": 0.00690859,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/testcases.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/testcases.py:SimpleTestCase.assertHTMLEqual",
+      "qualified_name": "SimpleTestCase.assertHTMLEqual",
+      "parent_class": "SimpleTestCase",
+      "parent_module": "django__django-16408.django.test.testcases",
+      "start_line": 850,
+      "end_line": 872,
+      "signature": "def assertHTMLEqual(self, html1, html2, msg=None)",
+      "snippet": "    def assertHTMLEqual(self, html1, html2, msg=None):\n        \"\"\"\n        Assert that two HTML snippets are semantically the same.\n        Whitespace in most cases is ignored, and attribute ordering is not\n        significant. The arguments must be valid HTML.\n        \"\"\"\n        dom1 = assert_and_parse_html(\n            self, html1, msg, \"First argument is not valid HTML:\"\n        )\n        dom2 = assert_and_parse_html(\n            self, html2, msg, \"Second argument is not valid HTML:\"\n        )\n\n        if dom1 != dom2:\n            standardMsg = \"%s != %s\" % (safe_repr(dom1, True), safe_repr(dom2, True))\n            diff = \"\\n\" + \"\\n\".join(\n                difflib.ndiff(\n                    str(dom1).splitlines(),\n                    str(dom2).splitlines(),\n                )\n            )\n            standardMsg = self._truncateMessage(standardMsg, diff)\n            self.fail(self._formatMessage(msg, standardMsg))",
+      "relations": [
+        "calls assert_and_parse_html",
+        "calls _truncateMessage",
+        "calls fail",
+        "calls join",
+        "calls _formatMessage",
+        "calls safe_repr",
+        "calls ndiff",
+        "calls splitlines"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 29.685201,
+        "dense": 0.0,
+        "symbol": 16.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 19.5
+      },
+      "ranks": {
+        "bm25": 20,
+        "dense": null,
+        "symbol": 21,
+        "path": null,
+        "test": null,
+        "graph": 160
+      },
+      "final_score": 0.00687546,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/db/models/sql/query.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/sql/query.py:Query.names_to_path",
+      "qualified_name": "Query.names_to_path",
+      "parent_class": "Query",
+      "parent_module": "django__django-16408.django.db.models.sql.query",
+      "start_line": 1605,
+      "end_line": 1719,
+      "signature": "def names_to_path(self, names, opts, allow_many=True, fail_on_missing=False)",
+      "snippet": "    def names_to_path(self, names, opts, allow_many=True, fail_on_missing=False):\n        \"\"\"\n        Walk the list of names and turns them into PathInfo tuples. A single\n        name in 'names' can generate multiple PathInfos (m2m, for example).\n\n        'names' is the path of names to travel, 'opts' is the model Options we\n        start the name resolving from, 'allow_many' is as for setup_joins().\n        If fail_on_missing is set to True, then a name that can't be resolved\n        will generate a FieldError.\n\n        Return a list of PathInfo tuples. In addition return the final field\n        (the last used join field) and target (which is a field guaranteed to\n        contain the same value as the final field). Finally, return those names\n        that weren't found (which are likely transforms and the final lookup).\n        \"\"\"\n        path, names_with_path = [], []\n        for pos, name in enumerate(names):\n            cur_names_with_path = (name, [])\n            if name == \"pk\":\n                name = opts.pk.name\n\n            field = None\n            filtered_relation = None\n            try:\n                if opts is None:\n                    raise FieldDoesNotExist\n                field = opts.get_field(name)\n            except FieldDoesNotExist:\n                if name in self.annotation_select:\n                    field = self.annotation_select[name].output_field\n                elif name in self._filtered_relations and pos == 0:\n                    filtered_relation = self._filtered_relations[name]\n                    if LOOKUP_SEP in filtered_relation.relation_name:\n                        parts = filtered_relation.relation_name.split(LOOKUP_SEP)\n                        filtered_relation_path, field, _, _ = self.names_to_path(\n                            parts,\n                            opts,\n                            allow_many,\n                            fail_on_missing,\n                        )\n                        path.extend(filtered_relation_path[:-1])\n                    else:\n                        field = opts.get_field(filtered_relation.relation_name)\n            if field is not None:\n                # Fields that contain one-to-many relations with a generic\n                # model (like a GenericForeignKey) cannot generate reverse\n                # relations and therefore cannot be used for reverse querying.\n               ",
+      "relations": [
+        "calls enumerate",
+        "calls hasattr",
+        "calls get_field",
+        "calls get_path_to_parent",
+        "calls extend",
+        "calls append",
+        "calls FieldError",
+        "calls sorted"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 33.677709,
+        "dense": 0.0,
+        "symbol": 9.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 38.0
+      },
+      "ranks": {
+        "bm25": 9,
+        "dense": null,
+        "symbol": 183,
+        "path": null,
+        "test": null,
+        "graph": 14
+      },
+      "final_score": 0.00672921,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/test/runner.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/test/runner.py:reorder_tests",
+      "qualified_name": "reorder_tests",
+      "parent_class": null,
+      "parent_module": "django__django-16408.django.test.runner",
+      "start_line": 1144,
+      "end_line": 1180,
+      "signature": "def reorder_tests(tests, classes, reverse=False, shuffler=None)",
+      "snippet": "def reorder_tests(tests, classes, reverse=False, shuffler=None):\n    \"\"\"\n    Reorder an iterable of tests, grouping by the given TestCase classes.\n\n    This function also removes any duplicates and reorders so that tests of the\n    same type are consecutive.\n\n    The result is returned as an iterator. `classes` is a sequence of types.\n    Tests that are instances of `classes[0]` are grouped first, followed by\n    instances of `classes[1]`, etc. Tests that are not instances of any of the\n    classes are grouped last.\n\n    If `reverse` is True, the tests within each `classes` group are reversed,\n    but without reversing the order of `classes` itself.\n\n    The `shuffler` argument is an optional instance of this module's `Shuffler`\n    class. If provided, tests will be shuffled within each `classes` group, but\n    keeping tests with other tests of their TestCase class. Reversing is\n    applied after shuffling to allow reversing the same random order.\n    \"\"\"\n    # Each bin maps TestCase class to OrderedSet of tests. This permits tests\n    # to be grouped by TestCase class even if provided non-consecutively.\n    bins = [defaultdict(OrderedSet) for i in range(len(classes) + 1)]\n    *class_bins, last_bin = bins\n\n    for test in tests:\n        for test_bin, test_class in zip(class_bins, classes):\n            if isinstance(test, test_class):\n                break\n        else:\n            test_bin = last_bin\n        test_bin[type(test)].add(test)\n\n    for test_bin in bins:\n        # Call list() since reorder_test_bin()'s input must support reversed().\n        tests = list(itertools.chain.from_iterable(test_bin.values()))\n        yield from reorder_test_bin(tests, shuffler=shuffler, reverse=reverse)",
+      "relations": [
+        "calls defaultdict",
+        "calls zip",
+        "calls add",
+        "calls list",
+        "calls range",
+        "calls isinstance",
+        "calls from_iterable",
+        "calls reorder_test_bin"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 38.648697,
+        "dense": 0.0,
+        "symbol": 9.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 28.75
+      },
+      "ranks": {
+        "bm25": 3,
+        "dense": null,
+        "symbol": 192,
+        "path": null,
+        "test": null,
+        "graph": 43
+      },
+      "final_score": 0.00672522,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django__django-16408/django/db/models/fields/related_descriptors.py",
+      "function_id": "django/django@ef85b6bf0bc5a8b194f0724cf5bbedbcee402b96:django__django-16408/django/db/models/fields/related_descriptors.py:create_forward_many_to_many_manager",
+      "qualified_name": "create_forward_many_to_many_manager",
+      "parent_class": null,
+      "parent_module": "django__django-16408.django.db.models.fields.related_descriptors",
+      "start_line": 978,
+      "end_line": 1506,
+      "signature": "def create_forward_many_to_many_manager(superclass, rel, reverse)",
+      "snippet": "def create_forward_many_to_many_manager(superclass, rel, reverse):\n    \"\"\"\n    Create a manager for the either side of a many-to-many relation.\n\n    This manager subclasses another manager, generally the default manager of\n    the related model, and adds behaviors specific to many-to-many relations.\n    \"\"\"\n\n    class ManyRelatedManager(superclass, AltersData):\n        def __init__(self, instance=None):\n            super().__init__()\n\n            self.instance = instance\n\n            if not reverse:\n                self.model = rel.model\n                self.query_field_name = rel.field.related_query_name()\n                self.prefetch_cache_name = rel.field.name\n                self.source_field_name = rel.field.m2m_field_name()\n                self.target_field_name = rel.field.m2m_reverse_field_name()\n                self.symmetrical = rel.symmetrical\n            else:\n                self.model = rel.related_model\n                self.query_field_name = rel.field.name\n                self.prefetch_cache_name = rel.field.related_query_name()\n                self.source_field_name = rel.field.m2m_reverse_field_name()\n                self.target_field_name = rel.field.m2m_field_name()\n                self.symmetrical = False\n\n            self.through = rel.through\n            self.reverse = reverse\n\n            self.source_field = self.through._meta.get_field(self.source_field_name)\n            self.target_field = self.through._meta.get_field(self.target_field_name)\n\n            self.core_filters = {}\n            self.pk_field_names = {}\n            for lh_field, rh_field in self.source_field.related_fields:\n                core_filter_key = \"%s__%s\" % (self.query_field_name, rh_field.name)\n                self.core_filters[core_filter_key] = getattr(instance, rh_field.attname)\n                self.pk_field_names[lh_field.name] = rh_field.name\n\n            self.related_val = self.source_field.get_foreign_related_value(instance)\n            if None in self.related_val:\n                raise ValueError(\n                    '\"%r\" needs to have a value for field \"%s\" before '\n                    \"this many-to-many relationship can be used.\"\n                    % (instance, self.pk_field_names[self.source_field_name])\n                )\n            # Even if this relation is not to pk, we require still pk value.\n            # The wish is that the instance has be",
+      "relations": [
+        "calls __init__",
+        "calls get_field",
+        "calls get_foreign_related_value",
+        "calls getattr",
+        "calls create_forward_many_to_many_manager",
+        "calls manager_class",
+        "calls create",
+        "calls _add_hints"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 20.103938,
+        "dense": 0.0,
+        "symbol": 19.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 82.75
+      },
+      "ranks": {
+        "bm25": 127,
+        "dense": null,
+        "symbol": 5,
+        "path": null,
+        "test": null,
+        "graph": 1
+      },
+      "final_score": 0.00653231,
+      "evidence_kind": "function"
+    }
+  ],
+  "metadata": {
+    "weights": {
+      "bm25": 0.3,
+      "dense": 0.25,
+      "symbol": 0.2,
+      "path": 0.1,
+      "graph": 0.1,
+      "test": 0.02,
+      "rerank": 0.05,
+      "rrf_k": 60,
+      "file_candidates": 50,
+      "function_candidates": 20,
+      "dense_files": 12,
+      "dense_functions_per_file": 12,
+      "dense_function_limit": 96,
+      "test_candidates": 3,
+      "graph_hops": 1
+    },
+    "files_considered": 50,
+    "coarse_file_ranking": false,
+    "functions_considered": 27687,
+    "signal_candidates": {
+      "bm25": 8762,
+      "dense": 0,
+      "symbol": 3623,
+      "path": 547,
+      "test": 99,
+      "graph": 4978
+    },
+    "function_dense": {
+      "mode": "file_proxy",
+      "reason": "bounded function embeddings did not improve dev localization",
+      "status": "no_version_scoped_dense_rows"
+    }
+  },
+  "provenance": {
+    "manifest_sha256": "e522d78098bceb29afd9fe83e4add7c0e5d222e8440209a48c0cd337036a5af3",
+    "function_index_sha256": "e22d1557538ee26afab9af4e77eb84bf4b0b48e653be61cbd25dae1c5e9c8137",
+    "dense_matrix_sha256": "f1947aab217723120caa7b6f68d28689297c023b56e6ec2fb5c13c55dee315ef",
+    "model": "/home/three/ir-work/models/SweRankEmbed-Small",
+    "sequence_length": 256
+  },
+  "timing": {
+    "total_seconds": 19.283
+  },
+  "d_plus_context": {
+    "renderer": "function_only_dedup",
+    "file_blocks_after_function_coverage": 0,
+    "source_prompt_chars": 16552,
+    "optimized_prompt_chars": 16936
+  }
+}

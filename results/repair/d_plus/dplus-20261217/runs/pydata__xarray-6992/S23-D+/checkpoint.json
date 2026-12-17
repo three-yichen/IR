@@ -1,0 +1,9 @@
+{
+  "qid": "pydata__xarray-6992",
+  "arm": "S23-D+",
+  "completed_attempts": 2,
+  "last_workspace": "/mnt/f/IR/.ir_agent_workspaces/pydata__xarray-6992/S23-D+-a2-8cda5efa69eb4ea692ae07aea4ed2d14/repo",
+  "last_retrieval": "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/pydata__xarray-6992/S23-D+/initial/retrieval_d_plus.json",
+  "resolved": false,
+  "updated_at": 1797499161.297408
+}

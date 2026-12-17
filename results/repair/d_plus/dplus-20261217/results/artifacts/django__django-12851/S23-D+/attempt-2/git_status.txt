@@ -1,0 +1,5 @@
+ M django/template/defaulttags.py
+ D docs/_theme/djangodocs-epub/static/docicons-behindscenes.png
+ D docs/_theme/djangodocs-epub/static/docicons-note.png
+ D docs/_theme/djangodocs-epub/static/docicons-philosophy.png
+ D docs/_theme/djangodocs-epub/static/docicons-warning.png

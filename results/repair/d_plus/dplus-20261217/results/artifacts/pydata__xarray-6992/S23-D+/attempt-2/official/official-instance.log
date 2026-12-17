@@ -1,0 +1,33 @@
+2026-12-17 17:19:20,898 - INFO - Creating container for pydata__xarray-6992...
+2026-12-17 17:19:20,913 - ERROR - Error creating container for pydata__xarray-6992: 400 Client Error for http+docker://localhost/v1.54/containers/create?name=sweb.eval.pydata__xarray-6992.pydata__xarray-6992-S23-D%2B-a2-971e0e2f&platform=linux%2Fx86_64: Bad Request ("Invalid container name (sweb.eval.pydata__xarray-6992.pydata__xarray-6992-S23-D+-a2-971e0e2f), only [a-zA-Z0-9][a-zA-Z0-9_.-] are allowed")
+2026-12-17 17:19:20,919 - INFO - Traceback (most recent call last):
+  File "/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/docker/api/client.py", line 275, in _raise_for_status
+    response.raise_for_status()
+  File "/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: http+docker://localhost/v1.54/containers/create?name=sweb.eval.pydata__xarray-6992.pydata__xarray-6992-S23-D%2B-a2-971e0e2f&platform=linux%2Fx86_64
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/swebench/harness/docker_build.py", line 479, in build_container
+    container = client.containers.create(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/docker/models/containers.py", line 936, in create
+    resp = self.client.api.create_container(**create_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/docker/api/container.py", line 440, in create_container
+    return self.create_container_from_config(config, name, platform)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/docker/api/container.py", line 457, in create_container_from_config
+    return self._result(res, True)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/docker/api/client.py", line 281, in _result
+    self._raise_for_status(response)
+  File "/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/docker/api/client.py", line 277, in _raise_for_status
+    raise create_api_error_from_http_exception(e) from e
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/docker/errors.py", line 39, in create_api_error_from_http_exception
+    raise cls(e, response=response, explanation=explanation) from e
+docker.errors.APIError: 400 Client Error for http+docker://localhost/v1.54/containers/create?name=sweb.eval.pydata__xarray-6992.pydata__xarray-6992-S23-D%2B-a2-971e0e2f&platform=linux%2Fx86_64: Bad Request ("Invalid container name (sweb.eval.pydata__xarray-6992.pydata__xarray-6992-S23-D+-a2-971e0e2f), only [a-zA-Z0-9][a-zA-Z0-9_.-] are allowed")
+

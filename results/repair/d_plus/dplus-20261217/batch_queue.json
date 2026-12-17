@@ -1,0 +1,65 @@
+{
+  "batch_id": "dplus-20261217",
+  "scheduler_pid": 32243,
+  "scheduler_status": "FINISHED",
+  "created_at": "2026-12-17T16:24:45+0800",
+  "total_arms": 6,
+  "arm_counts": {
+    "S23-D+": 6
+  },
+  "items": [
+    {
+      "ordinal": 1,
+      "qid": "django__django-12851",
+      "arm": "S23-D+",
+      "status": "COMPLETED",
+      "started_at": "2026-12-17T16:25:18+0800",
+      "finished_at": "2026-12-17T16:36:44+0800"
+    },
+    {
+      "ordinal": 2,
+      "qid": "sphinx-doc__sphinx-7501",
+      "arm": "S23-D+",
+      "status": "COMPLETED",
+      "started_at": "2026-12-17T16:36:44+0800",
+      "finished_at": "2026-12-17T16:58:06+0800"
+    },
+    {
+      "ordinal": 3,
+      "qid": "pydata__xarray-6992",
+      "arm": "S23-D+",
+      "status": "COMPLETED",
+      "started_at": "2026-12-17T16:58:06+0800",
+      "finished_at": "2026-12-17T17:19:22+0800"
+    },
+    {
+      "ordinal": 4,
+      "qid": "django__django-16408",
+      "arm": "S23-D+",
+      "status": "COMPLETED",
+      "started_at": "2026-12-17T17:19:22+0800",
+      "finished_at": "2026-12-17T17:43:58+0800"
+    },
+    {
+      "ordinal": 5,
+      "qid": "sphinx-doc__sphinx-9128",
+      "arm": "S23-D+",
+      "status": "COMPLETED",
+      "started_at": "2026-12-17T17:43:58+0800",
+      "finished_at": "2026-12-17T18:02:13+0800"
+    },
+    {
+      "ordinal": 6,
+      "qid": "matplotlib__matplotlib-25775",
+      "arm": "S23-D+",
+      "status": "COMPLETED",
+      "started_at": "2026-12-17T18:02:13+0800",
+      "finished_at": "2026-12-17T18:26:56+0800"
+    }
+  ],
+  "running_arms": 0,
+  "completed_arms": 6,
+  "pending_arms": 0,
+  "updated_at": "2026-12-17T18:26:56+0800",
+  "finished_at": "2026-12-17T18:26:56+0800"
+}

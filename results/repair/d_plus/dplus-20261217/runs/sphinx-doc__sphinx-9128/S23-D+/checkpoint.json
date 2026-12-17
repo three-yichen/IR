@@ -1,0 +1,9 @@
+{
+  "qid": "sphinx-doc__sphinx-9128",
+  "arm": "S23-D+",
+  "completed_attempts": 2,
+  "last_workspace": "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-9128/S23-D+-a2-fef1e9a559ad4270b3cf95f240857fdb/repo",
+  "last_retrieval": "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-9128/S23-D+/initial/retrieval_d_plus.json",
+  "resolved": false,
+  "updated_at": 1797501731.5703309
+}

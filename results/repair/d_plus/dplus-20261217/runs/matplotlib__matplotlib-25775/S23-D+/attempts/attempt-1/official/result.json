@@ -1,0 +1,9 @@
+{
+  "status": "empty-patch",
+  "resolved": false,
+  "f2p_passed": 0,
+  "f2p_total": 0,
+  "p2p_ran": 0,
+  "p2p_regressions": [],
+  "timed_out": false
+}

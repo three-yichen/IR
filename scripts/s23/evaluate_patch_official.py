@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import tarfile
@@ -44,8 +45,14 @@ def cached_spec(path: Path, image: str) -> Spec:
         eval_script=data["eval_script"], instance_image_key=official_key,
         is_remote_image=True, docker_specs={}, platform="linux/x86_64",
         get_instance_container_name=lambda run_id=None:
-            f"sweb.eval.{data['instance_id'].lower()}.{run_id}",
+            (f"sweb.eval.{data['instance_id'].lower()}."
+             f"{safe_container_run_id(run_id)}"),
     )
+
+
+def safe_container_run_id(run_id: str | None) -> str:
+    """Normalize strategy labels such as D+ to Docker's allowed name alphabet."""
+    return re.sub(r"[^a-zA-Z0-9_.-]", "-", str(run_id or "run"))[:100]
 
 
 def main() -> None:

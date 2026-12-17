@@ -1,0 +1,65 @@
+{
+  "qid": "django__django-12851",
+  "label": "S23-D+-a1",
+  "repo": "django/django",
+  "modules": "template_tests.syntax_tests.test_if_equal",
+  "command": [
+    "python",
+    "tests/runtests.py",
+    "--settings=test_sqlite",
+    "template_tests.syntax_tests.test_if_equal",
+    "--parallel",
+    "1",
+    "-v",
+    "2"
+  ],
+  "image": "fb-django310:latest",
+  "image_resolution": {
+    "requested": "fb-django310:latest",
+    "resolved": "fb-django310:latest",
+    "source": "pinned_environment",
+    "image_id": "sha256:106c8ee01ac79e09777b8ccaafb69c92c413ea194cc3743018c600d8e3b7d877",
+    "repo_digests": [
+      "fb-django310@sha256:106c8ee01ac79e09777b8ccaafb69c92c413ea194cc3743018c600d8e3b7d877"
+    ]
+  },
+  "exit_code": 1,
+  "seconds": 16.49,
+  "timed_out": false,
+  "fail_to_pass": {
+    "test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run",
+    "test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)": "not-run"
+  },
+  "pass_to_pass_ran": {},
+  "p2p_regressions": [],
+  "resolved_f2p": false,
+  "resolved": false,
+  "f2p_passed": 0,
+  "f2p_total": 2,
+  "p2p_ran": 0,
+  "log_path": "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/django__django-12851/S23-D+/attempts/attempt-1/official/tests_S23-D+-a1.log",
+  "process": {
+    "command": [
+      "/home/three/ir-work/venvs/swerank/bin/python",
+      "-m",
+      "scripts.feedback.evaluate",
+      "--qid",
+      "django__django-12851",
+      "--tree",
+      "/mnt/f/IR/.ir_agent_workspaces/django__django-12851/S23-D+-a1-0e82f8c7029f4f11a377662d9170ea43/repo",
+      "--base-tree",
+      "/mnt/f/IR/IR/.scratch/stage2_1_src/django__django-12851",
+      "--label",
+      "S23-D+-a1",
+      "--out",
+      "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/django__django-12851/S23-D+/attempts/attempt-1/official",
+      "--timeout",
+      "1200"
+    ],
+    "exit_code": 0,
+    "seconds": 28.27,
+    "stdout_tail": "{\n \"label\": \"S23-D+-a1\",\n \"exit_code\": 1,\n \"seconds\": 16.49,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 2,\n \"p2p_ran\": 0\n}\nf2p: {\n \"test_ifequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)\": \"not-run\",\n \"test_ifnotequal_warning (template_tests.syntax_tests.test_if_equal.DeprecationTests)\": \"not-run\"\n}\n",
+    "stderr_tail": "",
+    "timed_out": false
+  }
+}

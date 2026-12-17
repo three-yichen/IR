@@ -1,0 +1,1 @@
+{"invocation_id": "dplus-20261217:sphinx-doc__sphinx-9128:S23-D+:a1:4108c56c1fcb40f88b22469066babbed", "sequence": 1, "observed_at": "2026-12-17T17:51:05+0800", "elapsed_seconds": 402.988, "usage": {"input_tokens": 790495, "cached_input_tokens": 735058, "cache_write_input_tokens": 0, "output_tokens": 16305, "reasoning_output_tokens": 0}}

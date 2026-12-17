@@ -1,0 +1,2 @@
+Previous patch files: lib/matplotlib/mpl-data/images/back-symbolic.svg, lib/matplotlib/mpl-data/images/filesave-symbolic.svg, lib/matplotlib/mpl-data/images/forward-symbolic.svg, lib/matplotlib/mpl-data/images/help-symbolic.svg, lib/matplotlib/mpl-data/images/home-symbolic.svg, lib/matplotlib/mpl-data/images/move-symbolic.svg, lib/matplotlib/mpl-data/images/subplots-symbolic.svg, lib/matplotlib/mpl-data/images/zoom_to_rect-symbolic.svg
+Revise only the source patch and retain the supplied evidence.

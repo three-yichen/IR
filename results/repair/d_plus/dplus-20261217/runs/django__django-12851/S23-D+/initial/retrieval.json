@@ -1,0 +1,2051 @@
+{
+  "schema_version": 1,
+  "qid": "django__django-12851",
+  "method": "function",
+  "issue_sha256": "630b2aec4df070c084f735f4ac8df77f7c4d61d1811e0f74f8e8d75635f3e995",
+  "prompt": "You are fixing a real bug in the Python repository at the current working directory.\n\n## Issue report\nRemove ifequal from the template language.\nDescription\n\t\nNo modern project uses ifequal. No one recommends it. I argue it is taking up valuable bytes in the project. Let's remove it.\n\n## File + function + relationship evidence\n### django/core/management/templates.py\n- Evidence ID: `django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/management/templates.py:TemplateCommand.handle`\n- Function: `TemplateCommand.handle`\n- Lines: 58-183\n- Signature: `def handle(self, app_or_project, name, target=None, **options)`\n- Parent class: `TemplateCommand`\n- Module: `django.core.management.templates`\n- Relationships: calls validate_name; calls tuple; calls join; calls Context; calls handle_template; calls walk; calls abspath; calls handle_extensions\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 3, \"dense\": null, \"graph\": 1, \"path\": null, \"symbol\": 5, \"test\": null}\n```python\n    def handle(self, app_or_project, name, target=None, **options):\n        self.app_or_project = app_or_project\n        self.a_or_an = 'an' if app_or_project == 'app' else 'a'\n        self.paths_to_remove = []\n        self.verbosity = options['verbosity']\n\n        self.validate_name(name)\n\n        # if some directory is given, make sure it's nicely expanded\n        if target is None:\n            top_dir = os.path.join(os.getcwd(), name)\n            try:\n                os.makedirs(top_dir)\n            except FileExistsError:\n                raise CommandError(\"'%s' already exists\" % top_dir)\n\n```\n\n### django/templatetags/i18n.py\n- Evidence ID: `django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:language`\n- Function: `language`\n- Lines: 537-553\n- Signature: `def language(parser, token)`\n- Module: `django.templatetags.i18n`\n- Relationships: calls split_contents; calls compile_filter; calls parse; calls delete_first_token; calls LanguageNode; calls len; calls TemplateSyntaxError\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 5, \"dense\": null, \"graph\": 6, \"path\": null, \"symbol\": 29, \"test\": null}\n```python\ndef language(parser, token):\n    \"\"\"\n    Enable the given language just for this block.\n\n    Usage::\n\n        {% language \"de\" %}\n            This is {{ bar }} and {{ boo }}.\n        {% endlanguage %}\n    \"\"\"\n    bits = token.split_contents()\n    if len(bits) != 2:\n        raise TemplateSyntaxError(\"'%s' takes one argument (language)\" % bits[0])\n    language = parser.compile_filter(bits[1])\n    nodelist = parser.parse(('endlanguage',))\n    parser.delete_first_token()\n    return LanguageNode(nodelist, language)\n```\n\n### django/contrib/syndication/views.py\n- Evidence ID: `django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/contrib/syndication/views.py:Feed.get_feed`\n- Function: `Feed.get_feed`\n- Lines: 123-219\n- Signature: `def get_feed(self, obj, request)`\n- Parent class: `Feed`\n- Module: `django.contrib.syndication.views`\n- Relationships: calls get_current_site; calls _get_dynamic_attr; calls add_domain; calls feed_type; calls is_secure; calls get_context_data; calls get_default_timezone; calls add_item\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 8, \"dense\": null, \"graph\": 24, \"path\": null, \"symbol\": 34, \"test\": null}\n```python\n    def get_feed(self, obj, request):\n        \"\"\"\n        Return a feedgenerator.DefaultFeed object, fully populated, for\n        this feed. Raise FeedDoesNotExist for invalid parameters.\n        \"\"\"\n        current_site = get_current_site(request)\n\n        link = self._get_dynamic_attr('link', obj)\n        link = add_domain(current_site.domain, link, request.is_secure())\n\n        feed = self.feed_type(\n            title=self._get_dynamic_attr('title', obj),\n            subtitle=self._get_dynamic_attr('subtitle', obj),\n            link=link,\n            description=self._get_dynamic_attr('desc\n```\n\n### django/template/defaulttags.py\n- Evidence ID: `django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:do_ifequal`\n- Function: `do_ifequal`\n- Lines: 822-836\n- Signature: `def do_ifequal(parser, token, negate)`\n- Module: `django.template.defaulttags`\n- Relationships: calls list; calls parse; calls next_token; calls compile_filter; calls IfEqualNode; calls split_contents; calls len; calls TemplateSyntaxError\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 4, \"dense\": null, \"graph\": 2, \"path\": null, \"symbol\": 135, \"test\": null}\n```python\ndef do_ifequal(parser, token, negate):\n    bits = list(token.split_contents())\n    if len(bits) != 3:\n        raise TemplateSyntaxError(\"%r takes two arguments\" % bits[0])\n    end_tag = 'end' + bits[0]\n    nodelist_true = parser.parse(('else', end_tag))\n    token = parser.next_token()\n    if token.contents == 'else':\n        nodelist_false = parser.parse((end_tag,))\n        parser.delete_first_token()\n    else:\n        nodelist_false = NodeList()\n    val1 = parser.compile_filter(bits[1])\n    val2 = parser.compile_filter(bits[2])\n    return IfEqualNode(val1, val2, nodelist_true, nodelist_false,\n```\n\n### django/template/loader_tags.py\n- Evidence ID: `django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/loader_tags.py:do_extends`\n- Function: `do_extends`\n- Lines: 255-273\n- Signature: `def do_extends(parser, token)`\n- Module: `django.template.loader_tags`\n- Relationships: calls tag; calls split_contents; calls construct_relative_path; calls compile_filter; calls parse; calls get_nodes_by_type; calls ExtendsNode; calls len\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 7, \"dense\": null, \"graph\": 4, \"path\": null, \"symbol\": 1019, \"test\": null}\n```python\ndef do_extends(parser, token):\n    \"\"\"\n    Signal that this template extends a parent template.\n\n    This tag may be used in two ways: ``{% extends \"base\" %}`` (with quotes)\n    uses the literal value \"base\" as the name of the parent template to extend,\n    or ``{% extends variable %}`` uses the value of ``variable`` as either the\n    name of the parent template to extend (if it evaluates to a string) or as\n    the parent template itself (if it evaluates to a Template object).\n    \"\"\"\n    bits = token.split_contents()\n    if len(bits) != 2:\n        raise TemplateSyntaxError(\"'%s' takes one arg\n```\n\n### django/test/testcases.py\n- Evidence ID: `django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/test/testcases.py:TestCase.setUpClass`\n- Function: `TestCase.setUpClass`\n- Lines: 1108-1127\n- Signature: `def setUpClass(cls)`\n- Parent class: `TestCase`\n- Module: `django.test.testcases`\n- Relationships: calls setUpClass; calls _enter_atomics; calls _databases_support_transactions; calls _databases_names; calls setUpTestData; calls super; calls _rollback_atomics; calls _remove_databases_failures\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 14, \"dense\": null, \"graph\": 763, \"path\": null, \"symbol\": 30, \"test\": null}\n```python\n    def setUpClass(cls):\n        super().setUpClass()\n        if not cls._databases_support_transactions():\n            return\n        cls.cls_atomics = cls._enter_atomics()\n\n        if cls.fixtures:\n            for db_name in cls._databases_names(include_mirrors=False):\n                try:\n                    call_command('loaddata', *cls.fixtures, **{'verbosity': 0, 'database': db_name})\n                except Exception:\n                    cls._rollback_atomics(cls.cls_atomics)\n                    cls._remove_databases_failures()\n                    raise\n        try:\n            cls.setUp\n```\n\n### django/db/migrations/state.py\n- Evidence ID: `django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/db/migrations/state.py:ProjectState.remove_model`\n- Function: `ProjectState.remove_model`\n- Lines: 97-103\n- Signature: `def remove_model(self, app_label, model_name)`\n- Parent class: `ProjectState`\n- Module: `django.db.migrations.state`\n- Relationships: calls unregister_model; calls clear_cache\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 20, \"dense\": null, \"graph\": 3516, \"path\": null, \"symbol\": 41, \"test\": null}\n```python\n    def remove_model(self, app_label, model_name):\n        del self.models[app_label, model_name]\n        if 'apps' in self.__dict__:  # hasattr would cache the property\n            self.apps.unregister_model(app_label, model_name)\n            # Need to do this explicitly since unregister_model() doesn't clear\n            # the cache automatically (#24513)\n            self.apps.clear_cache()\n```\n\n### django/utils/translation/trans_real.py\n- Evidence ID: `django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/trans_real.py:get_language_from_request`\n- Function: `get_language_from_request`\n- Lines: 515-555\n- Signature: `def get_language_from_request(request, check_path=False)`\n- Module: `django.utils.translation.trans_real`\n- Relationships: calls get; calls parse_accept_lang_header; calls get_language_from_path; calls check_for_language; calls get_supported_language_variant; calls get_languages; calls search\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 107, \"dense\": null, \"graph\": 67, \"path\": null, \"symbol\": 4, \"test\": null}\n```python\ndef get_language_from_request(request, check_path=False):\n    \"\"\"\n    Analyze the request to find what language the user wants the system to\n    show. Only languages listed in settings.LANGUAGES are taken into account.\n    If the user requests a sublanguage where we have a main language, we send\n    out the main language.\n\n    If check_path is True, the URL path prefix will be checked for a language\n    code, otherwise this is skipped for backwards compatibility.\n    \"\"\"\n    if check_path:\n        lang_code = get_language_from_path(request.path_info)\n        if lang_code is not None:\n         \n```\n\n### django/utils/translation/__init__.py\n- Evidence ID: `django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/__init__.py:round_away_from_one`\n- Function: `round_away_from_one`\n- Lines: 338-339\n- Signature: `def round_away_from_one(value)`\n- Module: `django.utils.translation.__init__`\n- Relationships: calls int; calls quantize; calls Decimal\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 19, \"dense\": null, \"graph\": 3456, \"path\": null, \"symbol\": 47, \"test\": null}\n```python\ndef round_away_from_one(value):\n    return int(Decimal(value - 1).quantize(Decimal('0'), rounding=ROUND_UP)) + 1\n```\n\n### django/core/handlers/asgi.py\n- Evidence ID: `django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/handlers/asgi.py:ASGIHandler.chunk_bytes`\n- Function: `ASGIHandler.chunk_bytes`\n- Lines: 265-279\n- Signature: `def chunk_bytes(cls, data)`\n- Parent class: `ASGIHandler`\n- Module: `django.core.handlers.asgi`\n- Relationships: calls len\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 11, \"dense\": null, \"graph\": 409, \"path\": null, \"symbol\": 303, \"test\": null}\n```python\n    def chunk_bytes(cls, data):\n        \"\"\"\n        Chunks some data up so it can be sent in reasonable size messages.\n        Yields (chunk, last_chunk) tuples.\n        \"\"\"\n        position = 0\n        if not data:\n            yield data, True\n            return\n        while position < len(data):\n            yield (\n                data[position:position + cls.chunk_size],\n                (position + cls.chunk_size) >= len(data),\n            )\n            position += cls.chunk_size\n```\n\n### django/templatetags/i18n.py\n- Evidence ID: `django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_language_info`\n- Function: `do_get_language_info`\n- Lines: 213-230\n- Signature: `def do_get_language_info(parser, token)`\n- Module: `django.templatetags.i18n`\n- Relationships: calls tag; calls split_contents; calls GetLanguageInfoNode; calls TemplateSyntaxError; calls compile_filter; calls len\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 27, \"dense\": null, \"graph\": 14, \"path\": null, \"symbol\": 27, \"test\": null}\n```python\ndef do_get_language_info(parser, token):\n    \"\"\"\n    Store the language information dictionary for the given language code in a\n    context variable.\n\n    Usage::\n\n        {% get_language_info for LANGUAGE_CODE as l %}\n        {{ l.code }}\n        {{ l.name }}\n        {{ l.name_translated }}\n        {{ l.name_local }}\n        {{ l.bidi|yesno:\"bi-directional,uni-directional\" }}\n    \"\"\"\n    args = token.split_contents()\n    if len(args) != 5 or args[1] != 'for' or args[3] != 'as':\n        raise TemplateSyntaxError(\"'%s' requires 'for string as variable' (got %r)\" % (args[0], args[1:]))\n    retur\n```\n\n### django/templatetags/i18n.py\n- Evidence ID: `django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_current_language`\n- Function: `do_get_current_language`\n- Lines: 280-295\n- Signature: `def do_get_current_language(parser, token)`\n- Module: `django.templatetags.i18n`\n- Relationships: calls tag; calls split; calls GetCurrentLanguageNode; calls TemplateSyntaxError; calls len\n- Why relevant: symbol name or call matches the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 24, \"dense\": null, \"graph\": 45, \"path\": null, \"symbol\": 25, \"test\": null}\n```python\ndef do_get_current_language(parser, token):\n    \"\"\"\n    Store the current language in the context.\n\n    Usage::\n\n        {% get_current_language as language %}\n\n    This fetches the currently active language and puts its value into the\n    ``language`` context variable.\n    \"\"\"\n    # token.split_contents() isn't useful here because this tag doesn't accept variable as arguments\n    args = token.contents.split()\n    if len(args) != 3 or args[1] != 'as':\n        raise TemplateSyntaxError(\"'get_current_language' requires 'as variable' (got %r)\" % args)\n    return GetCurrentLanguageNode(args[2])\n```\n\n### django/db/models/fields/related_descriptors.py\n- Evidence ID: `file:django/db/models/fields/related_descriptors.py:None:None`\n- File-level fallback: no function record was parsed\n- Module: `django/db/models/fields/related_descriptors.py`\n- Why relevant: file-level candidate retained after function reranking\n- File reference only; the relevant callable was not retained.\n\n## Task\nThe current repository is the entire available experiment. Do not inspect parent directories, other runs, hidden test patches, or results from another arm.\nDo not inspect installed packages outside this repository, search the machine for Python environments or build artifacts, build the project, or run its test suite.\nUse the supplied evidence to identify the target function and its callers/callees.\nKeep the change minimal and do not reformat unrelated code. When you are done, stop.",
+  "context_ledger": {
+    "attempt": 1,
+    "token_budget": 5000,
+    "items": [
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/management/templates.py:TemplateCommand.handle",
+        "path": "django/core/management/templates.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/management/templates.py:TemplateCommand.handle",
+        "line_start": 58,
+        "line_end": 183,
+        "source": "new",
+        "estimated_tokens": 455,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:language",
+        "path": "django/templatetags/i18n.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:language",
+        "line_start": 537,
+        "line_end": 553,
+        "source": "new",
+        "estimated_tokens": 389,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/contrib/syndication/views.py:Feed.get_feed",
+        "path": "django/contrib/syndication/views.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/contrib/syndication/views.py:Feed.get_feed",
+        "line_start": 123,
+        "line_end": 219,
+        "source": "new",
+        "estimated_tokens": 448,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:do_ifequal",
+        "path": "django/template/defaulttags.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:do_ifequal",
+        "line_start": 822,
+        "line_end": 836,
+        "source": "new",
+        "estimated_tokens": 438,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/loader_tags.py:do_extends",
+        "path": "django/template/loader_tags.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/loader_tags.py:do_extends",
+        "line_start": 255,
+        "line_end": 273,
+        "source": "new",
+        "estimated_tokens": 438,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/test/testcases.py:TestCase.setUpClass",
+        "path": "django/test/testcases.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/test/testcases.py:TestCase.setUpClass",
+        "line_start": 1108,
+        "line_end": 1127,
+        "source": "new",
+        "estimated_tokens": 448,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/db/migrations/state.py:ProjectState.remove_model",
+        "path": "django/db/migrations/state.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/db/migrations/state.py:ProjectState.remove_model",
+        "line_start": 97,
+        "line_end": 103,
+        "source": "new",
+        "estimated_tokens": 346,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/trans_real.py:get_language_from_request",
+        "path": "django/utils/translation/trans_real.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/trans_real.py:get_language_from_request",
+        "line_start": 515,
+        "line_end": 555,
+        "source": "new",
+        "estimated_tokens": 460,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/__init__.py:round_away_from_one",
+        "path": "django/utils/translation/__init__.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/__init__.py:round_away_from_one",
+        "line_start": 338,
+        "line_end": 339,
+        "source": "new",
+        "estimated_tokens": 238,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/handlers/asgi.py:ASGIHandler.chunk_bytes",
+        "path": "django/core/handlers/asgi.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/handlers/asgi.py:ASGIHandler.chunk_bytes",
+        "line_start": 265,
+        "line_end": 279,
+        "source": "new",
+        "estimated_tokens": 359,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_language_info",
+        "path": "django/templatetags/i18n.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_language_info",
+        "line_start": 213,
+        "line_end": 230,
+        "source": "new",
+        "estimated_tokens": 423,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_current_language",
+        "path": "django/templatetags/i18n.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_current_language",
+        "line_start": 280,
+        "line_end": 295,
+        "source": "new",
+        "estimated_tokens": 416,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_language_info_list",
+        "path": "django/templatetags/i18n.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_language_info_list",
+        "line_start": 234,
+        "line_end": 255,
+        "source": "new",
+        "estimated_tokens": 429,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_current_language_bidi",
+        "path": "django/templatetags/i18n.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_current_language_bidi",
+        "line_start": 299,
+        "line_end": 315,
+        "source": "new",
+        "estimated_tokens": 423,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:ifequal",
+        "path": "django/template/defaulttags.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:ifequal",
+        "line_start": 840,
+        "line_end": 856,
+        "source": "new",
+        "estimated_tokens": 323,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:url",
+        "path": "django/template/defaulttags.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:url",
+        "line_start": 1316,
+        "line_end": 1379,
+        "source": "new",
+        "estimated_tokens": 428,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/management/templates.py:TemplateCommand.handle_template",
+        "path": "django/core/management/templates.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/management/templates.py:TemplateCommand.handle_template",
+        "line_start": 185,
+        "line_end": 209,
+        "source": "new",
+        "estimated_tokens": 453,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:ifnotequal",
+        "path": "django/template/defaulttags.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:ifnotequal",
+        "line_start": 860,
+        "line_end": 865,
+        "source": "new",
+        "estimated_tokens": 253,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/__init__.py:get_language_from_path",
+        "path": "django/utils/translation/__init__.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/__init__.py:get_language_from_path",
+        "line_start": 292,
+        "line_end": 293,
+        "source": "new",
+        "estimated_tokens": 226,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/test/testcases.py:LiveServerTestCase.setUpClass",
+        "path": "django/test/testcases.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/test/testcases.py:LiveServerTestCase.setUpClass",
+        "line_start": 1423,
+        "line_end": 1448,
+        "source": "new",
+        "estimated_tokens": 442,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:django/db/models/fields/related_descriptors.py:None:None",
+        "path": "django/db/models/fields/related_descriptors.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 125,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "file:django/template/defaultfilters.py:None:None",
+        "path": "django/template/defaultfilters.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 112,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:django/template/base.py:None:None",
+        "path": "django/template/base.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 102,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:tests/runtests.py:setup",
+        "path": "tests/runtests.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:tests/runtests.py:setup",
+        "line_start": 118,
+        "line_end": 245,
+        "source": "new",
+        "estimated_tokens": 378,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:tests/fixtures/tests.py:FixtureLoadingTests.test_loading_and_dumping",
+        "path": "tests/fixtures/tests.py",
+        "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:tests/fixtures/tests.py:FixtureLoadingTests.test_loading_and_dumping",
+        "line_start": 91,
+        "line_end": 337,
+        "source": "new",
+        "estimated_tokens": 407,
+        "retained": false,
+        "reason": "excluded by token budget"
+      }
+    ],
+    "omitted": [
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_language_info_list",
+        "estimated_tokens": 429,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_current_language_bidi",
+        "estimated_tokens": 423,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:ifequal",
+        "estimated_tokens": 323,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:url",
+        "estimated_tokens": 428,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/management/templates.py:TemplateCommand.handle_template",
+        "estimated_tokens": 453,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:ifnotequal",
+        "estimated_tokens": 253,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/__init__.py:get_language_from_path",
+        "estimated_tokens": 226,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/test/testcases.py:LiveServerTestCase.setUpClass",
+        "estimated_tokens": 442,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:django/template/defaultfilters.py:None:None",
+        "estimated_tokens": 112,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:django/template/base.py:None:None",
+        "estimated_tokens": 102,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:tests/runtests.py:setup",
+        "estimated_tokens": 378,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:tests/fixtures/tests.py:FixtureLoadingTests.test_loading_and_dumping",
+        "estimated_tokens": 407,
+        "reason": "token_budget"
+      }
+    ],
+    "delivered_keys": [
+      "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/management/templates.py:TemplateCommand.handle",
+      "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:language",
+      "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/contrib/syndication/views.py:Feed.get_feed",
+      "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:do_ifequal",
+      "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/loader_tags.py:do_extends",
+      "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/test/testcases.py:TestCase.setUpClass",
+      "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/db/migrations/state.py:ProjectState.remove_model",
+      "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/trans_real.py:get_language_from_request",
+      "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/__init__.py:round_away_from_one",
+      "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/handlers/asgi.py:ASGIHandler.chunk_bytes",
+      "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_language_info",
+      "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_current_language",
+      "file:django/db/models/fields/related_descriptors.py:None:None"
+    ],
+    "duplicate_keys": [],
+    "estimated_tokens": 4983,
+    "delivered_tokens": 4983,
+    "repeated_evidence": 0,
+    "token_estimation": "deterministic_conservative_proxy"
+  },
+  "functions": [
+    {
+      "path": "django/core/management/templates.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/management/templates.py:TemplateCommand.handle",
+      "qualified_name": "TemplateCommand.handle",
+      "parent_class": "TemplateCommand",
+      "parent_module": "django.core.management.templates",
+      "start_line": 58,
+      "end_line": 183,
+      "signature": "def handle(self, app_or_project, name, target=None, **options)",
+      "snippet": "    def handle(self, app_or_project, name, target=None, **options):\n        self.app_or_project = app_or_project\n        self.a_or_an = 'an' if app_or_project == 'app' else 'a'\n        self.paths_to_remove = []\n        self.verbosity = options['verbosity']\n\n        self.validate_name(name)\n\n        # if some directory is given, make sure it's nicely expanded\n        if target is None:\n            top_dir = os.path.join(os.getcwd(), name)\n            try:\n                os.makedirs(top_dir)\n            except FileExistsError:\n                raise CommandError(\"'%s' already exists\" % top_dir)\n            except OSError as e:\n                raise CommandError(e)\n        else:\n            if app_or_project == 'app':\n                self.validate_name(os.path.basename(target), 'directory')\n            top_dir = os.path.abspath(os.path.expanduser(target))\n            if not os.path.exists(top_dir):\n                raise CommandError(\"Destination directory '%s' does not \"\n                                   \"exist, please create it first.\" % top_dir)\n\n        extensions = tuple(handle_extensions(options['extensions']))\n        extra_files = []\n        for file in options['files']:\n            extra_files.extend(map(lambda x: x.strip(), file.split(',')))\n        if self.verbosity >= 2:\n            self.stdout.write(\n                'Rendering %s template files with extensions: %s'\n                % (app_or_project, ', '.join(extensions))\n            )\n            self.stdout.write(\n                'Rendering %s template files with filenames: %s'\n                % (app_or_project, ', '.join(extra_files))\n            )\n        base_name = '%s_name' % app_or_project\n        base_subdir = '%s_template' % app_or_project\n        base_directory = '%s_directory' % app_or_project\n        camel_case_name = 'camel_case_%s_name' % app_or_project\n        camel_case_value = ''.join(x for x in name.title() if x != '_')\n\n        context = Context({\n            **options,\n            base_name: name,\n            base_directory: top_dir,\n            camel_case_name: camel_case_value,\n            'docs_version': get_docs_version(),\n            'django_version': django.__version__,\n        }, autoescape=False)\n\n        # Setup a stub settings environment for template rendering\n        if not settings.configured:\n            settings.configure()\n            django.setup()\n\n        tem",
+      "relations": [
+        "calls validate_name",
+        "calls tuple",
+        "calls join",
+        "calls Context",
+        "calls handle_template",
+        "calls walk",
+        "calls abspath",
+        "calls handle_extensions"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 16.568678,
+        "dense": 0.0,
+        "symbol": 9.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 43.75
+      },
+      "ranks": {
+        "bm25": 3,
+        "dense": null,
+        "symbol": 5,
+        "path": null,
+        "test": null,
+        "graph": 1
+      },
+      "final_score": 0.00971513,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/templatetags/i18n.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:language",
+      "qualified_name": "language",
+      "parent_class": null,
+      "parent_module": "django.templatetags.i18n",
+      "start_line": 537,
+      "end_line": 553,
+      "signature": "def language(parser, token)",
+      "snippet": "def language(parser, token):\n    \"\"\"\n    Enable the given language just for this block.\n\n    Usage::\n\n        {% language \"de\" %}\n            This is {{ bar }} and {{ boo }}.\n        {% endlanguage %}\n    \"\"\"\n    bits = token.split_contents()\n    if len(bits) != 2:\n        raise TemplateSyntaxError(\"'%s' takes one argument (language)\" % bits[0])\n    language = parser.compile_filter(bits[1])\n    nodelist = parser.parse(('endlanguage',))\n    parser.delete_first_token()\n    return LanguageNode(nodelist, language)",
+      "relations": [
+        "calls split_contents",
+        "calls compile_filter",
+        "calls parse",
+        "calls delete_first_token",
+        "calls LanguageNode",
+        "calls len",
+        "calls TemplateSyntaxError"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 14.219696,
+        "dense": 0.0,
+        "symbol": 7.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 23.0
+      },
+      "ranks": {
+        "bm25": 5,
+        "dense": null,
+        "symbol": 29,
+        "path": null,
+        "test": null,
+        "graph": 6
+      },
+      "final_score": 0.00858717,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/contrib/syndication/views.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/contrib/syndication/views.py:Feed.get_feed",
+      "qualified_name": "Feed.get_feed",
+      "parent_class": "Feed",
+      "parent_module": "django.contrib.syndication.views",
+      "start_line": 123,
+      "end_line": 219,
+      "signature": "def get_feed(self, obj, request)",
+      "snippet": "    def get_feed(self, obj, request):\n        \"\"\"\n        Return a feedgenerator.DefaultFeed object, fully populated, for\n        this feed. Raise FeedDoesNotExist for invalid parameters.\n        \"\"\"\n        current_site = get_current_site(request)\n\n        link = self._get_dynamic_attr('link', obj)\n        link = add_domain(current_site.domain, link, request.is_secure())\n\n        feed = self.feed_type(\n            title=self._get_dynamic_attr('title', obj),\n            subtitle=self._get_dynamic_attr('subtitle', obj),\n            link=link,\n            description=self._get_dynamic_attr('description', obj),\n            language=self.language or get_language(),\n            feed_url=add_domain(\n                current_site.domain,\n                self._get_dynamic_attr('feed_url', obj) or request.path,\n                request.is_secure(),\n            ),\n            author_name=self._get_dynamic_attr('author_name', obj),\n            author_link=self._get_dynamic_attr('author_link', obj),\n            author_email=self._get_dynamic_attr('author_email', obj),\n            categories=self._get_dynamic_attr('categories', obj),\n            feed_copyright=self._get_dynamic_attr('feed_copyright', obj),\n            feed_guid=self._get_dynamic_attr('feed_guid', obj),\n            ttl=self._get_dynamic_attr('ttl', obj),\n            **self.feed_extra_kwargs(obj)\n        )\n\n        title_tmp = None\n        if self.title_template is not None:\n            try:\n                title_tmp = loader.get_template(self.title_template)\n            except TemplateDoesNotExist:\n                pass\n\n        description_tmp = None\n        if self.description_template is not None:\n            try:\n                description_tmp = loader.get_template(self.description_template)\n            except TemplateDoesNotExist:\n                pass\n\n        for item in self._get_dynamic_attr('items', obj):\n            context = self.get_context_data(item=item, site=current_site,\n                                            obj=obj, request=request)\n            if title_tmp is not None:\n                title = title_tmp.render(context, request)\n            else:\n                title = self._get_dynamic_attr('item_title', item)\n            if description_tmp is not None:\n                description = description_tmp.render(context, request)\n            else:\n                description = self._get_dyn",
+      "relations": [
+        "calls get_current_site",
+        "calls _get_dynamic_attr",
+        "calls add_domain",
+        "calls feed_type",
+        "calls is_secure",
+        "calls get_context_data",
+        "calls get_default_timezone",
+        "calls add_item"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 13.638392,
+        "dense": 0.0,
+        "symbol": 6.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 16.0
+      },
+      "ranks": {
+        "bm25": 8,
+        "dense": null,
+        "symbol": 34,
+        "path": null,
+        "test": null,
+        "graph": 24
+      },
+      "final_score": 0.00792315,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/template/defaulttags.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:do_ifequal",
+      "qualified_name": "do_ifequal",
+      "parent_class": null,
+      "parent_module": "django.template.defaulttags",
+      "start_line": 822,
+      "end_line": 836,
+      "signature": "def do_ifequal(parser, token, negate)",
+      "snippet": "def do_ifequal(parser, token, negate):\n    bits = list(token.split_contents())\n    if len(bits) != 3:\n        raise TemplateSyntaxError(\"%r takes two arguments\" % bits[0])\n    end_tag = 'end' + bits[0]\n    nodelist_true = parser.parse(('else', end_tag))\n    token = parser.next_token()\n    if token.contents == 'else':\n        nodelist_false = parser.parse((end_tag,))\n        parser.delete_first_token()\n    else:\n        nodelist_false = NodeList()\n    val1 = parser.compile_filter(bits[1])\n    val2 = parser.compile_filter(bits[2])\n    return IfEqualNode(val1, val2, nodelist_true, nodelist_false, negate)",
+      "relations": [
+        "calls list",
+        "calls parse",
+        "calls next_token",
+        "calls compile_filter",
+        "calls IfEqualNode",
+        "calls split_contents",
+        "calls len",
+        "calls TemplateSyntaxError"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 15.053919,
+        "dense": 0.0,
+        "symbol": 5.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 28.75
+      },
+      "ranks": {
+        "bm25": 4,
+        "dense": null,
+        "symbol": 135,
+        "path": null,
+        "test": null,
+        "graph": 2
+      },
+      "final_score": 0.0078486,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/templatetags/i18n.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_language_info",
+      "qualified_name": "do_get_language_info",
+      "parent_class": null,
+      "parent_module": "django.templatetags.i18n",
+      "start_line": 213,
+      "end_line": 230,
+      "signature": "def do_get_language_info(parser, token)",
+      "snippet": "def do_get_language_info(parser, token):\n    \"\"\"\n    Store the language information dictionary for the given language code in a\n    context variable.\n\n    Usage::\n\n        {% get_language_info for LANGUAGE_CODE as l %}\n        {{ l.code }}\n        {{ l.name }}\n        {{ l.name_translated }}\n        {{ l.name_local }}\n        {{ l.bidi|yesno:\"bi-directional,uni-directional\" }}\n    \"\"\"\n    args = token.split_contents()\n    if len(args) != 5 or args[1] != 'for' or args[3] != 'as':\n        raise TemplateSyntaxError(\"'%s' requires 'for string as variable' (got %r)\" % (args[0], args[1:]))\n    return GetLanguageInfoNode(parser.compile_filter(args[2]), args[4])",
+      "relations": [
+        "calls tag",
+        "calls split_contents",
+        "calls GetLanguageInfoNode",
+        "calls TemplateSyntaxError",
+        "calls compile_filter",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 10.468005,
+        "dense": 0.0,
+        "symbol": 7.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 18.25
+      },
+      "ranks": {
+        "bm25": 27,
+        "dense": null,
+        "symbol": 27,
+        "path": null,
+        "test": null,
+        "graph": 14
+      },
+      "final_score": 0.00727594,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/templatetags/i18n.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_current_language",
+      "qualified_name": "do_get_current_language",
+      "parent_class": null,
+      "parent_module": "django.templatetags.i18n",
+      "start_line": 280,
+      "end_line": 295,
+      "signature": "def do_get_current_language(parser, token)",
+      "snippet": "def do_get_current_language(parser, token):\n    \"\"\"\n    Store the current language in the context.\n\n    Usage::\n\n        {% get_current_language as language %}\n\n    This fetches the currently active language and puts its value into the\n    ``language`` context variable.\n    \"\"\"\n    # token.split_contents() isn't useful here because this tag doesn't accept variable as arguments\n    args = token.contents.split()\n    if len(args) != 3 or args[1] != 'as':\n        raise TemplateSyntaxError(\"'get_current_language' requires 'as variable' (got %r)\" % args)\n    return GetCurrentLanguageNode(args[2])",
+      "relations": [
+        "calls tag",
+        "calls split",
+        "calls GetCurrentLanguageNode",
+        "calls TemplateSyntaxError",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 10.856797,
+        "dense": 0.0,
+        "symbol": 7.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 11.25
+      },
+      "ranks": {
+        "bm25": 24,
+        "dense": null,
+        "symbol": 25,
+        "path": null,
+        "test": null,
+        "graph": 45
+      },
+      "final_score": 0.00704867,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/templatetags/i18n.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_language_info_list",
+      "qualified_name": "do_get_language_info_list",
+      "parent_class": null,
+      "parent_module": "django.templatetags.i18n",
+      "start_line": 234,
+      "end_line": 255,
+      "signature": "def do_get_language_info_list(parser, token)",
+      "snippet": "def do_get_language_info_list(parser, token):\n    \"\"\"\n    Store a list of language information dictionaries for the given language\n    codes in a context variable. The language codes can be specified either as\n    a list of strings or a settings.LANGUAGES style list (or any sequence of\n    sequences whose first items are language codes).\n\n    Usage::\n\n        {% get_language_info_list for LANGUAGES as langs %}\n        {% for l in langs %}\n          {{ l.code }}\n          {{ l.name }}\n          {{ l.name_translated }}\n          {{ l.name_local }}\n          {{ l.bidi|yesno:\"bi-directional,uni-directional\" }}\n        {% endfor %}\n    \"\"\"\n    args = token.split_contents()\n    if len(args) != 5 or args[1] != 'for' or args[3] != 'as':\n        raise TemplateSyntaxError(\"'%s' requires 'for sequence as variable' (got %r)\" % (args[0], args[1:]))\n    return GetLanguageInfoListNode(parser.compile_filter(args[2]), args[4])",
+      "relations": [
+        "calls tag",
+        "calls split_contents",
+        "calls GetLanguageInfoListNode",
+        "calls TemplateSyntaxError",
+        "calls compile_filter",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 9.892159,
+        "dense": 0.0,
+        "symbol": 7.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 18.25
+      },
+      "ranks": {
+        "bm25": 32,
+        "dense": null,
+        "symbol": 28,
+        "path": null,
+        "test": null,
+        "graph": 15
+      },
+      "final_score": 0.0070386,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/templatetags/i18n.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_current_language_bidi",
+      "qualified_name": "do_get_current_language_bidi",
+      "parent_class": null,
+      "parent_module": "django.templatetags.i18n",
+      "start_line": 299,
+      "end_line": 315,
+      "signature": "def do_get_current_language_bidi(parser, token)",
+      "snippet": "def do_get_current_language_bidi(parser, token):\n    \"\"\"\n    Store the current language layout in the context.\n\n    Usage::\n\n        {% get_current_language_bidi as bidi %}\n\n    This fetches the currently active language's layout and puts its value into\n    the ``bidi`` context variable. True indicates right-to-left layout,\n    otherwise left-to-right.\n    \"\"\"\n    # token.split_contents() isn't useful here because this tag doesn't accept variable as arguments\n    args = token.contents.split()\n    if len(args) != 3 or args[1] != 'as':\n        raise TemplateSyntaxError(\"'get_current_language_bidi' requires 'as variable' (got %r)\" % args)\n    return GetCurrentLanguageBidiNode(args[2])",
+      "relations": [
+        "calls tag",
+        "calls split",
+        "calls GetCurrentLanguageBidiNode",
+        "calls TemplateSyntaxError",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 10.06357,
+        "dense": 0.0,
+        "symbol": 7.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 11.25
+      },
+      "ranks": {
+        "bm25": 29,
+        "dense": null,
+        "symbol": 26,
+        "path": null,
+        "test": null,
+        "graph": 46
+      },
+      "final_score": 0.00680576,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/template/loader_tags.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/loader_tags.py:do_extends",
+      "qualified_name": "do_extends",
+      "parent_class": null,
+      "parent_module": "django.template.loader_tags",
+      "start_line": 255,
+      "end_line": 273,
+      "signature": "def do_extends(parser, token)",
+      "snippet": "def do_extends(parser, token):\n    \"\"\"\n    Signal that this template extends a parent template.\n\n    This tag may be used in two ways: ``{% extends \"base\" %}`` (with quotes)\n    uses the literal value \"base\" as the name of the parent template to extend,\n    or ``{% extends variable %}`` uses the value of ``variable`` as either the\n    name of the parent template to extend (if it evaluates to a string) or as\n    the parent template itself (if it evaluates to a Template object).\n    \"\"\"\n    bits = token.split_contents()\n    if len(bits) != 2:\n        raise TemplateSyntaxError(\"'%s' takes one argument\" % bits[0])\n    bits[1] = construct_relative_path(parser.origin.template_name, bits[1])\n    parent_name = parser.compile_filter(bits[1])\n    nodelist = parser.parse()\n    if nodelist.get_nodes_by_type(ExtendsNode):\n        raise TemplateSyntaxError(\"'%s' cannot appear more than once in the same template\" % bits[0])\n    return ExtendsNode(nodelist, parent_name)",
+      "relations": [
+        "calls tag",
+        "calls split_contents",
+        "calls construct_relative_path",
+        "calls compile_filter",
+        "calls parse",
+        "calls get_nodes_by_type",
+        "calls ExtendsNode",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 13.893899,
+        "dense": 0.0,
+        "symbol": 2.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 24.0
+      },
+      "ranks": {
+        "bm25": 7,
+        "dense": null,
+        "symbol": 1019,
+        "path": null,
+        "test": null,
+        "graph": 4
+      },
+      "final_score": 0.00665317,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/template/defaulttags.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:ifequal",
+      "qualified_name": "ifequal",
+      "parent_class": null,
+      "parent_module": "django.template.defaulttags",
+      "start_line": 840,
+      "end_line": 856,
+      "signature": "def ifequal(parser, token)",
+      "snippet": "def ifequal(parser, token):\n    \"\"\"\n    Output the contents of the block if the two arguments equal each other.\n\n    Examples::\n\n        {% ifequal user.id comment.user_id %}\n            ...\n        {% endifequal %}\n\n        {% ifnotequal user.id comment.user_id %}\n            ...\n        {% else %}\n            ...\n        {% endifnotequal %}\n    \"\"\"\n    return do_ifequal(parser, token, False)",
+      "relations": [
+        "calls do_ifequal"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 16.907976,
+        "dense": 0.0,
+        "symbol": 5.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 3.5
+      },
+      "ranks": {
+        "bm25": 1,
+        "dense": null,
+        "symbol": 136,
+        "path": null,
+        "test": null,
+        "graph": 608
+      },
+      "final_score": 0.00657863,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/test/testcases.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/test/testcases.py:TestCase.setUpClass",
+      "qualified_name": "TestCase.setUpClass",
+      "parent_class": "TestCase",
+      "parent_module": "django.test.testcases",
+      "start_line": 1108,
+      "end_line": 1127,
+      "signature": "def setUpClass(cls)",
+      "snippet": "    def setUpClass(cls):\n        super().setUpClass()\n        if not cls._databases_support_transactions():\n            return\n        cls.cls_atomics = cls._enter_atomics()\n\n        if cls.fixtures:\n            for db_name in cls._databases_names(include_mirrors=False):\n                try:\n                    call_command('loaddata', *cls.fixtures, **{'verbosity': 0, 'database': db_name})\n                except Exception:\n                    cls._rollback_atomics(cls.cls_atomics)\n                    cls._remove_databases_failures()\n                    raise\n        try:\n            cls.setUpTestData()\n        except Exception:\n            cls._rollback_atomics(cls.cls_atomics)\n            cls._remove_databases_failures()\n            raise",
+      "relations": [
+        "calls setUpClass",
+        "calls _enter_atomics",
+        "calls _databases_support_transactions",
+        "calls _databases_names",
+        "calls setUpTestData",
+        "calls super",
+        "calls _rollback_atomics",
+        "calls _remove_databases_failures"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 11.634393,
+        "dense": 0.0,
+        "symbol": 7.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 3.0
+      },
+      "ranks": {
+        "bm25": 14,
+        "dense": null,
+        "symbol": 30,
+        "path": null,
+        "test": null,
+        "graph": 763
+      },
+      "final_score": 0.00655773,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/template/defaulttags.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:url",
+      "qualified_name": "url",
+      "parent_class": null,
+      "parent_module": "django.template.defaulttags",
+      "start_line": 1316,
+      "end_line": 1379,
+      "signature": "def url(parser, token)",
+      "snippet": "def url(parser, token):\n    r\"\"\"\n    Return an absolute URL matching the given view with its parameters.\n\n    This is a way to define links that aren't tied to a particular URL\n    configuration::\n\n        {% url \"url_name\" arg1 arg2 %}\n\n        or\n\n        {% url \"url_name\" name1=value1 name2=value2 %}\n\n    The first argument is a URL pattern name. Other arguments are\n    space-separated values that will be filled in place of positional and\n    keyword arguments in the URL. Don't mix positional and keyword arguments.\n    All arguments for the URL must be present.\n\n    For example, if you have a view ``app_name.views.client_details`` taking\n    the client's id and the corresponding line in a URLconf looks like this::\n\n        path('client/<int:id>/', views.client_details, name='client-detail-view')\n\n    and this app's URLconf is included into the project's URLconf under some\n    path::\n\n        path('clients/', include('app_name.urls'))\n\n    then in a template you can create a link for a certain client like this::\n\n        {% url \"client-detail-view\" client.id %}\n\n    The URL will look like ``/clients/client/123/``.\n\n    The first argument may also be the name of a template variable that will be\n    evaluated to obtain the view name or the URL name, e.g.::\n\n        {% with url_name=\"client-detail-view\" %}\n        {% url url_name client.id %}\n        {% endwith %}\n    \"\"\"\n    bits = token.split_contents()\n    if len(bits) < 2:\n        raise TemplateSyntaxError(\"'%s' takes at least one argument, a URL pattern name.\" % bits[0])\n    viewname = parser.compile_filter(bits[1])\n    args = []\n    kwargs = {}\n    asvar = None\n    bits = bits[2:]\n    if len(bits) >= 2 and bits[-2] == 'as':\n        asvar = bits[-1]\n        bits = bits[:-2]\n\n    for bit in bits:\n        match = kwarg_re.match(bit)\n        if not match:\n            raise TemplateSyntaxError(\"Malformed arguments to url tag\")\n        name, value = match.groups()\n        if name:\n            kwargs[name] = parser.compile_filter(value)\n        else:\n            args.append(parser.compile_filter(value))\n\n    return URLNode(viewname, args, kwargs, asvar)",
+      "relations": [
+        "calls split_contents",
+        "calls compile_filter",
+        "calls URLNode",
+        "calls len",
+        "calls TemplateSyntaxError",
+        "calls match",
+        "calls groups",
+        "calls append"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 12.032754,
+        "dense": 0.0,
+        "symbol": 2.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 21.75
+      },
+      "ranks": {
+        "bm25": 10,
+        "dense": null,
+        "symbol": 1008,
+        "path": null,
+        "test": null,
+        "graph": 9
+      },
+      "final_score": 0.00638981,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/core/management/templates.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/management/templates.py:TemplateCommand.handle_template",
+      "qualified_name": "TemplateCommand.handle_template",
+      "parent_class": "TemplateCommand",
+      "parent_module": "django.core.management.templates",
+      "start_line": 185,
+      "end_line": 209,
+      "signature": "def handle_template(self, template, subdir)",
+      "snippet": "    def handle_template(self, template, subdir):\n        \"\"\"\n        Determine where the app or project templates are.\n        Use django.__path__[0] as the default because the Django install\n        directory isn't known.\n        \"\"\"\n        if template is None:\n            return os.path.join(django.__path__[0], 'conf', subdir)\n        else:\n            if template.startswith('file://'):\n                template = template[7:]\n            expanded_template = os.path.expanduser(template)\n            expanded_template = os.path.normpath(expanded_template)\n            if os.path.isdir(expanded_template):\n                return expanded_template\n            if self.is_url(template):\n                # downloads the file and returns the path\n                absolute_path = self.download(template)\n            else:\n                absolute_path = os.path.abspath(expanded_template)\n            if os.path.exists(absolute_path):\n                return self.extract(absolute_path)\n\n        raise CommandError(\"couldn't handle %s template %s.\" %\n                           (self.app_or_project, template))",
+      "relations": [
+        "calls CommandError",
+        "calls join",
+        "calls startswith",
+        "calls expanduser",
+        "calls normpath",
+        "calls isdir",
+        "calls is_url",
+        "calls exists"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 11.809048,
+        "dense": 0.0,
+        "symbol": 5.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 7.25
+      },
+      "ranks": {
+        "bm25": 12,
+        "dense": null,
+        "symbol": 81,
+        "path": null,
+        "test": null,
+        "graph": 143
+      },
+      "final_score": 0.00622966,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/db/migrations/state.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/db/migrations/state.py:ProjectState.remove_model",
+      "qualified_name": "ProjectState.remove_model",
+      "parent_class": "ProjectState",
+      "parent_module": "django.db.migrations.state",
+      "start_line": 97,
+      "end_line": 103,
+      "signature": "def remove_model(self, app_label, model_name)",
+      "snippet": "    def remove_model(self, app_label, model_name):\n        del self.models[app_label, model_name]\n        if 'apps' in self.__dict__:  # hasattr would cache the property\n            self.apps.unregister_model(app_label, model_name)\n            # Need to do this explicitly since unregister_model() doesn't clear\n            # the cache automatically (#24513)\n            self.apps.clear_cache()",
+      "relations": [
+        "calls unregister_model",
+        "calls clear_cache"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 11.035957,
+        "dense": 0.0,
+        "symbol": 6.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 0.25
+      },
+      "ranks": {
+        "bm25": 20,
+        "dense": null,
+        "symbol": 41,
+        "path": null,
+        "test": null,
+        "graph": 3516
+      },
+      "final_score": 0.00590212,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/utils/translation/trans_real.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/trans_real.py:get_language_from_request",
+      "qualified_name": "get_language_from_request",
+      "parent_class": null,
+      "parent_module": "django.utils.translation.trans_real",
+      "start_line": 515,
+      "end_line": 555,
+      "signature": "def get_language_from_request(request, check_path=False)",
+      "snippet": "def get_language_from_request(request, check_path=False):\n    \"\"\"\n    Analyze the request to find what language the user wants the system to\n    show. Only languages listed in settings.LANGUAGES are taken into account.\n    If the user requests a sublanguage where we have a main language, we send\n    out the main language.\n\n    If check_path is True, the URL path prefix will be checked for a language\n    code, otherwise this is skipped for backwards compatibility.\n    \"\"\"\n    if check_path:\n        lang_code = get_language_from_path(request.path_info)\n        if lang_code is not None:\n            return lang_code\n\n    lang_code = request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME)\n    if lang_code is not None and lang_code in get_languages() and check_for_language(lang_code):\n        return lang_code\n\n    try:\n        return get_supported_language_variant(lang_code)\n    except LookupError:\n        pass\n\n    accept = request.META.get('HTTP_ACCEPT_LANGUAGE', '')\n    for accept_lang, unused in parse_accept_lang_header(accept):\n        if accept_lang == '*':\n            break\n\n        if not language_code_re.search(accept_lang):\n            continue\n\n        try:\n            return get_supported_language_variant(accept_lang)\n        except LookupError:\n            continue\n\n    try:\n        return get_supported_language_variant(settings.LANGUAGE_CODE)\n    except LookupError:\n        return settings.LANGUAGE_CODE",
+      "relations": [
+        "calls get",
+        "calls parse_accept_lang_header",
+        "calls get_language_from_path",
+        "calls check_for_language",
+        "calls get_supported_language_variant",
+        "calls get_languages",
+        "calls search"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 8.271909,
+        "dense": 0.0,
+        "symbol": 10.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 9.75
+      },
+      "ranks": {
+        "bm25": 107,
+        "dense": null,
+        "symbol": 4,
+        "path": null,
+        "test": null,
+        "graph": 67
+      },
+      "final_score": 0.00585153,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/utils/translation/__init__.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/__init__.py:round_away_from_one",
+      "qualified_name": "round_away_from_one",
+      "parent_class": null,
+      "parent_module": "django.utils.translation.__init__",
+      "start_line": 338,
+      "end_line": 339,
+      "signature": "def round_away_from_one(value)",
+      "snippet": "def round_away_from_one(value):\n    return int(Decimal(value - 1).quantize(Decimal('0'), rounding=ROUND_UP)) + 1",
+      "relations": [
+        "calls int",
+        "calls quantize",
+        "calls Decimal"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 11.117749,
+        "dense": 0.0,
+        "symbol": 6.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 0.5
+      },
+      "ranks": {
+        "bm25": 19,
+        "dense": null,
+        "symbol": 47,
+        "path": null,
+        "test": null,
+        "graph": 3456
+      },
+      "final_score": 0.00583745,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/template/defaulttags.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:ifnotequal",
+      "qualified_name": "ifnotequal",
+      "parent_class": null,
+      "parent_module": "django.template.defaulttags",
+      "start_line": 860,
+      "end_line": 865,
+      "signature": "def ifnotequal(parser, token)",
+      "snippet": "def ifnotequal(parser, token):\n    \"\"\"\n    Output the contents of the block if the two arguments are not equal.\n    See ifequal.\n    \"\"\"\n    return do_ifequal(parser, token, True)",
+      "relations": [
+        "calls do_ifequal"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 16.834961,
+        "dense": 0.0,
+        "symbol": 2.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 3.5
+      },
+      "ranks": {
+        "bm25": 2,
+        "dense": null,
+        "symbol": 1001,
+        "path": null,
+        "test": null,
+        "graph": 609
+      },
+      "final_score": 0.00564346,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/utils/translation/__init__.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/__init__.py:get_language_from_path",
+      "qualified_name": "get_language_from_path",
+      "parent_class": null,
+      "parent_module": "django.utils.translation.__init__",
+      "start_line": 292,
+      "end_line": 293,
+      "signature": "def get_language_from_path(path)",
+      "snippet": "def get_language_from_path(path):\n    return _trans.get_language_from_path(path)",
+      "relations": [
+        "calls get_language_from_path"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 8.206122,
+        "dense": 0.0,
+        "symbol": 10.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 2.25
+      },
+      "ranks": {
+        "bm25": 118,
+        "dense": null,
+        "symbol": 2,
+        "path": null,
+        "test": null,
+        "graph": 860
+      },
+      "final_score": 0.00514539,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/core/handlers/asgi.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/handlers/asgi.py:ASGIHandler.chunk_bytes",
+      "qualified_name": "ASGIHandler.chunk_bytes",
+      "parent_class": "ASGIHandler",
+      "parent_module": "django.core.handlers.asgi",
+      "start_line": 265,
+      "end_line": 279,
+      "signature": "def chunk_bytes(cls, data)",
+      "snippet": "    def chunk_bytes(cls, data):\n        \"\"\"\n        Chunks some data up so it can be sent in reasonable size messages.\n        Yields (chunk, last_chunk) tuples.\n        \"\"\"\n        position = 0\n        if not data:\n            yield data, True\n            return\n        while position < len(data):\n            yield (\n                data[position:position + cls.chunk_size],\n                (position + cls.chunk_size) >= len(data),\n            )\n            position += cls.chunk_size",
+      "relations": [
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 11.91362,
+        "dense": 0.0,
+        "symbol": 3.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 5.0
+      },
+      "ranks": {
+        "bm25": 11,
+        "dense": null,
+        "symbol": 303,
+        "path": null,
+        "test": null,
+        "graph": 409
+      },
+      "final_score": 0.00511427,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/test/testcases.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/test/testcases.py:LiveServerTestCase.setUpClass",
+      "qualified_name": "LiveServerTestCase.setUpClass",
+      "parent_class": "LiveServerTestCase",
+      "parent_module": "django.test.testcases",
+      "start_line": 1423,
+      "end_line": 1448,
+      "signature": "def setUpClass(cls)",
+      "snippet": "    def setUpClass(cls):\n        super().setUpClass()\n        connections_override = {}\n        for conn in connections.all():\n            # If using in-memory sqlite databases, pass the connections to\n            # the server thread.\n            if conn.vendor == 'sqlite' and conn.is_in_memory_db():\n                # Explicitly enable thread-shareability for this connection\n                conn.inc_thread_sharing()\n                connections_override[conn.alias] = conn\n\n        cls._live_server_modified_settings = modify_settings(\n            ALLOWED_HOSTS={'append': cls.allowed_host},\n        )\n        cls._live_server_modified_settings.enable()\n        cls.server_thread = cls._create_server_thread(connections_override)\n        cls.server_thread.daemon = True\n        cls.server_thread.start()\n\n        # Wait for the live server to be ready\n        cls.server_thread.is_ready.wait()\n        if cls.server_thread.error:\n            # Clean up behind ourselves, since tearDownClass won't get called in\n            # case of errors.\n            cls._tearDownClassInternal()\n            raise cls.server_thread.error",
+      "relations": [
+        "calls setUpClass",
+        "calls all",
+        "calls modify_settings",
+        "calls enable",
+        "calls _create_server_thread",
+        "calls start",
+        "calls wait",
+        "calls _tearDownClassInternal"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 6.44685,
+        "dense": 0.0,
+        "symbol": 9.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 12.75
+      },
+      "ranks": {
+        "bm25": 268,
+        "dense": null,
+        "symbol": 6,
+        "path": null,
+        "test": null,
+        "graph": 37
+      },
+      "final_score": 0.00510026,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "tests/runtests.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:tests/runtests.py:setup",
+      "qualified_name": "setup",
+      "parent_class": null,
+      "parent_module": "tests.runtests",
+      "start_line": 118,
+      "end_line": 245,
+      "signature": "def setup(verbosity, test_labels, parallel, start_at, start_after)",
+      "snippet": "def setup(verbosity, test_labels, parallel, start_at, start_after):\n    # Reduce the given test labels to just the app module path.\n    test_labels_set = set()\n    for label in test_labels:\n        bits = label.split('.')[:1]\n        test_labels_set.add('.'.join(bits))\n\n    if verbosity >= 1:\n        msg = \"Testing against Django installed in '%s'\" % os.path.dirname(django.__file__)\n        max_parallel = default_test_processes() if parallel == 0 else parallel\n        if max_parallel > 1:\n            msg += \" with up to %d processes\" % max_parallel\n        print(msg)\n\n    # Force declaring available_apps in TransactionTestCase for faster tests.\n    def no_available_apps(self):\n        raise Exception(\"Please define available_apps in TransactionTestCase \"\n                        \"and its subclasses.\")\n    TransactionTestCase.available_apps = property(no_available_apps)\n    TestCase.available_apps = None\n\n    state = {\n        'INSTALLED_APPS': settings.INSTALLED_APPS,\n        'ROOT_URLCONF': getattr(settings, \"ROOT_URLCONF\", \"\"),\n        'TEMPLATES': settings.TEMPLATES,\n        'LANGUAGE_CODE': settings.LANGUAGE_CODE,\n        'STATIC_URL': settings.STATIC_URL,\n        'STATIC_ROOT': settings.STATIC_ROOT,\n        'MIDDLEWARE': settings.MIDDLEWARE,\n    }\n\n    # Redirect some settings for the duration of these tests.\n    settings.INSTALLED_APPS = ALWAYS_INSTALLED_APPS\n    settings.ROOT_URLCONF = 'urls'\n    settings.STATIC_URL = '/static/'\n    settings.STATIC_ROOT = os.path.join(TMPDIR, 'static')\n    settings.TEMPLATES = [{\n        'BACKEND': 'django.template.backends.django.DjangoTemplates',\n        'DIRS': [TEMPLATE_DIR],\n        'APP_DIRS': True,\n        'OPTIONS': {\n            'context_processors': [\n                'django.template.context_processors.debug',\n          ",
+      "relations": [
+        "calls set",
+        "calls property",
+        "calls join",
+        "calls deepcopy",
+        "calls setup",
+        "calls get_test_modules",
+        "calls set_installed_apps",
+        "calls add"
+      ],
+      "rationale": [
+        "public test or API usage provides compatibility evidence"
+      ],
+      "signals": {
+        "test": 8.0
+      },
+      "ranks": {
+        "test": 1
+      },
+      "final_score": 0.00255013,
+      "evidence_kind": "test"
+    },
+    {
+      "path": "tests/fixtures/tests.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:tests/fixtures/tests.py:FixtureLoadingTests.test_loading_and_dumping",
+      "qualified_name": "FixtureLoadingTests.test_loading_and_dumping",
+      "parent_class": "FixtureLoadingTests",
+      "parent_module": "tests.fixtures.tests",
+      "start_line": 91,
+      "end_line": 337,
+      "signature": "def test_loading_and_dumping(self)",
+      "snippet": "    def test_loading_and_dumping(self):\n        apps.clear_cache()\n        Site.objects.all().delete()\n        # Load fixture 1. Single JSON file, with two objects.\n        management.call_command('loaddata', 'fixture1.json', verbosity=0)\n        self.assertQuerysetEqual(Article.objects.all(), [\n            '<Article: Time to reform copyright>',\n            '<Article: Poker has no place on ESPN>',\n        ])\n\n        # Dump the current contents of the database as a JSON fixture\n        self._dumpdata_assert(\n            ['fixtures'],\n            '[{\"pk\": 1, \"model\": \"fixtures.category\", \"fields\": {\"description\": \"Latest news stories\", \"title\": '\n            '\"News Stories\"}}, {\"pk\": 2, \"model\": \"fixtures.article\", \"fields\": {\"headline\": \"Poker has no place '\n            'on ESPN\", \"pub_date\": \"2006-06-16T12:00:00\"}}, {\"pk\": 3, \"model\": \"fixtures.article\", \"fields\": '\n            '{\"headline\": \"Time to reform copyright\", \"pub_date\": \"2006-06-16T13:00:00\"}}]'\n        )\n\n        # Try just dumping the contents of fixtures.Category\n        self._dumpdata_assert(\n            ['fixtures.Category'],\n            '[{\"pk\": 1, \"model\": \"fixtures.category\", \"fields\": {\"description\": \"Latest news stories\", '\n            '\"title\": \"News Stories\"}}]'\n        )\n\n        # ...and just fixtures.Article\n        self._dumpdata_assert(\n            ['fixtures.Article'],\n            '[{\"pk\": 2, \"model\": \"fixtures.article\", \"fields\": {\"headline\": \"Poker has no place on ESPN\", '\n            '\"pub_date\": \"2006-06-16T12:00:00\"}}, {\"pk\": 3, \"model\": \"fixtures.article\", \"fields\": {\"headline\": '\n            '\"Time to reform copyright\", \"pub_date\": \"2006-06-16T13:00:00\"}}]'\n        )\n\n        # ...and both\n        self._dumpdata_assert(\n            ['fixtures.Category', 'fixtures.Article'],\n         ",
+      "relations": [
+        "calls clear_cache",
+        "calls delete",
+        "calls call_command",
+        "calls assertQuerysetEqual",
+        "calls _dumpdata_assert",
+        "calls all"
+      ],
+      "rationale": [
+        "public test or API usage provides compatibility evidence"
+      ],
+      "signals": {
+        "test": 7.0
+      },
+      "ranks": {
+        "test": 2
+      },
+      "final_score": 0.001275065,
+      "evidence_kind": "test"
+    },
+    {
+      "path": "django/db/models/fields/related_descriptors.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "django/db/models/fields/related_descriptors.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "django/template/defaultfilters.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "django/template/defaultfilters.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "django/template/base.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "django/template/base.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    }
+  ],
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "django/core/management/templates.py",
+      "score": 0.00971513,
+      "snippet": "# lines 40-56\n    def add_arguments(self, parser):\n        parser.add_argument('name', help='Name of the application or project.')\n        parser.add_argument('directory', nargs='?', help='Optional destination directory')\n        parser.add_argument('--template', help='The path or URL to load the template from.')\n        parser.add_argument(\n            '--extension', '-e', dest='extensions',\n            action='append', default=['py'],\n            help='The file extension(s) to render (default: \"py\"). '\n                 'Separate multiple extensions with commas, or use '\n                 '-e multiple times.'\n        )\n        parser.add_argument(\n            '--name', '-n', dest='files',\n            action='append', default=[],\n            help='The file name(s) to render. Separate multiple file names '\n                 'with commas, or use -n multiple times.'\n        )\n\n# lines 58-183\n    def handle(self, app_or_project, name, target=None, **options):\n        self.app_or_project = app_or_project\n        self.a_or_an = 'an' if app_or_project == 'app' else 'a'\n        self.paths_to_remove = []\n        self.verbosity = options['verbosity']\n\n        self.validate_name(name)\n\n        # if some directory is given, make sure it's nicely expanded\n        if target is None:\n            top_dir = os.path.join(os.getcwd(), name)\n            try:\n                os.makedirs(top_dir)\n            except FileExistsError:\n                raise CommandError(\"'%s' already exists\" % top_dir)\n            except OSError as e:\n                raise CommandError(e)\n        else:\n            if app_or_project == 'app':\n                self.validate_name(os.path.basename(target), 'directory')\n            top_dir = os.path.abspath(os.path.expanduser(target))\n            if not os.path.exists(top_dir):\n                raise CommandError(\"Destination directory '%s' does not \"\n                                   \"exist, please create it first.\" % top_dir)\n\n        extensions = tuple(handle_extensions(options['extensions']))\n        extra_files = []\n        for file in options['files']:\n     \n\n# lines 185-209\n    def handle_template(self, template, subdir):\n        \"\"\"\n        Determine where the app or project templates are.\n        Use django.__path__[0] as the default because the Django install\n        directory isn't known.\n        \"\"\"\n        if template is None:\n            return os.path.join(django.__path__[0], 'conf', subdir)\n        else:\n            if template.startswith('file://'):\n                template = template[7:]\n            expanded_template = os.path.expanduser(template)\n            expanded_template = os.path.normpath(expanded_template)\n            if os.path.isdir(expanded_template):\n                return expanded_template\n            if self.is_url(template):\n                # downloads the file and returns the path\n                absolute_path = self.download(template)\n            else:\n                absolute_path = os.path.abspath(expanded_template)\n            if os.path.exists(absolute_path):\n                return self.extract(absolute_path)\n\n        raise CommandError(\"couldn't handle %s template %s.\" %\n                           (self.app_or_project, template))"
+    },
+    {
+      "rank": 2,
+      "path": "django/templatetags/i18n.py",
+      "score": 0.00858717,
+      "snippet": "# lines 12-13\n    def __init__(self, variable):\n        self.variable = variable\n\n# lines 15-17\n    def render(self, context):\n        context[self.variable] = [(k, translation.gettext(v)) for k, v in settings.LANGUAGES]\n        return ''\n\n# lines 21-23\n    def __init__(self, lang_code, variable):\n        self.lang_code = lang_code\n        self.variable = variable"
+    },
+    {
+      "rank": 3,
+      "path": "django/contrib/syndication/views.py",
+      "score": 0.00792315,
+      "snippet": "# lines 15-22\ndef add_domain(domain, url, secure=False):\n    protocol = 'https' if secure else 'http'\n    if url.startswith('//'):\n        # Support network-path reference (see #16753) - RSS requires a protocol\n        url = '%s:%s' % (protocol, url)\n    elif not url.startswith(('http://', 'https://', 'mailto:')):\n        url = iri_to_uri('%s://%s%s' % (protocol, domain, url))\n    return url\n\n# lines 35-48\n    def __call__(self, request, *args, **kwargs):\n        try:\n            obj = self.get_object(request, *args, **kwargs)\n        except ObjectDoesNotExist:\n            raise Http404('Feed object does not exist.')\n        feedgen = self.get_feed(obj, request)\n        response = HttpResponse(content_type=feedgen.content_type)\n        if hasattr(self, 'item_pubdate') or hasattr(self, 'item_updateddate'):\n            # if item_pubdate or item_updateddate is defined for the feed, set\n            # header so as ConditionalGetMiddleware is able to send 304 NOT MODIFIED\n            response['Last-Modified'] = http_date(\n                timegm(feedgen.latest_post_date().utctimetuple()))\n        feedgen.write(response, 'utf-8')\n        return response\n\n# lines 50-52\n    def item_title(self, item):\n        # Titles should be double escaped by default (see #6533)\n        return escape(str(item))"
+    },
+    {
+      "rank": 4,
+      "path": "django/template/defaulttags.py",
+      "score": 0.0078486,
+      "snippet": "# lines 32-33\n    def __init__(self, setting, nodelist):\n        self.setting, self.nodelist = setting, nodelist\n\n# lines 35-43\n    def render(self, context):\n        old_setting = context.autoescape\n        context.autoescape = self.setting\n        output = self.nodelist.render(context)\n        context.autoescape = old_setting\n        if self.setting:\n            return mark_safe(output)\n        else:\n            return output\n\n# lines 47-48\n    def render(self, context):\n        return ''"
+    },
+    {
+      "rank": 5,
+      "path": "django/template/loader_tags.py",
+      "score": 0.00665317,
+      "snippet": "# lines 17-19\n    def __init__(self):\n        # Dictionary of FIFO queues.\n        self.blocks = defaultdict(list)\n\n# lines 21-23\n    def add_blocks(self, blocks):\n        for name, block in blocks.items():\n            self.blocks[name].insert(0, block)\n\n# lines 25-29\n    def pop(self, name):\n        try:\n            return self.blocks[name].pop()\n        except IndexError:\n            return None"
+    },
+    {
+      "rank": 6,
+      "path": "django/test/testcases.py",
+      "score": 0.00655773,
+      "snippet": "# lines 50-59\ndef to_list(value):\n    \"\"\"\n    Put value into a list if it's not already one. Return an empty list if\n    value is None.\n    \"\"\"\n    if value is None:\n        value = []\n    elif not isinstance(value, list):\n        value = [value]\n    return value\n\n# lines 62-68\ndef assert_and_parse_html(self, html, user_msg, msg):\n    try:\n        dom = parse_html(html)\n    except HTMLParseError as e:\n        standardMsg = '%s\\n%s' % (msg, e)\n        self.fail(self._formatMessage(user_msg, standardMsg))\n    return dom\n\n# lines 72-75\n    def __init__(self, test_case, num, connection):\n        self.test_case = test_case\n        self.num = num\n        super().__init__(connection)"
+    },
+    {
+      "rank": 7,
+      "path": "django/db/migrations/state.py",
+      "score": 0.00590212,
+      "snippet": "# lines 18-23\ndef _get_app_label_and_model_name(model, app_label=''):\n    if isinstance(model, str):\n        split = model.split('.', 1)\n        return tuple(split) if len(split) == 2 else (app_label, split[0])\n    else:\n        return model._meta.app_label, model._meta.model_name\n\n# lines 26-42\ndef _get_related_models(m):\n    \"\"\"Return all models that have a direct relationship to the given model.\"\"\"\n    related_models = [\n        subclass for subclass in m.__subclasses__()\n        if issubclass(subclass, models.Model)\n    ]\n    related_fields_models = set()\n    for f in m._meta.get_fields(include_parents=True, include_hidden=True):\n        if f.is_relation and f.related_model is not None and not isinstance(f.related_model, str):\n            related_fields_models.add(f.model)\n            related_models.append(f.related_model)\n    # Reverse accessors of foreign keys to proxy models are attached to their\n    # concrete proxied model.\n    opts = m._meta\n    if opts.proxy and m in related_fields_models:\n        related_models.append(opts.concrete_model)\n    return related_models\n\n# lines 45-53\ndef get_related_models_tuples(model):\n    \"\"\"\n    Return a list of typical (app_label, model_name) tuples for all related\n    models for the given model.\n    \"\"\"\n    return {\n        (rel_mod._meta.app_label, rel_mod._meta.model_name)\n        for rel_mod in _get_related_models(model)\n    }"
+    },
+    {
+      "rank": 8,
+      "path": "django/utils/translation/trans_real.py",
+      "score": 0.00585153,
+      "snippet": "# lines 50-58\ndef reset_cache(**kwargs):\n    \"\"\"\n    Reset global state when LANGUAGES setting has been changed, as some\n    languages should no longer be accepted.\n    \"\"\"\n    if kwargs['setting'] in ('LANGUAGES', 'LANGUAGE_CODE'):\n        check_for_language.cache_clear()\n        get_languages.cache_clear()\n        get_supported_language_variant.cache_clear()\n\n# lines 66-68\n    def __init__(self, trans=None):\n        self._catalogs = [trans._catalog.copy()] if trans else [{}]\n        self._plurals = [trans.plural] if trans else [lambda n: int(n != 1)]\n\n# lines 70-76\n    def __getitem__(self, key):\n        for cat in self._catalogs:\n            try:\n                return cat[key]\n            except KeyError:\n                pass\n        raise KeyError(key)"
+    },
+    {
+      "rank": 9,
+      "path": "django/utils/translation/__init__.py",
+      "score": 0.00583745,
+      "snippet": "# lines 55-65\n    def __getattr__(self, real_name):\n        from django.conf import settings\n        if settings.USE_I18N:\n            from django.utils.translation import trans_real as trans\n            from django.utils.translation.reloader import watch_for_translation_changes, translation_file_changed\n            autoreload_started.connect(watch_for_translation_changes, dispatch_uid='translation_file_changed')\n            file_changed.connect(translation_file_changed, dispatch_uid='translation_file_changed')\n        else:\n            from django.utils.translation import trans_null as trans\n        setattr(self, real_name, getattr(trans, real_name))\n        return getattr(trans, real_name)\n\n# lines 74-75\ndef gettext_noop(message):\n    return _trans.gettext_noop(message)\n\n# lines 78-88\ndef ugettext_noop(message):\n    \"\"\"\n    A legacy compatibility wrapper for Unicode handling on Python 2.\n    Alias of gettext_noop() since Django 2.0.\n    \"\"\"\n    warnings.warn(\n        'django.utils.translation.ugettext_noop() is deprecated in favor of '\n        'django.utils.translation.gettext_noop().',\n        RemovedInDjango40Warning, stacklevel=2,\n    )\n    return gettext_noop(message)"
+    },
+    {
+      "rank": 10,
+      "path": "django/core/handlers/asgi.py",
+      "score": 0.00511427,
+      "snippet": "# lines 31-96\n    def __init__(self, scope, body_file):\n        self.scope = scope\n        self._post_parse_error = False\n        self._read_started = False\n        self.resolver_match = None\n        self.script_name = self.scope.get('root_path', '')\n        if self.script_name and scope['path'].startswith(self.script_name):\n            # TODO: Better is-prefix checking, slash handling?\n            self.path_info = scope['path'][len(self.script_name):]\n        else:\n            self.path_info = scope['path']\n        # The Django path is different from ASGI scope path args, it should\n        # combine with script name.\n        if self.script_name:\n            self.path = '%s/%s' % (\n                self.script_name.rstrip('/'),\n                self.path_info.replace('/', '', 1),\n            )\n        else:\n            self.path = scope['path']\n        # HTTP basics.\n        self.method = self.scope['method'].upper()\n        # Ensure query string is encoded correctly.\n        query_string = self.scope.get('query_string', '')\n        if isinstance(query_string, bytes):\n            query_string = query_string.decode()\n        self.META = {\n            'REQUEST_METHOD': self.method,\n            'QUER\n\n# lines 99-100\n    def GET(self):\n        return QueryDict(self.META['QUERY_STRING'])\n\n# lines 102-103\n    def _get_scheme(self):\n        return self.scope.get('scheme') or super()._get_scheme()"
+    }
+  ],
+  "ranked_files": [
+    {
+      "rank": 1,
+      "path": "django/core/management/templates.py",
+      "score": 0.00971513
+    },
+    {
+      "rank": 2,
+      "path": "django/templatetags/i18n.py",
+      "score": 0.00858717
+    },
+    {
+      "rank": 3,
+      "path": "django/contrib/syndication/views.py",
+      "score": 0.00792315
+    },
+    {
+      "rank": 4,
+      "path": "django/template/defaulttags.py",
+      "score": 0.0078486
+    },
+    {
+      "rank": 5,
+      "path": "django/templatetags/i18n.py",
+      "score": 0.00727594
+    },
+    {
+      "rank": 6,
+      "path": "django/templatetags/i18n.py",
+      "score": 0.00704867
+    },
+    {
+      "rank": 7,
+      "path": "django/templatetags/i18n.py",
+      "score": 0.0070386
+    },
+    {
+      "rank": 8,
+      "path": "django/templatetags/i18n.py",
+      "score": 0.00680576
+    },
+    {
+      "rank": 9,
+      "path": "django/template/loader_tags.py",
+      "score": 0.00665317
+    },
+    {
+      "rank": 10,
+      "path": "django/template/defaulttags.py",
+      "score": 0.00657863
+    },
+    {
+      "rank": 11,
+      "path": "django/test/testcases.py",
+      "score": 0.00655773
+    },
+    {
+      "rank": 12,
+      "path": "django/template/defaulttags.py",
+      "score": 0.00638981
+    },
+    {
+      "rank": 13,
+      "path": "django/core/management/templates.py",
+      "score": 0.00622966
+    },
+    {
+      "rank": 14,
+      "path": "django/db/migrations/state.py",
+      "score": 0.00590212
+    },
+    {
+      "rank": 15,
+      "path": "django/utils/translation/trans_real.py",
+      "score": 0.00585153
+    },
+    {
+      "rank": 16,
+      "path": "django/utils/translation/__init__.py",
+      "score": 0.00583745
+    },
+    {
+      "rank": 17,
+      "path": "django/template/defaulttags.py",
+      "score": 0.00564346
+    },
+    {
+      "rank": 18,
+      "path": "django/utils/translation/__init__.py",
+      "score": 0.00514539
+    },
+    {
+      "rank": 19,
+      "path": "django/core/handlers/asgi.py",
+      "score": 0.00511427
+    },
+    {
+      "rank": 20,
+      "path": "django/test/testcases.py",
+      "score": 0.00510026
+    },
+    {
+      "rank": 21,
+      "path": "tests/runtests.py",
+      "score": 0.00255013
+    },
+    {
+      "rank": 22,
+      "path": "tests/fixtures/tests.py",
+      "score": 0.001275065
+    },
+    {
+      "rank": 23,
+      "path": "django/db/models/fields/related_descriptors.py",
+      "score": 0.0
+    },
+    {
+      "rank": 24,
+      "path": "django/template/defaultfilters.py",
+      "score": 0.0
+    },
+    {
+      "rank": 25,
+      "path": "django/template/base.py",
+      "score": 0.0
+    }
+  ],
+  "ranked_paths": [
+    "django/core/management/templates.py",
+    "django/templatetags/i18n.py",
+    "django/contrib/syndication/views.py",
+    "django/template/defaulttags.py",
+    "django/template/loader_tags.py",
+    "django/test/testcases.py",
+    "django/db/migrations/state.py",
+    "django/utils/translation/trans_real.py",
+    "django/utils/translation/__init__.py",
+    "django/core/handlers/asgi.py",
+    "tests/runtests.py",
+    "tests/fixtures/tests.py",
+    "django/db/models/fields/related_descriptors.py",
+    "django/template/defaultfilters.py",
+    "django/template/base.py"
+  ],
+  "delivered_evidence": [
+    {
+      "path": "django/core/management/templates.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/management/templates.py:TemplateCommand.handle",
+      "qualified_name": "TemplateCommand.handle",
+      "parent_class": "TemplateCommand",
+      "parent_module": "django.core.management.templates",
+      "start_line": 58,
+      "end_line": 183,
+      "signature": "def handle(self, app_or_project, name, target=None, **options)",
+      "snippet": "    def handle(self, app_or_project, name, target=None, **options):\n        self.app_or_project = app_or_project\n        self.a_or_an = 'an' if app_or_project == 'app' else 'a'\n        self.paths_to_remove = []\n        self.verbosity = options['verbosity']\n\n        self.validate_name(name)\n\n        # if some directory is given, make sure it's nicely expanded\n        if target is None:\n            top_dir = os.path.join(os.getcwd(), name)\n            try:\n                os.makedirs(top_dir)\n            except FileExistsError:\n                raise CommandError(\"'%s' already exists\" % top_dir)\n            except OSError as e:\n                raise CommandError(e)\n        else:\n            if app_or_project == 'app':\n                self.validate_name(os.path.basename(target), 'directory')\n            top_dir = os.path.abspath(os.path.expanduser(target))\n            if not os.path.exists(top_dir):\n                raise CommandError(\"Destination directory '%s' does not \"\n                                   \"exist, please create it first.\" % top_dir)\n\n        extensions = tuple(handle_extensions(options['extensions']))\n        extra_files = []\n        for file in options['files']:\n            extra_files.extend(map(lambda x: x.strip(), file.split(',')))\n        if self.verbosity >= 2:\n            self.stdout.write(\n                'Rendering %s template files with extensions: %s'\n                % (app_or_project, ', '.join(extensions))\n            )\n            self.stdout.write(\n                'Rendering %s template files with filenames: %s'\n                % (app_or_project, ', '.join(extra_files))\n            )\n        base_name = '%s_name' % app_or_project\n        base_subdir = '%s_template' % app_or_project\n        base_directory = '%s_directory' % app_or_project\n        camel_case_name = 'camel_case_%s_name' % app_or_project\n        camel_case_value = ''.join(x for x in name.title() if x != '_')\n\n        context = Context({\n            **options,\n            base_name: name,\n            base_directory: top_dir,\n            camel_case_name: camel_case_value,\n            'docs_version': get_docs_version(),\n            'django_version': django.__version__,\n        }, autoescape=False)\n\n        # Setup a stub settings environment for template rendering\n        if not settings.configured:\n            settings.configure()\n            django.setup()\n\n        tem",
+      "relations": [
+        "calls validate_name",
+        "calls tuple",
+        "calls join",
+        "calls Context",
+        "calls handle_template",
+        "calls walk",
+        "calls abspath",
+        "calls handle_extensions"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 16.568678,
+        "dense": 0.0,
+        "symbol": 9.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 43.75
+      },
+      "ranks": {
+        "bm25": 3,
+        "dense": null,
+        "symbol": 5,
+        "path": null,
+        "test": null,
+        "graph": 1
+      },
+      "final_score": 0.00971513,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/templatetags/i18n.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:language",
+      "qualified_name": "language",
+      "parent_class": null,
+      "parent_module": "django.templatetags.i18n",
+      "start_line": 537,
+      "end_line": 553,
+      "signature": "def language(parser, token)",
+      "snippet": "def language(parser, token):\n    \"\"\"\n    Enable the given language just for this block.\n\n    Usage::\n\n        {% language \"de\" %}\n            This is {{ bar }} and {{ boo }}.\n        {% endlanguage %}\n    \"\"\"\n    bits = token.split_contents()\n    if len(bits) != 2:\n        raise TemplateSyntaxError(\"'%s' takes one argument (language)\" % bits[0])\n    language = parser.compile_filter(bits[1])\n    nodelist = parser.parse(('endlanguage',))\n    parser.delete_first_token()\n    return LanguageNode(nodelist, language)",
+      "relations": [
+        "calls split_contents",
+        "calls compile_filter",
+        "calls parse",
+        "calls delete_first_token",
+        "calls LanguageNode",
+        "calls len",
+        "calls TemplateSyntaxError"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 14.219696,
+        "dense": 0.0,
+        "symbol": 7.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 23.0
+      },
+      "ranks": {
+        "bm25": 5,
+        "dense": null,
+        "symbol": 29,
+        "path": null,
+        "test": null,
+        "graph": 6
+      },
+      "final_score": 0.00858717,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/contrib/syndication/views.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/contrib/syndication/views.py:Feed.get_feed",
+      "qualified_name": "Feed.get_feed",
+      "parent_class": "Feed",
+      "parent_module": "django.contrib.syndication.views",
+      "start_line": 123,
+      "end_line": 219,
+      "signature": "def get_feed(self, obj, request)",
+      "snippet": "    def get_feed(self, obj, request):\n        \"\"\"\n        Return a feedgenerator.DefaultFeed object, fully populated, for\n        this feed. Raise FeedDoesNotExist for invalid parameters.\n        \"\"\"\n        current_site = get_current_site(request)\n\n        link = self._get_dynamic_attr('link', obj)\n        link = add_domain(current_site.domain, link, request.is_secure())\n\n        feed = self.feed_type(\n            title=self._get_dynamic_attr('title', obj),\n            subtitle=self._get_dynamic_attr('subtitle', obj),\n            link=link,\n            description=self._get_dynamic_attr('description', obj),\n            language=self.language or get_language(),\n            feed_url=add_domain(\n                current_site.domain,\n                self._get_dynamic_attr('feed_url', obj) or request.path,\n                request.is_secure(),\n            ),\n            author_name=self._get_dynamic_attr('author_name', obj),\n            author_link=self._get_dynamic_attr('author_link', obj),\n            author_email=self._get_dynamic_attr('author_email', obj),\n            categories=self._get_dynamic_attr('categories', obj),\n            feed_copyright=self._get_dynamic_attr('feed_copyright', obj),\n            feed_guid=self._get_dynamic_attr('feed_guid', obj),\n            ttl=self._get_dynamic_attr('ttl', obj),\n            **self.feed_extra_kwargs(obj)\n        )\n\n        title_tmp = None\n        if self.title_template is not None:\n            try:\n                title_tmp = loader.get_template(self.title_template)\n            except TemplateDoesNotExist:\n                pass\n\n        description_tmp = None\n        if self.description_template is not None:\n            try:\n                description_tmp = loader.get_template(self.description_template)\n            except TemplateDoesNotExist:\n                pass\n\n        for item in self._get_dynamic_attr('items', obj):\n            context = self.get_context_data(item=item, site=current_site,\n                                            obj=obj, request=request)\n            if title_tmp is not None:\n                title = title_tmp.render(context, request)\n            else:\n                title = self._get_dynamic_attr('item_title', item)\n            if description_tmp is not None:\n                description = description_tmp.render(context, request)\n            else:\n                description = self._get_dyn",
+      "relations": [
+        "calls get_current_site",
+        "calls _get_dynamic_attr",
+        "calls add_domain",
+        "calls feed_type",
+        "calls is_secure",
+        "calls get_context_data",
+        "calls get_default_timezone",
+        "calls add_item"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 13.638392,
+        "dense": 0.0,
+        "symbol": 6.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 16.0
+      },
+      "ranks": {
+        "bm25": 8,
+        "dense": null,
+        "symbol": 34,
+        "path": null,
+        "test": null,
+        "graph": 24
+      },
+      "final_score": 0.00792315,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/template/defaulttags.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/defaulttags.py:do_ifequal",
+      "qualified_name": "do_ifequal",
+      "parent_class": null,
+      "parent_module": "django.template.defaulttags",
+      "start_line": 822,
+      "end_line": 836,
+      "signature": "def do_ifequal(parser, token, negate)",
+      "snippet": "def do_ifequal(parser, token, negate):\n    bits = list(token.split_contents())\n    if len(bits) != 3:\n        raise TemplateSyntaxError(\"%r takes two arguments\" % bits[0])\n    end_tag = 'end' + bits[0]\n    nodelist_true = parser.parse(('else', end_tag))\n    token = parser.next_token()\n    if token.contents == 'else':\n        nodelist_false = parser.parse((end_tag,))\n        parser.delete_first_token()\n    else:\n        nodelist_false = NodeList()\n    val1 = parser.compile_filter(bits[1])\n    val2 = parser.compile_filter(bits[2])\n    return IfEqualNode(val1, val2, nodelist_true, nodelist_false, negate)",
+      "relations": [
+        "calls list",
+        "calls parse",
+        "calls next_token",
+        "calls compile_filter",
+        "calls IfEqualNode",
+        "calls split_contents",
+        "calls len",
+        "calls TemplateSyntaxError"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 15.053919,
+        "dense": 0.0,
+        "symbol": 5.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 28.75
+      },
+      "ranks": {
+        "bm25": 4,
+        "dense": null,
+        "symbol": 135,
+        "path": null,
+        "test": null,
+        "graph": 2
+      },
+      "final_score": 0.0078486,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/templatetags/i18n.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_language_info",
+      "qualified_name": "do_get_language_info",
+      "parent_class": null,
+      "parent_module": "django.templatetags.i18n",
+      "start_line": 213,
+      "end_line": 230,
+      "signature": "def do_get_language_info(parser, token)",
+      "snippet": "def do_get_language_info(parser, token):\n    \"\"\"\n    Store the language information dictionary for the given language code in a\n    context variable.\n\n    Usage::\n\n        {% get_language_info for LANGUAGE_CODE as l %}\n        {{ l.code }}\n        {{ l.name }}\n        {{ l.name_translated }}\n        {{ l.name_local }}\n        {{ l.bidi|yesno:\"bi-directional,uni-directional\" }}\n    \"\"\"\n    args = token.split_contents()\n    if len(args) != 5 or args[1] != 'for' or args[3] != 'as':\n        raise TemplateSyntaxError(\"'%s' requires 'for string as variable' (got %r)\" % (args[0], args[1:]))\n    return GetLanguageInfoNode(parser.compile_filter(args[2]), args[4])",
+      "relations": [
+        "calls tag",
+        "calls split_contents",
+        "calls GetLanguageInfoNode",
+        "calls TemplateSyntaxError",
+        "calls compile_filter",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 10.468005,
+        "dense": 0.0,
+        "symbol": 7.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 18.25
+      },
+      "ranks": {
+        "bm25": 27,
+        "dense": null,
+        "symbol": 27,
+        "path": null,
+        "test": null,
+        "graph": 14
+      },
+      "final_score": 0.00727594,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/templatetags/i18n.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/templatetags/i18n.py:do_get_current_language",
+      "qualified_name": "do_get_current_language",
+      "parent_class": null,
+      "parent_module": "django.templatetags.i18n",
+      "start_line": 280,
+      "end_line": 295,
+      "signature": "def do_get_current_language(parser, token)",
+      "snippet": "def do_get_current_language(parser, token):\n    \"\"\"\n    Store the current language in the context.\n\n    Usage::\n\n        {% get_current_language as language %}\n\n    This fetches the currently active language and puts its value into the\n    ``language`` context variable.\n    \"\"\"\n    # token.split_contents() isn't useful here because this tag doesn't accept variable as arguments\n    args = token.contents.split()\n    if len(args) != 3 or args[1] != 'as':\n        raise TemplateSyntaxError(\"'get_current_language' requires 'as variable' (got %r)\" % args)\n    return GetCurrentLanguageNode(args[2])",
+      "relations": [
+        "calls tag",
+        "calls split",
+        "calls GetCurrentLanguageNode",
+        "calls TemplateSyntaxError",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 10.856797,
+        "dense": 0.0,
+        "symbol": 7.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 11.25
+      },
+      "ranks": {
+        "bm25": 24,
+        "dense": null,
+        "symbol": 25,
+        "path": null,
+        "test": null,
+        "graph": 45
+      },
+      "final_score": 0.00704867,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/template/loader_tags.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/template/loader_tags.py:do_extends",
+      "qualified_name": "do_extends",
+      "parent_class": null,
+      "parent_module": "django.template.loader_tags",
+      "start_line": 255,
+      "end_line": 273,
+      "signature": "def do_extends(parser, token)",
+      "snippet": "def do_extends(parser, token):\n    \"\"\"\n    Signal that this template extends a parent template.\n\n    This tag may be used in two ways: ``{% extends \"base\" %}`` (with quotes)\n    uses the literal value \"base\" as the name of the parent template to extend,\n    or ``{% extends variable %}`` uses the value of ``variable`` as either the\n    name of the parent template to extend (if it evaluates to a string) or as\n    the parent template itself (if it evaluates to a Template object).\n    \"\"\"\n    bits = token.split_contents()\n    if len(bits) != 2:\n        raise TemplateSyntaxError(\"'%s' takes one argument\" % bits[0])\n    bits[1] = construct_relative_path(parser.origin.template_name, bits[1])\n    parent_name = parser.compile_filter(bits[1])\n    nodelist = parser.parse()\n    if nodelist.get_nodes_by_type(ExtendsNode):\n        raise TemplateSyntaxError(\"'%s' cannot appear more than once in the same template\" % bits[0])\n    return ExtendsNode(nodelist, parent_name)",
+      "relations": [
+        "calls tag",
+        "calls split_contents",
+        "calls construct_relative_path",
+        "calls compile_filter",
+        "calls parse",
+        "calls get_nodes_by_type",
+        "calls ExtendsNode",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 13.893899,
+        "dense": 0.0,
+        "symbol": 2.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 24.0
+      },
+      "ranks": {
+        "bm25": 7,
+        "dense": null,
+        "symbol": 1019,
+        "path": null,
+        "test": null,
+        "graph": 4
+      },
+      "final_score": 0.00665317,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/test/testcases.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/test/testcases.py:TestCase.setUpClass",
+      "qualified_name": "TestCase.setUpClass",
+      "parent_class": "TestCase",
+      "parent_module": "django.test.testcases",
+      "start_line": 1108,
+      "end_line": 1127,
+      "signature": "def setUpClass(cls)",
+      "snippet": "    def setUpClass(cls):\n        super().setUpClass()\n        if not cls._databases_support_transactions():\n            return\n        cls.cls_atomics = cls._enter_atomics()\n\n        if cls.fixtures:\n            for db_name in cls._databases_names(include_mirrors=False):\n                try:\n                    call_command('loaddata', *cls.fixtures, **{'verbosity': 0, 'database': db_name})\n                except Exception:\n                    cls._rollback_atomics(cls.cls_atomics)\n                    cls._remove_databases_failures()\n                    raise\n        try:\n            cls.setUpTestData()\n        except Exception:\n            cls._rollback_atomics(cls.cls_atomics)\n            cls._remove_databases_failures()\n            raise",
+      "relations": [
+        "calls setUpClass",
+        "calls _enter_atomics",
+        "calls _databases_support_transactions",
+        "calls _databases_names",
+        "calls setUpTestData",
+        "calls super",
+        "calls _rollback_atomics",
+        "calls _remove_databases_failures"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 11.634393,
+        "dense": 0.0,
+        "symbol": 7.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 3.0
+      },
+      "ranks": {
+        "bm25": 14,
+        "dense": null,
+        "symbol": 30,
+        "path": null,
+        "test": null,
+        "graph": 763
+      },
+      "final_score": 0.00655773,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/db/migrations/state.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/db/migrations/state.py:ProjectState.remove_model",
+      "qualified_name": "ProjectState.remove_model",
+      "parent_class": "ProjectState",
+      "parent_module": "django.db.migrations.state",
+      "start_line": 97,
+      "end_line": 103,
+      "signature": "def remove_model(self, app_label, model_name)",
+      "snippet": "    def remove_model(self, app_label, model_name):\n        del self.models[app_label, model_name]\n        if 'apps' in self.__dict__:  # hasattr would cache the property\n            self.apps.unregister_model(app_label, model_name)\n            # Need to do this explicitly since unregister_model() doesn't clear\n            # the cache automatically (#24513)\n            self.apps.clear_cache()",
+      "relations": [
+        "calls unregister_model",
+        "calls clear_cache"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 11.035957,
+        "dense": 0.0,
+        "symbol": 6.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 0.25
+      },
+      "ranks": {
+        "bm25": 20,
+        "dense": null,
+        "symbol": 41,
+        "path": null,
+        "test": null,
+        "graph": 3516
+      },
+      "final_score": 0.00590212,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/utils/translation/trans_real.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/trans_real.py:get_language_from_request",
+      "qualified_name": "get_language_from_request",
+      "parent_class": null,
+      "parent_module": "django.utils.translation.trans_real",
+      "start_line": 515,
+      "end_line": 555,
+      "signature": "def get_language_from_request(request, check_path=False)",
+      "snippet": "def get_language_from_request(request, check_path=False):\n    \"\"\"\n    Analyze the request to find what language the user wants the system to\n    show. Only languages listed in settings.LANGUAGES are taken into account.\n    If the user requests a sublanguage where we have a main language, we send\n    out the main language.\n\n    If check_path is True, the URL path prefix will be checked for a language\n    code, otherwise this is skipped for backwards compatibility.\n    \"\"\"\n    if check_path:\n        lang_code = get_language_from_path(request.path_info)\n        if lang_code is not None:\n            return lang_code\n\n    lang_code = request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME)\n    if lang_code is not None and lang_code in get_languages() and check_for_language(lang_code):\n        return lang_code\n\n    try:\n        return get_supported_language_variant(lang_code)\n    except LookupError:\n        pass\n\n    accept = request.META.get('HTTP_ACCEPT_LANGUAGE', '')\n    for accept_lang, unused in parse_accept_lang_header(accept):\n        if accept_lang == '*':\n            break\n\n        if not language_code_re.search(accept_lang):\n            continue\n\n        try:\n            return get_supported_language_variant(accept_lang)\n        except LookupError:\n            continue\n\n    try:\n        return get_supported_language_variant(settings.LANGUAGE_CODE)\n    except LookupError:\n        return settings.LANGUAGE_CODE",
+      "relations": [
+        "calls get",
+        "calls parse_accept_lang_header",
+        "calls get_language_from_path",
+        "calls check_for_language",
+        "calls get_supported_language_variant",
+        "calls get_languages",
+        "calls search"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 8.271909,
+        "dense": 0.0,
+        "symbol": 10.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 9.75
+      },
+      "ranks": {
+        "bm25": 107,
+        "dense": null,
+        "symbol": 4,
+        "path": null,
+        "test": null,
+        "graph": 67
+      },
+      "final_score": 0.00585153,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/utils/translation/__init__.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/utils/translation/__init__.py:round_away_from_one",
+      "qualified_name": "round_away_from_one",
+      "parent_class": null,
+      "parent_module": "django.utils.translation.__init__",
+      "start_line": 338,
+      "end_line": 339,
+      "signature": "def round_away_from_one(value)",
+      "snippet": "def round_away_from_one(value):\n    return int(Decimal(value - 1).quantize(Decimal('0'), rounding=ROUND_UP)) + 1",
+      "relations": [
+        "calls int",
+        "calls quantize",
+        "calls Decimal"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 11.117749,
+        "dense": 0.0,
+        "symbol": 6.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 0.5
+      },
+      "ranks": {
+        "bm25": 19,
+        "dense": null,
+        "symbol": 47,
+        "path": null,
+        "test": null,
+        "graph": 3456
+      },
+      "final_score": 0.00583745,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "django/core/handlers/asgi.py",
+      "function_id": "django/django@ccb1cfb64e919e163c51995ed99bff3c92d7d006:django/core/handlers/asgi.py:ASGIHandler.chunk_bytes",
+      "qualified_name": "ASGIHandler.chunk_bytes",
+      "parent_class": "ASGIHandler",
+      "parent_module": "django.core.handlers.asgi",
+      "start_line": 265,
+      "end_line": 279,
+      "signature": "def chunk_bytes(cls, data)",
+      "snippet": "    def chunk_bytes(cls, data):\n        \"\"\"\n        Chunks some data up so it can be sent in reasonable size messages.\n        Yields (chunk, last_chunk) tuples.\n        \"\"\"\n        position = 0\n        if not data:\n            yield data, True\n            return\n        while position < len(data):\n            yield (\n                data[position:position + cls.chunk_size],\n                (position + cls.chunk_size) >= len(data),\n            )\n            position += cls.chunk_size",
+      "relations": [
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 11.91362,
+        "dense": 0.0,
+        "symbol": 3.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 5.0
+      },
+      "ranks": {
+        "bm25": 11,
+        "dense": null,
+        "symbol": 303,
+        "path": null,
+        "test": null,
+        "graph": 409
+      },
+      "final_score": 0.00511427,
+      "evidence_kind": "function"
+    }
+  ],
+  "metadata": {
+    "weights": {
+      "bm25": 0.3,
+      "dense": 0.25,
+      "symbol": 0.2,
+      "path": 0.1,
+      "graph": 0.1,
+      "test": 0.02,
+      "rerank": 0.05,
+      "rrf_k": 60,
+      "file_candidates": 50,
+      "function_candidates": 20,
+      "dense_files": 12,
+      "dense_functions_per_file": 12,
+      "dense_function_limit": 96,
+      "test_candidates": 3,
+      "graph_hops": 1
+    },
+    "files_considered": 58,
+    "coarse_file_ranking": false,
+    "functions_considered": 24542,
+    "signal_candidates": {
+      "bm25": 1542,
+      "dense": 0,
+      "symbol": 1128,
+      "path": 26,
+      "test": 134,
+      "graph": 3638
+    },
+    "function_dense": {
+      "mode": "file_proxy",
+      "reason": "bounded function embeddings did not improve dev localization",
+      "status": "no_version_scoped_dense_rows"
+    }
+  },
+  "provenance": {
+    "manifest_sha256": "e522d78098bceb29afd9fe83e4add7c0e5d222e8440209a48c0cd337036a5af3",
+    "function_index_sha256": "5700a91b20a5ddfc84582cda1da33473614fb92d98f51ae5adc8d844cd6ee93e",
+    "dense_matrix_sha256": "f1947aab217723120caa7b6f68d28689297c023b56e6ec2fb5c13c55dee315ef",
+    "model": "/home/three/ir-work/models/SweRankEmbed-Small",
+    "sequence_length": 256
+  },
+  "timing": {
+    "total_seconds": 8.788
+  }
+}

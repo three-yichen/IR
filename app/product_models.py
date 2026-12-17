@@ -7,7 +7,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 
-Method = Literal["A", "B", "C", "D", "E"]
+Method = Literal["A", "B", "C", "D", "E", "D+"]
 
 
 class RegisterProjectRequest(BaseModel):
@@ -23,7 +23,7 @@ class IndexRequest(BaseModel):
 class SearchRequest(BaseModel):
     project_id: str = Field(min_length=1)
     query: str = Field(min_length=2)
-    method: Method = "D"
+    method: Method = "D+"
     revision: str = "HEAD"
     top_k: int = Field(default=10, ge=1, le=50)
     include_functions: bool = True
@@ -32,7 +32,7 @@ class SearchRequest(BaseModel):
 
 class RepairRequest(BaseModel):
     issue: str = Field(min_length=5)
-    method: Method = "D"
+    method: Method = "D+"
     revision: str = "HEAD"
     test_command: str | None = None
     test_python_path: str | None = None

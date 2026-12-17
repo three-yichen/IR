@@ -2,7 +2,7 @@
   "name": "codeir-intelligent-code-retrieval-repair",
   "displayName": "CodeIR — Intelligent Code Retrieval & Repair",
   "description": "Version-aware code search, Codex repair, real test verification, and safe patch review for Python Git projects.",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "publisher": "codeir",
   "license": "MIT",
   "engines": {
@@ -150,9 +150,10 @@
             "B",
             "C",
             "D",
-            "E"
+            "E",
+            "D+"
           ],
-          "default": "D",
+          "default": "D+",
           "description": "Default retrieval/repair strategy."
         },
         "codeir.test.command": {

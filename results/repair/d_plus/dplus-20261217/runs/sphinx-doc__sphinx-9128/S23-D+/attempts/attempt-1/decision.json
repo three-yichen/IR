@@ -1,0 +1,15 @@
+{
+  "attempt": 1,
+  "action": "REVISE_PATCH",
+  "should_retrieve": false,
+  "reason": "relevant evidence is present; fix the previous patch",
+  "attribution": {
+    "category": "PATCH_ERROR",
+    "confidence": 0.93,
+    "evidence": [
+      "patch changed 1 source file(s)",
+      "P2P regression: tests/test_domain_py.py::test_canonical_duplicated"
+    ],
+    "suggested_action": "revise the patch; the edit introduced a regression"
+  }
+}

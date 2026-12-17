@@ -101,7 +101,7 @@ class WorkbenchController {
                 project: this.project,
                 commits: this.commits,
                 trust: vscode.workspace.isTrusted,
-                defaultMethod: vscode.workspace.getConfiguration('codeir').get('defaultMethod', 'D'),
+                defaultMethod: vscode.workspace.getConfiguration('codeir').get('defaultMethod', 'D+'),
                 defaultTestCommand: defaultTestCommand(),
             } });
         void this.connect();
@@ -271,10 +271,10 @@ class WorkbenchController {
         const body = {
             project_id: this.project.project_id,
             query: String(message.query || ''),
-            method: String(message.method || 'D'),
+            method: String(message.method || 'D+'),
             revision: String(message.revision || 'HEAD'),
             top_k: Number(message.topK || 12),
-            include_functions: String(message.method || 'D') !== 'B',
+            include_functions: String(message.method || 'D+') !== 'B',
             context_budget_tokens: Number(message.contextBudgetTokens || 5000),
         };
         await this.post({ type: 'searchLoading', loading: true });
@@ -298,7 +298,7 @@ class WorkbenchController {
         const split = (value) => String(value || '').split(/[\n,]/).map(item => item.trim()).filter(Boolean);
         const body = {
             issue: String(message.issue || ''),
-            method: String(message.method || 'D'),
+            method: String(message.method || 'D+'),
             revision: String(message.revision || 'HEAD'),
             test_command: String(message.testCommand || '').trim() || null,
             test_python_path: String(message.testPythonPath || '').trim() || null,

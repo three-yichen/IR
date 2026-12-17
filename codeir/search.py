@@ -14,13 +14,14 @@ from codeir.indexing import DenseEncoder, IndexManager, LoadedIndex, index_manag
 from scripts.s23.experiment import ARM_DEFINITIONS
 from scripts.s23.hybrid import HybridWeights, hybrid_rank, path_ranking, rrf
 
-METHODS = ("A", "B", "C", "D", "E")
+METHODS = ("A", "B", "C", "D", "E", "D+")
 METHOD_LABELS = {
     "A": "A · Native Codex",
     "B": "B · File hybrid retrieval",
     "C": "C · File + function retrieval",
     "D": "D · Adaptive retrieval",
     "E": "E · Feedback retry",
+    "D+": "D+ · Selective adaptive",
 }
 METHOD_DESCRIPTIONS = {
     "A": "No retrieval evidence is injected. Codex explores the repository itself.",
@@ -28,6 +29,7 @@ METHOD_DESCRIPTIONS = {
     "C": "Rank functions jointly with files, symbols and code structure.",
     "D": "Route BM25/dense weights from issue evidence and retrieve again only when failure attribution requires it.",
     "E": "Use function-level initial evidence and test feedback on retry, without supplemental retrieval.",
+    "D+": "Use deduplicated function evidence, concise failure feedback, and one targeted retrieval only for a high-confidence evidence gap.",
 }
 
 
@@ -139,7 +141,7 @@ def search(
             qvec = _query_vector(query, dense_status.get("model"))
             scores = _cosine(index.dense_function_vectors, qvec)
             dense_scores = {fid: float(scores[lookup[fid]]) for fid in index.function_map if fid in lookup}
-        if method == "D":
+        if method in {"D", "D+"}:
             weights = HybridWeights(
                 bm25=0.60 * route.w_bm25, dense=0.50 * route.w_dense,
                 symbol=0.20, path=0.10, graph=0.10, test=0.02, rerank=0.05,
@@ -229,7 +231,14 @@ def evidence_pack(result: dict, *, token_budget: int = 5000) -> dict:
     selected_functions = []
     used_chars = sum(len(line) + 1 for line in lines)
     max_chars = max(1200, int(token_budget * 3.6))
-    for item in result.get("functions") or []:
+    functions = result.get("functions") or []
+    if result.get("method") == "D+":
+        functions = sorted(
+            functions,
+            key=lambda item: (-len(item.get("relations") or []), -float(item.get("final_score") or 0),
+                              item.get("path") or ""),
+        )
+    for item in functions:
         block = [
             f"## {item['path']} :: {item.get('qualified_name')} (lines {item.get('start_line')}-{item.get('end_line')})",
             f"Signature: {item.get('signature') or '(unavailable)'}",
@@ -244,8 +253,11 @@ def evidence_pack(result: dict, *, token_budget: int = 5000) -> dict:
         selected_functions.append(item)
         lines.extend(block)
         used_chars += len(text)
+    function_paths = {item.get("path") for item in selected_functions}
     if result.get("method") == "B" or not selected_functions:
         for item in result.get("files") or []:
+            if result.get("method") == "D+" and item.get("path") in function_paths:
+                continue
             block = [
                 f"## {item['path']} (around line {item.get('start_line', 1)})",
                 "```", item.get("snippet") or "", "```",
@@ -263,6 +275,45 @@ def evidence_pack(result: dict, *, token_budget: int = 5000) -> dict:
         "evidence": {"files": selected_files, "functions": selected_functions},
         "estimated_tokens": max(1, int(len(prompt) / 3.6)), "token_budget": token_budget,
         "truncated": len(selected_functions) < len(result.get("functions") or []) or len(selected_files) < len(result.get("files") or []),
+        "deduplicated_file_blocks": (len(function_paths & {
+            item.get("path") for item in (result.get("files") or [])
+        }) if result.get("method") == "D+" else 0),
+    }
+
+
+def merge_evidence_packs(first: dict, second: dict) -> dict:
+    """Append only genuinely new D+ evidence under the original prompt budget."""
+    existing_functions = set(first.get("functions") or [])
+    existing_paths = set(first.get("files") or [])
+    supplemental = []
+    for item in (second.get("evidence") or {}).get("functions") or []:
+        key = item.get("function_id")
+        if key and key not in existing_functions:
+            supplemental.append(item)
+            existing_functions.add(key)
+    blocks = []
+    used = len(first.get("prompt") or "")
+    max_chars = max(1200, int(int(first.get("token_budget") or 5000) * 3.6))
+    for item in supplemental:
+        block = "\n".join([
+            f"## {item.get('path')} :: {item.get('qualified_name')}",
+            f"Signature: {item.get('signature') or '(unavailable)'}",
+            "```python", str(item.get("code") or item.get("snippet") or "")[:12000], "```",
+        ])
+        if used + len(block) > max_chars:
+            break
+        blocks.append(block)
+        used += len(block)
+    prompt = first.get("prompt", "").rstrip()
+    if blocks:
+        prompt += "\n\n# New evidence from targeted retrieval\n" + "\n\n".join(blocks)
+    return {
+        **first, "prompt": prompt,
+        "files": list(dict.fromkeys([*existing_paths, *[item.get("path") for item in supplemental]])),
+        "functions": list(existing_functions),
+        "estimated_tokens": max(1, int(len(prompt) / 3.6)),
+        "supplemental": bool(blocks),
+        "supplemental_functions": [item.get("function_id") for item in supplemental],
     }
 
 
@@ -282,4 +333,4 @@ def _scope(index: LoadedIndex) -> dict:
 
 
 def _arm_name(method: str) -> str:
-    return f"S23-{method}"
+    return "S23-D+" if method == "D+" else f"S23-{method}"

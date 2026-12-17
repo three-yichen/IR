@@ -17,7 +17,8 @@ S23_D = "S23-D"
 S23_E = "S23-E"
 S23_F = "S23-F"
 S23_G = "S23-G"
-ARMS = (S23_A, S23_B, S23_C, S23_D, S23_E, S23_F, S23_G)
+S23_D_PLUS = "S23-D+"
+ARMS = (S23_A, S23_B, S23_C, S23_D, S23_E, S23_F, S23_G, S23_D_PLUS)
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,9 @@ ARM_DEFINITIONS = {
     S23_E: ArmDefinition(S23_E, "function", True, "never", True),
     S23_F: ArmDefinition(S23_F, "function", True, "fixed", True),
     S23_G: ArmDefinition(S23_G, "function", True, "adaptive", False),
+    # D+ is an additive, lightweight variant. The original 110-Arm definitions
+    # and results remain unchanged; D+ reuses the same retrieval and test stack.
+    S23_D_PLUS: ArmDefinition(S23_D_PLUS, "function", True, "selective", True),
 }
 
 

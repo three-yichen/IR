@@ -1,0 +1,77 @@
+{
+  "qid": "sphinx-doc__sphinx-7501",
+  "label": "S23-D+-a1",
+  "repo": "sphinx-doc/sphinx",
+  "modules": "tests/test_domain_std.py",
+  "command": [
+    "python",
+    "-m",
+    "pytest",
+    "tests/test_domain_std.py",
+    "-v",
+    "-p",
+    "no:cacheprovider",
+    "--tb=long"
+  ],
+  "image": "fb-sphinx39:latest",
+  "image_resolution": {
+    "requested": "fb-sphinx39:latest",
+    "resolved": "fb-sphinx39:latest",
+    "source": "pinned_environment",
+    "image_id": "sha256:de66812908c38c375c3cbd4b356a90b7be0afe838106cde4fd2623deb875507c",
+    "repo_digests": [
+      "fb-sphinx39@sha256:de66812908c38c375c3cbd4b356a90b7be0afe838106cde4fd2623deb875507c"
+    ]
+  },
+  "exit_code": 1,
+  "seconds": 27.46,
+  "timed_out": false,
+  "fail_to_pass": {
+    "tests/test_domain_std.py::test_glossary": "failed"
+  },
+  "pass_to_pass_ran": {
+    "tests/test_domain_std.py::test_process_doc_handle_figure_caption": "passed",
+    "tests/test_domain_std.py::test_process_doc_handle_table_title": "passed",
+    "tests/test_domain_std.py::test_get_full_qualified_name": "passed",
+    "tests/test_domain_std.py::test_glossary_warning": "passed",
+    "tests/test_domain_std.py::test_glossary_comment": "passed",
+    "tests/test_domain_std.py::test_glossary_comment2": "passed",
+    "tests/test_domain_std.py::test_glossary_sorted": "passed",
+    "tests/test_domain_std.py::test_glossary_alphanumeric": "passed",
+    "tests/test_domain_std.py::test_glossary_conflicted_labels": "passed",
+    "tests/test_domain_std.py::test_cmdoption": "passed",
+    "tests/test_domain_std.py::test_multiple_cmdoptions": "passed",
+    "tests/test_domain_std.py::test_disabled_docref": "passed"
+  },
+  "p2p_regressions": [],
+  "resolved_f2p": false,
+  "resolved": false,
+  "f2p_passed": 0,
+  "f2p_total": 1,
+  "p2p_ran": 12,
+  "log_path": "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-1/official/tests_S23-D+-a1.log",
+  "process": {
+    "command": [
+      "/home/three/ir-work/venvs/swerank/bin/python",
+      "-m",
+      "scripts.feedback.evaluate",
+      "--qid",
+      "sphinx-doc__sphinx-7501",
+      "--tree",
+      "/mnt/f/IR/.ir_agent_workspaces/sphinx-doc__sphinx-7501/S23-D+-a1-22cc3653ba8e4b18b60497fe94e194ac/repo",
+      "--base-tree",
+      "/mnt/f/IR/IR/.scratch/stage2_1_src/sphinx-doc__sphinx-7501",
+      "--label",
+      "S23-D+-a1",
+      "--out",
+      "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/sphinx-doc__sphinx-7501/S23-D+/attempts/attempt-1/official",
+      "--timeout",
+      "1200"
+    ],
+    "exit_code": 0,
+    "seconds": 32.41,
+    "stdout_tail": "{\n \"label\": \"S23-D+-a1\",\n \"exit_code\": 1,\n \"seconds\": 27.46,\n \"resolved\": false,\n \"resolved_f2p\": false,\n \"f2p_passed\": 0,\n \"f2p_total\": 1,\n \"p2p_ran\": 12\n}\nf2p: {\n \"tests/test_domain_std.py::test_glossary\": \"failed\"\n}\n",
+    "stderr_tail": "",
+    "timed_out": false
+  }
+}

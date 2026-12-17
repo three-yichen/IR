@@ -17,7 +17,8 @@ from codeir.indexing import IndexManager
 from codeir.patches import PatchError, PatchService
 from codeir.projects import ProjectRegistry
 from codeir.repair import RepairManager
-from codeir.search import evidence_pack, search
+from codeir.search import evidence_pack, merge_evidence_packs, search
+from scripts.s23.token_usage import api_equivalent_cost
 from codeir.tasks import SearchHistoryStore, TaskStore
 from codeir.server import create_app
 from codeir.workspace import capture_patch, prepare_workspace
@@ -84,6 +85,33 @@ def test_version_keyed_index_and_search(project: dict, tmp_path: Path):
     pack = evidence_pack(new, token_budget=1200)
     assert "a - b" in pack["prompt"]
     assert pack["files"]
+
+
+def test_d_plus_is_default_and_deduplicates_file_blocks(project: dict, tmp_path: Path):
+    projects = ProjectRegistry(tmp_path / "registry")
+    record = projects.register(str(project["root"]))
+    manager = IndexManager(projects=projects, data_dir=tmp_path / "indexes")
+    manager.start(record["project_id"], project["head"], include_dense=False)
+    _wait(manager, record["project_id"], project["head"])
+    index = manager.ensure(record["project_id"], project["head"])
+    result = search(index, "addition returns wrong result in add", "D+", top_k=5)
+    assert result["method_label"].startswith("D+")
+    pack = evidence_pack(result, token_budget=1600)
+    assert pack["files"]
+    assert all(not path.startswith("## ") for path in pack["files"])
+    merged = merge_evidence_packs(pack, pack)
+    assert merged["prompt"] == pack["prompt"]
+
+
+def test_api_equivalent_cost_uses_non_cached_input_and_preserves_missing():
+    usage = {"token_value_kind": "exact", "input_tokens": 1_000_000,
+             "cached_input_tokens": 800_000, "output_tokens": 10_000}
+    cost = api_equivalent_cost(usage)
+    assert cost["noncached_input_tokens"] == 200_000
+    assert cost["usd"] == 0.85
+    missing = api_equivalent_cost({"token_value_kind": "missing", "input_tokens": None,
+                                   "cached_input_tokens": None, "output_tokens": None})
+    assert missing["usd"] is None
 
 
 def test_worktree_is_explicit_and_stale(project: dict, tmp_path: Path):

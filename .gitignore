@@ -43,6 +43,7 @@ results/feedback/**/test_patch.diff
 results/feedback/**/codex_events.jsonl
 results/repair/**/test_patch.diff
 results/repair/**/codex_events.jsonl
+results/repair/**/testbed.tar.gz
 results/repair/**/repo/
 results/repair/**/eval_*/
 results/repair/*aborted*/

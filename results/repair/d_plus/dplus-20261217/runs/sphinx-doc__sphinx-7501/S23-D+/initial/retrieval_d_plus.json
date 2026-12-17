@@ -1,0 +1,2181 @@
+{
+  "schema_version": 1,
+  "qid": "sphinx-doc__sphinx-7501",
+  "method": "function",
+  "issue_sha256": "f1fd2adbe523a3931e8fd14454ccbd58bee0c5f91fe1ed6dc358f747c7a5b47d",
+  "prompt": "You are fixing a real bug in the Python repository at the current working directory.\n\n## Issue report\nglossary duplicate term with a different case\n**Describe the bug**\n```\nWarning, treated as error:\ndoc/glossary.rst:243:duplicate term description of mysql, other instance in glossary\n```\n\n**To Reproduce**\nSteps to reproduce the behavior:\n[.travis.yml#L168](https://github.com/phpmyadmin/phpmyadmin/blob/f7cc383674b7099190771b1db510c62bfbbf89a7/.travis.yml#L168)\n```\n$ git clone --depth 1 https://github.com/phpmyadmin/phpmyadmin.git\n$ cd doc\n$ pip install 'Sphinx'\n$ make html\n```\n\n**Expected behavior**\nMySQL != mysql term right ?\n\n**Your project**\nhttps://github.com/phpmyadmin/phpmyadmin/blame/master/doc/glossary.rst#L234\n\n\n**Environment info**\n- OS: Unix\n- Python version: 3.6\n- Sphinx version: 3.0.0\n\n**Additional context**\nDid occur some hours ago, maybe you just released the version\n\n- https://travis-ci.org/github/williamdes/phpmyadmintest/jobs/671352365#L328\n\n## File + function + relationship evidence\n### sphinx/application.py\n- Evidence ID: `sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/application.py:Sphinx.__init__`\n- Function: `Sphinx.__init__`\n- Lines: 137-277\n- Signature: `def __init__(self, srcdir`\n- Parent class: `Sphinx`\n- Module: `sphinx.application`\n- Relationships: calls SphinxComponentRegistry; calls abspath; calls setup; calls EventManager; calls deque; calls info; calls Tags; calls pre_init_values\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 13, \"dense\": null, \"graph\": 3, \"path\": null, \"symbol\": 1, \"test\": null}\n```python\n    def __init__(self, srcdir: str, confdir: str, outdir: str, doctreedir: str,\n                 buildername: str, confoverrides: Dict = None,\n                 status: IO = sys.stdout, warning: IO = sys.stderr,\n                 freshenv: bool = False, warningiserror: bool = False, tags: List[str] = None,\n                 verbosity: int = 0, parallel: int = 0, keep_going: bool = False) -> None:\n        self.phase = BuildPhase.INITIALIZATION\n        self.verbosity = verbosity\n        self.extensions = {}                    # type: Dict[str, Extension]\n        self.builder = None                 \n```\n\n### sphinx/builders/changes.py\n- Evidence ID: `sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/changes.py:ChangesBuilder.write`\n- Function: `ChangesBuilder.write`\n- Lines: 53-149\n- Signature: `def write(self, *ignored`\n- Parent class: `ChangesBuilder`\n- Module: `sphinx.builders.changes`\n- Relationships: calls cast; calls get_changesets_for; calls info; calls copy_asset_file; calls get_domain; calls bold; calls isinstance; calls replace\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 18, \"dense\": null, \"graph\": 2, \"path\": null, \"symbol\": 24, \"test\": null}\n```python\n    def write(self, *ignored: Any) -> None:\n        version = self.config.version\n        domain = cast(ChangeSetDomain, self.env.get_domain('changeset'))\n        libchanges = {}     # type: Dict[str, List[Tuple[str, str, int]]]\n        apichanges = []     # type: List[Tuple[str, str, int]]\n        otherchanges = {}   # type: Dict[Tuple[str, str], List[Tuple[str, str, int]]]\n\n        changesets = domain.get_changesets_for(version)\n        if not changesets:\n            logger.info(bold(__('no changes in version %s.') % version))\n            return\n        logger.info(bold(__('writing summary f\n```\n\n### sphinx/domains/std.py\n- Evidence ID: `sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/std.py:make_glossary_term`\n- Function: `make_glossary_term`\n- Lines: 276-316\n- Signature: `def make_glossary_term(env`\n- Module: `sphinx.domains.std`\n- Relationships: calls term; calls astext; calls cast; calls note_object; calls index; calls append; calls get_domain; calls make_id\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 11, \"dense\": null, \"graph\": 68, \"path\": null, \"symbol\": 3, \"test\": null}\n```python\ndef make_glossary_term(env: \"BuildEnvironment\", textnodes: Iterable[Node], index_key: str,\n                       source: str, lineno: int, node_id: str = None,\n                       document: nodes.document = None) -> nodes.term:\n    # get a text-only representation of the term and register it\n    # as a cross-reference target\n    term = nodes.term('', '', *textnodes)\n    term.source = source\n    term.line = lineno\n    termtext = term.astext()\n\n    if node_id:\n        # node_id is given from outside (mainly i18n module), use it forcedly\n        term['ids'].append(node_id)\n    elif document:\n\n```\n\n### sphinx/builders/html/__init__.py\n- Evidence ID: `sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.handle_page`\n- Function: `StandaloneHTMLBuilder.handle_page`\n- Lines: 951-1036\n- Signature: `def handle_page(self, pagename`\n- Parent class: `StandaloneHTMLBuilder`\n- Module: `sphinx.builders.html.__init__`\n- Relationships: calls copy; calls get_target_uri; calls add_sidebars; calls update; calls update_page_context; calls emit_firstresult; calls ensuredir; calls rsplit\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 111, \"dense\": null, \"graph\": 1, \"path\": null, \"symbol\": 2, \"test\": null}\n```python\n    def handle_page(self, pagename: str, addctx: Dict, templatename: str = 'page.html',\n                    outfilename: str = None, event_arg: Any = None) -> None:\n        ctx = self.globalcontext.copy()\n        # current_page_name is backwards compatibility\n        ctx['pagename'] = ctx['current_page_name'] = pagename\n        ctx['encoding'] = self.config.html_output_encoding\n        default_baseuri = self.get_target_uri(pagename)\n        # in the singlehtml builder, default_baseuri still contains an #anchor\n        # part, which relative_uri doesn't really like...\n        default_baseuri = \n```\n\n### sphinx/cmd/quickstart.py\n- Evidence ID: `sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/quickstart.py:ask_user`\n- Function: `ask_user`\n- Lines: 207-342\n- Signature: `def ask_user(d`\n- Module: `sphinx.cmd.quickstart`\n- Relationships: calls print; calls __; calls do_prompt; calls isfile; calls items; calls issubset; calls bold; calls join\n- Why relevant: module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 2, \"dense\": null, \"graph\": 19, \"path\": null, \"symbol\": null, \"test\": null}\n```python\ndef ask_user(d: Dict) -> None:\n    \"\"\"Ask the user for quickstart values missing from *d*.\n\n    Values are:\n\n    * path:      root path\n    * sep:       separate source and build dirs (bool)\n    * dot:       replacement for dot in _templates etc.\n    * project:   project name\n    * author:    author names\n    * version:   version of project\n    * release:   release of project\n    * language:  document language\n    * suffix:    source file suffix\n    * master:    master document name\n    * extensions:  extensions to use (list)\n    * makefile:  make Makefile\n    * batchfile: make command file\n  \n```\n\n### sphinx/domains/c.py\n- Evidence ID: `sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/c.py:CObject.handle_signature`\n- Function: `CObject.handle_signature`\n- Lines: 3029-3068\n- Signature: `def handle_signature(self, sig`\n- Parent class: `CObject`\n- Module: `sphinx.domains.c`\n- Relationships: calls DefinitionParser; calls dict; calls describe_signature; calls parse_definition; calls assert_end; calls add_declaration; calls _add_enumerator_to_parent; calls warning\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 78, \"dense\": null, \"graph\": 41, \"path\": null, \"symbol\": 8, \"test\": null}\n```python\n    def handle_signature(self, sig: str, signode: TextElement) -> ASTDeclaration:\n        parentSymbol = self.env.temp_data['c:parent_symbol']  # type: Symbol\n\n        parser = DefinitionParser(sig, location=signode, config=self.env.config)\n        try:\n            ast = self.parse_definition(parser)\n            parser.assert_end()\n        except DefinitionError as e:\n            logger.warning(e, location=signode)\n            # It is easier to assume some phony name than handling the error in\n            # the possibly inner declarations.\n            name = _make_phony_error_name()\n          \n```\n\n### sphinx/builders/_epub_base.py\n- Evidence ID: `sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/_epub_base.py:EpubBuilder.build_content`\n- Function: `EpubBuilder.build_content`\n- Lines: 504-621\n- Signature: `def build_content(self, outdir`\n- Parent class: `EpubBuilder`\n- Module: `sphinx.builders._epub_base`\n- Relationships: calls info; calls content_metadata; calls len; calls walk; calls set; calls copy_asset_file; calls warn; calls __\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 31, \"dense\": null, \"graph\": 9, \"path\": null, \"symbol\": 142, \"test\": null}\n```python\n    def build_content(self, outdir: str = None, outname: str = 'content.opf') -> None:\n        \"\"\"Write the metainfo file content.opf It contains bibliographic data,\n        a file list and the spine (the reading order).\n        \"\"\"\n        if outdir:\n            warnings.warn('The arguments of EpubBuilder.build_content() is deprecated.',\n                          RemovedInSphinx40Warning, stacklevel=2)\n        else:\n            outdir = self.outdir\n\n        logger.info(__('writing %s file...'), outname)\n        metadata = self.content_metadata()\n\n        # files\n        if not outdir.endswith\n```\n\n### sphinx/domains/cpp.py\n- Evidence ID: `sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/cpp.py:CPPObject.handle_signature`\n- Function: `CPPObject.handle_signature`\n- Lines: 6529-6569\n- Signature: `def handle_signature(self, sig`\n- Parent class: `CPPObject`\n- Module: `sphinx.domains.cpp`\n- Relationships: calls DefinitionParser; calls dict; calls describe_signature; calls parse_definition; calls assert_end; calls add_declaration; calls _add_enumerator_to_parent; calls warning\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 89, \"dense\": null, \"graph\": 38, \"path\": null, \"symbol\": 10, \"test\": null}\n```python\n    def handle_signature(self, sig: str, signode: desc_signature) -> ASTDeclaration:\n        parentSymbol = self.env.temp_data['cpp:parent_symbol']\n\n        parser = DefinitionParser(sig, location=signode, config=self.env.config)\n        try:\n            ast = self.parse_definition(parser)\n            parser.assert_end()\n        except DefinitionError as e:\n            logger.warning(e, location=signode)\n            # It is easier to assume some phony name than handling the error in\n            # the possibly inner declarations.\n            name = _make_phony_error_name()\n            symbol = \n```\n\n### sphinx/builders/__init__.py\n- Evidence ID: `sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/__init__.py:Builder.read`\n- Function: `Builder.read`\n- Lines: 369-431\n- Signature: `def read(self) -> List[str]`\n- Parent class: `Builder`\n- Module: `sphinx.builders.__init__`\n- Relationships: calls info; calls find_files; calls get_outdated_files; calls emit; calls sorted; calls bold; calls update; calls __\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 90, \"dense\": null, \"graph\": 50, \"path\": null, \"symbol\": 23, \"test\": null}\n```python\n    def read(self) -> List[str]:\n        \"\"\"(Re-)read all files new or changed since last update.\n\n        Store all environment docnames in the canonical format (ie using SEP as\n        a separator in place of os.path.sep).\n        \"\"\"\n        logger.info(bold(__('updating environment: ')), nonl=True)\n\n        self.env.find_files(self.config, self)\n        updated = (self.env.config_status != CONFIG_OK)\n        added, changed, removed = self.env.get_outdated_files(updated)\n\n        # allow user intervention as well\n        for docs in self.events.emit('env-get-outdated', self.env, added, chan\n```\n\n### sphinx/ext/autosectionlabel.py\n- Evidence ID: `sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/ext/autosectionlabel.py:register_sections_as_label`\n- Function: `register_sections_as_label`\n- Lines: 35-58\n- Signature: `def register_sections_as_label(app`\n- Module: `sphinx.ext.autosectionlabel`\n- Relationships: calls traverse; calls cast; calls getattr; calls clean_astext; calls astext; calls fully_normalize_name; calls warning; calls get_node_depth\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 61, \"dense\": null, \"graph\": 127, \"path\": null, \"symbol\": 17, \"test\": null}\n```python\ndef register_sections_as_label(app: Sphinx, document: Node) -> None:\n    labels = app.env.domaindata['std']['labels']\n    anonlabels = app.env.domaindata['std']['anonlabels']\n    for node in document.traverse(nodes.section):\n        if (app.config.autosectionlabel_maxdepth and\n                get_node_depth(node) >= app.config.autosectionlabel_maxdepth):\n            continue\n        labelid = node['ids'][0]\n        docname = app.env.docname\n        title = cast(nodes.title, node[0])\n        ref_name = getattr(title, 'rawsource', title.astext())\n        if app.config.autosectionlabel_prefix_doc\n```\n\n### sphinx/transforms/i18n.py\n- Evidence ID: `sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/transforms/i18n.py:Locale.apply`\n- Function: `Locale.apply`\n- Lines: 98-469\n- Signature: `def apply(self, **kwargs`\n- Parent class: `Locale`\n- Module: `sphinx.transforms.i18n`\n- Relationships: calls startswith; calls docname_to_domain; calls init_locale; calls extract_messages; calls traverse; calls splitext; calls join; calls gettext\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 204, \"dense\": null, \"graph\": 4, \"path\": null, \"symbol\": 11, \"test\": null}\n```python\n    def apply(self, **kwargs: Any) -> None:\n        settings, source = self.document.settings, self.document['source']\n        msgstr = ''\n\n        # XXX check if this is reliable\n        assert source.startswith(self.env.srcdir)\n        docname = path.splitext(relative_path(path.join(self.env.srcdir, 'dummy'),\n                                              source))[0]\n        textdomain = docname_to_domain(docname, self.config.gettext_compact)\n\n        # fetch translations\n        dirs = [path.join(self.env.srcdir, directory)\n                for directory in self.config.locale_dirs]\n        ca\n```\n\n### sphinx/writers/html.py\n- Evidence ID: `file:sphinx/writers/html.py:None:None`\n- File-level fallback: no function record was parsed\n- Module: `sphinx/writers/html.py`\n- Why relevant: file-level candidate retained after function reranking\n- File reference only; the relevant callable was not retained.\n\n## Task\nThe current repository is the entire available experiment. Do not inspect parent directories, other runs, hidden test patches, or results from another arm.\nDo not inspect installed packages outside this repository, search the machine for Python environments or build artifacts, build the project, or run its test suite.\nUse the supplied evidence to identify the target function and its callers/callees.\nKeep the change minimal and do not reformat unrelated code. When you are done, stop.\nStart with the supplied function evidence and inspect only the nearby call sites needed to resolve uncertainty.\nForm the smallest source patch early, then save it before performing optional checks.\nDo not repeat repository-wide searches already answered by the evidence, write long explanations, or create temporary examples, logs, or generated artifacts.\nDo not modify tests to make them pass and do not leave unrelated files in the worktree.",
+  "context_ledger": {
+    "attempt": 1,
+    "token_budget": 5000,
+    "items": [
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/application.py:Sphinx.__init__",
+        "path": "sphinx/application.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/application.py:Sphinx.__init__",
+        "line_start": 137,
+        "line_end": 277,
+        "source": "new",
+        "estimated_tokens": 435,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/changes.py:ChangesBuilder.write",
+        "path": "sphinx/builders/changes.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/changes.py:ChangesBuilder.write",
+        "line_start": 53,
+        "line_end": 149,
+        "source": "new",
+        "estimated_tokens": 445,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/std.py:make_glossary_term",
+        "path": "sphinx/domains/std.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/std.py:make_glossary_term",
+        "line_start": 276,
+        "line_end": 316,
+        "source": "new",
+        "estimated_tokens": 423,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.handle_page",
+        "path": "sphinx/builders/html/__init__.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.handle_page",
+        "line_start": 951,
+        "line_end": 1036,
+        "source": "new",
+        "estimated_tokens": 469,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/quickstart.py:ask_user",
+        "path": "sphinx/cmd/quickstart.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/quickstart.py:ask_user",
+        "line_start": 207,
+        "line_end": 342,
+        "source": "new",
+        "estimated_tokens": 400,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/c.py:CObject.handle_signature",
+        "path": "sphinx/domains/c.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/c.py:CObject.handle_signature",
+        "line_start": 3029,
+        "line_end": 3068,
+        "source": "new",
+        "estimated_tokens": 455,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/_epub_base.py:EpubBuilder.build_content",
+        "path": "sphinx/builders/_epub_base.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/_epub_base.py:EpubBuilder.build_content",
+        "line_start": 504,
+        "line_end": 621,
+        "source": "new",
+        "estimated_tokens": 447,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/cpp.py:CPPObject.handle_signature",
+        "path": "sphinx/domains/cpp.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/cpp.py:CPPObject.handle_signature",
+        "line_start": 6529,
+        "line_end": 6569,
+        "source": "new",
+        "estimated_tokens": 459,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/__init__.py:Builder.read",
+        "path": "sphinx/builders/__init__.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/__init__.py:Builder.read",
+        "line_start": 369,
+        "line_end": 431,
+        "source": "new",
+        "estimated_tokens": 435,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/ext/autosectionlabel.py:register_sections_as_label",
+        "path": "sphinx/ext/autosectionlabel.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/ext/autosectionlabel.py:register_sections_as_label",
+        "line_start": 35,
+        "line_end": 58,
+        "source": "new",
+        "estimated_tokens": 447,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/transforms/i18n.py:Locale.apply",
+        "path": "sphinx/transforms/i18n.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/transforms/i18n.py:Locale.apply",
+        "line_start": 98,
+        "line_end": 469,
+        "source": "new",
+        "estimated_tokens": 440,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/make_mode.py:Make.build_info",
+        "path": "sphinx/cmd/make_mode.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/make_mode.py:Make.build_info",
+        "line_start": 126,
+        "line_end": 134,
+        "source": "new",
+        "estimated_tokens": 331,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/theming.py:HTMLThemeFactory.create",
+        "path": "sphinx/theming.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/theming.py:HTMLThemeFactory.create",
+        "line_start": 236,
+        "line_end": 250,
+        "source": "new",
+        "estimated_tokens": 416,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/config.py:check_master_doc",
+        "path": "sphinx/config.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/config.py:check_master_doc",
+        "line_start": 465,
+        "line_end": 477,
+        "source": "new",
+        "estimated_tokens": 385,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/std.py:Glossary.run",
+        "path": "sphinx/domains/std.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/std.py:Glossary.run",
+        "line_start": 333,
+        "line_end": 437,
+        "source": "new",
+        "estimated_tokens": 431,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.copy_static_files",
+        "path": "sphinx/builders/html/__init__.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.copy_static_files",
+        "line_start": 777,
+        "line_end": 795,
+        "source": "new",
+        "estimated_tokens": 492,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.get_doc_context",
+        "path": "sphinx/builders/html/__init__.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.get_doc_context",
+        "line_start": 508,
+        "line_end": 586,
+        "source": "new",
+        "estimated_tokens": 463,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/application.py:Sphinx.build",
+        "path": "sphinx/application.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/application.py:Sphinx.build",
+        "line_start": 337,
+        "line_end": 386,
+        "source": "new",
+        "estimated_tokens": 429,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/quickstart.py:generate",
+        "path": "sphinx/cmd/quickstart.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/quickstart.py:generate",
+        "line_start": 345,
+        "line_end": 435,
+        "source": "new",
+        "estimated_tokens": 411,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.gen_additional_pages",
+        "path": "sphinx/builders/html/__init__.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.gen_additional_pages",
+        "line_start": 641,
+        "line_end": 656,
+        "source": "new",
+        "estimated_tokens": 459,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:tests/test_build_latex.py:test_latex_show_urls_is_footnote",
+        "path": "tests/test_build_latex.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:tests/test_build_latex.py:test_latex_show_urls_is_footnote",
+        "line_start": 812,
+        "line_end": 860,
+        "source": "new",
+        "estimated_tokens": 384,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:tests/test_build_latex.py:test_latex_show_urls_is_inline",
+        "path": "tests/test_build_latex.py",
+        "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:tests/test_build_latex.py:test_latex_show_urls_is_inline",
+        "line_start": 767,
+        "line_end": 806,
+        "source": "new",
+        "estimated_tokens": 382,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:sphinx/writers/html.py:None:None",
+        "path": "sphinx/writers/html.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 101,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "file:sphinx/writers/html5.py:None:None",
+        "path": "sphinx/writers/html5.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 102,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:sphinx/environment/__init__.py:None:None",
+        "path": "sphinx/environment/__init__.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 109,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:sphinx/domains/python.py:None:None",
+        "path": "sphinx/domains/python.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 103,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:sphinx/writers/latex.py:None:None",
+        "path": "sphinx/writers/latex.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 102,
+        "retained": false,
+        "reason": "excluded by token budget"
+      }
+    ],
+    "omitted": [
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/make_mode.py:Make.build_info",
+        "estimated_tokens": 331,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/theming.py:HTMLThemeFactory.create",
+        "estimated_tokens": 416,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/config.py:check_master_doc",
+        "estimated_tokens": 385,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/std.py:Glossary.run",
+        "estimated_tokens": 431,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.copy_static_files",
+        "estimated_tokens": 492,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.get_doc_context",
+        "estimated_tokens": 463,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/application.py:Sphinx.build",
+        "estimated_tokens": 429,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/quickstart.py:generate",
+        "estimated_tokens": 411,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.gen_additional_pages",
+        "estimated_tokens": 459,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:tests/test_build_latex.py:test_latex_show_urls_is_footnote",
+        "estimated_tokens": 384,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:tests/test_build_latex.py:test_latex_show_urls_is_inline",
+        "estimated_tokens": 382,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:sphinx/writers/html5.py:None:None",
+        "estimated_tokens": 102,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:sphinx/environment/__init__.py:None:None",
+        "estimated_tokens": 109,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:sphinx/domains/python.py:None:None",
+        "estimated_tokens": 103,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:sphinx/writers/latex.py:None:None",
+        "estimated_tokens": 102,
+        "reason": "token_budget"
+      }
+    ],
+    "delivered_keys": [
+      "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/application.py:Sphinx.__init__",
+      "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/changes.py:ChangesBuilder.write",
+      "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/std.py:make_glossary_term",
+      "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.handle_page",
+      "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/quickstart.py:ask_user",
+      "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/c.py:CObject.handle_signature",
+      "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/_epub_base.py:EpubBuilder.build_content",
+      "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/cpp.py:CPPObject.handle_signature",
+      "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/__init__.py:Builder.read",
+      "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/ext/autosectionlabel.py:register_sections_as_label",
+      "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/transforms/i18n.py:Locale.apply",
+      "file:sphinx/writers/html.py:None:None"
+    ],
+    "duplicate_keys": [],
+    "estimated_tokens": 4956,
+    "delivered_tokens": 4956,
+    "repeated_evidence": 0,
+    "token_estimation": "deterministic_conservative_proxy"
+  },
+  "functions": [
+    {
+      "path": "sphinx/application.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/application.py:Sphinx.__init__",
+      "qualified_name": "Sphinx.__init__",
+      "parent_class": "Sphinx",
+      "parent_module": "sphinx.application",
+      "start_line": 137,
+      "end_line": 277,
+      "signature": "def __init__(self, srcdir",
+      "snippet": "    def __init__(self, srcdir: str, confdir: str, outdir: str, doctreedir: str,\n                 buildername: str, confoverrides: Dict = None,\n                 status: IO = sys.stdout, warning: IO = sys.stderr,\n                 freshenv: bool = False, warningiserror: bool = False, tags: List[str] = None,\n                 verbosity: int = 0, parallel: int = 0, keep_going: bool = False) -> None:\n        self.phase = BuildPhase.INITIALIZATION\n        self.verbosity = verbosity\n        self.extensions = {}                    # type: Dict[str, Extension]\n        self.builder = None                     # type: Builder\n        self.env = None                         # type: BuildEnvironment\n        self.project = None                     # type: Project\n        self.registry = SphinxComponentRegistry()\n        self.html_themes = {}                   # type: Dict[str, str]\n\n        # validate provided directories\n        self.srcdir = abspath(srcdir)\n        self.outdir = abspath(outdir)\n        self.doctreedir = abspath(doctreedir)\n        self.confdir = confdir\n        if self.confdir:  # confdir is optional\n            self.confdir = abspath(self.confdir)\n            if not path.isfile(path.join(self.confdir, 'conf.py')):\n                raise ApplicationError(__(\"config directory doesn't contain a \"\n                                          \"conf.py file (%s)\") % confdir)\n\n        if not path.isdir(self.srcdir):\n            raise ApplicationError(__('Cannot find source directory (%s)') %\n                                   self.srcdir)\n\n        if path.exists(self.outdir) and not path.isdir(self.outdir):\n            raise ApplicationError(__('Output directory (%s) is not a directory') %\n                                   self.srcdir)\n\n        if self.srcdir == self.outdir:\n            raise ApplicationError(__('Source directory and destination '\n                                      'directory cannot be identical'))\n\n        self.parallel = parallel\n\n        if status is None:\n            self._status = StringIO()      # type: IO\n            self.quiet = True\n        else:\n            self._status = status\n            self.quiet = False\n\n        if warning is None:\n            self._warning = StringIO()     # type: IO\n        else:\n            self._warning = warning\n        self._warncount = 0\n        self.keep_going = warningiserror and keep_going\n        if se",
+      "relations": [
+        "calls SphinxComponentRegistry",
+        "calls abspath",
+        "calls setup",
+        "calls EventManager",
+        "calls deque",
+        "calls info",
+        "calls Tags",
+        "calls pre_init_values"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 23.485277,
+        "dense": 0.0,
+        "symbol": 13.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 46.75
+      },
+      "ranks": {
+        "bm25": 13,
+        "dense": null,
+        "symbol": 1,
+        "path": null,
+        "test": null,
+        "graph": 3
+      },
+      "final_score": 0.01037813,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/builders/changes.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/changes.py:ChangesBuilder.write",
+      "qualified_name": "ChangesBuilder.write",
+      "parent_class": "ChangesBuilder",
+      "parent_module": "sphinx.builders.changes",
+      "start_line": 53,
+      "end_line": 149,
+      "signature": "def write(self, *ignored",
+      "snippet": "    def write(self, *ignored: Any) -> None:\n        version = self.config.version\n        domain = cast(ChangeSetDomain, self.env.get_domain('changeset'))\n        libchanges = {}     # type: Dict[str, List[Tuple[str, str, int]]]\n        apichanges = []     # type: List[Tuple[str, str, int]]\n        otherchanges = {}   # type: Dict[Tuple[str, str], List[Tuple[str, str, int]]]\n\n        changesets = domain.get_changesets_for(version)\n        if not changesets:\n            logger.info(bold(__('no changes in version %s.') % version))\n            return\n        logger.info(bold(__('writing summary file...')))\n        for changeset in changesets:\n            if isinstance(changeset.descname, tuple):\n                descname = changeset.descname[0]\n            else:\n                descname = changeset.descname\n            ttext = self.typemap[changeset.type]\n            context = changeset.content.replace('\\n', ' ')\n            if descname and changeset.docname.startswith('c-api'):\n                if context:\n                    entry = '<b>%s</b>: <i>%s:</i> %s' % (descname, ttext,\n                                                          context)\n                else:\n                    entry = '<b>%s</b>: <i>%s</i>.' % (descname, ttext)\n                apichanges.append((entry, changeset.docname, changeset.lineno))\n            elif descname or changeset.module:\n                module = changeset.module or _('Builtins')\n                if not descname:\n                    descname = _('Module level')\n                if context:\n                    entry = '<b>%s</b>: <i>%s:</i> %s' % (descname, ttext,\n                                                          context)\n                else:\n                    entry = '<b>%s</b>: <i>%s</i>.' % (descname, ttext)\n                libchanges.setdefault(module, []).append((entry, changeset.docname,\n                                                          changeset.lineno))\n            else:\n                if not context:\n                    continue\n                entry = '<i>%s:</i> %s' % (ttext.capitalize(), context)\n                title = self.env.titles[changeset.docname].astext()\n                otherchanges.setdefault((changeset.docname, title), []).append(\n                    (entry, changeset.docname, changeset.lineno))\n\n        ctx = {\n            'project': self.config.project,\n            'version': vers",
+      "relations": [
+        "calls cast",
+        "calls get_changesets_for",
+        "calls info",
+        "calls copy_asset_file",
+        "calls get_domain",
+        "calls bold",
+        "calls isinstance",
+        "calls replace"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 21.070276,
+        "dense": 0.0,
+        "symbol": 8.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 47.0
+      },
+      "ranks": {
+        "bm25": 18,
+        "dense": null,
+        "symbol": 24,
+        "path": null,
+        "test": null,
+        "graph": 2
+      },
+      "final_score": 0.0085241,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/domains/std.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/std.py:make_glossary_term",
+      "qualified_name": "make_glossary_term",
+      "parent_class": null,
+      "parent_module": "sphinx.domains.std",
+      "start_line": 276,
+      "end_line": 316,
+      "signature": "def make_glossary_term(env",
+      "snippet": "def make_glossary_term(env: \"BuildEnvironment\", textnodes: Iterable[Node], index_key: str,\n                       source: str, lineno: int, node_id: str = None,\n                       document: nodes.document = None) -> nodes.term:\n    # get a text-only representation of the term and register it\n    # as a cross-reference target\n    term = nodes.term('', '', *textnodes)\n    term.source = source\n    term.line = lineno\n    termtext = term.astext()\n\n    if node_id:\n        # node_id is given from outside (mainly i18n module), use it forcedly\n        term['ids'].append(node_id)\n    elif document:\n        node_id = make_id(env, document, 'term', termtext)\n        term['ids'].append(node_id)\n        document.note_explicit_target(term)\n    else:\n        warnings.warn('make_glossary_term() expects document is passed as an argument.',\n                      RemovedInSphinx40Warning)\n        gloss_entries = env.temp_data.setdefault('gloss_entries', set())\n        node_id = nodes.make_id('term-' + termtext)\n        if node_id == 'term':\n            # \"term\" is not good for node_id.  Generate it by sequence number instead.\n            node_id = 'term-%d' % env.new_serialno('glossary')\n\n        while node_id in gloss_entries:\n            node_id = 'term-%d' % env.new_serialno('glossary')\n        gloss_entries.add(node_id)\n        term['ids'].append(node_id)\n\n    std = cast(StandardDomain, env.get_domain('std'))\n    std.note_object('term', termtext, node_id, location=term)\n\n    # add an index entry too\n    indexnode = addnodes.index()\n    indexnode['entries'] = [('single', termtext, node_id, 'main', index_key)]\n    indexnode.source, indexnode.line = term.source, term.line\n    term.append(indexnode)\n\n    return term",
+      "relations": [
+        "calls term",
+        "calls astext",
+        "calls cast",
+        "calls note_object",
+        "calls index",
+        "calls append",
+        "calls get_domain",
+        "calls make_id"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 23.910772,
+        "dense": 0.0,
+        "symbol": 13.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 22.0
+      },
+      "ranks": {
+        "bm25": 11,
+        "dense": null,
+        "symbol": 3,
+        "path": null,
+        "test": null,
+        "graph": 68
+      },
+      "final_score": 0.00846006,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/domains/std.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/std.py:Glossary.run",
+      "qualified_name": "Glossary.run",
+      "parent_class": "Glossary",
+      "parent_module": "sphinx.domains.std",
+      "start_line": 333,
+      "end_line": 437,
+      "signature": "def run(self) -> List[Node]",
+      "snippet": "    def run(self) -> List[Node]:\n        node = addnodes.glossary()\n        node.document = self.state.document\n\n        # This directive implements a custom format of the reST definition list\n        # that allows multiple lines of terms before the definition.  This is\n        # easy to parse since we know that the contents of the glossary *must\n        # be* a definition list.\n\n        # first, collect single entries\n        entries = []  # type: List[Tuple[List[Tuple[str, str, int]], StringList]]\n        in_definition = True\n        in_comment = False\n        was_empty = True\n        messages = []  # type: List[Node]\n        for line, (source, lineno) in zip(self.content, self.content.items):\n            # empty line -> add to last definition\n            if not line:\n                if in_definition and entries:\n                    entries[-1][1].append('', source, lineno)\n                was_empty = True\n                continue\n            # unindented line -> a term\n            if line and not line[0].isspace():\n                # enable comments\n                if line.startswith('.. '):\n                    in_comment = True\n                    continue\n                else:\n                    in_comment = False\n\n                # first term of definition\n                if in_definition:\n                    if not was_empty:\n                        messages.append(self.state.reporter.warning(\n                            _('glossary term must be preceded by empty line'),\n                            source=source, line=lineno))\n                    entries.append(([(line, source, lineno)], StringList()))\n                    in_definition = False\n                # second term and following\n                else:\n                    if was_empty:\n                        messages.append(self.state.reporter.warning(\n                            _('glossary terms must not be separated by empty lines'),\n                            source=source, line=lineno))\n                    if entries:\n                        entries[-1][0].append((line, source, lineno))\n                    else:\n                        messages.append(self.state.reporter.warning(\n                            _('glossary seems to be misformatted, check indentation'),\n                            source=source, line=lineno))\n            elif in_comment:\n                pass\n            else:\n",
+      "relations": [
+        "calls glossary",
+        "calls zip",
+        "calls definition_list",
+        "calls append",
+        "calls extend",
+        "calls definition",
+        "calls sort",
+        "calls startswith"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 17.601698,
+        "dense": 0.0,
+        "symbol": 11.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 36.0
+      },
+      "ranks": {
+        "bm25": 49,
+        "dense": null,
+        "symbol": 5,
+        "path": null,
+        "test": null,
+        "graph": 7
+      },
+      "final_score": 0.00757907,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/config.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/config.py:check_master_doc",
+      "qualified_name": "check_master_doc",
+      "parent_class": null,
+      "parent_module": "sphinx.config",
+      "start_line": 465,
+      "end_line": 477,
+      "signature": "def check_master_doc(app",
+      "snippet": "def check_master_doc(app: \"Sphinx\", env: \"BuildEnvironment\", added: Set[str],\n                     changed: Set[str], removed: Set[str]) -> Set[str]:\n    \"\"\"Adjust master_doc to 'contents' to support an old project which does not have\n    no master_doc setting.\n    \"\"\"\n    if (app.config.master_doc == 'index' and\n            'index' not in app.project.docnames and\n            'contents' in app.project.docnames):\n        logger.warning(__('Since v2.0, Sphinx uses \"index\" as master_doc by default. '\n                          'Please add \"master_doc = \\'contents\\'\" to your conf.py.'))\n        app.config.master_doc = \"contents\"  # type: ignore\n\n    return changed",
+      "relations": [
+        "calls warning",
+        "calls __"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 26.081786,
+        "dense": 0.0,
+        "symbol": 8.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 13.0
+      },
+      "ranks": {
+        "bm25": 6,
+        "dense": null,
+        "symbol": 29,
+        "path": null,
+        "test": null,
+        "graph": 247
+      },
+      "final_score": 0.00754333,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/cmd/make_mode.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/make_mode.py:Make.build_info",
+      "qualified_name": "Make.build_info",
+      "parent_class": "Make",
+      "parent_module": "sphinx.cmd.make_mode",
+      "start_line": 126,
+      "end_line": 134,
+      "signature": "def build_info(self) -> int",
+      "snippet": "    def build_info(self) -> int:\n        if self.run_generic_build('texinfo') > 0:\n            return 1\n        try:\n            with cd(self.builddir_join('texinfo')):\n                return subprocess.call([self.makecmd, 'info'])\n        except OSError:\n            print('Error: Failed to run: %s' % self.makecmd)\n            return 1",
+      "relations": [
+        "calls run_generic_build",
+        "calls cd",
+        "calls call",
+        "calls print",
+        "calls builddir_join"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 24.825492,
+        "dense": 0.0,
+        "symbol": 8.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 6.0
+      },
+      "ranks": {
+        "bm25": 9,
+        "dense": null,
+        "symbol": 28,
+        "path": null,
+        "test": null,
+        "graph": 890
+      },
+      "final_score": 0.00717402,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/builders/html/__init__.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.handle_page",
+      "qualified_name": "StandaloneHTMLBuilder.handle_page",
+      "parent_class": "StandaloneHTMLBuilder",
+      "parent_module": "sphinx.builders.html.__init__",
+      "start_line": 951,
+      "end_line": 1036,
+      "signature": "def handle_page(self, pagename",
+      "snippet": "    def handle_page(self, pagename: str, addctx: Dict, templatename: str = 'page.html',\n                    outfilename: str = None, event_arg: Any = None) -> None:\n        ctx = self.globalcontext.copy()\n        # current_page_name is backwards compatibility\n        ctx['pagename'] = ctx['current_page_name'] = pagename\n        ctx['encoding'] = self.config.html_output_encoding\n        default_baseuri = self.get_target_uri(pagename)\n        # in the singlehtml builder, default_baseuri still contains an #anchor\n        # part, which relative_uri doesn't really like...\n        default_baseuri = default_baseuri.rsplit('#', 1)[0]\n\n        if self.config.html_baseurl:\n            ctx['pageurl'] = posixpath.join(self.config.html_baseurl,\n                                            pagename + self.out_suffix)\n        else:\n            ctx['pageurl'] = None\n\n        def pathto(otheruri: str, resource: bool = False, baseuri: str = default_baseuri) -> str:  # NOQA\n            if resource and '://' in otheruri:\n                # allow non-local resources given by scheme\n                return otheruri\n            elif not resource:\n                otheruri = self.get_target_uri(otheruri)\n            uri = relative_uri(baseuri, otheruri) or '#'\n            if uri == '#' and not self.allow_sharp_as_current_path:\n                uri = baseuri\n            return uri\n        ctx['pathto'] = pathto\n\n        def css_tag(css: Stylesheet) -> str:\n            attrs = []\n            for key in sorted(css.attributes):\n                value = css.attributes[key]\n                if value is not None:\n                    attrs.append('%s=\"%s\"' % (key, html.escape(value, True)))\n            attrs.append('href=\"%s\"' % pathto(css.filename, resource=True))\n            return '<link %s />' % ' '.join(attrs)\n        ctx['css_tag'] = css_tag\n\n        def hasdoc(name: str) -> bool:\n            if name in self.env.all_docs:\n                return True\n            elif name == 'search' and self.search:\n                return True\n            elif name == 'genindex' and self.get_builder_config('use_index', 'html'):\n                return True\n            return False\n        ctx['hasdoc'] = hasdoc\n\n        ctx['toctree'] = lambda **kwargs: self._get_local_toctree(pagename, **kwargs)\n        self.add_sidebars(pagename, ctx)\n        ctx.update(addctx)\n\n        self.update_page_context(pagename, t",
+      "relations": [
+        "calls copy",
+        "calls get_target_uri",
+        "calls add_sidebars",
+        "calls update",
+        "calls update_page_context",
+        "calls emit_firstresult",
+        "calls ensuredir",
+        "calls rsplit"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 14.015484,
+        "dense": 0.0,
+        "symbol": 13.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 56.5
+      },
+      "ranks": {
+        "bm25": 111,
+        "dense": null,
+        "symbol": 2,
+        "path": null,
+        "test": null,
+        "graph": 1
+      },
+      "final_score": 0.0071511,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/cmd/quickstart.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/quickstart.py:ask_user",
+      "qualified_name": "ask_user",
+      "parent_class": null,
+      "parent_module": "sphinx.cmd.quickstart",
+      "start_line": 207,
+      "end_line": 342,
+      "signature": "def ask_user(d",
+      "snippet": "def ask_user(d: Dict) -> None:\n    \"\"\"Ask the user for quickstart values missing from *d*.\n\n    Values are:\n\n    * path:      root path\n    * sep:       separate source and build dirs (bool)\n    * dot:       replacement for dot in _templates etc.\n    * project:   project name\n    * author:    author names\n    * version:   version of project\n    * release:   release of project\n    * language:  document language\n    * suffix:    source file suffix\n    * master:    master document name\n    * extensions:  extensions to use (list)\n    * makefile:  make Makefile\n    * batchfile: make command file\n    \"\"\"\n\n    print(bold(__('Welcome to the Sphinx %s quickstart utility.')) % __display_version__)\n    print()\n    print(__('Please enter values for the following settings (just press Enter to\\n'\n             'accept a default value, if one is given in brackets).'))\n\n    if 'path' in d:\n        print()\n        print(bold(__('Selected root path: %s')) % d['path'])\n    else:\n        print()\n        print(__('Enter the root path for documentation.'))\n        d['path'] = do_prompt(__('Root path for the documentation'), '.', is_path)\n\n    while path.isfile(path.join(d['path'], 'conf.py')) or \\\n            path.isfile(path.join(d['path'], 'source', 'conf.py')):\n        print()\n        print(bold(__('Error: an existing conf.py has been found in the '\n                      'selected root path.')))\n        print(__('sphinx-quickstart will not overwrite existing Sphinx projects.'))\n        print()\n        d['path'] = do_prompt(__('Please enter a new root path (or just Enter to exit)'),\n                              '', is_path)\n        if not d['path']:\n            sys.exit(1)\n\n    if 'sep' not in d:\n        print()\n        print(__('You have two options for placing the build directory for Sphinx output.\\n'\n                 'Either, you use a directory \"_build\" within the root path, or you separate\\n'\n                 '\"source\" and \"build\" directories within the root path.'))\n        d['sep'] = do_prompt(__('Separate source and build directories (y/n)'), 'n', boolean)\n\n    if 'dot' not in d:\n        print()\n        print(__('Inside the root directory, two more directories will be created; \"_templates\"\\n'      # NOQA\n                 'for custom HTML templates and \"_static\" for custom stylesheets and other static\\n'    # NOQA\n                 'files. You can enter another prefix (su",
+      "relations": [
+        "calls print",
+        "calls __",
+        "calls do_prompt",
+        "calls isfile",
+        "calls items",
+        "calls issubset",
+        "calls bold",
+        "calls join"
+      ],
+      "rationale": [
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 33.966501,
+        "dense": 0.0,
+        "symbol": 0.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 28.25
+      },
+      "ranks": {
+        "bm25": 2,
+        "dense": null,
+        "symbol": null,
+        "path": null,
+        "test": null,
+        "graph": 19
+      },
+      "final_score": 0.00647103,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/builders/html/__init__.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.copy_static_files",
+      "qualified_name": "StandaloneHTMLBuilder.copy_static_files",
+      "parent_class": "StandaloneHTMLBuilder",
+      "parent_module": "sphinx.builders.html.__init__",
+      "start_line": 777,
+      "end_line": 795,
+      "signature": "def copy_static_files(self) -> None",
+      "snippet": "    def copy_static_files(self) -> None:\n        try:\n            with progress_message(__('copying static files... ')):\n                ensuredir(path.join(self.outdir, '_static'))\n\n                # prepare context for templates\n                context = self.globalcontext.copy()\n                if self.indexer is not None:\n                    context.update(self.indexer.context_for_searchtool())\n\n                self.create_pygments_style_file()\n                self.copy_translation_js()\n                self.copy_stemmer_js()\n                self.copy_theme_static_files(context)\n                self.copy_html_static_files(context)\n                self.copy_html_logo()\n                self.copy_html_favicon()\n        except OSError as err:\n            logger.warning(__('cannot copy static file %r'), err)",
+      "relations": [
+        "calls progress_message",
+        "calls ensuredir",
+        "calls copy",
+        "calls create_pygments_style_file",
+        "calls copy_translation_js",
+        "calls copy_stemmer_js",
+        "calls copy_theme_static_files",
+        "calls copy_html_static_files"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 16.019399,
+        "dense": 0.0,
+        "symbol": 9.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 22.75
+      },
+      "ranks": {
+        "bm25": 69,
+        "dense": null,
+        "symbol": 13,
+        "path": null,
+        "test": null,
+        "graph": 60
+      },
+      "final_score": 0.00642857,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/domains/c.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/c.py:CObject.handle_signature",
+      "qualified_name": "CObject.handle_signature",
+      "parent_class": "CObject",
+      "parent_module": "sphinx.domains.c",
+      "start_line": 3029,
+      "end_line": 3068,
+      "signature": "def handle_signature(self, sig",
+      "snippet": "    def handle_signature(self, sig: str, signode: TextElement) -> ASTDeclaration:\n        parentSymbol = self.env.temp_data['c:parent_symbol']  # type: Symbol\n\n        parser = DefinitionParser(sig, location=signode, config=self.env.config)\n        try:\n            ast = self.parse_definition(parser)\n            parser.assert_end()\n        except DefinitionError as e:\n            logger.warning(e, location=signode)\n            # It is easier to assume some phony name than handling the error in\n            # the possibly inner declarations.\n            name = _make_phony_error_name()\n            symbol = parentSymbol.add_name(name)\n            self.env.temp_data['c:last_symbol'] = symbol\n            raise ValueError\n\n        try:\n            symbol = parentSymbol.add_declaration(ast, docname=self.env.docname)\n            # append the new declaration to the sibling list\n            assert symbol.siblingAbove is None\n            assert symbol.siblingBelow is None\n            symbol.siblingAbove = self.env.temp_data['c:last_symbol']\n            if symbol.siblingAbove is not None:\n                assert symbol.siblingAbove.siblingBelow is None\n                symbol.siblingAbove.siblingBelow = symbol\n            self.env.temp_data['c:last_symbol'] = symbol\n        except _DuplicateSymbolError as e:\n            # Assume we are actually in the old symbol,\n            # instead of the newly created duplicate.\n            self.env.temp_data['c:last_symbol'] = e.symbol\n            logger.warning(\"Duplicate declaration, %s\", sig, location=signode)\n\n        if ast.objectType == 'enumerator':\n            self._add_enumerator_to_parent(ast)\n\n        # note: handle_signature may be called multiple time per directive,\n        # if it has multiple signatures, so don't mess with the original options.\n        options = dict(self.options)\n        self.describe_signature(signode, ast, options)\n        return ast",
+      "relations": [
+        "calls DefinitionParser",
+        "calls dict",
+        "calls describe_signature",
+        "calls parse_definition",
+        "calls assert_end",
+        "calls add_declaration",
+        "calls _add_enumerator_to_parent",
+        "calls warning"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 15.469251,
+        "dense": 0.0,
+        "symbol": 10.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 25.0
+      },
+      "ranks": {
+        "bm25": 78,
+        "dense": null,
+        "symbol": 8,
+        "path": null,
+        "test": null,
+        "graph": 41
+      },
+      "final_score": 0.00640425,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/builders/_epub_base.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/_epub_base.py:EpubBuilder.build_content",
+      "qualified_name": "EpubBuilder.build_content",
+      "parent_class": "EpubBuilder",
+      "parent_module": "sphinx.builders._epub_base",
+      "start_line": 504,
+      "end_line": 621,
+      "signature": "def build_content(self, outdir",
+      "snippet": "    def build_content(self, outdir: str = None, outname: str = 'content.opf') -> None:\n        \"\"\"Write the metainfo file content.opf It contains bibliographic data,\n        a file list and the spine (the reading order).\n        \"\"\"\n        if outdir:\n            warnings.warn('The arguments of EpubBuilder.build_content() is deprecated.',\n                          RemovedInSphinx40Warning, stacklevel=2)\n        else:\n            outdir = self.outdir\n\n        logger.info(__('writing %s file...'), outname)\n        metadata = self.content_metadata()\n\n        # files\n        if not outdir.endswith(os.sep):\n            outdir += os.sep\n        olen = len(outdir)\n        self.files = []  # type: List[str]\n        self.ignored_files = ['.buildinfo', 'mimetype', 'content.opf',\n                              'toc.ncx', 'META-INF/container.xml',\n                              'Thumbs.db', 'ehthumbs.db', '.DS_Store',\n                              'nav.xhtml', self.config.epub_basename + '.epub'] + \\\n            self.config.epub_exclude_files\n        if not self.use_index:\n            self.ignored_files.append('genindex' + self.out_suffix)\n        for root, dirs, files in os.walk(outdir):\n            dirs.sort()\n            for fn in sorted(files):\n                filename = path.join(root, fn)[olen:]\n                if filename in self.ignored_files:\n                    continue\n                ext = path.splitext(filename)[-1]\n                if ext not in self.media_types:\n                    # we always have JS and potentially OpenSearch files, don't\n                    # always warn about them\n                    if ext not in ('.js', '.xml'):\n                        logger.warning(__('unknown mimetype for %s, ignoring'), filename,\n                                       type='epub', subtype='unknown_project_files')\n                    continue\n                filename = filename.replace(os.sep, '/')\n                item = ManifestItem(html.escape(filename),\n                                    html.escape(self.make_id(filename)),\n                                    html.escape(self.media_types[ext]))\n                metadata['manifest_items'].append(item)\n                self.files.append(filename)\n\n        # spine\n        spinefiles = set()\n        for refnode in self.refnodes:\n            if '#' in refnode['refuri']:\n                continue\n            if refnode['",
+      "relations": [
+        "calls info",
+        "calls content_metadata",
+        "calls len",
+        "calls walk",
+        "calls set",
+        "calls copy_asset_file",
+        "calls warn",
+        "calls __"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 18.877548,
+        "dense": 0.0,
+        "symbol": 6.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 34.75
+      },
+      "ranks": {
+        "bm25": 31,
+        "dense": null,
+        "symbol": 142,
+        "path": null,
+        "test": null,
+        "graph": 9
+      },
+      "final_score": 0.00638691,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/domains/cpp.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/cpp.py:CPPObject.handle_signature",
+      "qualified_name": "CPPObject.handle_signature",
+      "parent_class": "CPPObject",
+      "parent_module": "sphinx.domains.cpp",
+      "start_line": 6529,
+      "end_line": 6569,
+      "signature": "def handle_signature(self, sig",
+      "snippet": "    def handle_signature(self, sig: str, signode: desc_signature) -> ASTDeclaration:\n        parentSymbol = self.env.temp_data['cpp:parent_symbol']\n\n        parser = DefinitionParser(sig, location=signode, config=self.env.config)\n        try:\n            ast = self.parse_definition(parser)\n            parser.assert_end()\n        except DefinitionError as e:\n            logger.warning(e, location=signode)\n            # It is easier to assume some phony name than handling the error in\n            # the possibly inner declarations.\n            name = _make_phony_error_name()\n            symbol = parentSymbol.add_name(name)\n            self.env.temp_data['cpp:last_symbol'] = symbol\n            raise ValueError\n\n        try:\n            symbol = parentSymbol.add_declaration(ast, docname=self.env.docname)\n            # append the new declaration to the sibling list\n            assert symbol.siblingAbove is None\n            assert symbol.siblingBelow is None\n            symbol.siblingAbove = self.env.temp_data['cpp:last_symbol']\n            if symbol.siblingAbove is not None:\n                assert symbol.siblingAbove.siblingBelow is None\n                symbol.siblingAbove.siblingBelow = symbol\n            self.env.temp_data['cpp:last_symbol'] = symbol\n        except _DuplicateSymbolError as e:\n            # Assume we are actually in the old symbol,\n            # instead of the newly created duplicate.\n            self.env.temp_data['cpp:last_symbol'] = e.symbol\n            logger.warning(\"Duplicate declaration, %s\", sig, location=signode)\n\n        if ast.objectType == 'enumerator':\n            self._add_enumerator_to_parent(ast)\n\n        # note: handle_signature may be called multiple time per directive,\n        # if it has multiple signatures, so don't mess with the original options.\n        options = dict(self.options)\n        options['tparam-line-spec'] = 'tparam-line-spec' in self.options\n        self.describe_signature(signode, ast, options)\n        return ast",
+      "relations": [
+        "calls DefinitionParser",
+        "calls dict",
+        "calls describe_signature",
+        "calls parse_definition",
+        "calls assert_end",
+        "calls add_declaration",
+        "calls _add_enumerator_to_parent",
+        "calls warning"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 14.919729,
+        "dense": 0.0,
+        "symbol": 10.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 25.5
+      },
+      "ranks": {
+        "bm25": 89,
+        "dense": null,
+        "symbol": 10,
+        "path": null,
+        "test": null,
+        "graph": 38
+      },
+      "final_score": 0.00612104,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/builders/__init__.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/__init__.py:Builder.read",
+      "qualified_name": "Builder.read",
+      "parent_class": "Builder",
+      "parent_module": "sphinx.builders.__init__",
+      "start_line": 369,
+      "end_line": 431,
+      "signature": "def read(self) -> List[str]",
+      "snippet": "    def read(self) -> List[str]:\n        \"\"\"(Re-)read all files new or changed since last update.\n\n        Store all environment docnames in the canonical format (ie using SEP as\n        a separator in place of os.path.sep).\n        \"\"\"\n        logger.info(bold(__('updating environment: ')), nonl=True)\n\n        self.env.find_files(self.config, self)\n        updated = (self.env.config_status != CONFIG_OK)\n        added, changed, removed = self.env.get_outdated_files(updated)\n\n        # allow user intervention as well\n        for docs in self.events.emit('env-get-outdated', self.env, added, changed, removed):\n            changed.update(set(docs) & self.env.found_docs)\n\n        # if files were added or removed, all documents with globbed toctrees\n        # must be reread\n        if added or removed:\n            # ... but not those that already were removed\n            changed.update(self.env.glob_toctrees & self.env.found_docs)\n\n        if updated:  # explain the change iff build config status was not ok\n            reason = (CONFIG_CHANGED_REASON.get(self.env.config_status, '') +\n                      (self.env.config_status_extra or ''))\n            logger.info('[%s] ', reason, nonl=True)\n\n        logger.info(__('%s added, %s changed, %s removed'),\n                    len(added), len(changed), len(removed))\n\n        # clear all files no longer present\n        for docname in removed:\n            self.events.emit('env-purge-doc', self.env, docname)\n            self.env.clear_doc(docname)\n\n        # read all new and changed files\n        docnames = sorted(added | changed)\n        # allow changing and reordering the list of docs to read\n        self.events.emit('env-before-read-docs', self.env, docnames)\n\n        # check if we should do parallel or serial read\n        if parallel_available and len(docnames) > 5 and self.app.parallel > 1:\n            par_ok = self.app.is_parallel_allowed('read')\n        else:\n            par_ok = False\n\n        if par_ok:\n            self._read_parallel(docnames, nproc=self.app.parallel)\n        else:\n            self._read_serial(docnames)\n\n        if self.config.master_doc not in self.env.all_docs:\n            raise SphinxError('master file %s not found' %\n                              self.env.doc2path(self.config.master_doc))\n\n        for retval in self.events.emit('env-updated', self.env):\n            if retval is not None:\n ",
+      "relations": [
+        "calls info",
+        "calls find_files",
+        "calls get_outdated_files",
+        "calls emit",
+        "calls sorted",
+        "calls bold",
+        "calls update",
+        "calls __"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 14.88014,
+        "dense": 0.0,
+        "symbol": 8.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 23.0
+      },
+      "ranks": {
+        "bm25": 90,
+        "dense": null,
+        "symbol": 23,
+        "path": null,
+        "test": null,
+        "graph": 50
+      },
+      "final_score": 0.00610043,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/builders/html/__init__.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.get_doc_context",
+      "qualified_name": "StandaloneHTMLBuilder.get_doc_context",
+      "parent_class": "StandaloneHTMLBuilder",
+      "parent_module": "sphinx.builders.html.__init__",
+      "start_line": 508,
+      "end_line": 586,
+      "signature": "def get_doc_context(self, docname",
+      "snippet": "    def get_doc_context(self, docname: str, body: str, metatags: str) -> Dict[str, Any]:\n        \"\"\"Collect items for the template context of a page.\"\"\"\n        # find out relations\n        prev = next = None\n        parents = []\n        rellinks = self.globalcontext['rellinks'][:]\n        related = self.relations.get(docname)\n        titles = self.env.titles\n        if related and related[2]:\n            try:\n                next = {\n                    'link': self.get_relative_uri(docname, related[2]),\n                    'title': self.render_partial(titles[related[2]])['title']\n                }\n                rellinks.append((related[2], next['title'], 'N', _('next')))\n            except KeyError:\n                next = None\n        if related and related[1]:\n            try:\n                prev = {\n                    'link': self.get_relative_uri(docname, related[1]),\n                    'title': self.render_partial(titles[related[1]])['title']\n                }\n                rellinks.append((related[1], prev['title'], 'P', _('previous')))\n            except KeyError:\n                # the relation is (somehow) not in the TOC tree, handle\n                # that gracefully\n                prev = None\n        while related and related[0]:\n            try:\n                parents.append(\n                    {'link': self.get_relative_uri(docname, related[0]),\n                     'title': self.render_partial(titles[related[0]])['title']})\n            except KeyError:\n                pass\n            related = self.relations.get(related[0])\n        if parents:\n            # remove link to the master file; we have a generic\n            # \"back to index\" link already\n            parents.pop()\n        parents.reverse()\n\n        # title rendered as HTML\n        title_node = self.env.longtitles.get(docname)\n        title = self.render_partial(title_node)['title'] if title_node else ''\n\n        # Suffix for the document\n        source_suffix = self.env.doc2path(docname, False)[len(docname):]\n\n        # the name for the copied source\n        if self.config.html_copy_source:\n            sourcename = docname + source_suffix\n            if source_suffix != self.config.html_sourcelink_suffix:\n                sourcename += self.config.html_sourcelink_suffix\n        else:\n            sourcename = ''\n\n        # metadata for the document\n        meta = self.env.meta",
+      "relations": [
+        "calls get",
+        "calls reverse",
+        "calls get_toc_for",
+        "calls pop",
+        "calls doc2path",
+        "calls render_partial",
+        "calls append",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 13.163662,
+        "dense": 0.0,
+        "symbol": 11.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 22.5
+      },
+      "ranks": {
+        "bm25": 140,
+        "dense": null,
+        "symbol": 4,
+        "path": null,
+        "test": null,
+        "graph": 63
+      },
+      "final_score": 0.0059856,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/builders/html/__init__.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.gen_additional_pages",
+      "qualified_name": "StandaloneHTMLBuilder.gen_additional_pages",
+      "parent_class": "StandaloneHTMLBuilder",
+      "parent_module": "sphinx.builders.html.__init__",
+      "start_line": 641,
+      "end_line": 656,
+      "signature": "def gen_additional_pages(self) -> None",
+      "snippet": "    def gen_additional_pages(self) -> None:\n        # additional pages from conf.py\n        for pagename, template in self.config.html_additional_pages.items():\n            logger.info(' ' + pagename, nonl=True)\n            self.handle_page(pagename, {}, template)\n\n        # the search page\n        if self.search:\n            logger.info(' search', nonl=True)\n            self.handle_page('search', {}, 'search.html')\n\n        # the opensearch xml file\n        if self.config.html_use_opensearch and self.search:\n            logger.info(' opensearch', nonl=True)\n            fn = path.join(self.outdir, '_static', 'opensearch.xml')\n            self.handle_page('opensearch', {}, 'opensearch.xml', outfilename=fn)",
+      "relations": [
+        "calls progress_message",
+        "calls items",
+        "calls __",
+        "calls info",
+        "calls handle_page",
+        "calls join"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 16.764991,
+        "dense": 0.0,
+        "symbol": 8.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 16.5
+      },
+      "ranks": {
+        "bm25": 60,
+        "dense": null,
+        "symbol": 26,
+        "path": null,
+        "test": null,
+        "graph": 144
+      },
+      "final_score": 0.00585063,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/ext/autosectionlabel.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/ext/autosectionlabel.py:register_sections_as_label",
+      "qualified_name": "register_sections_as_label",
+      "parent_class": null,
+      "parent_module": "sphinx.ext.autosectionlabel",
+      "start_line": 35,
+      "end_line": 58,
+      "signature": "def register_sections_as_label(app",
+      "snippet": "def register_sections_as_label(app: Sphinx, document: Node) -> None:\n    labels = app.env.domaindata['std']['labels']\n    anonlabels = app.env.domaindata['std']['anonlabels']\n    for node in document.traverse(nodes.section):\n        if (app.config.autosectionlabel_maxdepth and\n                get_node_depth(node) >= app.config.autosectionlabel_maxdepth):\n            continue\n        labelid = node['ids'][0]\n        docname = app.env.docname\n        title = cast(nodes.title, node[0])\n        ref_name = getattr(title, 'rawsource', title.astext())\n        if app.config.autosectionlabel_prefix_document:\n            name = nodes.fully_normalize_name(docname + ':' + ref_name)\n        else:\n            name = nodes.fully_normalize_name(ref_name)\n        sectname = clean_astext(title)\n\n        if name in labels:\n            logger.warning(__('duplicate label %s, other instance in %s'),\n                           name, app.env.doc2path(labels[name][0]),\n                           location=node, type='autosectionlabel', subtype=docname)\n\n        anonlabels[name] = docname, labelid\n        labels[name] = docname, labelid, sectname",
+      "relations": [
+        "calls traverse",
+        "calls cast",
+        "calls getattr",
+        "calls clean_astext",
+        "calls astext",
+        "calls fully_normalize_name",
+        "calls warning",
+        "calls get_node_depth"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 16.502939,
+        "dense": 0.0,
+        "symbol": 9.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 18.0
+      },
+      "ranks": {
+        "bm25": 61,
+        "dense": null,
+        "symbol": 17,
+        "path": null,
+        "test": null,
+        "graph": 127
+      },
+      "final_score": 0.00581646,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/transforms/i18n.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/transforms/i18n.py:Locale.apply",
+      "qualified_name": "Locale.apply",
+      "parent_class": "Locale",
+      "parent_module": "sphinx.transforms.i18n",
+      "start_line": 98,
+      "end_line": 469,
+      "signature": "def apply(self, **kwargs",
+      "snippet": "    def apply(self, **kwargs: Any) -> None:\n        settings, source = self.document.settings, self.document['source']\n        msgstr = ''\n\n        # XXX check if this is reliable\n        assert source.startswith(self.env.srcdir)\n        docname = path.splitext(relative_path(path.join(self.env.srcdir, 'dummy'),\n                                              source))[0]\n        textdomain = docname_to_domain(docname, self.config.gettext_compact)\n\n        # fetch translations\n        dirs = [path.join(self.env.srcdir, directory)\n                for directory in self.config.locale_dirs]\n        catalog, has_catalog = init_locale(dirs, self.config.language, textdomain)\n        if not has_catalog:\n            return\n\n        # phase1: replace reference ids with translated names\n        for node, msg in extract_messages(self.document):\n            msgstr = catalog.gettext(msg)\n            # XXX add marker to untranslated parts\n            if not msgstr or msgstr == msg or not msgstr.strip():\n                # as-of-yet untranslated\n                continue\n\n            # Avoid \"Literal block expected; none found.\" warnings.\n            # If msgstr ends with '::' then it cause warning message at\n            # parser.parse() processing.\n            # literal-block-warning is only appear in avobe case.\n            if msgstr.strip().endswith('::'):\n                msgstr += '\\n\\n   dummy literal'\n                # dummy literal node will discard by 'patch = patch[0]'\n\n            # literalblock need literal block notation to avoid it become\n            # paragraph.\n            if isinstance(node, LITERAL_TYPE_NODES):\n                msgstr = '::\\n\\n' + indent(msgstr, ' ' * 3)\n\n            patch = publish_msgstr(self.app, msgstr, source,\n                                   node.line, self.config, settings)\n            # XXX doctest and other block markup\n            if not isinstance(patch, nodes.paragraph):\n                continue  # skip for now\n\n            processed = False  # skip flag\n\n            # update title(section) target name-id mapping\n            if isinstance(node, nodes.title) and isinstance(node.parent, nodes.section):\n                section_node = node.parent\n                new_name = nodes.fully_normalize_name(patch.astext())\n                old_name = nodes.fully_normalize_name(node.astext())\n\n                if old_name != new_name:\n             ",
+      "relations": [
+        "calls startswith",
+        "calls docname_to_domain",
+        "calls init_locale",
+        "calls extract_messages",
+        "calls traverse",
+        "calls splitext",
+        "calls join",
+        "calls gettext"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 12.152398,
+        "dense": 0.0,
+        "symbol": 10.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 38.75
+      },
+      "ranks": {
+        "bm25": 204,
+        "dense": null,
+        "symbol": 11,
+        "path": null,
+        "test": null,
+        "graph": 4
+      },
+      "final_score": 0.00570998,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/application.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/application.py:Sphinx.build",
+      "qualified_name": "Sphinx.build",
+      "parent_class": "Sphinx",
+      "parent_module": "sphinx.application",
+      "start_line": 337,
+      "end_line": 386,
+      "signature": "def build(self, force_all",
+      "snippet": "    def build(self, force_all: bool = False, filenames: List[str] = None) -> None:\n        self.phase = BuildPhase.READING\n        try:\n            if force_all:\n                self.builder.compile_all_catalogs()\n                self.builder.build_all()\n            elif filenames:\n                self.builder.compile_specific_catalogs(filenames)\n                self.builder.build_specific(filenames)\n            else:\n                self.builder.compile_update_catalogs()\n                self.builder.build_update()\n\n            if self._warncount and self.keep_going:\n                self.statuscode = 1\n\n            status = (__('succeeded') if self.statuscode == 0\n                      else __('finished with problems'))\n            if self._warncount:\n                if self.warningiserror:\n                    if self._warncount == 1:\n                        msg = __('build %s, %s warning (with warnings treated as errors).')\n                    else:\n                        msg = __('build %s, %s warnings (with warnings treated as errors).')\n                else:\n                    if self._warncount == 1:\n                        msg = __('build %s, %s warning.')\n                    else:\n                        msg = __('build %s, %s warnings.')\n\n                logger.info(bold(msg % (status, self._warncount)))\n            else:\n                logger.info(bold(__('build %s.') % status))\n\n            if self.statuscode == 0 and self.builder.epilog:\n                logger.info('')\n                logger.info(self.builder.epilog % {\n                    'outdir': relpath(self.outdir),\n                    'project': self.config.project\n                })\n        except Exception as err:\n            # delete the saved env to force a fresh build next time\n            envfile = path.join(self.doctreedir, ENV_PICKLE_FILENAME)\n            if path.isfile(envfile):\n                os.unlink(envfile)\n            self.events.emit('build-finished', err)\n            raise\n        else:\n            self.events.emit('build-finished', None)\n        self.builder.cleanup()",
+      "relations": [
+        "calls cleanup",
+        "calls emit",
+        "calls compile_all_catalogs",
+        "calls build_all",
+        "calls __",
+        "calls info",
+        "calls join",
+        "calls isfile"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 18.806292,
+        "dense": 0.0,
+        "symbol": 5.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 17.25
+      },
+      "ranks": {
+        "bm25": 34,
+        "dense": null,
+        "symbol": 214,
+        "path": null,
+        "test": null,
+        "graph": 130
+      },
+      "final_score": 0.00566108,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/theming.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/theming.py:HTMLThemeFactory.create",
+      "qualified_name": "HTMLThemeFactory.create",
+      "parent_class": "HTMLThemeFactory",
+      "parent_module": "sphinx.theming",
+      "start_line": 236,
+      "end_line": 250,
+      "signature": "def create(self, name",
+      "snippet": "    def create(self, name: str) -> Theme:\n        \"\"\"Create an instance of theme.\"\"\"\n        if name not in self.themes:\n            self.load_extra_theme(name)\n\n        if name not in self.themes:\n            if name == 'sphinx_rtd_theme':\n                raise ThemeError(__('sphinx_rtd_theme is no longer a hard dependency '\n                                    'since version 1.4.0. Please install it manually.'\n                                    '(pip install sphinx_rtd_theme)'))\n            else:\n                raise ThemeError(__('no theme named %r found '\n                                    '(missing theme.conf?)') % name)\n\n        return Theme(name, self.themes[name], factory=self)",
+      "relations": [
+        "calls Theme",
+        "calls load_extra_theme",
+        "calls ThemeError",
+        "calls __"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 28.986866,
+        "dense": 0.0,
+        "symbol": 5.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 11.0
+      },
+      "ranks": {
+        "bm25": 3,
+        "dense": null,
+        "symbol": 371,
+        "path": null,
+        "test": null,
+        "graph": 379
+      },
+      "final_score": 0.00564649,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/cmd/quickstart.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/quickstart.py:generate",
+      "qualified_name": "generate",
+      "parent_class": null,
+      "parent_module": "sphinx.cmd.quickstart",
+      "start_line": 345,
+      "end_line": 435,
+      "signature": "def generate(d",
+      "snippet": "def generate(d: Dict, overwrite: bool = True, silent: bool = False, templatedir: str = None\n             ) -> None:\n    \"\"\"Generate project based on values in *d*.\"\"\"\n    template = QuickstartRenderer(templatedir=templatedir)\n\n    if 'mastertoctree' not in d:\n        d['mastertoctree'] = ''\n    if 'mastertocmaxdepth' not in d:\n        d['mastertocmaxdepth'] = 2\n\n    d['now'] = time.asctime()\n    d['project_underline'] = column_width(d['project']) * '='\n    d.setdefault('extensions', [])\n    d['copyright'] = time.strftime('%Y') + ', ' + d['author']\n\n    ensuredir(d['path'])\n\n    srcdir = path.join(d['path'], 'source') if d['sep'] else d['path']\n\n    ensuredir(srcdir)\n    if d['sep']:\n        builddir = path.join(d['path'], 'build')\n        d['exclude_patterns'] = ''\n    else:\n        builddir = path.join(srcdir, d['dot'] + 'build')\n        exclude_patterns = map(repr, [\n            d['dot'] + 'build',\n            'Thumbs.db', '.DS_Store',\n        ])\n        d['exclude_patterns'] = ', '.join(exclude_patterns)\n    ensuredir(builddir)\n    ensuredir(path.join(srcdir, d['dot'] + 'templates'))\n    ensuredir(path.join(srcdir, d['dot'] + 'static'))\n\n    def write_file(fpath: str, content: str, newline: str = None) -> None:\n        if overwrite or not path.isfile(fpath):\n            if 'quiet' not in d:\n                print(__('Creating file %s.') % fpath)\n            with open(fpath, 'wt', encoding='utf-8', newline=newline) as f:\n                f.write(content)\n        else:\n            if 'quiet' not in d:\n                print(__('File %s already exists, skipping.') % fpath)\n\n    conf_path = os.path.join(templatedir, 'conf.py_t') if templatedir else None\n    if not conf_path or not path.isfile(conf_path):\n        conf_path = os.path.join(package_dir, 'templates', 'quickstart', 'conf.py_t')\n    with open(conf_path) as f:\n        conf_text = f.read()\n\n    write_file(path.join(srcdir, 'conf.py'), template.render_string(conf_text, d))\n\n    masterfile = path.join(srcdir, d['master'] + d['suffix'])\n    write_file(masterfile, template.render('quickstart/master_doc.rst_t', d))\n\n    if d.get('make_mode') is True:\n        makefile_template = 'quickstart/Makefile.new_t'\n        batchfile_template = 'quickstart/make.bat.new_t'\n    else:\n        makefile_template = 'quickstart/Makefile_t'\n        batchfile_template = 'quickstart/make.bat_t'\n\n    if d['makefile'] is True:\n    ",
+      "relations": [
+        "calls QuickstartRenderer",
+        "calls asctime",
+        "calls setdefault",
+        "calls ensuredir",
+        "calls write_file",
+        "calls join",
+        "calls print",
+        "calls column_width"
+      ],
+      "rationale": [
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 21.345079,
+        "dense": 0.0,
+        "symbol": 0.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 28.5
+      },
+      "ranks": {
+        "bm25": 17,
+        "dense": null,
+        "symbol": null,
+        "path": null,
+        "test": null,
+        "graph": 18
+      },
+      "final_score": 0.00552853,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "tests/test_build_latex.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:tests/test_build_latex.py:test_latex_show_urls_is_footnote",
+      "qualified_name": "test_latex_show_urls_is_footnote",
+      "parent_class": null,
+      "parent_module": "tests.test_build_latex",
+      "start_line": 812,
+      "end_line": 860,
+      "signature": "def test_latex_show_urls_is_footnote(app, status, warning)",
+      "snippet": "def test_latex_show_urls_is_footnote(app, status, warning):\n    app.builder.build_all()\n    result = (app.outdir / 'python.tex').read_text()\n    print(result)\n    print(status.getvalue())\n    print(warning.getvalue())\n    assert ('Same footnote number %\\n\\\\begin{footnote}[1]\\\\sphinxAtStartFootnote\\n'\n            'footnote in bar\\n%\\n\\\\end{footnote} in bar.rst') in result\n    assert ('Auto footnote number %\\n\\\\begin{footnote}[2]\\\\sphinxAtStartFootnote\\n'\n            'footnote in baz\\n%\\n\\\\end{footnote} in baz.rst') in result\n    assert ('\\\\phantomsection\\\\label{\\\\detokenize{index:id32}}'\n            '{\\\\hyperref[\\\\detokenize{index:the-section-with-a-reference-to-authoryear}]'\n            '{\\\\sphinxcrossref{The section with a reference '\n            'to \\\\sphinxcite{index:authoryear}}}}') in result\n    assert ('\\\\phantomsection\\\\label{\\\\detokenize{index:id33}}'\n            '{\\\\hyperref[\\\\detokenize{index:the-section-with-a-reference-to}]'\n            '{\\\\sphinxcrossref{The section with a reference to }}}') in result\n    assert ('First footnote: %\\n\\\\begin{footnote}[3]\\\\sphinxAtStartFootnote\\n'\n            'First\\n%\\n\\\\end{footnote}') in result\n    assert ('Second footnote: %\\n\\\\begin{footnote}[1]\\\\sphinxAtStartFootnote\\n'\n            'Second\\n%\\n\\\\end{footnote}') in result\n    assert ('\\\\sphinxhref{http://sphinx-doc.org/}{Sphinx}'\n            '%\\n\\\\begin{footnote}[4]\\\\sphinxAtStartFootnote\\n'\n            '\\\\sphinxnolinkurl{http://sphinx-doc.org/}\\n%\\n\\\\end{footnote}') in result\n    assert ('Third footnote: %\\n\\\\begin{footnote}[6]\\\\sphinxAtStartFootnote\\n'\n            'Third \\\\sphinxfootnotemark[7]\\n%\\n\\\\end{footnote}%\\n'\n            '\\\\begin{footnotetext}[7]\\\\sphinxAtStartFootnote\\n'\n            'Footnote inside footnote\\n%\\n'\n            '\\\\end{footnotetext}\\\\ignorespace",
+      "relations": [
+        "calls sphinx",
+        "calls build_all",
+        "calls read_text",
+        "calls print",
+        "calls getvalue"
+      ],
+      "rationale": [
+        "public test or API usage provides compatibility evidence"
+      ],
+      "signals": {
+        "test": 13.0
+      },
+      "ranks": {
+        "test": 1
+      },
+      "final_score": 0.002764265,
+      "evidence_kind": "test"
+    },
+    {
+      "path": "tests/test_build_latex.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:tests/test_build_latex.py:test_latex_show_urls_is_inline",
+      "qualified_name": "test_latex_show_urls_is_inline",
+      "parent_class": null,
+      "parent_module": "tests.test_build_latex",
+      "start_line": 767,
+      "end_line": 806,
+      "signature": "def test_latex_show_urls_is_inline(app, status, warning)",
+      "snippet": "def test_latex_show_urls_is_inline(app, status, warning):\n    app.builder.build_all()\n    result = (app.outdir / 'python.tex').read_text()\n    print(result)\n    print(status.getvalue())\n    print(warning.getvalue())\n    assert ('Same footnote number %\\n\\\\begin{footnote}[1]\\\\sphinxAtStartFootnote\\n'\n            'footnote in bar\\n%\\n\\\\end{footnote} in bar.rst') in result\n    assert ('Auto footnote number %\\n\\\\begin{footnote}[1]\\\\sphinxAtStartFootnote\\n'\n            'footnote in baz\\n%\\n\\\\end{footnote} in baz.rst') in result\n    assert ('\\\\phantomsection\\\\label{\\\\detokenize{index:id32}}'\n            '{\\\\hyperref[\\\\detokenize{index:the-section'\n            '-with-a-reference-to-authoryear}]'\n            '{\\\\sphinxcrossref{The section with a reference to '\n            '\\\\sphinxcite{index:authoryear}}}}') in result\n    assert ('\\\\phantomsection\\\\label{\\\\detokenize{index:id33}}'\n            '{\\\\hyperref[\\\\detokenize{index:the-section-with-a-reference-to}]'\n            '{\\\\sphinxcrossref{The section with a reference to }}}' in result)\n    assert ('First footnote: %\\n\\\\begin{footnote}[2]\\\\sphinxAtStartFootnote\\n'\n            'First\\n%\\n\\\\end{footnote}') in result\n    assert ('Second footnote: %\\n\\\\begin{footnote}[1]\\\\sphinxAtStartFootnote\\n'\n            'Second\\n%\\n\\\\end{footnote}') in result\n    assert '\\\\sphinxhref{http://sphinx-doc.org/}{Sphinx} (http://sphinx\\\\sphinxhyphen{}doc.org/)' in result\n    assert ('Third footnote: %\\n\\\\begin{footnote}[3]\\\\sphinxAtStartFootnote\\n'\n            'Third \\\\sphinxfootnotemark[4]\\n%\\n\\\\end{footnote}%\\n'\n            '\\\\begin{footnotetext}[4]\\\\sphinxAtStartFootnote\\n'\n            'Footnote inside footnote\\n%\\n\\\\end{footnotetext}\\\\ignorespaces') in result\n    assert ('\\\\sphinxhref{http://sphinx-doc.org/~test/}{URL including tilde} '\n          ",
+      "relations": [
+        "calls sphinx",
+        "calls build_all",
+        "calls read_text",
+        "calls print",
+        "calls getvalue"
+      ],
+      "rationale": [
+        "public test or API usage provides compatibility evidence"
+      ],
+      "signals": {
+        "test": 13.0
+      },
+      "ranks": {
+        "test": 2
+      },
+      "final_score": 0.0013821325,
+      "evidence_kind": "test"
+    },
+    {
+      "path": "sphinx/writers/html.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "sphinx/writers/html.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "sphinx/writers/html5.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "sphinx/writers/html5.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "sphinx/environment/__init__.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "sphinx/environment/__init__.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "sphinx/domains/python.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "sphinx/domains/python.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "sphinx/writers/latex.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "sphinx/writers/latex.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    }
+  ],
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "sphinx/application.py",
+      "score": 0.01037813,
+      "snippet": "# lines 137-277\n    def __init__(self, srcdir: str, confdir: str, outdir: str, doctreedir: str,\n                 buildername: str, confoverrides: Dict = None,\n                 status: IO = sys.stdout, warning: IO = sys.stderr,\n                 freshenv: bool = False, warningiserror: bool = False, tags: List[str] = None,\n                 verbosity: int = 0, parallel: int = 0, keep_going: bool = False) -> None:\n        self.phase = BuildPhase.INITIALIZATION\n        self.verbosity = verbosity\n        self.extensions = {}                    # type: Dict[str, Extension]\n        self.builder = None                     # type: Builder\n        self.env = None                         # type: BuildEnvironment\n        self.project = None                     # type: Project\n        self.registry = SphinxComponentRegistry()\n        self.html_themes = {}                   # type: Dict[str, str]\n\n        # validate provided directories\n        self.srcdir = abspath(srcdir)\n        self.outdir = abspath(outdir)\n        self.doctreedir = abspath(doctreedir)\n        self.confdir = confdir\n        if self.confdir:  # confdir is optional\n            self.confdir = abspath(self.confdir)\n            if not path.isfile(\n\n# lines 279-302\n    def _init_i18n(self) -> None:\n        \"\"\"Load translated strings from the configured localedirs if enabled in\n        the configuration.\n        \"\"\"\n        if self.config.language is None:\n            self.translator, has_translation = locale.init([], None)\n        else:\n            logger.info(bold(__('loading translations [%s]... ') % self.config.language),\n                        nonl=True)\n\n            # compile mo files if sphinx.po file in user locale directories are updated\n            repo = CatalogRepository(self.srcdir, self.config.locale_dirs,\n                                     self.config.language, self.config.source_encoding)\n            for catalog in repo.catalogs:\n                if catalog.domain == 'sphinx' and catalog.is_outdated():\n                    catalog.write_mo(self.config.language)\n\n            locale_dirs = [None, path.join(package_dir, 'locale')] + list(repo.locale_dirs)\n            self.translator, has_translation = locale.init(locale_dirs, self.config.language)\n            if has_translation or self.config.language == 'en':\n                # \"en\" never needs to be translated\n                logger.info(__('done'))\n            else:\n           \n\n# lines 304-318\n    def _init_env(self, freshenv: bool) -> None:\n        filename = path.join(self.doctreedir, ENV_PICKLE_FILENAME)\n        if freshenv or not os.path.exists(filename):\n            self.env = BuildEnvironment()\n            self.env.setup(self)\n            self.env.find_files(self.config, self.builder)\n        else:\n            try:\n                with progress_message(__('loading pickled environment')):\n                    with open(filename, 'rb') as f:\n                        self.env = pickle.load(f)\n                        self.env.setup(self)\n            except Exception as err:\n                logger.info(__('failed: %s'), err)\n                self._init_env(freshenv=True)"
+    },
+    {
+      "rank": 2,
+      "path": "sphinx/builders/changes.py",
+      "score": 0.0085241,
+      "snippet": "# lines 38-42\n    def init(self) -> None:\n        self.create_template_bridge()\n        theme_factory = HTMLThemeFactory(self.app)\n        self.theme = theme_factory.create('default')\n        self.templates.init(self, self.theme)\n\n# lines 44-45\n    def get_outdated_docs(self) -> str:\n        return self.outdir\n\n# lines 53-149\n    def write(self, *ignored: Any) -> None:\n        version = self.config.version\n        domain = cast(ChangeSetDomain, self.env.get_domain('changeset'))\n        libchanges = {}     # type: Dict[str, List[Tuple[str, str, int]]]\n        apichanges = []     # type: List[Tuple[str, str, int]]\n        otherchanges = {}   # type: Dict[Tuple[str, str], List[Tuple[str, str, int]]]\n\n        changesets = domain.get_changesets_for(version)\n        if not changesets:\n            logger.info(bold(__('no changes in version %s.') % version))\n            return\n        logger.info(bold(__('writing summary file...')))\n        for changeset in changesets:\n            if isinstance(changeset.descname, tuple):\n                descname = changeset.descname[0]\n            else:\n                descname = changeset.descname\n            ttext = self.typemap[changeset.type]\n            context = changeset.content.replace('\\n', ' ')\n            if descname and changeset.docname.startswith('c-api'):\n                if context:\n                    entry = '<b>%s</b>: <i>%s:</i> %s' % (descname, ttext,\n                                                          context)\n                else:\n                  "
+    },
+    {
+      "rank": 3,
+      "path": "sphinx/domains/std.py",
+      "score": 0.00846006,
+      "snippet": "# lines 58-66\n    def handle_signature(self, sig: str, signode: desc_signature) -> str:\n        if self.parse_node:\n            name = self.parse_node(self.env, sig, signode)\n        else:\n            signode.clear()\n            signode += addnodes.desc_name(sig, sig)\n            # normalize whitespace like XRefRole does\n            name = ws_re.sub(' ', sig)\n        return name\n\n# lines 68-91\n    def add_target_and_index(self, name: str, sig: str, signode: desc_signature) -> None:\n        node_id = make_id(self.env, self.state.document, self.objtype, name)\n        signode['ids'].append(node_id)\n\n        # Assign old styled node_id not to break old hyperlinks (if possible)\n        # Note: Will be removed in Sphinx-5.0 (RemovedInSphinx50Warning)\n        old_node_id = self.make_old_id(name)\n        if old_node_id not in self.state.document.ids and old_node_id not in signode['ids']:\n            signode['ids'].append(old_node_id)\n\n        self.state.document.note_explicit_target(signode)\n\n        if self.indextemplate:\n            colon = self.indextemplate.find(':')\n            if colon != -1:\n                indextype = self.indextemplate[:colon].strip()\n                indexentry = self.indextemplate[colon + 1:].strip() % (name,)\n            else:\n                indextype = 'single'\n                indexentry = self.indextemplate % (name,)\n            self.indexnode['entries'].append((indextype, indexentry, node_id, '', None))\n\n        std = cast(StandardDomain, self.env.get_domain('std'))\n        std.note_object(self.objtype, name, node_id, location=signode)\n\n# lines 93-99\n    def make_old_id(self, name: str) -> str:\n        \"\"\"Generate old styled node_id for generic objects.\n\n        .. note:: Old Styled node_id was used until Sphinx-3.0.\n                  This will be removed in Sphinx-5.0.\n        \"\"\"\n        return self.objtype + '-' + name"
+    },
+    {
+      "rank": 4,
+      "path": "sphinx/config.py",
+      "score": 0.00754333,
+      "snippet": "# lines 47-58\ndef is_serializable(obj: Any) -> bool:\n    \"\"\"Check if object is serializable or not.\"\"\"\n    if isinstance(obj, UNSERIALIZABLE_TYPES):\n        return False\n    elif isinstance(obj, dict):\n        for key, value in obj.items():\n            if not is_serializable(key) or not is_serializable(value):\n                return False\n    elif isinstance(obj, (list, tuple, set)):\n        return all(is_serializable(i) for i in obj)\n\n    return True\n\n# lines 67-68\n    def __init__(self, *candidates: str) -> None:\n        self.candidates = candidates\n\n# lines 70-74\n    def match(self, value: Union[str, List, Tuple]) -> bool:\n        if isinstance(value, (list, tuple)):\n            return all(item in self.candidates for item in value)\n        else:\n            return value in self.candidates"
+    },
+    {
+      "rank": 5,
+      "path": "sphinx/cmd/make_mode.py",
+      "score": 0.00717402,
+      "snippet": "# lines 58-62\n    def __init__(self, srcdir: str, builddir: str, opts: List[str]) -> None:\n        self.srcdir = srcdir\n        self.builddir = builddir\n        self.opts = opts\n        self.makecmd = os.environ.get('MAKE', 'make')  # refer $MAKE to determine make command\n\n# lines 64-65\n    def builddir_join(self, *comps: str) -> str:\n        return path.join(self.builddir, *comps)\n\n# lines 67-84\n    def build_clean(self) -> int:\n        srcdir = path.abspath(self.srcdir)\n        builddir = path.abspath(self.builddir)\n        if not path.exists(self.builddir):\n            return 0\n        elif not path.isdir(self.builddir):\n            print(\"Error: %r is not a directory!\" % self.builddir)\n            return 1\n        elif srcdir == builddir:\n            print(\"Error: %r is same as source directory!\" % self.builddir)\n            return 1\n        elif path.commonpath([srcdir, builddir]) == builddir:\n            print(\"Error: %r directory contains source directory!\" % self.builddir)\n            return 1\n        print(\"Removing everything under %r...\" % self.builddir)\n        for item in os.listdir(self.builddir):\n            rmtree(self.builddir_join(item))\n        return 0"
+    },
+    {
+      "rank": 6,
+      "path": "sphinx/builders/html/__init__.py",
+      "score": 0.0071511,
+      "snippet": "# lines 70-80\ndef get_stable_hash(obj: Any) -> str:\n    \"\"\"\n    Return a stable hash for a Python data structure.  We can't just use\n    the md5 of str(obj) since for example dictionary items are enumerated\n    in unpredictable order due to hash randomization in newer Pythons.\n    \"\"\"\n    if isinstance(obj, dict):\n        return get_stable_hash(list(obj.items()))\n    elif isinstance(obj, (list, tuple)):\n        obj = sorted(get_stable_hash(o) for o in obj)\n    return md5(str(obj).encode()).hexdigest()\n\n# lines 93-103\n    def __new__(cls, filename: str, *args: str, **attributes: str) -> \"Stylesheet\":\n        self = str.__new__(cls, filename)  # type: ignore\n        self.filename = filename\n        self.attributes = attributes\n        self.attributes.setdefault('rel', 'stylesheet')\n        self.attributes.setdefault('type', 'text/css')\n        if args:  # old style arguments (rel, title)\n            self.attributes['rel'] = args[0]\n            self.attributes['title'] = args[1]\n\n        return self\n\n# lines 116-121\n    def __new__(cls, filename: str, **attributes: str) -> \"JavaScript\":\n        self = str.__new__(cls, filename)  # type: ignore\n        self.filename = filename\n        self.attributes = attributes\n\n        return self"
+    },
+    {
+      "rank": 7,
+      "path": "sphinx/cmd/quickstart.py",
+      "score": 0.00647103,
+      "snippet": "# lines 82-90\ndef term_input(prompt: str) -> str:\n    if sys.platform == 'win32':\n        # Important: On windows, readline is not enabled by default.  In these\n        #            environment, escape sequences have been broken.  To avoid the\n        #            problem, quickstart uses ``print()`` to show prompt.\n        print(prompt, end='')\n        return input('')\n    else:\n        return input(prompt)\n\n# lines 97-101\ndef is_path(x: str) -> str:\n    x = path.expanduser(x)\n    if not path.isdir(x):\n        raise ValidationError(__(\"Please enter a valid path name.\"))\n    return x\n\n# lines 104-105\ndef allow_empty(x: str) -> str:\n    return x"
+    },
+    {
+      "rank": 8,
+      "path": "sphinx/domains/c.py",
+      "score": 0.00640425,
+      "snippet": "# lines 82-86\n    def __init__(self, symbol: \"Symbol\", declaration: \"ASTDeclaration\") -> None:\n        assert symbol\n        assert declaration\n        self.symbol = symbol\n        self.declaration = declaration\n\n# lines 88-89\n    def __str__(self) -> str:\n        return \"Internal C duplicate symbol error:\\n%s\" % self.symbol.dump(0)\n\n# lines 93-95\n    def describe_signature(self, signode: TextElement, mode: str,\n                           env: \"BuildEnvironment\", symbol: \"Symbol\") -> None:\n        raise NotImplementedError(repr(self))"
+    },
+    {
+      "rank": 9,
+      "path": "sphinx/builders/_epub_base.py",
+      "score": 0.00638691,
+      "snippet": "# lines 94-99\ndef sphinx_smarty_pants(t: str, language: str = 'en') -> str:\n    t = t.replace('&quot;', '\"')\n    t = smartquotes.educateDashesOldSchool(t)\n    t = smartquotes.educateQuotes(t, language)\n    t = t.replace('\"', '&quot;')\n    return t\n\n# lines 145-154\n    def init(self) -> None:\n        super().init()\n        # the output files for epub must be .html only\n        self.out_suffix = '.xhtml'\n        self.link_suffix = '.xhtml'\n        self.playorder = 0\n        self.tocid = 0\n        self.id_cache = {}  # type: Dict[str, str]\n        self.use_index = self.get_builder_config('use_index', 'epub')\n        self.refnodes = []  # type: List[Dict[str, Any]]\n\n# lines 156-157\n    def create_build_info(self) -> BuildInfo:\n        return BuildInfo(self.config, self.tags, ['html', 'epub'])"
+    },
+    {
+      "rank": 10,
+      "path": "sphinx/domains/cpp.py",
+      "score": 0.00612104,
+      "snippet": "# lines 547-551\n    def __init__(self, symbol: \"Symbol\", declaration: \"ASTDeclaration\") -> None:\n        assert symbol\n        assert declaration\n        self.symbol = symbol\n        self.declaration = declaration\n\n# lines 553-554\n    def __str__(self) -> str:\n        return \"Internal C++ duplicate symbol error:\\n%s\" % self.symbol.dump(0)\n\n# lines 565-568\n    def __init__(self, identifier: str) -> None:\n        assert identifier is not None\n        assert len(identifier) != 0\n        self.identifier = identifier"
+    }
+  ],
+  "ranked_files": [
+    {
+      "rank": 1,
+      "path": "sphinx/application.py",
+      "score": 0.01037813
+    },
+    {
+      "rank": 2,
+      "path": "sphinx/builders/changes.py",
+      "score": 0.0085241
+    },
+    {
+      "rank": 3,
+      "path": "sphinx/domains/std.py",
+      "score": 0.00846006
+    },
+    {
+      "rank": 4,
+      "path": "sphinx/domains/std.py",
+      "score": 0.00757907
+    },
+    {
+      "rank": 5,
+      "path": "sphinx/config.py",
+      "score": 0.00754333
+    },
+    {
+      "rank": 6,
+      "path": "sphinx/cmd/make_mode.py",
+      "score": 0.00717402
+    },
+    {
+      "rank": 7,
+      "path": "sphinx/builders/html/__init__.py",
+      "score": 0.0071511
+    },
+    {
+      "rank": 8,
+      "path": "sphinx/cmd/quickstart.py",
+      "score": 0.00647103
+    },
+    {
+      "rank": 9,
+      "path": "sphinx/builders/html/__init__.py",
+      "score": 0.00642857
+    },
+    {
+      "rank": 10,
+      "path": "sphinx/domains/c.py",
+      "score": 0.00640425
+    },
+    {
+      "rank": 11,
+      "path": "sphinx/builders/_epub_base.py",
+      "score": 0.00638691
+    },
+    {
+      "rank": 12,
+      "path": "sphinx/domains/cpp.py",
+      "score": 0.00612104
+    },
+    {
+      "rank": 13,
+      "path": "sphinx/builders/__init__.py",
+      "score": 0.00610043
+    },
+    {
+      "rank": 14,
+      "path": "sphinx/builders/html/__init__.py",
+      "score": 0.0059856
+    },
+    {
+      "rank": 15,
+      "path": "sphinx/builders/html/__init__.py",
+      "score": 0.00585063
+    },
+    {
+      "rank": 16,
+      "path": "sphinx/ext/autosectionlabel.py",
+      "score": 0.00581646
+    },
+    {
+      "rank": 17,
+      "path": "sphinx/transforms/i18n.py",
+      "score": 0.00570998
+    },
+    {
+      "rank": 18,
+      "path": "sphinx/application.py",
+      "score": 0.00566108
+    },
+    {
+      "rank": 19,
+      "path": "sphinx/theming.py",
+      "score": 0.00564649
+    },
+    {
+      "rank": 20,
+      "path": "sphinx/cmd/quickstart.py",
+      "score": 0.00552853
+    },
+    {
+      "rank": 21,
+      "path": "tests/test_build_latex.py",
+      "score": 0.002764265
+    },
+    {
+      "rank": 22,
+      "path": "tests/test_build_latex.py",
+      "score": 0.0013821325
+    },
+    {
+      "rank": 23,
+      "path": "sphinx/writers/html.py",
+      "score": 0.0
+    },
+    {
+      "rank": 24,
+      "path": "sphinx/writers/html5.py",
+      "score": 0.0
+    },
+    {
+      "rank": 25,
+      "path": "sphinx/environment/__init__.py",
+      "score": 0.0
+    },
+    {
+      "rank": 26,
+      "path": "sphinx/domains/python.py",
+      "score": 0.0
+    },
+    {
+      "rank": 27,
+      "path": "sphinx/writers/latex.py",
+      "score": 0.0
+    }
+  ],
+  "ranked_paths": [
+    "sphinx/application.py",
+    "sphinx/builders/changes.py",
+    "sphinx/domains/std.py",
+    "sphinx/config.py",
+    "sphinx/cmd/make_mode.py",
+    "sphinx/builders/html/__init__.py",
+    "sphinx/cmd/quickstart.py",
+    "sphinx/domains/c.py",
+    "sphinx/builders/_epub_base.py",
+    "sphinx/domains/cpp.py",
+    "sphinx/builders/__init__.py",
+    "sphinx/ext/autosectionlabel.py",
+    "sphinx/transforms/i18n.py",
+    "sphinx/theming.py",
+    "tests/test_build_latex.py",
+    "sphinx/writers/html.py",
+    "sphinx/writers/html5.py",
+    "sphinx/environment/__init__.py",
+    "sphinx/domains/python.py",
+    "sphinx/writers/latex.py"
+  ],
+  "delivered_evidence": [
+    {
+      "path": "sphinx/application.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/application.py:Sphinx.__init__",
+      "qualified_name": "Sphinx.__init__",
+      "parent_class": "Sphinx",
+      "parent_module": "sphinx.application",
+      "start_line": 137,
+      "end_line": 277,
+      "signature": "def __init__(self, srcdir",
+      "snippet": "    def __init__(self, srcdir: str, confdir: str, outdir: str, doctreedir: str,\n                 buildername: str, confoverrides: Dict = None,\n                 status: IO = sys.stdout, warning: IO = sys.stderr,\n                 freshenv: bool = False, warningiserror: bool = False, tags: List[str] = None,\n                 verbosity: int = 0, parallel: int = 0, keep_going: bool = False) -> None:\n        self.phase = BuildPhase.INITIALIZATION\n        self.verbosity = verbosity\n        self.extensions = {}                    # type: Dict[str, Extension]\n        self.builder = None                     # type: Builder\n        self.env = None                         # type: BuildEnvironment\n        self.project = None                     # type: Project\n        self.registry = SphinxComponentRegistry()\n        self.html_themes = {}                   # type: Dict[str, str]\n\n        # validate provided directories\n        self.srcdir = abspath(srcdir)\n        self.outdir = abspath(outdir)\n        self.doctreedir = abspath(doctreedir)\n        self.confdir = confdir\n        if self.confdir:  # confdir is optional\n            self.confdir = abspath(self.confdir)\n            if not path.isfile(path.join(self.confdir, 'conf.py')):\n                raise ApplicationError(__(\"config directory doesn't contain a \"\n                                          \"conf.py file (%s)\") % confdir)\n\n        if not path.isdir(self.srcdir):\n            raise ApplicationError(__('Cannot find source directory (%s)') %\n                                   self.srcdir)\n\n        if path.exists(self.outdir) and not path.isdir(self.outdir):\n            raise ApplicationError(__('Output directory (%s) is not a directory') %\n                                   self.srcdir)\n\n        if self.srcdir == self.outdir:\n            raise ApplicationError(__('Source directory and destination '\n                                      'directory cannot be identical'))\n\n        self.parallel = parallel\n\n        if status is None:\n            self._status = StringIO()      # type: IO\n            self.quiet = True\n        else:\n            self._status = status\n            self.quiet = False\n\n        if warning is None:\n            self._warning = StringIO()     # type: IO\n        else:\n            self._warning = warning\n        self._warncount = 0\n        self.keep_going = warningiserror and keep_going\n        if se",
+      "relations": [
+        "calls SphinxComponentRegistry",
+        "calls abspath",
+        "calls setup",
+        "calls EventManager",
+        "calls deque",
+        "calls info",
+        "calls Tags",
+        "calls pre_init_values"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 23.485277,
+        "dense": 0.0,
+        "symbol": 13.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 46.75
+      },
+      "ranks": {
+        "bm25": 13,
+        "dense": null,
+        "symbol": 1,
+        "path": null,
+        "test": null,
+        "graph": 3
+      },
+      "final_score": 0.01037813,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/builders/changes.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/changes.py:ChangesBuilder.write",
+      "qualified_name": "ChangesBuilder.write",
+      "parent_class": "ChangesBuilder",
+      "parent_module": "sphinx.builders.changes",
+      "start_line": 53,
+      "end_line": 149,
+      "signature": "def write(self, *ignored",
+      "snippet": "    def write(self, *ignored: Any) -> None:\n        version = self.config.version\n        domain = cast(ChangeSetDomain, self.env.get_domain('changeset'))\n        libchanges = {}     # type: Dict[str, List[Tuple[str, str, int]]]\n        apichanges = []     # type: List[Tuple[str, str, int]]\n        otherchanges = {}   # type: Dict[Tuple[str, str], List[Tuple[str, str, int]]]\n\n        changesets = domain.get_changesets_for(version)\n        if not changesets:\n            logger.info(bold(__('no changes in version %s.') % version))\n            return\n        logger.info(bold(__('writing summary file...')))\n        for changeset in changesets:\n            if isinstance(changeset.descname, tuple):\n                descname = changeset.descname[0]\n            else:\n                descname = changeset.descname\n            ttext = self.typemap[changeset.type]\n            context = changeset.content.replace('\\n', ' ')\n            if descname and changeset.docname.startswith('c-api'):\n                if context:\n                    entry = '<b>%s</b>: <i>%s:</i> %s' % (descname, ttext,\n                                                          context)\n                else:\n                    entry = '<b>%s</b>: <i>%s</i>.' % (descname, ttext)\n                apichanges.append((entry, changeset.docname, changeset.lineno))\n            elif descname or changeset.module:\n                module = changeset.module or _('Builtins')\n                if not descname:\n                    descname = _('Module level')\n                if context:\n                    entry = '<b>%s</b>: <i>%s:</i> %s' % (descname, ttext,\n                                                          context)\n                else:\n                    entry = '<b>%s</b>: <i>%s</i>.' % (descname, ttext)\n                libchanges.setdefault(module, []).append((entry, changeset.docname,\n                                                          changeset.lineno))\n            else:\n                if not context:\n                    continue\n                entry = '<i>%s:</i> %s' % (ttext.capitalize(), context)\n                title = self.env.titles[changeset.docname].astext()\n                otherchanges.setdefault((changeset.docname, title), []).append(\n                    (entry, changeset.docname, changeset.lineno))\n\n        ctx = {\n            'project': self.config.project,\n            'version': vers",
+      "relations": [
+        "calls cast",
+        "calls get_changesets_for",
+        "calls info",
+        "calls copy_asset_file",
+        "calls get_domain",
+        "calls bold",
+        "calls isinstance",
+        "calls replace"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 21.070276,
+        "dense": 0.0,
+        "symbol": 8.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 47.0
+      },
+      "ranks": {
+        "bm25": 18,
+        "dense": null,
+        "symbol": 24,
+        "path": null,
+        "test": null,
+        "graph": 2
+      },
+      "final_score": 0.0085241,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/domains/std.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/std.py:make_glossary_term",
+      "qualified_name": "make_glossary_term",
+      "parent_class": null,
+      "parent_module": "sphinx.domains.std",
+      "start_line": 276,
+      "end_line": 316,
+      "signature": "def make_glossary_term(env",
+      "snippet": "def make_glossary_term(env: \"BuildEnvironment\", textnodes: Iterable[Node], index_key: str,\n                       source: str, lineno: int, node_id: str = None,\n                       document: nodes.document = None) -> nodes.term:\n    # get a text-only representation of the term and register it\n    # as a cross-reference target\n    term = nodes.term('', '', *textnodes)\n    term.source = source\n    term.line = lineno\n    termtext = term.astext()\n\n    if node_id:\n        # node_id is given from outside (mainly i18n module), use it forcedly\n        term['ids'].append(node_id)\n    elif document:\n        node_id = make_id(env, document, 'term', termtext)\n        term['ids'].append(node_id)\n        document.note_explicit_target(term)\n    else:\n        warnings.warn('make_glossary_term() expects document is passed as an argument.',\n                      RemovedInSphinx40Warning)\n        gloss_entries = env.temp_data.setdefault('gloss_entries', set())\n        node_id = nodes.make_id('term-' + termtext)\n        if node_id == 'term':\n            # \"term\" is not good for node_id.  Generate it by sequence number instead.\n            node_id = 'term-%d' % env.new_serialno('glossary')\n\n        while node_id in gloss_entries:\n            node_id = 'term-%d' % env.new_serialno('glossary')\n        gloss_entries.add(node_id)\n        term['ids'].append(node_id)\n\n    std = cast(StandardDomain, env.get_domain('std'))\n    std.note_object('term', termtext, node_id, location=term)\n\n    # add an index entry too\n    indexnode = addnodes.index()\n    indexnode['entries'] = [('single', termtext, node_id, 'main', index_key)]\n    indexnode.source, indexnode.line = term.source, term.line\n    term.append(indexnode)\n\n    return term",
+      "relations": [
+        "calls term",
+        "calls astext",
+        "calls cast",
+        "calls note_object",
+        "calls index",
+        "calls append",
+        "calls get_domain",
+        "calls make_id"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 23.910772,
+        "dense": 0.0,
+        "symbol": 13.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 22.0
+      },
+      "ranks": {
+        "bm25": 11,
+        "dense": null,
+        "symbol": 3,
+        "path": null,
+        "test": null,
+        "graph": 68
+      },
+      "final_score": 0.00846006,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/builders/html/__init__.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/html/__init__.py:StandaloneHTMLBuilder.handle_page",
+      "qualified_name": "StandaloneHTMLBuilder.handle_page",
+      "parent_class": "StandaloneHTMLBuilder",
+      "parent_module": "sphinx.builders.html.__init__",
+      "start_line": 951,
+      "end_line": 1036,
+      "signature": "def handle_page(self, pagename",
+      "snippet": "    def handle_page(self, pagename: str, addctx: Dict, templatename: str = 'page.html',\n                    outfilename: str = None, event_arg: Any = None) -> None:\n        ctx = self.globalcontext.copy()\n        # current_page_name is backwards compatibility\n        ctx['pagename'] = ctx['current_page_name'] = pagename\n        ctx['encoding'] = self.config.html_output_encoding\n        default_baseuri = self.get_target_uri(pagename)\n        # in the singlehtml builder, default_baseuri still contains an #anchor\n        # part, which relative_uri doesn't really like...\n        default_baseuri = default_baseuri.rsplit('#', 1)[0]\n\n        if self.config.html_baseurl:\n            ctx['pageurl'] = posixpath.join(self.config.html_baseurl,\n                                            pagename + self.out_suffix)\n        else:\n            ctx['pageurl'] = None\n\n        def pathto(otheruri: str, resource: bool = False, baseuri: str = default_baseuri) -> str:  # NOQA\n            if resource and '://' in otheruri:\n                # allow non-local resources given by scheme\n                return otheruri\n            elif not resource:\n                otheruri = self.get_target_uri(otheruri)\n            uri = relative_uri(baseuri, otheruri) or '#'\n            if uri == '#' and not self.allow_sharp_as_current_path:\n                uri = baseuri\n            return uri\n        ctx['pathto'] = pathto\n\n        def css_tag(css: Stylesheet) -> str:\n            attrs = []\n            for key in sorted(css.attributes):\n                value = css.attributes[key]\n                if value is not None:\n                    attrs.append('%s=\"%s\"' % (key, html.escape(value, True)))\n            attrs.append('href=\"%s\"' % pathto(css.filename, resource=True))\n            return '<link %s />' % ' '.join(attrs)\n        ctx['css_tag'] = css_tag\n\n        def hasdoc(name: str) -> bool:\n            if name in self.env.all_docs:\n                return True\n            elif name == 'search' and self.search:\n                return True\n            elif name == 'genindex' and self.get_builder_config('use_index', 'html'):\n                return True\n            return False\n        ctx['hasdoc'] = hasdoc\n\n        ctx['toctree'] = lambda **kwargs: self._get_local_toctree(pagename, **kwargs)\n        self.add_sidebars(pagename, ctx)\n        ctx.update(addctx)\n\n        self.update_page_context(pagename, t",
+      "relations": [
+        "calls copy",
+        "calls get_target_uri",
+        "calls add_sidebars",
+        "calls update",
+        "calls update_page_context",
+        "calls emit_firstresult",
+        "calls ensuredir",
+        "calls rsplit"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 14.015484,
+        "dense": 0.0,
+        "symbol": 13.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 56.5
+      },
+      "ranks": {
+        "bm25": 111,
+        "dense": null,
+        "symbol": 2,
+        "path": null,
+        "test": null,
+        "graph": 1
+      },
+      "final_score": 0.0071511,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/cmd/quickstart.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/cmd/quickstart.py:ask_user",
+      "qualified_name": "ask_user",
+      "parent_class": null,
+      "parent_module": "sphinx.cmd.quickstart",
+      "start_line": 207,
+      "end_line": 342,
+      "signature": "def ask_user(d",
+      "snippet": "def ask_user(d: Dict) -> None:\n    \"\"\"Ask the user for quickstart values missing from *d*.\n\n    Values are:\n\n    * path:      root path\n    * sep:       separate source and build dirs (bool)\n    * dot:       replacement for dot in _templates etc.\n    * project:   project name\n    * author:    author names\n    * version:   version of project\n    * release:   release of project\n    * language:  document language\n    * suffix:    source file suffix\n    * master:    master document name\n    * extensions:  extensions to use (list)\n    * makefile:  make Makefile\n    * batchfile: make command file\n    \"\"\"\n\n    print(bold(__('Welcome to the Sphinx %s quickstart utility.')) % __display_version__)\n    print()\n    print(__('Please enter values for the following settings (just press Enter to\\n'\n             'accept a default value, if one is given in brackets).'))\n\n    if 'path' in d:\n        print()\n        print(bold(__('Selected root path: %s')) % d['path'])\n    else:\n        print()\n        print(__('Enter the root path for documentation.'))\n        d['path'] = do_prompt(__('Root path for the documentation'), '.', is_path)\n\n    while path.isfile(path.join(d['path'], 'conf.py')) or \\\n            path.isfile(path.join(d['path'], 'source', 'conf.py')):\n        print()\n        print(bold(__('Error: an existing conf.py has been found in the '\n                      'selected root path.')))\n        print(__('sphinx-quickstart will not overwrite existing Sphinx projects.'))\n        print()\n        d['path'] = do_prompt(__('Please enter a new root path (or just Enter to exit)'),\n                              '', is_path)\n        if not d['path']:\n            sys.exit(1)\n\n    if 'sep' not in d:\n        print()\n        print(__('You have two options for placing the build directory for Sphinx output.\\n'\n                 'Either, you use a directory \"_build\" within the root path, or you separate\\n'\n                 '\"source\" and \"build\" directories within the root path.'))\n        d['sep'] = do_prompt(__('Separate source and build directories (y/n)'), 'n', boolean)\n\n    if 'dot' not in d:\n        print()\n        print(__('Inside the root directory, two more directories will be created; \"_templates\"\\n'      # NOQA\n                 'for custom HTML templates and \"_static\" for custom stylesheets and other static\\n'    # NOQA\n                 'files. You can enter another prefix (su",
+      "relations": [
+        "calls print",
+        "calls __",
+        "calls do_prompt",
+        "calls isfile",
+        "calls items",
+        "calls issubset",
+        "calls bold",
+        "calls join"
+      ],
+      "rationale": [
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 33.966501,
+        "dense": 0.0,
+        "symbol": 0.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 28.25
+      },
+      "ranks": {
+        "bm25": 2,
+        "dense": null,
+        "symbol": null,
+        "path": null,
+        "test": null,
+        "graph": 19
+      },
+      "final_score": 0.00647103,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/domains/c.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/c.py:CObject.handle_signature",
+      "qualified_name": "CObject.handle_signature",
+      "parent_class": "CObject",
+      "parent_module": "sphinx.domains.c",
+      "start_line": 3029,
+      "end_line": 3068,
+      "signature": "def handle_signature(self, sig",
+      "snippet": "    def handle_signature(self, sig: str, signode: TextElement) -> ASTDeclaration:\n        parentSymbol = self.env.temp_data['c:parent_symbol']  # type: Symbol\n\n        parser = DefinitionParser(sig, location=signode, config=self.env.config)\n        try:\n            ast = self.parse_definition(parser)\n            parser.assert_end()\n        except DefinitionError as e:\n            logger.warning(e, location=signode)\n            # It is easier to assume some phony name than handling the error in\n            # the possibly inner declarations.\n            name = _make_phony_error_name()\n            symbol = parentSymbol.add_name(name)\n            self.env.temp_data['c:last_symbol'] = symbol\n            raise ValueError\n\n        try:\n            symbol = parentSymbol.add_declaration(ast, docname=self.env.docname)\n            # append the new declaration to the sibling list\n            assert symbol.siblingAbove is None\n            assert symbol.siblingBelow is None\n            symbol.siblingAbove = self.env.temp_data['c:last_symbol']\n            if symbol.siblingAbove is not None:\n                assert symbol.siblingAbove.siblingBelow is None\n                symbol.siblingAbove.siblingBelow = symbol\n            self.env.temp_data['c:last_symbol'] = symbol\n        except _DuplicateSymbolError as e:\n            # Assume we are actually in the old symbol,\n            # instead of the newly created duplicate.\n            self.env.temp_data['c:last_symbol'] = e.symbol\n            logger.warning(\"Duplicate declaration, %s\", sig, location=signode)\n\n        if ast.objectType == 'enumerator':\n            self._add_enumerator_to_parent(ast)\n\n        # note: handle_signature may be called multiple time per directive,\n        # if it has multiple signatures, so don't mess with the original options.\n        options = dict(self.options)\n        self.describe_signature(signode, ast, options)\n        return ast",
+      "relations": [
+        "calls DefinitionParser",
+        "calls dict",
+        "calls describe_signature",
+        "calls parse_definition",
+        "calls assert_end",
+        "calls add_declaration",
+        "calls _add_enumerator_to_parent",
+        "calls warning"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 15.469251,
+        "dense": 0.0,
+        "symbol": 10.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 25.0
+      },
+      "ranks": {
+        "bm25": 78,
+        "dense": null,
+        "symbol": 8,
+        "path": null,
+        "test": null,
+        "graph": 41
+      },
+      "final_score": 0.00640425,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/builders/_epub_base.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/_epub_base.py:EpubBuilder.build_content",
+      "qualified_name": "EpubBuilder.build_content",
+      "parent_class": "EpubBuilder",
+      "parent_module": "sphinx.builders._epub_base",
+      "start_line": 504,
+      "end_line": 621,
+      "signature": "def build_content(self, outdir",
+      "snippet": "    def build_content(self, outdir: str = None, outname: str = 'content.opf') -> None:\n        \"\"\"Write the metainfo file content.opf It contains bibliographic data,\n        a file list and the spine (the reading order).\n        \"\"\"\n        if outdir:\n            warnings.warn('The arguments of EpubBuilder.build_content() is deprecated.',\n                          RemovedInSphinx40Warning, stacklevel=2)\n        else:\n            outdir = self.outdir\n\n        logger.info(__('writing %s file...'), outname)\n        metadata = self.content_metadata()\n\n        # files\n        if not outdir.endswith(os.sep):\n            outdir += os.sep\n        olen = len(outdir)\n        self.files = []  # type: List[str]\n        self.ignored_files = ['.buildinfo', 'mimetype', 'content.opf',\n                              'toc.ncx', 'META-INF/container.xml',\n                              'Thumbs.db', 'ehthumbs.db', '.DS_Store',\n                              'nav.xhtml', self.config.epub_basename + '.epub'] + \\\n            self.config.epub_exclude_files\n        if not self.use_index:\n            self.ignored_files.append('genindex' + self.out_suffix)\n        for root, dirs, files in os.walk(outdir):\n            dirs.sort()\n            for fn in sorted(files):\n                filename = path.join(root, fn)[olen:]\n                if filename in self.ignored_files:\n                    continue\n                ext = path.splitext(filename)[-1]\n                if ext not in self.media_types:\n                    # we always have JS and potentially OpenSearch files, don't\n                    # always warn about them\n                    if ext not in ('.js', '.xml'):\n                        logger.warning(__('unknown mimetype for %s, ignoring'), filename,\n                                       type='epub', subtype='unknown_project_files')\n                    continue\n                filename = filename.replace(os.sep, '/')\n                item = ManifestItem(html.escape(filename),\n                                    html.escape(self.make_id(filename)),\n                                    html.escape(self.media_types[ext]))\n                metadata['manifest_items'].append(item)\n                self.files.append(filename)\n\n        # spine\n        spinefiles = set()\n        for refnode in self.refnodes:\n            if '#' in refnode['refuri']:\n                continue\n            if refnode['",
+      "relations": [
+        "calls info",
+        "calls content_metadata",
+        "calls len",
+        "calls walk",
+        "calls set",
+        "calls copy_asset_file",
+        "calls warn",
+        "calls __"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 18.877548,
+        "dense": 0.0,
+        "symbol": 6.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 34.75
+      },
+      "ranks": {
+        "bm25": 31,
+        "dense": null,
+        "symbol": 142,
+        "path": null,
+        "test": null,
+        "graph": 9
+      },
+      "final_score": 0.00638691,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/domains/cpp.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/domains/cpp.py:CPPObject.handle_signature",
+      "qualified_name": "CPPObject.handle_signature",
+      "parent_class": "CPPObject",
+      "parent_module": "sphinx.domains.cpp",
+      "start_line": 6529,
+      "end_line": 6569,
+      "signature": "def handle_signature(self, sig",
+      "snippet": "    def handle_signature(self, sig: str, signode: desc_signature) -> ASTDeclaration:\n        parentSymbol = self.env.temp_data['cpp:parent_symbol']\n\n        parser = DefinitionParser(sig, location=signode, config=self.env.config)\n        try:\n            ast = self.parse_definition(parser)\n            parser.assert_end()\n        except DefinitionError as e:\n            logger.warning(e, location=signode)\n            # It is easier to assume some phony name than handling the error in\n            # the possibly inner declarations.\n            name = _make_phony_error_name()\n            symbol = parentSymbol.add_name(name)\n            self.env.temp_data['cpp:last_symbol'] = symbol\n            raise ValueError\n\n        try:\n            symbol = parentSymbol.add_declaration(ast, docname=self.env.docname)\n            # append the new declaration to the sibling list\n            assert symbol.siblingAbove is None\n            assert symbol.siblingBelow is None\n            symbol.siblingAbove = self.env.temp_data['cpp:last_symbol']\n            if symbol.siblingAbove is not None:\n                assert symbol.siblingAbove.siblingBelow is None\n                symbol.siblingAbove.siblingBelow = symbol\n            self.env.temp_data['cpp:last_symbol'] = symbol\n        except _DuplicateSymbolError as e:\n            # Assume we are actually in the old symbol,\n            # instead of the newly created duplicate.\n            self.env.temp_data['cpp:last_symbol'] = e.symbol\n            logger.warning(\"Duplicate declaration, %s\", sig, location=signode)\n\n        if ast.objectType == 'enumerator':\n            self._add_enumerator_to_parent(ast)\n\n        # note: handle_signature may be called multiple time per directive,\n        # if it has multiple signatures, so don't mess with the original options.\n        options = dict(self.options)\n        options['tparam-line-spec'] = 'tparam-line-spec' in self.options\n        self.describe_signature(signode, ast, options)\n        return ast",
+      "relations": [
+        "calls DefinitionParser",
+        "calls dict",
+        "calls describe_signature",
+        "calls parse_definition",
+        "calls assert_end",
+        "calls add_declaration",
+        "calls _add_enumerator_to_parent",
+        "calls warning"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 14.919729,
+        "dense": 0.0,
+        "symbol": 10.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 25.5
+      },
+      "ranks": {
+        "bm25": 89,
+        "dense": null,
+        "symbol": 10,
+        "path": null,
+        "test": null,
+        "graph": 38
+      },
+      "final_score": 0.00612104,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/builders/__init__.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/builders/__init__.py:Builder.read",
+      "qualified_name": "Builder.read",
+      "parent_class": "Builder",
+      "parent_module": "sphinx.builders.__init__",
+      "start_line": 369,
+      "end_line": 431,
+      "signature": "def read(self) -> List[str]",
+      "snippet": "    def read(self) -> List[str]:\n        \"\"\"(Re-)read all files new or changed since last update.\n\n        Store all environment docnames in the canonical format (ie using SEP as\n        a separator in place of os.path.sep).\n        \"\"\"\n        logger.info(bold(__('updating environment: ')), nonl=True)\n\n        self.env.find_files(self.config, self)\n        updated = (self.env.config_status != CONFIG_OK)\n        added, changed, removed = self.env.get_outdated_files(updated)\n\n        # allow user intervention as well\n        for docs in self.events.emit('env-get-outdated', self.env, added, changed, removed):\n            changed.update(set(docs) & self.env.found_docs)\n\n        # if files were added or removed, all documents with globbed toctrees\n        # must be reread\n        if added or removed:\n            # ... but not those that already were removed\n            changed.update(self.env.glob_toctrees & self.env.found_docs)\n\n        if updated:  # explain the change iff build config status was not ok\n            reason = (CONFIG_CHANGED_REASON.get(self.env.config_status, '') +\n                      (self.env.config_status_extra or ''))\n            logger.info('[%s] ', reason, nonl=True)\n\n        logger.info(__('%s added, %s changed, %s removed'),\n                    len(added), len(changed), len(removed))\n\n        # clear all files no longer present\n        for docname in removed:\n            self.events.emit('env-purge-doc', self.env, docname)\n            self.env.clear_doc(docname)\n\n        # read all new and changed files\n        docnames = sorted(added | changed)\n        # allow changing and reordering the list of docs to read\n        self.events.emit('env-before-read-docs', self.env, docnames)\n\n        # check if we should do parallel or serial read\n        if parallel_available and len(docnames) > 5 and self.app.parallel > 1:\n            par_ok = self.app.is_parallel_allowed('read')\n        else:\n            par_ok = False\n\n        if par_ok:\n            self._read_parallel(docnames, nproc=self.app.parallel)\n        else:\n            self._read_serial(docnames)\n\n        if self.config.master_doc not in self.env.all_docs:\n            raise SphinxError('master file %s not found' %\n                              self.env.doc2path(self.config.master_doc))\n\n        for retval in self.events.emit('env-updated', self.env):\n            if retval is not None:\n ",
+      "relations": [
+        "calls info",
+        "calls find_files",
+        "calls get_outdated_files",
+        "calls emit",
+        "calls sorted",
+        "calls bold",
+        "calls update",
+        "calls __"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 14.88014,
+        "dense": 0.0,
+        "symbol": 8.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 23.0
+      },
+      "ranks": {
+        "bm25": 90,
+        "dense": null,
+        "symbol": 23,
+        "path": null,
+        "test": null,
+        "graph": 50
+      },
+      "final_score": 0.00610043,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/ext/autosectionlabel.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/ext/autosectionlabel.py:register_sections_as_label",
+      "qualified_name": "register_sections_as_label",
+      "parent_class": null,
+      "parent_module": "sphinx.ext.autosectionlabel",
+      "start_line": 35,
+      "end_line": 58,
+      "signature": "def register_sections_as_label(app",
+      "snippet": "def register_sections_as_label(app: Sphinx, document: Node) -> None:\n    labels = app.env.domaindata['std']['labels']\n    anonlabels = app.env.domaindata['std']['anonlabels']\n    for node in document.traverse(nodes.section):\n        if (app.config.autosectionlabel_maxdepth and\n                get_node_depth(node) >= app.config.autosectionlabel_maxdepth):\n            continue\n        labelid = node['ids'][0]\n        docname = app.env.docname\n        title = cast(nodes.title, node[0])\n        ref_name = getattr(title, 'rawsource', title.astext())\n        if app.config.autosectionlabel_prefix_document:\n            name = nodes.fully_normalize_name(docname + ':' + ref_name)\n        else:\n            name = nodes.fully_normalize_name(ref_name)\n        sectname = clean_astext(title)\n\n        if name in labels:\n            logger.warning(__('duplicate label %s, other instance in %s'),\n                           name, app.env.doc2path(labels[name][0]),\n                           location=node, type='autosectionlabel', subtype=docname)\n\n        anonlabels[name] = docname, labelid\n        labels[name] = docname, labelid, sectname",
+      "relations": [
+        "calls traverse",
+        "calls cast",
+        "calls getattr",
+        "calls clean_astext",
+        "calls astext",
+        "calls fully_normalize_name",
+        "calls warning",
+        "calls get_node_depth"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 16.502939,
+        "dense": 0.0,
+        "symbol": 9.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 18.0
+      },
+      "ranks": {
+        "bm25": 61,
+        "dense": null,
+        "symbol": 17,
+        "path": null,
+        "test": null,
+        "graph": 127
+      },
+      "final_score": 0.00581646,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "sphinx/transforms/i18n.py",
+      "function_id": "sphinx-doc/sphinx@50d2d289e150cb429de15770bdd48a723de8c45d:sphinx/transforms/i18n.py:Locale.apply",
+      "qualified_name": "Locale.apply",
+      "parent_class": "Locale",
+      "parent_module": "sphinx.transforms.i18n",
+      "start_line": 98,
+      "end_line": 469,
+      "signature": "def apply(self, **kwargs",
+      "snippet": "    def apply(self, **kwargs: Any) -> None:\n        settings, source = self.document.settings, self.document['source']\n        msgstr = ''\n\n        # XXX check if this is reliable\n        assert source.startswith(self.env.srcdir)\n        docname = path.splitext(relative_path(path.join(self.env.srcdir, 'dummy'),\n                                              source))[0]\n        textdomain = docname_to_domain(docname, self.config.gettext_compact)\n\n        # fetch translations\n        dirs = [path.join(self.env.srcdir, directory)\n                for directory in self.config.locale_dirs]\n        catalog, has_catalog = init_locale(dirs, self.config.language, textdomain)\n        if not has_catalog:\n            return\n\n        # phase1: replace reference ids with translated names\n        for node, msg in extract_messages(self.document):\n            msgstr = catalog.gettext(msg)\n            # XXX add marker to untranslated parts\n            if not msgstr or msgstr == msg or not msgstr.strip():\n                # as-of-yet untranslated\n                continue\n\n            # Avoid \"Literal block expected; none found.\" warnings.\n            # If msgstr ends with '::' then it cause warning message at\n            # parser.parse() processing.\n            # literal-block-warning is only appear in avobe case.\n            if msgstr.strip().endswith('::'):\n                msgstr += '\\n\\n   dummy literal'\n                # dummy literal node will discard by 'patch = patch[0]'\n\n            # literalblock need literal block notation to avoid it become\n            # paragraph.\n            if isinstance(node, LITERAL_TYPE_NODES):\n                msgstr = '::\\n\\n' + indent(msgstr, ' ' * 3)\n\n            patch = publish_msgstr(self.app, msgstr, source,\n                                   node.line, self.config, settings)\n            # XXX doctest and other block markup\n            if not isinstance(patch, nodes.paragraph):\n                continue  # skip for now\n\n            processed = False  # skip flag\n\n            # update title(section) target name-id mapping\n            if isinstance(node, nodes.title) and isinstance(node.parent, nodes.section):\n                section_node = node.parent\n                new_name = nodes.fully_normalize_name(patch.astext())\n                old_name = nodes.fully_normalize_name(node.astext())\n\n                if old_name != new_name:\n             ",
+      "relations": [
+        "calls startswith",
+        "calls docname_to_domain",
+        "calls init_locale",
+        "calls extract_messages",
+        "calls traverse",
+        "calls splitext",
+        "calls join",
+        "calls gettext"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 12.152398,
+        "dense": 0.0,
+        "symbol": 10.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 38.75
+      },
+      "ranks": {
+        "bm25": 204,
+        "dense": null,
+        "symbol": 11,
+        "path": null,
+        "test": null,
+        "graph": 4
+      },
+      "final_score": 0.00570998,
+      "evidence_kind": "function"
+    }
+  ],
+  "metadata": {
+    "weights": {
+      "bm25": 0.3,
+      "dense": 0.25,
+      "symbol": 0.2,
+      "path": 0.1,
+      "graph": 0.1,
+      "test": 0.02,
+      "rerank": 0.05,
+      "rrf_k": 60,
+      "file_candidates": 50,
+      "function_candidates": 20,
+      "dense_files": 12,
+      "dense_functions_per_file": 12,
+      "dense_function_limit": 96,
+      "test_candidates": 3,
+      "graph_hops": 1
+    },
+    "files_considered": 56,
+    "coarse_file_ranking": false,
+    "functions_considered": 5460,
+    "signal_candidates": {
+      "bm25": 4113,
+      "dense": 0,
+      "symbol": 1461,
+      "path": 176,
+      "test": 2,
+      "graph": 2908
+    },
+    "function_dense": {
+      "mode": "file_proxy",
+      "reason": "bounded function embeddings did not improve dev localization",
+      "status": "no_version_scoped_dense_rows"
+    }
+  },
+  "provenance": {
+    "manifest_sha256": "e522d78098bceb29afd9fe83e4add7c0e5d222e8440209a48c0cd337036a5af3",
+    "function_index_sha256": "48040b31ebc09d27b9a33f4a1277cea45e268a53b6172d77d9c302bd10cf96e4",
+    "dense_matrix_sha256": "f1947aab217723120caa7b6f68d28689297c023b56e6ec2fb5c13c55dee315ef",
+    "model": "/home/three/ir-work/models/SweRankEmbed-Small",
+    "sequence_length": 256
+  },
+  "timing": {
+    "total_seconds": 7.937
+  },
+  "d_plus_context": {
+    "renderer": "function_only_dedup",
+    "file_blocks_after_function_coverage": 0,
+    "source_prompt_chars": 16427,
+    "optimized_prompt_chars": 16747
+  }
+}

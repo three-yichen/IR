@@ -1,0 +1,9 @@
+{
+  "qid": "django__django-12851",
+  "arm": "S23-D+",
+  "completed_attempts": 2,
+  "last_workspace": "/mnt/f/IR/.ir_agent_workspaces/django__django-12851/S23-D+-a2-cdd32b9d403b40cdaf9cd86e0503ee8c/repo",
+  "last_retrieval": "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/django__django-12851/S23-D+/initial/retrieval_d_plus.json",
+  "resolved": false,
+  "updated_at": 1797496602.0227258
+}

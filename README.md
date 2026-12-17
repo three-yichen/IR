@@ -2,14 +2,14 @@
 
 CodeIR is a local VS Code workbench that turns the frozen research retrieval and repair pipeline into a usable product for arbitrary Python Git projects. It keeps committed revisions and uncommitted working-tree content separate, retrieves file and function evidence from one revision, invokes the real Codex CLI in an isolated clone, runs the user's tests, attributes failures, performs feedback-only or adaptive supplemental retry, and presents a native VS Code diff before any patch is applied.
 
-The installable extension is [codeir-intelligent-code-retrieval-repair-0.1.0.vsix](vscode-extension/codeir-intelligent-code-retrieval-repair-0.1.0.vsix). The detailed Stage 3.1–3.3 development and verification report is [reports/stage3_1_3_3_report.md](reports/stage3_1_3_3_report.md).
+The installable extension is [codeir-intelligent-code-retrieval-repair-0.2.0.vsix](vscode-extension/codeir-intelligent-code-retrieval-repair-0.2.0.vsix). The detailed Stage 3.1–3.3 development and verification report is [reports/stage3_1_3_3_report.md](reports/stage3_1_3_3_report.md). The six-case D+ retest is documented in [reports/d_plus_report.md](reports/d_plus_report.md).
 
 ## Install the VS Code extension
 
 Use VS Code 1.95 or newer.
 
 ```powershell
-code --install-extension F:\IR\IR\vscode-extension\codeir-intelligent-code-retrieval-repair-0.1.0.vsix --force
+code --install-extension F:\IR\IR\vscode-extension\codeir-intelligent-code-retrieval-repair-0.2.0.vsix --force
 ```
 
 If `code` is not on `PATH`, use the full path to `Code.exe` with the same arguments. Reload VS Code after installation and open the **CodeIR** activity-bar icon. You can also install manually through **Extensions → … → Install from VSIX**.
@@ -61,7 +61,7 @@ Open **Settings** and configure:
   "codeir.codex.path": "/mnt/f/Tools/codex-bin/codex.exe",
   "codeir.codex.model": "gpt-6-sol",
   "codeir.dense.model": "/home/three/ir-work/models/SweRankEmbed-Small",
-  "codeir.defaultMethod": "D"
+  "codeir.defaultMethod": "D+"
 }
 ```
 
@@ -98,7 +98,7 @@ The Workspace panel shows index state, progress, file/function coverage, parse f
 
 The Search panel accepts natural-language issue text. Results include file rank, function rank, path, class/function, line range, score, source signals, revision, and a real code snippet. Click a result to open the exact revision. Historical files appear in a read-only virtual document so a same-named current file cannot be shown by mistake.
 
-The five strategies retain the Stage 2 definitions:
+The original five strategies retain their Stage 2 definitions, and D+ is the default lightweight variant:
 
 | Method | Retrieval | Failure feedback | Supplemental retrieval |
 |---|---|---|---|
@@ -107,8 +107,9 @@ The five strategies retain the Stage 2 definitions:
 | C | File + function joint retrieval | Yes | Never |
 | D | File + function adaptive retrieval | Yes | Only when attribution supports it |
 | E | File + function retrieval | Yes | Never |
+| D+ | Deduplicated function evidence, plus the D retrieval stack | Concise retry feedback | Only one high-confidence targeted gap retrieval |
 
-D is the default. On a failed attempt it classifies the observable failure as retrieval gap, patch error, environment error, or unknown. A supplemental retrieval occurs only for a high-confidence retrieval gap or another policy-supported retrieval signal. This is not a generic “run it again” loop.
+D+ is the default. D remains available for comparison. On a failed attempt D+ reuses the existing failure attribution, prefers a patch-only revision with concise real test feedback, and permits at most one targeted supplemental retrieval when the evidence shows a high-confidence retrieval gap. This is not a generic “run it again” loop.
 
 ## Run repair and tests
 
@@ -186,8 +187,8 @@ network, database or payment provider.
 1. Open `test_cases/codeir_orderflow_demo/repository` and grant workspace trust.
 2. Open the CodeIR activity bar, connect, and build or reuse the HEAD index.
 3. Copy the customer report from `test_cases/codeir_orderflow_demo/issue.md` into Search.
-4. Use strategy D and inspect file and function evidence.
-5. In Repair, keep strategy D and the default `python -m pytest -q {targets} {regression}`
+4. Use strategy D+ and inspect file and function evidence.
+5. In Repair, keep strategy D+ and the default `python -m pytest -q {targets} {regression}`
    command, or use `python -m pytest -q`. Target and regression selectors are listed in
    the case README.
 6. Review the generated native diff, apply it, and use safe undo.

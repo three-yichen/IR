@@ -1,0 +1,1 @@
+{"invocation_id": "dplus-20261217:django__django-12851:S23-D+:a1:f802dfa171054581bee5240f45cfc1fc", "sequence": 1, "observed_at": "2026-12-17T16:29:15+0800", "elapsed_seconds": 202.935, "usage": {"input_tokens": 168280, "cached_input_tokens": 145308, "cache_write_input_tokens": 0, "output_tokens": 3624, "reasoning_output_tokens": 0}}

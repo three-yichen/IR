@@ -19,14 +19,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from scripts.feedback.feedback import build_query_b, extract, feedback_text  # noqa: E402
+from scripts.feedback.feedback import (  # noqa: E402
+    build_query_b,
+    concise_feedback_text,
+    extract,
+    feedback_text,
+)
 from scripts.repair.attribution import classify  # noqa: E402
-from scripts.repair.control import RETRIEVE, decide_action, decide_fixed  # noqa: E402
+from scripts.repair.control import RETRIEVE, decide_action, decide_d_plus, decide_fixed  # noqa: E402
 from scripts.repair.profile import build_profile  # noqa: E402
 from scripts.s23.experiment import ARM_DEFINITIONS, ARMS, definitions, write_json  # noqa: E402
 from scripts.s23.hybrid import EvidenceRecord  # noqa: E402
-from scripts.s23.render import render_evidence, render_repair_prompt  # noqa: E402
+from scripts.s23.render import (  # noqa: E402
+    render_d_plus_evidence,
+    render_evidence,
+    render_repair_prompt,
+)
 from scripts.s23.stage2_3_retrieval import primary_function_keys  # noqa: E402
+from scripts.s23.token_usage import api_equivalent_cost  # noqa: E402
 
 PY = sys.executable
 MAX_ATTEMPTS = 2
@@ -74,7 +84,7 @@ def repair(task: dict, source: Path, issue: Path, retrieval: Path | None, feedba
            previous_workspace: Path | None = None,
            soft_timeout: int = 480, invocation_id: str | None = None,
            round_number: int | None = None, arm: str | None = None,
-           batch_id: str | None = None) -> dict:
+           batch_id: str | None = None, d_plus: bool = False) -> dict:
     args = [PY, "-m", "scripts.feedback.repair", "--qid", task["qid"],
             "--source-tree", str(source), "--issue-file", str(issue),
             "--workspace", str(workspace), "--label", label, "--out", str(out),
@@ -98,6 +108,8 @@ def repair(task: dict, source: Path, issue: Path, retrieval: Path | None, feedba
         args += ["--apply-patch", str(previous_patch)]
     if previous_workspace is not None:
         args += ["--previous-workspace", str(previous_workspace)]
+    if d_plus:
+        args.append("--d-plus")
     result = run(args, timeout + 240)
     if not (out / "repair.json").exists():
         write_json(out / "runner_error.json", result)
@@ -138,6 +150,19 @@ def official(task: dict, workspace: Path, out: Path, label: str, timeout: int) -
     result["process"] = process
     write_json(result_path, result)
     return result
+
+
+def reevaluate_saved_patch(task: dict, workspace: Path, out: Path, label: str,
+                           timeout: int) -> dict:
+    """Rerun official grading from a saved patch after an infrastructure error."""
+    previous_path = out / "official" / "result.json"
+    if previous_path.exists():
+        previous = json.loads(previous_path.read_text(encoding="utf-8"))
+        history = out / "official" / "infrastructure_attempts.json"
+        records = json.loads(history.read_text(encoding="utf-8")) if history.exists() else []
+        records.append(previous)
+        write_json(history, records)
+    return official(task, workspace, out, label, timeout)
 
 
 def classify_failure(task: dict, out: Path, retrieval: Path | None, result: dict,
@@ -262,6 +287,40 @@ def randomized_work(tasks: list[dict], arms: list[str], seed: int) -> list[tuple
     return work
 
 
+def order_work_by_queue(work: list[tuple[dict, str]], queue: dict) -> list[tuple[dict, str]]:
+    """Preserve a durable queue order, including explicitly retried Arms."""
+    positions = {
+        (item.get("qid"), item.get("arm")): index
+        for index, item in enumerate(queue.get("items", []))
+    }
+    if not positions:
+        return work
+    return sorted(
+        work,
+        key=lambda item: positions.get((item[0]["qid"], item[1]), len(positions)),
+    )
+
+
+def select_pending_work(work: list[tuple[dict, str]], completed_keys: set[tuple[str, str]],
+                        queue: dict) -> list[tuple[dict, str]]:
+    """Select unfinished work through an optional durable pause boundary."""
+    positions = {
+        (item.get("qid"), item.get("arm")): int(item["ordinal"])
+        for item in queue.get("items", [])
+    }
+    pause_after_ordinal = queue.get("pause_after_ordinal")
+    selected = []
+    for task, arm in work:
+        key = (task["qid"], arm)
+        if key in completed_keys:
+            continue
+        if (isinstance(pause_after_ordinal, int)
+                and positions.get(key, pause_after_ordinal + 1) > pause_after_ordinal):
+            continue
+        selected.append((task, arm))
+    return selected
+
+
 def run_work_item(work: tuple[dict, str], args) -> dict:
     """Execute one isolated arm; concurrent callers share only durable manifests."""
     task, arm = work
@@ -361,17 +420,19 @@ def is_completed_row(row: dict) -> bool:
 
 
 def rerender_merged_evidence(merged: dict, issue: str, budget: int,
-                             attempt: int) -> dict:
+                             attempt: int, d_plus: bool = False) -> dict:
     """Rebuild a bounded prompt from merged function evidence."""
     records = []
     allowed = set(EvidenceRecord.__dataclass_fields__)
     for row in merged.get("functions", []):
         clean = {key: value for key, value in row.items() if key in allowed}
         records.append(EvidenceRecord(**clean))
-    evidence, ledger = render_evidence(
+    renderer = render_d_plus_evidence if d_plus else render_evidence
+    evidence, ledger = renderer(
         records, budget=budget, attempt=attempt,
         mandatory_keys=primary_function_keys(records))
-    merged["prompt"] = render_repair_prompt(issue, evidence, None, evidence_mode="ir")
+    merged["prompt"] = render_repair_prompt(
+        issue, evidence, None, evidence_mode="ir", optimized=d_plus)
     merged["context_ledger"] = ledger.to_dict()
     delivered = set(ledger.delivered_keys)
     merged["delivered_evidence"] = [row for row in merged.get("functions", [])
@@ -400,7 +461,10 @@ def run_arm(task: dict, arm: str, run_dir: Path, results_dir: Path, codex_timeou
             # A successful arm is already complete. A failed arm resumes from its
             # persisted checkpoint so a new Codex invocation has real feedback.
             return previous
+    # Formal D+ runs start from a clean Base tree. A previous failed workspace is
+    # retained in the immutable batch directory but is never reused across batches.
     retrieval_path = None
+    d_plus = arm == "S23-D+"
     if definition.retrieval:
         if not (initial_dir / "retrieval.json").exists() or not (initial_dir / "prompt.md").exists():
             retrieval_process = retrieve(task, issue, definition.retrieval, initial_dir, budget)
@@ -408,6 +472,36 @@ def run_arm(task: dict, arm: str, run_dir: Path, results_dir: Path, codex_timeou
             if retrieval_process["exit_code"] != 0:
                 raise RuntimeError(f"initial retrieval failed for {task['qid']} {arm}")
         retrieval_path = initial_dir / "retrieval.json"
+        if d_plus:
+            original = json.loads(retrieval_path.read_text(encoding="utf-8"))
+            records = []
+            allowed = set(EvidenceRecord.__dataclass_fields__)
+            for row in original.get("functions", []):
+                records.append(EvidenceRecord(**{
+                    key: value for key, value in row.items() if key in allowed
+                }))
+            evidence, ledger = render_d_plus_evidence(
+                records, budget=budget, attempt=1,
+                mandatory_keys=primary_function_keys(records))
+            original["prompt"] = render_repair_prompt(
+                issue.read_text(encoding="utf-8"), evidence, None,
+                evidence_mode="ir", optimized=True)
+            original["context_ledger"] = ledger.to_dict()
+            delivered = set(ledger.delivered_keys)
+            original["delivered_evidence"] = [
+                row for row in original.get("functions", [])
+                if row.get("function_id") in delivered
+            ]
+            original["d_plus_context"] = {
+                "renderer": "function_only_dedup",
+                "file_blocks_after_function_coverage": 0,
+                "source_prompt_chars": len(json.loads(
+                    retrieval_path.read_text(encoding="utf-8")).get("prompt") or ""),
+                "optimized_prompt_chars": len(original["prompt"]),
+            }
+            write_json(initial_dir / "retrieval_d_plus.json", original)
+            (initial_dir / "prompt_d_plus.md").write_text(original["prompt"], encoding="utf-8")
+            retrieval_path = initial_dir / "retrieval_d_plus.json"
 
     attempts = []
     decisions = []
@@ -448,12 +542,15 @@ def run_arm(task: dict, arm: str, run_dir: Path, results_dir: Path, codex_timeou
                                 previous_patch, workspace, out,
                                 f"{arm}-a{number}", codex_timeout,
                                 definition.context_optimized, previous_workspace,
-                                soft_timeout, invocation_id, number, arm, batch_id)
+                                soft_timeout, invocation_id, number, arm, batch_id,
+                                d_plus=d_plus)
         repair_record = (json.loads((out / "repair.json").read_text())
                          if (out / "repair.json").exists() else {})
         result = official(task, workspace, out, f"{arm}-a{number}", test_timeout)
         attempt = {"attempt": number, "workspace": str(workspace),
                    "repair_process": repair_process, "repair": repair_record,
+                   "api_equivalent_cost": api_equivalent_cost(
+                       repair_record.get("usage") or {}),
                    "official": result}
         attempts.append(attempt)
         write_json(out / "attempt.json", attempt)
@@ -482,7 +579,10 @@ def run_arm(task: dict, arm: str, run_dir: Path, results_dir: Path, codex_timeou
         classification = classify_failure(task, out, retrieval_path, result, repair_record)
         attempt["classification"] = classification
         write_json(out / "attempt.json", attempt)
-        if arm in ("S23-D", "S23-G"):
+        if d_plus:
+            decision = decide_d_plus(classification["attribution"], classification["profile"],
+                                     number, supplemental_count, MAX_ATTEMPTS, 1)
+        elif arm in ("S23-D", "S23-G"):
             decision = decide_action(classification["attribution"], classification["profile"],
                                      number, supplemental_count, MAX_ATTEMPTS, 1)
         elif arm == "S23-F":
@@ -501,7 +601,10 @@ def run_arm(task: dict, arm: str, run_dir: Path, results_dir: Path, codex_timeou
         if retrieval_path:
             record = json.loads(retrieval_path.read_text())
             evidence = record.get("ranked_paths") or [row["path"] for row in record.get("ranked", [])]
-        feedback_path.write_text(feedback_text(failure, changed, evidence), encoding="utf-8")
+        feedback_path.write_text(
+            (concise_feedback_text(failure, changed) if d_plus
+             else feedback_text(failure, changed, evidence)),
+            encoding="utf-8")
         if decision["action"] == "STOP":
             break
         if decision.get("should_retrieve"):
@@ -515,7 +618,7 @@ def run_arm(task: dict, arm: str, run_dir: Path, results_dir: Path, codex_timeou
                 merged = merge_evidence(json.loads(retrieval_path.read_text()),
                                         json.loads((supplement / "retrieval.json").read_text()))
                 merged = rerender_merged_evidence(merged, issue.read_text(encoding="utf-8"),
-                                                  budget, attempt=2)
+                                                  budget, attempt=2, d_plus=d_plus)
                 retrieval_path = out / "retrieval_merged.json"
                 write_json(retrieval_path, merged)
                 (out / "prompt_merged.md").write_text(merged["prompt"], encoding="utf-8")
@@ -570,6 +673,8 @@ def main() -> None:
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--queue-only", action="store_true",
                         help="create the complete durable queue without starting workers")
+    parser.add_argument("--reevaluate-saved-patches", nargs="*", metavar="QID",
+                        help="rerun official grading from saved patches without invoking Codex")
     args = parser.parse_args()
     tasks = json.loads((ROOT / args.tasks).read_text(encoding="utf-8"))
     if args.qids:
@@ -578,6 +683,40 @@ def main() -> None:
     if args.groups:
         wanted = set(args.groups)
         tasks = [task for task in tasks if task["group"] in wanted]
+    if args.reevaluate_saved_patches is not None:
+        wanted = set(args.reevaluate_saved_patches)
+        selected = [task for task in tasks if task["qid"] in wanted]
+        missing = wanted - {task["qid"] for task in selected}
+        if missing:
+            raise SystemExit(f"unknown reevaluation qids: {sorted(missing)}")
+        run_root = ROOT / args.run_root
+        for task in selected:
+            arm = args.arms[0] if len(args.arms) == 1 else "S23-D+"
+            arm_dir = run_root / "runs" / task["qid"] / arm
+            run_path = arm_dir / "run.json"
+            if not run_path.exists():
+                raise SystemExit(f"no saved run for {task['qid']} {arm}")
+            run = json.loads(run_path.read_text(encoding="utf-8"))
+            for number, attempt in enumerate(run.get("attempts", []), 1):
+                previous = attempt.get("official") or {}
+                if previous.get("status") != "infrastructure-error":
+                    continue
+                out = arm_dir / "attempts" / f"attempt-{number}"
+                result = reevaluate_saved_patch(
+                    task, Path(attempt["workspace"]), out,
+                    f"{arm}-a{number}-recovery", args.test_timeout)
+                attempt["official"] = result
+                attempt["official_recovery"] = {
+                    "source": "saved_patch", "no_codex_invocation": True,
+                }
+                write_json(out / "attempt.json", attempt)
+            if run.get("attempts"):
+                last = run["attempts"][-1]["official"]
+                run["resolved"] = bool(last.get("resolved"))
+                run["pass_at_1"] = bool(run["attempts"][0]["official"].get("resolved"))
+                write_json(arm_dir / "run.json", run)
+                write_json(run_root / "results" / "artifacts" / task["qid"] / arm / "run.json", run)
+        return
     unknown = set(args.arms) - set(ARMS)
     if unknown:
         raise SystemExit(f"unknown arms: {sorted(unknown)}")
@@ -592,6 +731,22 @@ def main() -> None:
               "soft_timeout": args.soft_timeout, "batch_id": args.batch_id,
               "test_timeout": args.test_timeout, "context_budget": args.context_budget,
               "execution_seed": args.seed, "jobs": args.jobs}
+    if "S23-D+" in args.arms:
+        config["d_plus"] = {
+            "version": "d-plus-v1",
+            "evidence_renderer": "function_only_dedup",
+            "retry_feedback": "concise",
+            "supplemental_retrieval": "targeted_high_confidence_gap_only",
+            "context_budget": args.context_budget,
+            "max_attempts": MAX_ATTEMPTS,
+            "soft_timeout": args.soft_timeout,
+            "hard_timeout": args.codex_timeout,
+            "model": "gpt-6-sol",
+            "reasoning_effort": "medium",
+            "pricing_per_million": {
+                "noncached_input": 2.5, "cached_input": 0.25, "output": 15.0,
+            },
+        }
     write_json(run_root / "config.json", config)
     write_json(run_root / "provenance.json", provenance(config))
     previous_manifest = (json.loads((run_root / "manifest.json").read_text())
@@ -613,14 +768,17 @@ def main() -> None:
             if key not in known and is_completed_row(row):
                 manifest["rows"].append(row)
                 known.add(key)
-    work = randomized_work(tasks, args.arms, args.seed)
-    completed_keys = {(row.get("qid"), row.get("arm")) for row in manifest["rows"]
-                      if is_completed_row(row)}
-    pending = [item for item in work
-               if (item[0]["qid"], item[1]) not in completed_keys]
     batch_queue = run_root / "batch_queue.json"
     prior_queue = (json.loads(batch_queue.read_text(encoding="utf-8"))
                    if batch_queue.exists() else {})
+    # Queue order is durable scheduler state. In particular, --resume must not
+    # reinsert a deliberately deferred or retried Arm into its old position.
+    work = order_work_by_queue(
+        randomized_work(tasks, args.arms, args.seed), prior_queue)
+    completed_keys = {(row.get("qid"), row.get("arm")) for row in manifest["rows"]
+                      if is_completed_row(row)}
+    pending = select_pending_work(work, completed_keys, prior_queue)
+    pause_after_ordinal = prior_queue.get("pause_after_ordinal")
     queue = {
         "batch_id": args.batch_id,
         "scheduler_pid": os.getpid(),
@@ -637,6 +795,8 @@ def main() -> None:
     }
     if prior_queue.get("launch_manifest"):
         queue["launch_manifest"] = prior_queue["launch_manifest"]
+    if isinstance(pause_after_ordinal, int):
+        queue["pause_after_ordinal"] = pause_after_ordinal
     queue["running_arms"] = 0
     queue["completed_arms"] = len(completed_keys)
     queue["pending_arms"] = len(work) - len(completed_keys)
@@ -692,8 +852,16 @@ def main() -> None:
     queue["completed_arms"] = len(valid)
     queue["running_arms"] = 0
     queue["pending_arms"] = max(0, len(work) - len(valid))
+    paused_at_boundary = (
+        isinstance(pause_after_ordinal, int)
+        and all(item["status"] == "COMPLETED"
+                or int(item["ordinal"]) > pause_after_ordinal
+                for item in queue["items"])
+    )
     queue["scheduler_status"] = (
-        "FINISHED" if not queue["pending_arms"] else "COMPLETED_WITH_INFRASTRUCTURE_ERRORS")
+        "PAUSED" if paused_at_boundary
+        else ("FINISHED" if not queue["pending_arms"]
+              else "COMPLETED_WITH_INFRASTRUCTURE_ERRORS"))
     queue["finished_at"] = manifest["finished_at"]
     publish_queue(batch_queue, queue)
     if queue["pending_arms"]:

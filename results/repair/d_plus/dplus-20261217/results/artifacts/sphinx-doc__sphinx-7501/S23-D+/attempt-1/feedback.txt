@@ -1,0 +1,3 @@
+Failing tests: FAILED (tests/test_domain_std.py::test_glossary)
+Previous patch files: sphinx/domains/std.py
+Revise only the source patch and retain the supplied evidence.

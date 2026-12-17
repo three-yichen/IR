@@ -12,8 +12,10 @@ from scripts.repair.attribution import (
     classify,
 )
 from scripts.repair.control import (
-    DIAGNOSE, RETRIEVE, REVISE, STOP, decide_action, decide_fixed, decide_selective,
+    DIAGNOSE, RETRIEVE, REVISE, STOP, decide_action, decide_d_plus, decide_fixed,
+    decide_selective,
 )
+from scripts.feedback.feedback import concise_feedback_text
 from scripts.repair.profile import build_profile
 from scripts.repair.run_experiment import (
     classify_attempt,
@@ -113,6 +115,47 @@ class AttributionTests(unittest.TestCase):
         profile = build_profile(failure, evidence_files=["pkg/a.py"])
         decision = decide_action(result, profile, 1, 0)
         self.assertEqual(decision.action, RETRIEVE)
+
+    def test_d_plus_prefers_patch_retry_for_empty_or_low_confidence_gap(self):
+        failure = {"exception_types": ["AssertionError"], "messages": ["wrong output"],
+                   "traceback_files": [], "failing_tests": ["tests/test_x.py::test_y"]}
+        empty = build_profile(failure, evidence_files=["pkg/a.py"], patch_bytes=0)
+        attribution = classify(failure, profile=empty)
+        decision = decide_d_plus(attribution, empty, 1, 0)
+        self.assertEqual(decision.action, REVISE)
+        self.assertFalse(decision.should_retrieve)
+
+        low_gap = classify(
+            failure, changed_files=["pkg/unexpected.py"],
+            evidence_files=["pkg/retrieved.py"], patch_bytes=50,
+        )
+        profile = build_profile(
+            failure, changed_files=["pkg/unexpected.py"],
+            evidence_files=["pkg/retrieved.py"], patch_bytes=50,
+        )
+        self.assertEqual(decide_d_plus(low_gap, profile, 1, 0).action, REVISE)
+
+    def test_d_plus_allows_one_targeted_retrieval_for_strong_gap(self):
+        failure = {"messages": ["wrong output"], "traceback_files": ["pkg/missing.py"],
+                   "failing_tests": ["tests/test_x.py::test_y"]}
+        profile = build_profile(
+            failure, changed_files=["pkg/changed.py"],
+            evidence_files=["pkg/changed.py"], patch_bytes=70,
+        )
+        attribution = classify(failure, profile=profile)
+        self.assertEqual(attribution.category, RETRIEVAL_GAP)
+        self.assertGreaterEqual(attribution.confidence, 0.76)
+        self.assertEqual(decide_d_plus(attribution, profile, 1, 0).action, RETRIEVE)
+
+    def test_concise_feedback_omits_repeated_traceback_context(self):
+        feedback = concise_feedback_text({
+            "failing_tests": ["test_one", "test_two"],
+            "messages": ["AssertionError: expected 2"],
+            "traceback_frames": [{"file": "pkg/a.py", "line": 7, "function": "target"}],
+        }, ["pkg/a.py"])
+        self.assertIn("test_one", feedback)
+        self.assertIn("pkg/a.py:7", feedback)
+        self.assertLess(len(feedback), 600)
 
     def test_test_only_patch_is_a_patch_error_even_with_unknown_text(self):
         failure = {"messages": ["wrong behavior"], "traceback_files": [],

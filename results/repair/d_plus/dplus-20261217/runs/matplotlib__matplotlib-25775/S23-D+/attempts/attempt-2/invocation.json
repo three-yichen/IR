@@ -1,0 +1,16 @@
+{
+  "bug_id": "matplotlib__matplotlib-25775",
+  "arm": "S23-D+",
+  "round": 2,
+  "invocation_id": "dplus-20261217:matplotlib__matplotlib-25775:S23-D+:a2:52be87ca2d864736847d1bc67db13c0e",
+  "batch_id": "dplus-20261217",
+  "started_at": "2026-12-17T18:13:49+0800",
+  "model": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "soft_timeout_seconds": 480,
+  "hard_timeout_seconds": 600,
+  "label": "S23-D+-a2",
+  "workspace": "/mnt/f/IR/.ir_agent_workspaces/matplotlib__matplotlib-25775/S23-D+-a2-63e33d682e584b1b9affae510635b547/repo",
+  "strategy": "D+",
+  "prompt_sha256": "cbf5dea700d3384102411b97fd333be283008a89cbb5010489272f33793280bd"
+}

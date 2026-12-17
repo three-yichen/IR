@@ -141,7 +141,7 @@ def create_app(
     async def meta():
         from scripts.s23.experiment import ARM_DEFINITIONS
         return {
-            "version": __version__, "default_method": "D", "methods": [
+            "version": __version__, "default_method": "D+", "methods": [
                 {"id": method, "label": METHOD_LABELS[method], "description": METHOD_DESCRIPTIONS[method],
                  "definition": ARM_DEFINITIONS[f"S23-{method}"].__dict__}
                 for method in METHODS
@@ -210,7 +210,7 @@ def create_app(
 
     @app.get("/api/evidence")
     async def get_evidence(
-        project_id: str, query: str, method: str = Query("D"), revision: str = Query("HEAD"),
+        project_id: str, query: str, method: str = Query("D+"), revision: str = Query("HEAD"),
         context_budget_tokens: int = Query(5000, ge=500, le=50000),
     ):
         index = index_service.ensure(project_id, revision)
@@ -381,7 +381,7 @@ def _history_row(task: dict) -> dict:
     revision = task.get("revision") or {}
     return {
         **task, "type": "repair",
-        "method": request.get("method") or "D",
+        "method": request.get("method") or "D+",
         "revision": request.get("revision") or revision.get("requested") or "HEAD",
         "commit": revision.get("commit"),
         "source_kind": revision.get("source_kind"),

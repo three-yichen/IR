@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Add D+ Selective adaptive as the default while preserving A, B, C, D, and E for comparison.
+- Deduplicate file/function evidence, use concise retry feedback, and reserve the final Codex minute for patch saving and exit.
+
 ## 0.1.1
 
 - Select and validate project, Windows/WSL, or backend Python environments before Codex runs.

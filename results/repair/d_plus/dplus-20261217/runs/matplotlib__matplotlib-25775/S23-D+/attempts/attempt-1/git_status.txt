@@ -1,0 +1,8 @@
+ T lib/matplotlib/mpl-data/images/back-symbolic.svg
+ T lib/matplotlib/mpl-data/images/filesave-symbolic.svg
+ T lib/matplotlib/mpl-data/images/forward-symbolic.svg
+ T lib/matplotlib/mpl-data/images/help-symbolic.svg
+ T lib/matplotlib/mpl-data/images/home-symbolic.svg
+ T lib/matplotlib/mpl-data/images/move-symbolic.svg
+ T lib/matplotlib/mpl-data/images/subplots-symbolic.svg
+ T lib/matplotlib/mpl-data/images/zoom_to_rect-symbolic.svg

@@ -112,3 +112,56 @@ def decide_fixed(
         return Decision(REVISE, False, "fixed retrieval budget exhausted")
     return Decision(RETRIEVE, True, "fixed policy performs one supplemental retrieval after failure")
 
+
+def decide_d_plus(
+    attribution: Attribution | Mapping,
+    profile: FailureProfile | Mapping | None,
+    completed_attempts: int,
+    supplemental_retrievals: int,
+    max_attempts: int = 2,
+    max_supplemental_retrievals: int = 1,
+) -> Decision:
+    """D+ retries from concise test feedback unless evidence is demonstrably missing.
+
+    D's original policy treated every substantive edit outside its initial candidate
+    list as a retrieval gap. In the frozen experiment that sent unrelated generated
+    edits into another full retrieval. D+ keeps the existing classifier, but requires
+    stronger retrieval evidence or an empty source patch before spending that budget.
+    """
+    attribution = _normalise(attribution)
+    if completed_attempts >= max_attempts:
+        return Decision(STOP, False, "maximum repair attempts reached")
+    if attribution.category == ENVIRONMENT_ERROR:
+        return Decision(DIAGNOSE, False, "failure evidence points to the test environment")
+    if supplemental_retrievals >= max_supplemental_retrievals:
+        return Decision(REVISE, False, "supplemental retrieval budget exhausted")
+
+    if isinstance(profile, Mapping):
+        test_only = bool(profile.get("test_changes")) and bool(
+            profile.get("no_substantive_patch"))
+        no_source = bool(profile.get("no_substantive_patch"))
+        source_patch = bool(profile.get("substantive_changes"))
+    elif isinstance(profile, FailureProfile):
+        test_only = profile.no_substantive_patch and bool(profile.test_changes)
+        no_source = profile.no_substantive_patch
+        source_patch = bool(profile.substantive_changes)
+    else:
+        test_only = no_source = source_patch = False
+
+    if test_only:
+        return Decision(REVISE, False, "repair product source instead of tests")
+    # A missing source patch is the strongest observable retrieval-gap signal.
+    # Keep the retry patch-only when the previous invocation timed out, since a
+    # second full retrieval would consume the short remaining correction window.
+    if no_source:
+        return Decision(REVISE, False, "no source patch; retry from concise failure feedback")
+    if attribution.category == RETRIEVAL_GAP and attribution.confidence >= 0.75:
+        return Decision(RETRIEVE, True,
+                        "high-confidence missing evidence justifies one targeted retrieval")
+    if attribution.category == RETRIEVAL_GAP:
+        return Decision(REVISE, False,
+                        "patch-only retry; current evidence is retained")
+    if attribution.category == PATCH_ERROR:
+        return Decision(REVISE, False, "relevant evidence is present; fix the previous patch")
+    return Decision(REVISE, False, "uncertain attribution uses a patch-only retry")
+

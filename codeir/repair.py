@@ -15,16 +15,17 @@ from codeir.config import settings
 from codeir.events import EventBus, events
 from codeir.indexing import IndexManager, IndexNotReady, index_manager
 from codeir.projects import ProjectRegistry, registry
-from codeir.search import evidence_pack, search, supplemental_query
+from codeir.search import evidence_pack, merge_evidence_packs, search, supplemental_query
 from codeir.tasks import TaskStore, task_store
 from codeir.testing import preflight_test_environment, run_tests
 from codeir.util import atomic_write_json, now_iso, read_json, run_command
 from codeir.workspace import WorkspaceError, prepare_workspace
-from scripts.feedback.feedback import feedback_text
+from scripts.feedback.feedback import concise_feedback_text, feedback_text
 from scripts.repair.attribution import classify
-from scripts.repair.control import RETRIEVE, decide_action
+from scripts.repair.control import RETRIEVE, decide_action, decide_d_plus
 from scripts.repair.profile import build_profile
 from scripts.s23.experiment import ARM_DEFINITIONS
+from scripts.s23.token_usage import aggregate_usages, api_equivalent_cost
 
 
 class RepairManager:
@@ -50,12 +51,12 @@ class RepairManager:
         project = self.projects.project(project_id)
         revision = project["repository"].resolve(request.get("revision", "HEAD"))
         task = self.tasks.create(project_id, request, revision)
-        method = str(request.get("method", "D")).upper()
-        if method in {"A", "B", "C", "D", "E"}:
+        method = str(request.get("method", "D+")).upper()
+        if method in {"A", "B", "C", "D", "E", "D+"}:
             task = self.tasks.update(task["task_id"], method_definition=ARM_DEFINITIONS[f"S23-{method}"].__dict__)
         self.bus.emit(f"task:{task['task_id']}", "task.created", {
             "task_id": task["task_id"], "project_id": project_id,
-            "method": request.get("method", "D"), "revision": revision,
+            "method": request.get("method", "D+"), "revision": revision,
         })
         self.pool.submit(self._run, task["task_id"])
         return task
@@ -131,7 +132,7 @@ class RepairManager:
         started = time.perf_counter()
         try:
             request = task["request"]
-            method = str(request.get("method", "D")).upper()
+            method = str(request.get("method", "D+")).upper()
             revision_name = request.get("revision", "HEAD")
             project = self.projects.project(task["project_id"])
             self._phase(task_id, "preparing", 2, "Resolving revision and index")
@@ -223,6 +224,7 @@ class RepairManager:
                     hard_timeout=int(request.get("codex_timeout_seconds", settings.codex_hard_timeout)),
                     cancel_check=lambda: self._cancelled_now(task_id),
                     event_sink=lambda kind, payload: self.bus.emit(f"task:{task_id}", kind, {"attempt": attempt_no, **payload}),
+                    optimized_prompt=method == "D+",
                 )
                 codex_seconds = round(time.perf_counter() - codex_started, 3)
                 if codex_result.get("status") == "cancelled" or self._cancelled_now(task_id):
@@ -277,13 +279,25 @@ class RepairManager:
                         p2p_regressions=p2p_regressions, timed_out=bool(codex_result.get("hard_timed_out")),
                     )
                     attribution = classify(failure, profile=profile, p2p_regressions=p2p_regressions)
-                    if method == "D":
+                    if method == "D+":
+                        decision_obj = decide_d_plus(
+                            attribution, profile, attempt_no, supplemental_count,
+                            max_attempts, 1,
+                        )
+                        decision = decision_obj.to_dict()
+                    elif method == "D":
                         decision_obj = decide_action(attribution, profile, attempt_no, supplemental_count, max_attempts, 1)
                         decision = decision_obj.to_dict()
                     else:
                         decision = {"action": "REVISE_PATCH", "should_retrieve": False,
                                     "reason": "feedback-only retry; initial evidence is retained"}
-                    feedback = feedback_text(failure, codex_result.get("patch_files") or [], current_pack.get("files") or [])
+                    feedback = (
+                        concise_feedback_text(failure, codex_result.get("patch_files") or [])
+                        if method == "D+" else feedback_text(
+                            failure, codex_result.get("patch_files") or [],
+                            current_pack.get("files") or [],
+                        )
+                    )
                     (attempt_dir / "feedback.txt").write_text(feedback, encoding="utf-8")
                 attempt_summary = _attempt_summary(attempt_no, codex_result, test_result, decision)
                 attempt_summary.update({"outcome": outcome, "attribution": attribution.to_dict() if attribution else None})
@@ -304,9 +318,13 @@ class RepairManager:
                     query = supplemental_query(request["issue"], test_result.get("failure_signals") or {},
                                                codex_result.get("patch_files") or [])
                     self._phase(task_id, "retrieval", min(95, progress + 10), "Adaptive system requested supplemental retrieval")
-                    supplement = search(index, query, "C", top_k=int(request.get("top_k", 10)), include_functions=True)
+                    supplement = search(
+                        index, query, "C" if method == "D" else "D+",
+                        top_k=int(request.get("top_k", 10)), include_functions=True,
+                    )
                     supplement_pack = evidence_pack(supplement, token_budget=int(request.get("context_budget_tokens", 5000)))
-                    current_pack = _merge_packs(current_pack, supplement_pack)
+                    current_pack = (merge_evidence_packs(current_pack, supplement_pack)
+                                    if method == "D+" else _merge_packs(current_pack, supplement_pack))
                     supplemental_count += 1
                     retrieval_total_seconds += float(supplement.get("timing", {}).get("total_ms", 0.0)) / 1000.0
                     atomic_write_json(attempt_dir / "supplemental_query.md", {"query": query})
@@ -533,6 +551,9 @@ class RepairManager:
             "test_seconds": sum(float(item.get("test_seconds") or 0) for item in attempts),
             "retrieval_count": (0 if task_state.get("request", {}).get("method") == "A" else 1) + supplemental_retrievals,
         }
+        usage = aggregate_usages([item.get("usage") or {} for item in attempts])
+        timing["usage"] = usage
+        timing["cost"] = api_equivalent_cost(usage)
         task = self.tasks.update(
             task_id, status="completed", phase="completed", progress=100,
             outcome=outcome, message=_outcome_message(outcome), finished_at=now_iso(),
@@ -576,7 +597,9 @@ def _attempt_summary(attempt: int, codex_result: dict, test_result: dict | None,
         "soft_timed_out": codex_result.get("soft_timed_out", False),
         "patch_path": codex_result.get("patch_path"), "patch_files": codex_result.get("patch_files") or [],
         "patch_bytes": codex_result.get("patch_bytes", 0), "patch_lines": codex_result.get("patch_lines", 0),
-        "usage": usage, "test_status": (test_result or {}).get("status"),
+        "usage": usage, "cost": codex_result.get("cost") or api_equivalent_cost(usage),
+        "prompt_chars": codex_result.get("prompt_chars"),
+        "test_status": (test_result or {}).get("status"),
         "test_seconds": (test_result or {}).get("seconds"),
         "tests_total": (test_result or {}).get("tests_total"),
         "tests_passed": (test_result or {}).get("tests_passed"),

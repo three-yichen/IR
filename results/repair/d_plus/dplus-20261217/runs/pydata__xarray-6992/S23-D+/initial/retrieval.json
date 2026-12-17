@@ -1,0 +1,2192 @@
+{
+  "schema_version": 1,
+  "qid": "pydata__xarray-6992",
+  "method": "function",
+  "issue_sha256": "0a90e5816fcf8824af17d0df4a1e7db77c9242fe464dc5bc5301558c0af61fe5",
+  "prompt": "You are fixing a real bug in the Python repository at the current working directory.\n\n## Issue report\nindex refactor: more `_coord_names` than `_variables` on Dataset\n### What happened?\n\n`xr.core.dataset.DataVariables` assumes that everything that is in `ds._dataset._variables` and not in `self._dataset._coord_names` is a \"data variable\". However, since the index refactor we can end up with more `_coord_names` than `_variables` which breaks a number of stuff (e.g. the repr).\n\n### What did you expect to happen?\n\nWell it seems this assumption is now wrong.\n\n### Minimal Complete Verifiable Example\n\n```Python\nds = xr.Dataset(coords={\"a\": (\"x\", [1, 2, 3]), \"b\": (\"x\", ['a', 'b', 'c'])})\nds.set_index(z=['a', 'b']).reset_index(\"z\", drop=True)\n```\n\n\n### MVCE confirmation\n\n- [ ] Minimal example — the example is as focused as reasonably possible to demonstrate the underlying issue in xarray.\n- [ ] Complete example — the example is self-contained, including all data and the text of any traceback.\n- [ ] Verifiable example — the example copy & pastes into an IPython prompt or [Binder notebook](https://mybinder.org/v2/gh/pydata/xarray/main?urlpath=lab/tree/doc/examples/blank_template.ipynb), returning the result.\n- [ ] New issue — a search of GitHub Issues suggests this is not a duplicate.\n\n### Relevant log output\n\n```Python\nValueError: __len__() should return >= 0\n```\n\n\n### Anything else we need to know?\n\nThe error comes from here\n\nhttps://github.com/pydata/xarray/blob/63ba862d03c8d0cd8b44d2071bc360e9fed4519d/xarray/core/dataset.py#L368\n\nBisected to #5692 - which probably does not help too much.\n\n\n### Environment\n\n<details>\n\n\n\n</details>\n\n## File + function + relationship evidence\n### xarray/core/concat.py\n- Evidence ID: `pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/concat.py:_dataset_concat`\n- Function: `_dataset_concat`\n- Lines: 430-617\n- Signature: `def _dataset_concat(`\n- Module: `xarray.core.concat`\n- Relationships: calls list; calls isinstance; calls _calc_concat_dim_index; calls _parse_datasets; calls set; calls pop; calls _calc_concat_over; calls update\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 4, \"dense\": 162, \"graph\": 2, \"path\": null, \"symbol\": 8, \"test\": null}\n```python\ndef _dataset_concat(\n    datasets: list[T_Dataset],\n    dim: str | T_DataArray | pd.Index,\n    data_vars: str | list[str],\n    coords: str | list[str],\n    compat: CompatOptions,\n    positions: Iterable[Iterable[int]] | None,\n    fill_value: object = dtypes.NA,\n    join: JoinOptions = \"outer\",\n    combine_attrs: CombineAttrsOptions = \"override\",\n) -> T_Dataset:\n    \"\"\"\n    Concatenate a sequence of datasets along a new or existing dimension\n    \"\"\"\n    from .dataarray import DataArray\n    from .dataset import Dataset\n\n    datasets = list(datasets)\n\n    if not all(isinstance(dataset, Dataset) f\n```\n\n### xarray/core/dataset.py\n- Evidence ID: `pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.set_index`\n- Function: `Dataset.set_index`\n- Lines: 3968-4106\n- Signature: `def set_index(`\n- Parent class: `Dataset`\n- Module: `xarray.core.dataset`\n- Relationships: calls either_dict_or_kwargs; calls items; calls update; calls _replace_with_new_dims; calls get_all_coords; calls any; calls set; calls isinstance\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion; test or API usage shares issue symbols\n- Signal ranks: {\"bm25\": 1, \"dense\": 865, \"graph\": 7, \"path\": null, \"symbol\": 1, \"test\": 159}\n```python\n    def set_index(\n        self,\n        indexes: Mapping[Any, Hashable | Sequence[Hashable]] | None = None,\n        append: bool = False,\n        **indexes_kwargs: Hashable | Sequence[Hashable],\n    ) -> Dataset:\n        \"\"\"Set Dataset (multi-)indexes using one or more existing coordinates\n        or variables.\n\n        Parameters\n        ----------\n        indexes : {dim: index, ...}\n            Mapping from names matching dimensions and values given\n            by (lists of) the names of existing coordinates or variables to set\n            as new (multi-)index.\n        append : bool, defaul\n```\n\n### xarray/core/indexes.py\n- Evidence ID: `pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/indexes.py:PandasMultiIndex.sel`\n- Function: `PandasMultiIndex.sel`\n- Lines: 771-916\n- Signature: `def sel(self, labels, method=None, tolerance=None) -> IndexSelResult`\n- Parent class: `PandasMultiIndex`\n- Module: `xarray.core.indexes`\n- Relationships: calls all; calls ValueError; calls items; calls any; calls next; calls is_dict_like; calls isinstance; calls create_variables\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 16, \"dense\": 128, \"graph\": 3, \"path\": null, \"symbol\": 3, \"test\": null}\n```python\n    def sel(self, labels, method=None, tolerance=None) -> IndexSelResult:\n        from .dataarray import DataArray\n        from .variable import Variable\n\n        if method is not None or tolerance is not None:\n            raise ValueError(\n                \"multi-index does not support ``method`` and ``tolerance``\"\n            )\n\n        new_index = None\n        scalar_coord_values = {}\n\n        # label(s) given for multi-index level(s)\n        if all([lbl in self.index.names for lbl in labels]):\n            label_values = {}\n            for k, v in labels.items():\n                label_array \n```\n\n### xarray/core/parallel.py\n- Evidence ID: `pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/parallel.py:map_blocks`\n- Function: `map_blocks`\n- Lines: 164-589\n- Signature: `def map_blocks(`\n- Module: `xarray.core.parallel`\n- Relationships: calls values; calls unzip; calls align; calls tuple; calls dict; calls isinstance; calls defaultdict; calls format\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 7, \"dense\": 2281, \"graph\": 1, \"path\": null, \"symbol\": 5, \"test\": null}\n```python\ndef map_blocks(\n    func: Callable[..., T_Xarray],\n    obj: DataArray | Dataset,\n    args: Sequence[Any] = (),\n    kwargs: Mapping[str, Any] = None,\n    template: DataArray | Dataset | None = None,\n) -> T_Xarray:\n    \"\"\"Apply a function to each block of a DataArray or Dataset.\n\n    .. warning::\n        This function is experimental and its signature may change.\n\n    Parameters\n    ----------\n    func : callable\n        User-provided function that accepts a DataArray or Dataset as its first\n        parameter ``obj``. The function will receive a subset or 'block' of ``obj`` (see below),\n        \n```\n\n### xarray/core/dataarray.py\n- Evidence ID: `pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataarray.py:DataArray.reset_coords`\n- Function: `DataArray.reset_coords`\n- Lines: 917-947\n- Signature: `def reset_coords(`\n- Parent class: `DataArray`\n- Module: `xarray.core.dataarray`\n- Relationships: calls reset_coords; calls _replace; calls ValueError; calls set; calls to_dataset\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion; test or API usage shares issue symbols\n- Signal ranks: {\"bm25\": 284, \"dense\": 1131, \"graph\": 271, \"path\": null, \"symbol\": 340, \"test\": 12}\n```python\n    def reset_coords(\n        self: T_DataArray,\n        names: Hashable | Iterable[Hashable] | None = None,\n        drop: bool = False,\n    ) -> T_DataArray | Dataset:\n        \"\"\"Given names of coordinates, reset them to become variables.\n\n        Parameters\n        ----------\n        names : Hashable or iterable of Hashable, optional\n            Name(s) of non-index coordinates in this dataset to reset into\n            variables. By default, all non-index coordinates are reset.\n        drop : bool, default: False\n            If True, remove coordinates instead of converting them into\n       \n```\n\n### xarray/core/combine.py\n- Evidence ID: `pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/combine.py:combine_by_coords`\n- Function: `combine_by_coords`\n- Lines: 664-999\n- Signature: `def combine_by_coords(`\n- Module: `xarray.core.combine`\n- Relationships: calls any; calls merge; calls warn; calls Dataset; calls all; calls sorted; calls groupby; calls isinstance\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 17, \"dense\": 1055, \"graph\": 63, \"path\": null, \"symbol\": 14, \"test\": null}\n```python\ndef combine_by_coords(\n    data_objects: Iterable[Dataset | DataArray] = [],\n    compat: CompatOptions = \"no_conflicts\",\n    data_vars: Literal[\"all\", \"minimal\", \"different\"] | list[str] = \"all\",\n    coords: str = \"different\",\n    fill_value: object = dtypes.NA,\n    join: JoinOptions = \"outer\",\n    combine_attrs: CombineAttrsOptions = \"no_conflicts\",\n    datasets: Iterable[Dataset] = None,\n) -> Dataset | DataArray:\n    \"\"\"\n\n    Attempt to auto-magically combine the given datasets (or data arrays)\n    into one by using dimension coordinates.\n\n    This function attempts to combine a group of dat\n```\n\n### xarray/backends/api.py\n- Evidence ID: `pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/backends/api.py:open_mfdataset`\n- Function: `open_mfdataset`\n- Lines: 733-1046\n- Signature: `def open_mfdataset(`\n- Module: `xarray.backends.api`\n- Relationships: calls isinstance; calls dict; calls set_close; calls OSError; calls _infer_concat_order_from_positions; calls delayed; calls open_; calls getattr_\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 19, \"dense\": 1183, \"graph\": 45, \"path\": null, \"symbol\": 77, \"test\": null}\n```python\ndef open_mfdataset(\n    paths: str | NestedSequence[str | os.PathLike],\n    chunks: T_Chunks = None,\n    concat_dim: str\n    | DataArray\n    | Index\n    | Sequence[str]\n    | Sequence[DataArray]\n    | Sequence[Index]\n    | None = None,\n    compat: CompatOptions = \"no_conflicts\",\n    preprocess: Callable[[Dataset], Dataset] | None = None,\n    engine: T_Engine = None,\n    data_vars: Literal[\"all\", \"minimal\", \"different\"] | list[str] = \"all\",\n    coords=\"different\",\n    combine: Literal[\"by_coords\", \"nested\"] = \"by_coords\",\n    parallel: bool = False,\n    join: JoinOptions = \"outer\",\n    attrs_fi\n```\n\n### xarray/core/alignment.py\n- Evidence ID: `pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/alignment.py:deep_align`\n- Function: `deep_align`\n- Lines: 768-848\n- Signature: `def deep_align(`\n- Module: `xarray.core.alignment`\n- Relationships: calls frozenset; calls object; calls enumerate; calls align; calls zip; calls isinstance; calls is_alignable; calls is_dict_like\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 10, \"dense\": 161, \"graph\": 24, \"path\": null, \"symbol\": 431, \"test\": null}\n```python\ndef deep_align(\n    objects: Iterable[Any],\n    join: JoinOptions = \"inner\",\n    copy=True,\n    indexes=None,\n    exclude=frozenset(),\n    raise_on_invalid=True,\n    fill_value=dtypes.NA,\n):\n    \"\"\"Align objects for merging, recursing into dictionary values.\n\n    This function is not public API.\n    \"\"\"\n    from .dataarray import DataArray\n    from .dataset import Dataset\n\n    if indexes is None:\n        indexes = {}\n\n    def is_alignable(obj):\n        return isinstance(obj, (DataArray, Dataset))\n\n    positions = []\n    keys = []\n    out = []\n    targets = []\n    no_key = object()\n    not_repl\n```\n\n### xarray/core/coordinates.py\n- Evidence ID: `pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/coordinates.py:drop_coords`\n- Function: `drop_coords`\n- Lines: 422-450\n- Signature: `def drop_coords(`\n- Module: `xarray.core.coordinates`\n- Relationships: calls dict; calls copy; calls set; calls get_all_coords; calls isinstance; calls warn; calls list\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 21, \"dense\": 122, \"graph\": 120, \"path\": null, \"symbol\": 84, \"test\": null}\n```python\ndef drop_coords(\n    coords_to_drop: set[Hashable], variables, indexes: Indexes\n) -> tuple[dict, dict]:\n    \"\"\"Drop index variables associated with variables in coords_to_drop.\"\"\"\n    # Only warn when we're dropping the dimension with the multi-indexed coordinate\n    # If asked to drop a subset of the levels in a multi-index, we raise an error\n    # later but skip the warning here.\n    new_variables = dict(variables.copy())\n    new_indexes = dict(indexes.copy())\n    for key in coords_to_drop & set(indexes):\n        maybe_midx = indexes[key]\n        idx_coord_names = set(indexes.get_all_coords(\n```\n\n### xarray/core/computation.py\n- Evidence ID: `pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/computation.py:apply_ufunc`\n- Function: `apply_ufunc`\n- Lines: 846-1217\n- Signature: `def apply_ufunc(`\n- Module: `xarray.core.computation`\n- Relationships: calls frozenset; calls _UFuncSignature; calls isinstance; calls partial; calls any; calls _get_keep_attrs; calls apply_groupby_func; calls len\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion\n- Signal ranks: {\"bm25\": 13, \"dense\": 1188, \"graph\": 55, \"path\": null, \"symbol\": 52, \"test\": null}\n```python\ndef apply_ufunc(\n    func: Callable,\n    *args: Any,\n    input_core_dims: Sequence[Sequence] = None,\n    output_core_dims: Sequence[Sequence] | None = ((),),\n    exclude_dims: AbstractSet = frozenset(),\n    vectorize: bool = False,\n    join: JoinOptions = \"exact\",\n    dataset_join: str = \"exact\",\n    dataset_fill_value: object = _NO_FILL_VALUE,\n    keep_attrs: bool | str | None = None,\n    kwargs: Mapping | None = None,\n    dask: str = \"forbidden\",\n    output_dtypes: Sequence | None = None,\n    output_sizes: Mapping[Any, int] | None = None,\n    meta: Any = None,\n    dask_gufunc_kwargs: dict[st\n```\n\n### xarray/core/dataset.py\n- Evidence ID: `pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.expand_dims`\n- Function: `Dataset.expand_dims`\n- Lines: 3827-3964\n- Signature: `def expand_dims(`\n- Parent class: `Dataset`\n- Module: `xarray.core.dataset`\n- Relationships: calls either_dict_or_kwargs; calls isinstance; calls dict; calls copy; calls items; calls _replace_with_new_dims; calls list; calls len\n- Why relevant: symbol name or call matches the issue; module/path terms match the issue; reached through invocation or co-location graph expansion; test or API usage shares issue symbols\n- Signal ranks: {\"bm25\": 14, \"dense\": 863, \"graph\": 4, \"path\": null, \"symbol\": 10, \"test\": 109}\n```python\n    def expand_dims(\n        self,\n        dim: None | Hashable | Sequence[Hashable] | Mapping[Any, Any] = None,\n        axis: None | int | Sequence[int] = None,\n        **dim_kwargs: Any,\n    ) -> Dataset:\n        \"\"\"Return a new object with an additional axis (or axes) inserted at\n        the corresponding position in the array shape.  The new object is a\n        view into the underlying array, not a copy.\n\n        If dim is already a scalar coordinate, it will be promoted to a 1D\n        coordinate consisting of a single value.\n\n        Parameters\n        ----------\n        dim : hashable, \n```\n\n### xarray/core/variable.py\n- Evidence ID: `file:xarray/core/variable.py:None:None`\n- File-level fallback: no function record was parsed\n- Module: `xarray/core/variable.py`\n- Why relevant: file-level candidate retained after function reranking\n- File reference only; the relevant callable was not retained.\n\n### xarray/core/_reductions.py\n- Evidence ID: `file:xarray/core/_reductions.py:None:None`\n- File-level fallback: no function record was parsed\n- Module: `xarray/core/_reductions.py`\n- Why relevant: file-level candidate retained after function reranking\n- File reference only; the relevant callable was not retained.\n\n## Task\nThe current repository is the entire available experiment. Do not inspect parent directories, other runs, hidden test patches, or results from another arm.\nDo not inspect installed packages outside this repository, search the machine for Python environments or build artifacts, build the project, or run its test suite.\nUse the supplied evidence to identify the target function and its callers/callees.\nKeep the change minimal and do not reformat unrelated code. When you are done, stop.",
+  "context_ledger": {
+    "attempt": 1,
+    "token_budget": 5000,
+    "items": [
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/concat.py:_dataset_concat",
+        "path": "xarray/core/concat.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/concat.py:_dataset_concat",
+        "line_start": 430,
+        "line_end": 617,
+        "source": "new",
+        "estimated_tokens": 426,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.set_index",
+        "path": "xarray/core/dataset.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.set_index",
+        "line_start": 3968,
+        "line_end": 4106,
+        "source": "new",
+        "estimated_tokens": 450,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/indexes.py:PandasMultiIndex.sel",
+        "path": "xarray/core/indexes.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/indexes.py:PandasMultiIndex.sel",
+        "line_start": 771,
+        "line_end": 916,
+        "source": "new",
+        "estimated_tokens": 452,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/parallel.py:map_blocks",
+        "path": "xarray/core/parallel.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/parallel.py:map_blocks",
+        "line_start": 164,
+        "line_end": 589,
+        "source": "new",
+        "estimated_tokens": 414,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataarray.py:DataArray.reset_coords",
+        "path": "xarray/core/dataarray.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataarray.py:DataArray.reset_coords",
+        "line_start": 917,
+        "line_end": 947,
+        "source": "new",
+        "estimated_tokens": 436,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/combine.py:combine_by_coords",
+        "path": "xarray/core/combine.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/combine.py:combine_by_coords",
+        "line_start": 664,
+        "line_end": 999,
+        "source": "new",
+        "estimated_tokens": 418,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/backends/api.py:open_mfdataset",
+        "path": "xarray/backends/api.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/backends/api.py:open_mfdataset",
+        "line_start": 733,
+        "line_end": 1046,
+        "source": "new",
+        "estimated_tokens": 429,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/alignment.py:deep_align",
+        "path": "xarray/core/alignment.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/alignment.py:deep_align",
+        "line_start": 768,
+        "line_end": 848,
+        "source": "new",
+        "estimated_tokens": 421,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/coordinates.py:drop_coords",
+        "path": "xarray/core/coordinates.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/coordinates.py:drop_coords",
+        "line_start": 422,
+        "line_end": 450,
+        "source": "new",
+        "estimated_tokens": 412,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/computation.py:apply_ufunc",
+        "path": "xarray/core/computation.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/computation.py:apply_ufunc",
+        "line_start": 846,
+        "line_end": 1217,
+        "source": "new",
+        "estimated_tokens": 428,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.expand_dims",
+        "path": "xarray/core/dataset.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.expand_dims",
+        "line_start": 3827,
+        "line_end": 3964,
+        "source": "new",
+        "estimated_tokens": 449,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.reset_coords",
+        "path": "xarray/core/dataset.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.reset_coords",
+        "line_start": 1699,
+        "line_end": 1737,
+        "source": "new",
+        "estimated_tokens": 446,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.reset_index",
+        "path": "xarray/core/dataset.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.reset_index",
+        "line_start": 4108,
+        "line_end": 4182,
+        "source": "new",
+        "estimated_tokens": 445,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset._stack_once",
+        "path": "xarray/core/dataset.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset._stack_once",
+        "line_start": 4288,
+        "line_end": 4345,
+        "source": "new",
+        "estimated_tokens": 445,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.unstack",
+        "path": "xarray/core/dataset.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.unstack",
+        "line_start": 4601,
+        "line_end": 4702,
+        "source": "new",
+        "estimated_tokens": 444,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.drop_vars",
+        "path": "xarray/core/dataset.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.drop_vars",
+        "line_start": 4854,
+        "line_end": 4908,
+        "source": "new",
+        "estimated_tokens": 455,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/concat.py:_calc_concat_over",
+        "path": "xarray/core/concat.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/concat.py:_calc_concat_over",
+        "line_start": 288,
+        "line_end": 399,
+        "source": "new",
+        "estimated_tokens": 438,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.interp",
+        "path": "xarray/core/dataset.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.interp",
+        "line_start": 3128,
+        "line_end": 3405,
+        "source": "new",
+        "estimated_tokens": 462,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset._isel_fancy",
+        "path": "xarray/core/dataset.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset._isel_fancy",
+        "line_start": 2430,
+        "line_end": 2469,
+        "source": "new",
+        "estimated_tokens": 459,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/indexes.py:PandasIndex.sel",
+        "path": "xarray/core/indexes.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/indexes.py:PandasIndex.sel",
+        "line_start": 364,
+        "line_end": 428,
+        "source": "new",
+        "estimated_tokens": 430,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:xarray/core/variable.py:None:None",
+        "path": "xarray/core/variable.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 102,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "file:xarray/core/_reductions.py:None:None",
+        "path": "xarray/core/_reductions.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 105,
+        "retained": true,
+        "reason": "fits context budget"
+      },
+      {
+        "evidence_key": "file:xarray/core/_typed_ops.py:None:None",
+        "path": "xarray/core/_typed_ops.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 104,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:xarray/core/indexing.py:None:None",
+        "path": "xarray/core/indexing.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 102,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "file:xarray/core/groupby.py:None:None",
+        "path": "xarray/core/groupby.py",
+        "function_id": null,
+        "line_start": null,
+        "line_end": null,
+        "source": "new",
+        "estimated_tokens": 101,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/tests/test_dask.py:TestDataArrayAndDataset.test_concat_loads_variables",
+        "path": "xarray/tests/test_dask.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/tests/test_dask.py:TestDataArrayAndDataset.test_concat_loads_variables",
+        "line_start": 424,
+        "line_end": 546,
+        "source": "new",
+        "estimated_tokens": 407,
+        "retained": false,
+        "reason": "excluded by token budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/tests/test_dataset.py:TestDataset.test_isel_fancy",
+        "path": "xarray/tests/test_dataset.py",
+        "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/tests/test_dataset.py:TestDataset.test_isel_fancy",
+        "line_start": 1142,
+        "line_end": 1293,
+        "source": "new",
+        "estimated_tokens": 413,
+        "retained": false,
+        "reason": "excluded by token budget"
+      }
+    ],
+    "omitted": [
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.reset_coords",
+        "estimated_tokens": 446,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.reset_index",
+        "estimated_tokens": 445,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset._stack_once",
+        "estimated_tokens": 445,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.unstack",
+        "estimated_tokens": 444,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.drop_vars",
+        "estimated_tokens": 455,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/concat.py:_calc_concat_over",
+        "estimated_tokens": 438,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.interp",
+        "estimated_tokens": 462,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset._isel_fancy",
+        "estimated_tokens": 459,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/indexes.py:PandasIndex.sel",
+        "estimated_tokens": 430,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:xarray/core/_typed_ops.py:None:None",
+        "estimated_tokens": 104,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:xarray/core/indexing.py:None:None",
+        "estimated_tokens": 102,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "file:xarray/core/groupby.py:None:None",
+        "estimated_tokens": 101,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/tests/test_dask.py:TestDataArrayAndDataset.test_concat_loads_variables",
+        "estimated_tokens": 407,
+        "reason": "token_budget"
+      },
+      {
+        "evidence_key": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/tests/test_dataset.py:TestDataset.test_isel_fancy",
+        "estimated_tokens": 413,
+        "reason": "token_budget"
+      }
+    ],
+    "delivered_keys": [
+      "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/concat.py:_dataset_concat",
+      "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.set_index",
+      "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/indexes.py:PandasMultiIndex.sel",
+      "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/parallel.py:map_blocks",
+      "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataarray.py:DataArray.reset_coords",
+      "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/combine.py:combine_by_coords",
+      "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/backends/api.py:open_mfdataset",
+      "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/alignment.py:deep_align",
+      "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/coordinates.py:drop_coords",
+      "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/computation.py:apply_ufunc",
+      "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.expand_dims",
+      "file:xarray/core/variable.py:None:None",
+      "file:xarray/core/_reductions.py:None:None"
+    ],
+    "duplicate_keys": [],
+    "estimated_tokens": 4942,
+    "delivered_tokens": 4942,
+    "repeated_evidence": 0,
+    "token_estimation": "deterministic_conservative_proxy"
+  },
+  "functions": [
+    {
+      "path": "xarray/core/concat.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/concat.py:_dataset_concat",
+      "qualified_name": "_dataset_concat",
+      "parent_class": null,
+      "parent_module": "xarray.core.concat",
+      "start_line": 430,
+      "end_line": 617,
+      "signature": "def _dataset_concat(",
+      "snippet": "def _dataset_concat(\n    datasets: list[T_Dataset],\n    dim: str | T_DataArray | pd.Index,\n    data_vars: str | list[str],\n    coords: str | list[str],\n    compat: CompatOptions,\n    positions: Iterable[Iterable[int]] | None,\n    fill_value: object = dtypes.NA,\n    join: JoinOptions = \"outer\",\n    combine_attrs: CombineAttrsOptions = \"override\",\n) -> T_Dataset:\n    \"\"\"\n    Concatenate a sequence of datasets along a new or existing dimension\n    \"\"\"\n    from .dataarray import DataArray\n    from .dataset import Dataset\n\n    datasets = list(datasets)\n\n    if not all(isinstance(dataset, Dataset) for dataset in datasets):\n        raise TypeError(\n            \"The elements in the input list need to be either all 'Dataset's or all 'DataArray's\"\n        )\n\n    if isinstance(dim, DataArray):\n        dim_var = dim.variable\n    elif isinstance(dim, Variable):\n        dim_var = dim\n    else:\n        dim_var = None\n\n    dim, index = _calc_concat_dim_index(dim)\n\n    # Make sure we're working on a copy (we'll be loading variables)\n    datasets = [ds.copy() for ds in datasets]\n    datasets = list(\n        align(*datasets, join=join, copy=False, exclude=[dim], fill_value=fill_value)\n    )\n\n    dim_coords, dims_sizes, coord_names, data_names = _parse_datasets(datasets)\n    dim_names = set(dim_coords)\n    unlabeled_dims = dim_names - coord_names\n\n    both_data_and_coords = coord_names & data_names\n    if both_data_and_coords:\n        raise ValueError(\n            f\"{both_data_and_coords!r} is a coordinate in some datasets but not others.\"\n        )\n    # we don't want the concat dimension in the result dataset yet\n    dim_coords.pop(dim, None)\n    dims_sizes.pop(dim, None)\n\n    # case where concat dimension is a coordinate or data_var but not a dimension\n    if (dim in coord_names or dim in data_names) and dim not in dim_names:\n        # TODO: Overriding type because .expand_dims has incorrect typing:\n        datasets = [cast(T_Dataset, ds.expand_dims(dim)) for ds in datasets]\n\n    # determine which variables to concatenate\n    concat_over, equals, concat_dim_lengths = _calc_concat_over(\n        datasets, dim, dim_names, data_vars, coords, compat\n    )\n\n    # determine which variables to merge, and then merge them according to compat\n    variables_to_merge = (coord_names | data_names) - concat_over - unlabeled_dims\n\n    result_vars = {}\n    result_indexes = {}\n\n    if variable",
+      "relations": [
+        "calls list",
+        "calls isinstance",
+        "calls _calc_concat_dim_index",
+        "calls _parse_datasets",
+        "calls set",
+        "calls pop",
+        "calls _calc_concat_over",
+        "calls update"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 51.016778,
+        "dense": 0.340541,
+        "symbol": 23.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 159.75
+      },
+      "ranks": {
+        "bm25": 4,
+        "dense": 162,
+        "symbol": 8,
+        "path": null,
+        "test": null,
+        "graph": 2
+      },
+      "final_score": 0.01080394,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/dataset.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.set_index",
+      "qualified_name": "Dataset.set_index",
+      "parent_class": "Dataset",
+      "parent_module": "xarray.core.dataset",
+      "start_line": 3968,
+      "end_line": 4106,
+      "signature": "def set_index(",
+      "snippet": "    def set_index(\n        self,\n        indexes: Mapping[Any, Hashable | Sequence[Hashable]] | None = None,\n        append: bool = False,\n        **indexes_kwargs: Hashable | Sequence[Hashable],\n    ) -> Dataset:\n        \"\"\"Set Dataset (multi-)indexes using one or more existing coordinates\n        or variables.\n\n        Parameters\n        ----------\n        indexes : {dim: index, ...}\n            Mapping from names matching dimensions and values given\n            by (lists of) the names of existing coordinates or variables to set\n            as new (multi-)index.\n        append : bool, default: False\n            If True, append the supplied index(es) to the existing index(es).\n            Otherwise replace the existing index(es) (default).\n        **indexes_kwargs : optional\n            The keyword arguments form of ``indexes``.\n            One of indexes or indexes_kwargs must be provided.\n\n        Returns\n        -------\n        obj : Dataset\n            Another dataset, with this dataset's data but replaced coordinates.\n\n        Examples\n        --------\n        >>> arr = xr.DataArray(\n        ...     data=np.ones((2, 3)),\n        ...     dims=[\"x\", \"y\"],\n        ...     coords={\"x\": range(2), \"y\": range(3), \"a\": (\"x\", [3, 4])},\n        ... )\n        >>> ds = xr.Dataset({\"v\": arr})\n        >>> ds\n        <xarray.Dataset>\n        Dimensions:  (x: 2, y: 3)\n        Coordinates:\n          * x        (x) int64 0 1\n          * y        (y) int64 0 1 2\n            a        (x) int64 3 4\n        Data variables:\n            v        (x, y) float64 1.0 1.0 1.0 1.0 1.0 1.0\n        >>> ds.set_index(x=\"a\")\n        <xarray.Dataset>\n        Dimensions:  (x: 2, y: 3)\n        Coordinates:\n          * x        (x) int64 3 4\n          * y        (y) int64 0 1 2\n        Data variables:\n            v        (x, y) float64 1.0 1.0 1.0 1.0 1.0 1.0\n\n        See Also\n        --------\n        Dataset.reset_index\n        Dataset.swap_dims\n        \"\"\"\n        dim_coords = either_dict_or_kwargs(indexes, indexes_kwargs, \"set_index\")\n\n        new_indexes: dict[Hashable, Index] = {}\n        new_variables: dict[Hashable, IndexVariable] = {}\n        maybe_drop_indexes: list[Hashable] = []\n        drop_variables: list[Hashable] = []\n        replace_dims: dict[Hashable, Hashable] = {}\n\n        for dim, _var_names in dim_coords.items():\n            if isinstance(_var_names, str) or not isin",
+      "relations": [
+        "calls either_dict_or_kwargs",
+        "calls items",
+        "calls update",
+        "calls _replace_with_new_dims",
+        "calls get_all_coords",
+        "calls any",
+        "calls set",
+        "calls isinstance"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 56.080322,
+        "dense": 0.232132,
+        "symbol": 31.0,
+        "path": 0.0,
+        "test": 0.174242,
+        "graph": 113.5
+      },
+      "ranks": {
+        "bm25": 1,
+        "dense": 865,
+        "symbol": 1,
+        "path": null,
+        "test": 159,
+        "graph": 7
+      },
+      "final_score": 0.01054118,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/indexes.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/indexes.py:PandasMultiIndex.sel",
+      "qualified_name": "PandasMultiIndex.sel",
+      "parent_class": "PandasMultiIndex",
+      "parent_module": "xarray.core.indexes",
+      "start_line": 771,
+      "end_line": 916,
+      "signature": "def sel(self, labels, method=None, tolerance=None) -> IndexSelResult",
+      "snippet": "    def sel(self, labels, method=None, tolerance=None) -> IndexSelResult:\n        from .dataarray import DataArray\n        from .variable import Variable\n\n        if method is not None or tolerance is not None:\n            raise ValueError(\n                \"multi-index does not support ``method`` and ``tolerance``\"\n            )\n\n        new_index = None\n        scalar_coord_values = {}\n\n        # label(s) given for multi-index level(s)\n        if all([lbl in self.index.names for lbl in labels]):\n            label_values = {}\n            for k, v in labels.items():\n                label_array = normalize_label(v, dtype=self.level_coords_dtype[k])\n                try:\n                    label_values[k] = as_scalar(label_array)\n                except ValueError:\n                    # label should be an item not an array-like\n                    raise ValueError(\n                        \"Vectorized selection is not \"\n                        f\"available along coordinate {k!r} (multi-index level)\"\n                    )\n\n            has_slice = any([isinstance(v, slice) for v in label_values.values()])\n\n            if len(label_values) == self.index.nlevels and not has_slice:\n                indexer = self.index.get_loc(\n                    tuple(label_values[k] for k in self.index.names)\n                )\n            else:\n                indexer, new_index = self.index.get_loc_level(\n                    tuple(label_values.values()), level=tuple(label_values.keys())\n                )\n                scalar_coord_values.update(label_values)\n                # GH2619. Raise a KeyError if nothing is chosen\n                if indexer.dtype.kind == \"b\" and indexer.sum() == 0:\n                    raise KeyError(f\"{labels} not found\")\n\n        # assume one label value given for the multi-index \"array\" (dimension)\n        else:\n            if len(labels) > 1:\n                coord_name = next(iter(set(labels) - set(self.index.names)))\n                raise ValueError(\n                    f\"cannot provide labels for both coordinate {coord_name!r} (multi-index array) \"\n                    f\"and one or more coordinates among {self.index.names!r} (multi-index levels)\"\n                )\n\n            coord_name, label = next(iter(labels.items()))\n\n            if is_dict_like(label):\n                invalid_levels = [\n                    name for name in label if name not in se",
+      "relations": [
+        "calls all",
+        "calls ValueError",
+        "calls items",
+        "calls any",
+        "calls next",
+        "calls is_dict_like",
+        "calls isinstance",
+        "calls create_variables"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 44.96478,
+        "dense": 0.361679,
+        "symbol": 29.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 147.0
+      },
+      "ranks": {
+        "bm25": 16,
+        "dense": 128,
+        "symbol": 3,
+        "path": null,
+        "test": null,
+        "graph": 3
+      },
+      "final_score": 0.01043305,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/parallel.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/parallel.py:map_blocks",
+      "qualified_name": "map_blocks",
+      "parent_class": null,
+      "parent_module": "xarray.core.parallel",
+      "start_line": 164,
+      "end_line": 589,
+      "signature": "def map_blocks(",
+      "snippet": "def map_blocks(\n    func: Callable[..., T_Xarray],\n    obj: DataArray | Dataset,\n    args: Sequence[Any] = (),\n    kwargs: Mapping[str, Any] = None,\n    template: DataArray | Dataset | None = None,\n) -> T_Xarray:\n    \"\"\"Apply a function to each block of a DataArray or Dataset.\n\n    .. warning::\n        This function is experimental and its signature may change.\n\n    Parameters\n    ----------\n    func : callable\n        User-provided function that accepts a DataArray or Dataset as its first\n        parameter ``obj``. The function will receive a subset or 'block' of ``obj`` (see below),\n        corresponding to one chunk along each chunked dimension. ``func`` will be\n        executed as ``func(subset_obj, *subset_args, **kwargs)``.\n\n        This function must return either a single DataArray or a single Dataset.\n\n        This function cannot add a new chunked dimension.\n    obj : DataArray, Dataset\n        Passed to the function as its first argument, one block at a time.\n    args : sequence\n        Passed to func after unpacking and subsetting any xarray objects by blocks.\n        xarray objects in args must be aligned with obj, otherwise an error is raised.\n    kwargs : mapping\n        Passed verbatim to func after unpacking. xarray objects, if any, will not be\n        subset to blocks. Passing dask collections in kwargs is not allowed.\n    template : DataArray or Dataset, optional\n        xarray object representing the final result after compute is called. If not provided,\n        the function will be first run on mocked-up data, that looks like ``obj`` but\n        has sizes 0, to determine properties of the returned object such as dtype,\n        variable names, attributes, new dimensions and new indexes (if any).\n        ``template`` must be provided if the function changes the size of existing dimensions.\n        When provided, ``attrs`` on variables in `template` are copied over to the result. Any\n        ``attrs`` set by ``func`` will be ignored.\n\n    Returns\n    -------\n    A single DataArray or Dataset with dask backend, reassembled from the outputs of the\n    function.\n\n    Notes\n    -----\n    This function is designed for when ``func`` needs to manipulate a whole xarray object\n    subset to each block. Each block is loaded into memory. In the more common case where\n    ``func`` can work on numpy arrays, it is recommended to use ``apply_ufunc``.\n\n   ",
+      "relations": [
+        "calls values",
+        "calls unzip",
+        "calls align",
+        "calls tuple",
+        "calls dict",
+        "calls isinstance",
+        "calls defaultdict",
+        "calls format"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 48.18243,
+        "dense": 0.119971,
+        "symbol": 26.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 166.0
+      },
+      "ranks": {
+        "bm25": 7,
+        "dense": 2281,
+        "symbol": 5,
+        "path": null,
+        "test": null,
+        "graph": 1
+      },
+      "final_score": 0.00966421,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/dataset.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.expand_dims",
+      "qualified_name": "Dataset.expand_dims",
+      "parent_class": "Dataset",
+      "parent_module": "xarray.core.dataset",
+      "start_line": 3827,
+      "end_line": 3964,
+      "signature": "def expand_dims(",
+      "snippet": "    def expand_dims(\n        self,\n        dim: None | Hashable | Sequence[Hashable] | Mapping[Any, Any] = None,\n        axis: None | int | Sequence[int] = None,\n        **dim_kwargs: Any,\n    ) -> Dataset:\n        \"\"\"Return a new object with an additional axis (or axes) inserted at\n        the corresponding position in the array shape.  The new object is a\n        view into the underlying array, not a copy.\n\n        If dim is already a scalar coordinate, it will be promoted to a 1D\n        coordinate consisting of a single value.\n\n        Parameters\n        ----------\n        dim : hashable, sequence of hashable, mapping, or None\n            Dimensions to include on the new variable. If provided as hashable\n            or sequence of hashable, then dimensions are inserted with length\n            1. If provided as a mapping, then the keys are the new dimensions\n            and the values are either integers (giving the length of the new\n            dimensions) or array-like (giving the coordinates of the new\n            dimensions).\n        axis : int, sequence of int, or None, default: None\n            Axis position(s) where new axis is to be inserted (position(s) on\n            the result array). If a sequence of integers is passed,\n            multiple axes are inserted. In this case, dim arguments should be\n            same length list. If axis=None is passed, all the axes will be\n            inserted to the start of the result array.\n        **dim_kwargs : int or sequence or ndarray\n            The keywords are arbitrary dimensions being inserted and the values\n            are either the lengths of the new dims (if int is given), or their\n            coordinates. Note, this is an alternative to passing a dict to the\n            dim kwarg and will only be used if dim is None.\n\n        Returns\n        -------\n        expanded : Dataset\n            This object, but with additional dimension(s).\n\n        See Also\n        --------\n        DataArray.expand_dims\n        \"\"\"\n        if dim is None:\n            pass\n        elif isinstance(dim, Mapping):\n            # We're later going to modify dim in place; don't tamper with\n            # the input\n            dim = dict(dim)\n        elif isinstance(dim, int):\n            raise TypeError(\n                \"dim should be hashable or sequence of hashables or mapping\"\n            )\n        elif isinstance(dim, str",
+      "relations": [
+        "calls either_dict_or_kwargs",
+        "calls isinstance",
+        "calls dict",
+        "calls copy",
+        "calls items",
+        "calls _replace_with_new_dims",
+        "calls list",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 45.864886,
+        "dense": 0.232232,
+        "symbol": 23.0,
+        "path": 0.0,
+        "test": 0.174242,
+        "graph": 146.5
+      },
+      "ranks": {
+        "bm25": 14,
+        "dense": 863,
+        "symbol": 10,
+        "path": null,
+        "test": 109,
+        "graph": 4
+      },
+      "final_score": 0.00930378,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/dataset.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.reset_coords",
+      "qualified_name": "Dataset.reset_coords",
+      "parent_class": "Dataset",
+      "parent_module": "xarray.core.dataset",
+      "start_line": 1699,
+      "end_line": 1737,
+      "signature": "def reset_coords(",
+      "snippet": "    def reset_coords(\n        self: T_Dataset,\n        names: Hashable | Iterable[Hashable] | None = None,\n        drop: bool = False,\n    ) -> T_Dataset:\n        \"\"\"Given names of coordinates, reset them to become variables\n\n        Parameters\n        ----------\n        names : hashable or iterable of hashable, optional\n            Name(s) of non-index coordinates in this dataset to reset into\n            variables. By default, all non-index coordinates are reset.\n        drop : bool, default: False\n            If True, remove coordinates instead of converting them into\n            variables.\n\n        Returns\n        -------\n        Dataset\n        \"\"\"\n        if names is None:\n            names = self._coord_names - set(self._indexes)\n        else:\n            if isinstance(names, str) or not isinstance(names, Iterable):\n                names = [names]\n            else:\n                names = list(names)\n            self._assert_all_in_dataset(names)\n            bad_coords = set(names) & set(self._indexes)\n            if bad_coords:\n                raise ValueError(\n                    f\"cannot remove index coordinates with reset_coords: {bad_coords}\"\n                )\n        obj = self.copy()\n        obj._coord_names.difference_update(names)\n        if drop:\n            for name in names:\n                del obj._variables[name]\n        return obj",
+      "relations": [
+        "calls copy",
+        "calls difference_update",
+        "calls _assert_all_in_dataset",
+        "calls set",
+        "calls isinstance",
+        "calls list",
+        "calls ValueError"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 49.223788,
+        "dense": 0.242132,
+        "symbol": 23.0,
+        "path": 0.0,
+        "test": 0.174242,
+        "graph": 59.5
+      },
+      "ranks": {
+        "bm25": 6,
+        "dense": 746,
+        "symbol": 11,
+        "path": null,
+        "test": 153,
+        "graph": 62
+      },
+      "final_score": 0.00901731,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/dataset.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.reset_index",
+      "qualified_name": "Dataset.reset_index",
+      "parent_class": "Dataset",
+      "parent_module": "xarray.core.dataset",
+      "start_line": 4108,
+      "end_line": 4182,
+      "signature": "def reset_index(",
+      "snippet": "    def reset_index(\n        self: T_Dataset,\n        dims_or_levels: Hashable | Sequence[Hashable],\n        drop: bool = False,\n    ) -> T_Dataset:\n        \"\"\"Reset the specified index(es) or multi-index level(s).\n\n        Parameters\n        ----------\n        dims_or_levels : Hashable or Sequence of Hashable\n            Name(s) of the dimension(s) and/or multi-index level(s) that will\n            be reset.\n        drop : bool, default: False\n            If True, remove the specified indexes and/or multi-index levels\n            instead of extracting them as new coordinates (default: False).\n\n        Returns\n        -------\n        obj : Dataset\n            Another dataset, with this dataset's data but replaced coordinates.\n\n        See Also\n        --------\n        Dataset.set_index\n        \"\"\"\n        if isinstance(dims_or_levels, str) or not isinstance(dims_or_levels, Sequence):\n            dims_or_levels = [dims_or_levels]\n\n        invalid_coords = set(dims_or_levels) - set(self._indexes)\n        if invalid_coords:\n            raise ValueError(\n                f\"{tuple(invalid_coords)} are not coordinates with an index\"\n            )\n\n        drop_indexes: list[Hashable] = []\n        drop_variables: list[Hashable] = []\n        replaced_indexes: list[PandasMultiIndex] = []\n        new_indexes: dict[Hashable, Index] = {}\n        new_variables: dict[Hashable, IndexVariable] = {}\n\n        for name in dims_or_levels:\n            index = self._indexes[name]\n            drop_indexes += list(self.xindexes.get_all_coords(name))\n\n            if isinstance(index, PandasMultiIndex) and name not in self.dims:\n                # special case for pd.MultiIndex (name is an index level):\n                # replace by a new index with dropped level(s) instead of just drop the index\n                if index not in replaced_indexes:\n                    level_names = index.index.names\n                    level_vars = {\n                        k: self._variables[k]\n                        for k in level_names\n                        if k not in dims_or_levels\n                    }\n                    if level_vars:\n                        idx = index.keep_levels(level_vars)\n                        idx_vars = idx.create_variables(level_vars)\n                        new_indexes.update({k: idx for k in idx_vars})\n                        new_variables.update(idx_vars)\n            ",
+      "relations": [
+        "calls update",
+        "calls _replace",
+        "calls isinstance",
+        "calls set",
+        "calls ValueError",
+        "calls list",
+        "calls get_all_coords",
+        "calls append"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 46.79482,
+        "dense": 0.238532,
+        "symbol": 21.0,
+        "path": 0.0,
+        "test": 0.174242,
+        "graph": 92.75
+      },
+      "ranks": {
+        "bm25": 12,
+        "dense": 811,
+        "symbol": 19,
+        "path": null,
+        "test": 154,
+        "graph": 15
+      },
+      "final_score": 0.00883413,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/dataset.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset._stack_once",
+      "qualified_name": "Dataset._stack_once",
+      "parent_class": "Dataset",
+      "parent_module": "xarray.core.dataset",
+      "start_line": 4288,
+      "end_line": 4345,
+      "signature": "def _stack_once(",
+      "snippet": "    def _stack_once(\n        self: T_Dataset,\n        dims: Sequence[Hashable | Ellipsis],\n        new_dim: Hashable,\n        index_cls: type[Index],\n        create_index: bool | None = True,\n    ) -> T_Dataset:\n        if dims == ...:\n            raise ValueError(\"Please use [...] for dims, rather than just ...\")\n        if ... in dims:\n            dims = list(infix_dims(dims, self.dims))\n\n        new_variables: dict[Hashable, Variable] = {}\n        stacked_var_names: list[Hashable] = []\n        drop_indexes: list[Hashable] = []\n\n        for name, var in self.variables.items():\n            if any(d in var.dims for d in dims):\n                add_dims = [d for d in dims if d not in var.dims]\n                vdims = list(var.dims) + add_dims\n                shape = [self.dims[d] for d in vdims]\n                exp_var = var.set_dims(vdims, shape)\n                stacked_var = exp_var.stack(**{new_dim: dims})\n                new_variables[name] = stacked_var\n                stacked_var_names.append(name)\n            else:\n                new_variables[name] = var.copy(deep=False)\n\n        # drop indexes of stacked coordinates (if any)\n        for name in stacked_var_names:\n            drop_indexes += list(self.xindexes.get_all_coords(name, errors=\"ignore\"))\n\n        new_indexes = {}\n        new_coord_names = set(self._coord_names)\n        if create_index or create_index is None:\n            product_vars: dict[Any, Variable] = {}\n            for dim in dims:\n                idx, idx_vars = self._get_stack_index(dim, create_index=create_index)\n                if idx is not None:\n                    product_vars.update(idx_vars)\n\n            if len(product_vars) == len(dims):\n                idx = index_cls.stack(product_vars, new_dim)\n                new_indexes[new_dim] = idx\n                new_indexes.update({k: idx for k in product_vars})\n                idx_vars = idx.create_variables(product_vars)\n                # keep consistent multi-index coordinate order\n                for k in idx_vars:\n                    new_variables.pop(k, None)\n                new_variables.update(idx_vars)\n                new_coord_names.update(idx_vars)\n\n        indexes = {k: v for k, v in self._indexes.items() if k not in drop_indexes}\n        indexes.update(new_indexes)\n\n        return self._replace_with_new_dims(\n            new_variables, coord_names=new_coord_names, inde",
+      "relations": [
+        "calls items",
+        "calls set",
+        "calls update",
+        "calls _replace_with_new_dims",
+        "calls ValueError",
+        "calls list",
+        "calls any",
+        "calls infix_dims"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 41.661788,
+        "dense": 0.240232,
+        "symbol": 25.0,
+        "path": 0.0,
+        "test": 0.174242,
+        "graph": 109.5
+      },
+      "ranks": {
+        "bm25": 28,
+        "dense": 780,
+        "symbol": 7,
+        "path": null,
+        "test": 70,
+        "graph": 8
+      },
+      "final_score": 0.00873408,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/dataset.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.unstack",
+      "qualified_name": "Dataset.unstack",
+      "parent_class": "Dataset",
+      "parent_module": "xarray.core.dataset",
+      "start_line": 4601,
+      "end_line": 4702,
+      "signature": "def unstack(",
+      "snippet": "    def unstack(\n        self: T_Dataset,\n        dim: Hashable | Iterable[Hashable] | None = None,\n        fill_value: Any = xrdtypes.NA,\n        sparse: bool = False,\n    ) -> T_Dataset:\n        \"\"\"\n        Unstack existing dimensions corresponding to MultiIndexes into\n        multiple new dimensions.\n\n        New dimensions will be added at the end.\n\n        Parameters\n        ----------\n        dim : hashable or iterable of hashable, optional\n            Dimension(s) over which to unstack. By default unstacks all\n            MultiIndexes.\n        fill_value : scalar or dict-like, default: nan\n            value to be filled. If a dict-like, maps variable names to\n            fill values. If not provided or if the dict-like does not\n            contain all variables, the dtype's NA value will be used.\n        sparse : bool, default: False\n            use sparse-array if True\n\n        Returns\n        -------\n        unstacked : Dataset\n            Dataset with unstacked data.\n\n        See Also\n        --------\n        Dataset.stack\n        \"\"\"\n\n        if dim is None:\n            dims = list(self.dims)\n        else:\n            if isinstance(dim, str) or not isinstance(dim, Iterable):\n                dims = [dim]\n            else:\n                dims = list(dim)\n\n            missing_dims = [d for d in dims if d not in self.dims]\n            if missing_dims:\n                raise ValueError(\n                    f\"Dataset does not contain the dimensions: {missing_dims}\"\n                )\n\n        # each specified dimension must have exactly one multi-index\n        stacked_indexes: dict[Any, tuple[Index, dict[Hashable, Variable]]] = {}\n        for d in dims:\n            idx, idx_vars = self._get_stack_index(d, multi=True)\n            if idx is not None:\n                stacked_indexes[d] = idx, idx_vars\n\n        if dim is None:\n            dims = list(stacked_indexes)\n        else:\n            non_multi_dims = set(dims) - set(stacked_indexes)\n            if non_multi_dims:\n                raise ValueError(\n                    \"cannot unstack dimensions that do not \"\n                    f\"have exactly one multi-index: {tuple(non_multi_dims)}\"\n                )\n\n        result = self.copy(deep=False)\n\n        # we want to avoid allocating an object-dtype ndarray for a MultiIndex,\n        # so we can't just access self.variables[v].data for every variable.\n     ",
+      "relations": [
+        "calls copy",
+        "calls any",
+        "calls list",
+        "calls _get_stack_index",
+        "calls isinstance",
+        "calls ValueError",
+        "calls set",
+        "calls _unstack_full_reindex"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 55.435487,
+        "dense": 0.235832,
+        "symbol": 17.0,
+        "path": 0.0,
+        "test": 0.174242,
+        "graph": 73.5
+      },
+      "ranks": {
+        "bm25": 2,
+        "dense": 850,
+        "symbol": 46,
+        "path": null,
+        "test": 176,
+        "graph": 29
+      },
+      "final_score": 0.00862165,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/dataarray.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataarray.py:DataArray.reset_coords",
+      "qualified_name": "DataArray.reset_coords",
+      "parent_class": "DataArray",
+      "parent_module": "xarray.core.dataarray",
+      "start_line": 917,
+      "end_line": 947,
+      "signature": "def reset_coords(",
+      "snippet": "    def reset_coords(\n        self: T_DataArray,\n        names: Hashable | Iterable[Hashable] | None = None,\n        drop: bool = False,\n    ) -> T_DataArray | Dataset:\n        \"\"\"Given names of coordinates, reset them to become variables.\n\n        Parameters\n        ----------\n        names : Hashable or iterable of Hashable, optional\n            Name(s) of non-index coordinates in this dataset to reset into\n            variables. By default, all non-index coordinates are reset.\n        drop : bool, default: False\n            If True, remove coordinates instead of converting them into\n            variables.\n\n        Returns\n        -------\n        Dataset, or DataArray if ``drop == True``\n        \"\"\"\n        if names is None:\n            names = set(self.coords) - set(self._indexes)\n        dataset = self.coords.to_dataset().reset_coords(names, drop)\n        if drop:\n            return self._replace(coords=dataset._variables)\n        if self.name is None:\n            raise ValueError(\n                \"cannot reset_coords with drop=False on an unnamed DataArrray\"\n            )\n        dataset[self.name] = self.variable\n        return dataset",
+      "relations": [
+        "calls reset_coords",
+        "calls _replace",
+        "calls ValueError",
+        "calls set",
+        "calls to_dataset"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 46.840622,
+        "dense": 0.214652,
+        "symbol": 23.0,
+        "path": 0.0,
+        "test": 0.25,
+        "graph": 31.75
+      },
+      "ranks": {
+        "bm25": 284,
+        "dense": 1131,
+        "symbol": 340,
+        "path": null,
+        "test": 12,
+        "graph": 271
+      },
+      "final_score": 0.00832792,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/combine.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/combine.py:combine_by_coords",
+      "qualified_name": "combine_by_coords",
+      "parent_class": null,
+      "parent_module": "xarray.core.combine",
+      "start_line": 664,
+      "end_line": 999,
+      "signature": "def combine_by_coords(",
+      "snippet": "def combine_by_coords(\n    data_objects: Iterable[Dataset | DataArray] = [],\n    compat: CompatOptions = \"no_conflicts\",\n    data_vars: Literal[\"all\", \"minimal\", \"different\"] | list[str] = \"all\",\n    coords: str = \"different\",\n    fill_value: object = dtypes.NA,\n    join: JoinOptions = \"outer\",\n    combine_attrs: CombineAttrsOptions = \"no_conflicts\",\n    datasets: Iterable[Dataset] = None,\n) -> Dataset | DataArray:\n    \"\"\"\n\n    Attempt to auto-magically combine the given datasets (or data arrays)\n    into one by using dimension coordinates.\n\n    This function attempts to combine a group of datasets along any number of\n    dimensions into a single entity by inspecting coords and metadata and using\n    a combination of concat and merge.\n\n    Will attempt to order the datasets such that the values in their dimension\n    coordinates are monotonic along all dimensions. If it cannot determine the\n    order in which to concatenate the datasets, it will raise a ValueError.\n    Non-coordinate dimensions will be ignored, as will any coordinate\n    dimensions which do not vary between each dataset.\n\n    Aligns coordinates, but different variables on datasets can cause it\n    to fail under some scenarios. In complex cases, you may need to clean up\n    your data and use concat/merge explicitly (also see `combine_nested`).\n\n    Works well if, for example, you have N years of data and M data variables,\n    and each combination of a distinct time period and set of data variables is\n    saved as its own dataset. Also useful for if you have a simulation which is\n    parallelized in multiple dimensions, but has global coordinates saved in\n    each file specifying the positions of points within the global domain.\n\n    Parameters\n    ----------\n    data_objects : Iterable of Datasets or DataArrays\n        Data objects to combine.\n\n    compat : {\"identical\", \"equals\", \"broadcast_equals\", \"no_conflicts\", \"override\"}, optional\n        String indicating how to compare variables of the same name for\n        potential conflicts:\n\n        - \"broadcast_equals\": all values must be equal when variables are\n          broadcast against each other to ensure common dimensions.\n        - \"equals\": all values and dimensions must be the same.\n        - \"identical\": all values, dimensions and attributes must be the\n          same.\n        - \"no_conflicts\": only values which are not null in both d",
+      "relations": [
+        "calls any",
+        "calls merge",
+        "calls warn",
+        "calls Dataset",
+        "calls all",
+        "calls sorted",
+        "calls groupby",
+        "calls isinstance"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 44.935163,
+        "dense": 0.217024,
+        "symbol": 21.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 59.0
+      },
+      "ranks": {
+        "bm25": 17,
+        "dense": 1055,
+        "symbol": 14,
+        "path": null,
+        "test": null,
+        "graph": 63
+      },
+      "final_score": 0.00799118,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/dataset.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.drop_vars",
+      "qualified_name": "Dataset.drop_vars",
+      "parent_class": "Dataset",
+      "parent_module": "xarray.core.dataset",
+      "start_line": 4854,
+      "end_line": 4908,
+      "signature": "def drop_vars(",
+      "snippet": "    def drop_vars(\n        self: T_Dataset,\n        names: Hashable | Iterable[Hashable],\n        *,\n        errors: ErrorOptions = \"raise\",\n    ) -> T_Dataset:\n        \"\"\"Drop variables from this dataset.\n\n        Parameters\n        ----------\n        names : hashable or iterable of hashable\n            Name(s) of variables to drop.\n        errors : {\"raise\", \"ignore\"}, default: \"raise\"\n            If 'raise', raises a ValueError error if any of the variable\n            passed are not in the dataset. If 'ignore', any given names that are in the\n            dataset are dropped and no error is raised.\n\n        Returns\n        -------\n        dropped : Dataset\n\n        \"\"\"\n        # the Iterable check is required for mypy\n        if is_scalar(names) or not isinstance(names, Iterable):\n            names = {names}\n        else:\n            names = set(names)\n        if errors == \"raise\":\n            self._assert_all_in_dataset(names)\n\n        # GH6505\n        other_names = set()\n        for var in names:\n            maybe_midx = self._indexes.get(var, None)\n            if isinstance(maybe_midx, PandasMultiIndex):\n                idx_coord_names = set(maybe_midx.index.names + [maybe_midx.dim])\n                idx_other_names = idx_coord_names - set(names)\n                other_names.update(idx_other_names)\n        if other_names:\n            names |= set(other_names)\n            warnings.warn(\n                f\"Deleting a single level of a MultiIndex is deprecated. Previously, this deleted all levels of a MultiIndex. \"\n                f\"Please also drop the following variables: {other_names!r} to avoid an error in the future.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n\n        assert_no_index_corrupted(self.xindexes, names)\n\n        variables = {k: v for k, v in self._variables.items() if k not in names}\n        coord_names = {k for k in self._coord_names if k in variables}\n        indexes = {k: v for k, v in self._indexes.items() if k not in names}\n        return self._replace_with_new_dims(\n            variables, coord_names=coord_names, indexes=indexes\n        )",
+      "relations": [
+        "calls set",
+        "calls assert_no_index_corrupted",
+        "calls _replace_with_new_dims",
+        "calls is_scalar",
+        "calls _assert_all_in_dataset",
+        "calls get",
+        "calls isinstance",
+        "calls warn"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 43.044649,
+        "dense": 0.240532,
+        "symbol": 20.0,
+        "path": 0.0,
+        "test": 0.334499,
+        "graph": 61.75
+      },
+      "ranks": {
+        "bm25": 22,
+        "dense": 773,
+        "symbol": 23,
+        "path": null,
+        "test": 8,
+        "graph": 48
+      },
+      "final_score": 0.00797538,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/concat.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/concat.py:_calc_concat_over",
+      "qualified_name": "_calc_concat_over",
+      "parent_class": null,
+      "parent_module": "xarray.core.concat",
+      "start_line": 288,
+      "end_line": 399,
+      "signature": "def _calc_concat_over(datasets, dim, dim_names, data_vars, coords, compat)",
+      "snippet": "def _calc_concat_over(datasets, dim, dim_names, data_vars, coords, compat):\n    \"\"\"\n    Determine which dataset variables need to be concatenated in the result,\n    \"\"\"\n    # Return values\n    concat_over = set()\n    equals = {}\n\n    if dim in dim_names:\n        concat_over_existing_dim = True\n        concat_over.add(dim)\n    else:\n        concat_over_existing_dim = False\n\n    concat_dim_lengths = []\n    for ds in datasets:\n        if concat_over_existing_dim:\n            if dim not in ds.dims:\n                if dim in ds:\n                    ds = ds.set_coords(dim)\n        concat_over.update(k for k, v in ds.variables.items() if dim in v.dims)\n        concat_dim_lengths.append(ds.dims.get(dim, 1))\n\n    def process_subset_opt(opt, subset):\n        if isinstance(opt, str):\n            if opt == \"different\":\n                if compat == \"override\":\n                    raise ValueError(\n                        f\"Cannot specify both {subset}='different' and compat='override'.\"\n                    )\n                # all nonindexes that are not the same in each dataset\n                for k in getattr(datasets[0], subset):\n                    if k not in concat_over:\n                        equals[k] = None\n\n                        variables = [\n                            ds.variables[k] for ds in datasets if k in ds.variables\n                        ]\n\n                        if len(variables) == 1:\n                            # coords=\"different\" doesn't make sense when only one object\n                            # contains a particular variable.\n                            break\n                        elif len(variables) != len(datasets) and opt == \"different\":\n                            raise ValueError(\n                                f\"{k!r} not present in all datasets and coords='different'. \"\n                                f\"Either add {k!r} to datasets where it is missing or \"\n                                \"specify coords='minimal'.\"\n                            )\n\n                        # first check without comparing values i.e. no computes\n                        for var in variables[1:]:\n                            equals[k] = getattr(variables[0], compat)(\n                                var, equiv=lazy_array_equiv\n                            )\n                            if equals[k] is not True:\n                                # exit early ",
+      "relations": [
+        "calls set",
+        "calls process_subset_opt",
+        "calls add",
+        "calls update",
+        "calls append",
+        "calls isinstance",
+        "calls get",
+        "calls getattr"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 48.167112,
+        "dense": 0.348141,
+        "symbol": 10.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 101.25
+      },
+      "ranks": {
+        "bm25": 8,
+        "dense": 158,
+        "symbol": 255,
+        "path": null,
+        "test": null,
+        "graph": 10
+      },
+      "final_score": 0.007967,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/dataset.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.interp",
+      "qualified_name": "Dataset.interp",
+      "parent_class": "Dataset",
+      "parent_module": "xarray.core.dataset",
+      "start_line": 3128,
+      "end_line": 3405,
+      "signature": "def interp(",
+      "snippet": "    def interp(\n        self: T_Dataset,\n        coords: Mapping[Any, Any] | None = None,\n        method: InterpOptions = \"linear\",\n        assume_sorted: bool = False,\n        kwargs: Mapping[str, Any] = None,\n        method_non_numeric: str = \"nearest\",\n        **coords_kwargs: Any,\n    ) -> T_Dataset:\n        \"\"\"Interpolate a Dataset onto new coordinates\n\n        Performs univariate or multivariate interpolation of a Dataset onto\n        new coordinates using scipy's interpolation routines. If interpolating\n        along an existing dimension, :py:class:`scipy.interpolate.interp1d` is\n        called.  When interpolating along multiple existing dimensions, an\n        attempt is made to decompose the interpolation into multiple\n        1-dimensional interpolations. If this is possible,\n        :py:class:`scipy.interpolate.interp1d` is called. Otherwise,\n        :py:func:`scipy.interpolate.interpn` is called.\n\n        Parameters\n        ----------\n        coords : dict, optional\n            Mapping from dimension names to the new coordinates.\n            New coordinate can be a scalar, array-like or DataArray.\n            If DataArrays are passed as new coordinates, their dimensions are\n            used for the broadcasting. Missing values are skipped.\n        method : {\"linear\", \"nearest\", \"zero\", \"slinear\", \"quadratic\", \"cubic\", \"polynomial\", \\\n            \"barycentric\", \"krog\", \"pchip\", \"spline\", \"akima\"}, default: \"linear\"\n            String indicating which method to use for interpolation:\n\n            - 'linear': linear interpolation. Additional keyword\n              arguments are passed to :py:func:`numpy.interp`\n            - 'nearest', 'zero', 'slinear', 'quadratic', 'cubic', 'polynomial':\n              are passed to :py:func:`scipy.interpolate.interp1d`. If\n              ``method='polynomial'``, the ``order`` keyword argument must also be\n              provided.\n            - 'barycentric', 'krog', 'pchip', 'spline', 'akima': use their\n              respective :py:class:`scipy.interpolate` classes.\n\n        assume_sorted : bool, default: False\n            If False, values of coordinates that are interpolated over can be\n            in any order and they are sorted first. If True, interpolated\n            coordinates are assumed to be an array of monotonically increasing\n            values.\n        kwargs : dict, optional\n            Additional keyw",
+      "relations": [
+        "calls either_dict_or_kwargs",
+        "calls dict",
+        "calls __dask_graph__",
+        "calls items",
+        "calls _replace_with_new_dims",
+        "calls _get_indexers_coords_and_indexes",
+        "calls update",
+        "calls _validate_interp_indexers"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 36.394573,
+        "dense": 0.218232,
+        "symbol": 29.0,
+        "path": 0.0,
+        "test": 0.174242,
+        "graph": 126.5
+      },
+      "ranks": {
+        "bm25": 66,
+        "dense": 1008,
+        "symbol": 2,
+        "path": null,
+        "test": 125,
+        "graph": 5
+      },
+      "final_score": 0.00787162,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/backends/api.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/backends/api.py:open_mfdataset",
+      "qualified_name": "open_mfdataset",
+      "parent_class": null,
+      "parent_module": "xarray.backends.api",
+      "start_line": 733,
+      "end_line": 1046,
+      "signature": "def open_mfdataset(",
+      "snippet": "def open_mfdataset(\n    paths: str | NestedSequence[str | os.PathLike],\n    chunks: T_Chunks = None,\n    concat_dim: str\n    | DataArray\n    | Index\n    | Sequence[str]\n    | Sequence[DataArray]\n    | Sequence[Index]\n    | None = None,\n    compat: CompatOptions = \"no_conflicts\",\n    preprocess: Callable[[Dataset], Dataset] | None = None,\n    engine: T_Engine = None,\n    data_vars: Literal[\"all\", \"minimal\", \"different\"] | list[str] = \"all\",\n    coords=\"different\",\n    combine: Literal[\"by_coords\", \"nested\"] = \"by_coords\",\n    parallel: bool = False,\n    join: JoinOptions = \"outer\",\n    attrs_file: str | os.PathLike | None = None,\n    combine_attrs: CombineAttrsOptions = \"override\",\n    **kwargs,\n) -> Dataset:\n    \"\"\"Open multiple files as a single dataset.\n\n    If combine='by_coords' then the function ``combine_by_coords`` is used to combine\n    the datasets into one before returning the result, and if combine='nested' then\n    ``combine_nested`` is used. The filepaths must be structured according to which\n    combining function is used, the details of which are given in the documentation for\n    ``combine_by_coords`` and ``combine_nested``. By default ``combine='by_coords'``\n    will be used. Requires dask to be installed. See documentation for\n    details on dask [1]_. Global attributes from the ``attrs_file`` are used\n    for the combined dataset.\n\n    Parameters\n    ----------\n    paths : str or nested sequence of paths\n        Either a string glob in the form ``\"path/to/my/files/*.nc\"`` or an explicit list of\n        files to open. Paths can be given as strings or as pathlib Paths. If\n        concatenation along more than one dimension is desired, then ``paths`` must be a\n        nested list-of-lists (see ``combine_nested`` for details). (A string glob will\n        be expanded to a 1-dimensional list.)\n    chunks : int, dict, 'auto' or None, optional\n        Dictionary with keys given by dimension names and values given by chunk sizes.\n        In general, these should divide the dimensions of each dataset. If int, chunk\n        each dimension by ``chunks``. By default, chunks will be chosen to load entire\n        input files into memory at once. This has a major impact on performance: please\n        see the full documentation for more details [2]_.\n    concat_dim : str, DataArray, Index or a Sequence of these or None, optional\n        Dimensions to conca",
+      "relations": [
+        "calls isinstance",
+        "calls dict",
+        "calls set_close",
+        "calls OSError",
+        "calls _infer_concat_order_from_positions",
+        "calls delayed",
+        "calls open_",
+        "calls getattr_"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 44.258365,
+        "dense": 0.209124,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 62.0
+      },
+      "ranks": {
+        "bm25": 19,
+        "dense": 1183,
+        "symbol": 77,
+        "path": null,
+        "test": null,
+        "graph": 45
+      },
+      "final_score": 0.00736793,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/alignment.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/alignment.py:deep_align",
+      "qualified_name": "deep_align",
+      "parent_class": null,
+      "parent_module": "xarray.core.alignment",
+      "start_line": 768,
+      "end_line": 848,
+      "signature": "def deep_align(",
+      "snippet": "def deep_align(\n    objects: Iterable[Any],\n    join: JoinOptions = \"inner\",\n    copy=True,\n    indexes=None,\n    exclude=frozenset(),\n    raise_on_invalid=True,\n    fill_value=dtypes.NA,\n):\n    \"\"\"Align objects for merging, recursing into dictionary values.\n\n    This function is not public API.\n    \"\"\"\n    from .dataarray import DataArray\n    from .dataset import Dataset\n\n    if indexes is None:\n        indexes = {}\n\n    def is_alignable(obj):\n        return isinstance(obj, (DataArray, Dataset))\n\n    positions = []\n    keys = []\n    out = []\n    targets = []\n    no_key = object()\n    not_replaced = object()\n    for position, variables in enumerate(objects):\n        if is_alignable(variables):\n            positions.append(position)\n            keys.append(no_key)\n            targets.append(variables)\n            out.append(not_replaced)\n        elif is_dict_like(variables):\n            current_out = {}\n            for k, v in variables.items():\n                if is_alignable(v) and k not in indexes:\n                    # Skip variables in indexes for alignment, because these\n                    # should to be overwritten instead:\n                    # https://github.com/pydata/xarray/issues/725\n                    # https://github.com/pydata/xarray/issues/3377\n                    # TODO(shoyer): doing this here feels super-hacky -- can we\n                    # move it explicitly into merge instead?\n                    positions.append(position)\n                    keys.append(k)\n                    targets.append(v)\n                    current_out[k] = not_replaced\n                else:\n                    current_out[k] = v\n            out.append(current_out)\n        elif raise_on_invalid:\n            raise ValueError(\n                \"object to align is neither an xarray.Dataset, \"\n                \"an xarray.DataArray nor a dictionary: {!r}\".format(variables)\n            )\n        else:\n            out.append(variables)\n\n    aligned = align(\n        *targets,\n        join=join,\n        copy=copy,\n        indexes=indexes,\n        exclude=exclude,\n        fill_value=fill_value,\n    )\n\n    for position, key, aligned_obj in zip(positions, keys, aligned):\n        if key is no_key:\n            out[position] = aligned_obj\n        else:\n            out[position][key] = aligned_obj  # type: ignore[index]  # maybe someone can fix this?\n\n    # something went wrong: ",
+      "relations": [
+        "calls frozenset",
+        "calls object",
+        "calls enumerate",
+        "calls align",
+        "calls zip",
+        "calls isinstance",
+        "calls is_alignable",
+        "calls is_dict_like"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 46.991521,
+        "dense": 0.346792,
+        "symbol": 8.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 76.0
+      },
+      "ranks": {
+        "bm25": 10,
+        "dense": 161,
+        "symbol": 431,
+        "path": null,
+        "test": null,
+        "graph": 24
+      },
+      "final_score": 0.00735331,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/coordinates.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/coordinates.py:drop_coords",
+      "qualified_name": "drop_coords",
+      "parent_class": null,
+      "parent_module": "xarray.core.coordinates",
+      "start_line": 422,
+      "end_line": 450,
+      "signature": "def drop_coords(",
+      "snippet": "def drop_coords(\n    coords_to_drop: set[Hashable], variables, indexes: Indexes\n) -> tuple[dict, dict]:\n    \"\"\"Drop index variables associated with variables in coords_to_drop.\"\"\"\n    # Only warn when we're dropping the dimension with the multi-indexed coordinate\n    # If asked to drop a subset of the levels in a multi-index, we raise an error\n    # later but skip the warning here.\n    new_variables = dict(variables.copy())\n    new_indexes = dict(indexes.copy())\n    for key in coords_to_drop & set(indexes):\n        maybe_midx = indexes[key]\n        idx_coord_names = set(indexes.get_all_coords(key))\n        if (\n            isinstance(maybe_midx, PandasMultiIndex)\n            and key == maybe_midx.dim\n            and (idx_coord_names - coords_to_drop)\n        ):\n            warnings.warn(\n                f\"Updating MultiIndexed coordinate {key!r} would corrupt indices for \"\n                f\"other variables: {list(maybe_midx.index.names)!r}. \"\n                f\"This will raise an error in the future. Use `.drop_vars({idx_coord_names!r})` before \"\n                \"assigning new coordinate values.\",\n                DeprecationWarning,\n                stacklevel=4,\n            )\n            for k in idx_coord_names:\n                del new_variables[k]\n                del new_indexes[k]\n    return new_variables, new_indexes",
+      "relations": [
+        "calls dict",
+        "calls copy",
+        "calls set",
+        "calls get_all_coords",
+        "calls isinstance",
+        "calls warn",
+        "calls list"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 43.250993,
+        "dense": 0.372569,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 49.0
+      },
+      "ranks": {
+        "bm25": 21,
+        "dense": 122,
+        "symbol": 84,
+        "path": null,
+        "test": null,
+        "graph": 120
+      },
+      "final_score": 0.00734296,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/dataset.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset._isel_fancy",
+      "qualified_name": "Dataset._isel_fancy",
+      "parent_class": "Dataset",
+      "parent_module": "xarray.core.dataset",
+      "start_line": 2430,
+      "end_line": 2469,
+      "signature": "def _isel_fancy(",
+      "snippet": "    def _isel_fancy(\n        self: T_Dataset,\n        indexers: Mapping[Any, Any],\n        *,\n        drop: bool,\n        missing_dims: ErrorOptionsWithWarn = \"raise\",\n    ) -> T_Dataset:\n        valid_indexers = dict(self._validate_indexers(indexers, missing_dims))\n\n        variables: dict[Hashable, Variable] = {}\n        indexes, index_variables = isel_indexes(self.xindexes, valid_indexers)\n\n        for name, var in self.variables.items():\n            if name in index_variables:\n                new_var = index_variables[name]\n            else:\n                var_indexers = {\n                    k: v for k, v in valid_indexers.items() if k in var.dims\n                }\n                if var_indexers:\n                    new_var = var.isel(indexers=var_indexers)\n                    # drop scalar coordinates\n                    # https://github.com/pydata/xarray/issues/6554\n                    if name in self.coords and drop and new_var.ndim == 0:\n                        continue\n                else:\n                    new_var = var.copy(deep=False)\n                if name not in indexes:\n                    new_var = new_var.to_base_variable()\n            variables[name] = new_var\n\n        coord_names = self._coord_names & variables.keys()\n        selected = self._replace_with_new_dims(variables, coord_names, indexes)\n\n        # Extract coordinates from indexers\n        coord_vars, new_indexes = selected._get_indexers_coords_and_indexes(indexers)\n        variables.update(coord_vars)\n        indexes.update(new_indexes)\n        coord_names = self._coord_names & variables.keys() | coord_vars.keys()\n        return self._replace_with_new_dims(variables, coord_names, indexes=indexes)",
+      "relations": [
+        "calls dict",
+        "calls isel_indexes",
+        "calls items",
+        "calls _replace_with_new_dims",
+        "calls _get_indexers_coords_and_indexes",
+        "calls update",
+        "calls _validate_indexers",
+        "calls keys"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 52.504695,
+        "dense": 0.242032,
+        "symbol": 13.0,
+        "path": 0.0,
+        "test": 0.174242,
+        "graph": 51.5
+      },
+      "ranks": {
+        "bm25": 3,
+        "dense": 747,
+        "symbol": 124,
+        "path": null,
+        "test": 51,
+        "graph": 108
+      },
+      "final_score": 0.00729573,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/computation.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/computation.py:apply_ufunc",
+      "qualified_name": "apply_ufunc",
+      "parent_class": null,
+      "parent_module": "xarray.core.computation",
+      "start_line": 846,
+      "end_line": 1217,
+      "signature": "def apply_ufunc(",
+      "snippet": "def apply_ufunc(\n    func: Callable,\n    *args: Any,\n    input_core_dims: Sequence[Sequence] = None,\n    output_core_dims: Sequence[Sequence] | None = ((),),\n    exclude_dims: AbstractSet = frozenset(),\n    vectorize: bool = False,\n    join: JoinOptions = \"exact\",\n    dataset_join: str = \"exact\",\n    dataset_fill_value: object = _NO_FILL_VALUE,\n    keep_attrs: bool | str | None = None,\n    kwargs: Mapping | None = None,\n    dask: str = \"forbidden\",\n    output_dtypes: Sequence | None = None,\n    output_sizes: Mapping[Any, int] | None = None,\n    meta: Any = None,\n    dask_gufunc_kwargs: dict[str, Any] | None = None,\n) -> Any:\n    \"\"\"Apply a vectorized function for unlabeled arrays on xarray objects.\n\n    The function will be mapped over the data variable(s) of the input\n    arguments using xarray's standard rules for labeled computation, including\n    alignment, broadcasting, looping over GroupBy/Dataset variables, and\n    merging of coordinates.\n\n    Parameters\n    ----------\n    func : callable\n        Function to call like ``func(*args, **kwargs)`` on unlabeled arrays\n        (``.data``) that returns an array or tuple of arrays. If multiple\n        arguments with non-matching dimensions are supplied, this function is\n        expected to vectorize (broadcast) over axes of positional arguments in\n        the style of NumPy universal functions [1]_ (if this is not the case,\n        set ``vectorize=True``). If this function returns multiple outputs, you\n        must set ``output_core_dims`` as well.\n    *args : Dataset, DataArray, DataArrayGroupBy, DatasetGroupBy, Variable, \\\n        numpy.ndarray, dask.array.Array or scalar\n        Mix of labeled and/or unlabeled arrays to which to apply the function.\n    input_core_dims : sequence of sequence, optional\n        List of the same length as ``args`` giving the list of core dimensions\n        on each input argument that should not be broadcast. By default, we\n        assume there are no core dimensions on any input arguments.\n\n        For example, ``input_core_dims=[[], ['time']]`` indicates that all\n        dimensions on the first argument and all dimensions other than 'time'\n        on the second argument should be broadcast.\n\n        Core dimensions are automatically moved to the last axes of input\n        variables before applying ``func``, which facilitates using NumPy style\n        generalized ufuncs [2]_.\n",
+      "relations": [
+        "calls frozenset",
+        "calls _UFuncSignature",
+        "calls isinstance",
+        "calls partial",
+        "calls any",
+        "calls _get_keep_attrs",
+        "calls apply_groupby_func",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 46.004409,
+        "dense": 0.208065,
+        "symbol": 16.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 60.25
+      },
+      "ranks": {
+        "bm25": 13,
+        "dense": 1188,
+        "symbol": 52,
+        "path": null,
+        "test": null,
+        "graph": 55
+      },
+      "final_score": 0.00728946,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/indexes.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/indexes.py:PandasIndex.sel",
+      "qualified_name": "PandasIndex.sel",
+      "parent_class": "PandasIndex",
+      "parent_module": "xarray.core.indexes",
+      "start_line": 364,
+      "end_line": 428,
+      "signature": "def sel(",
+      "snippet": "    def sel(\n        self, labels: dict[Any, Any], method=None, tolerance=None\n    ) -> IndexSelResult:\n        from .dataarray import DataArray\n        from .variable import Variable\n\n        if method is not None and not isinstance(method, str):\n            raise TypeError(\"``method`` must be a string\")\n\n        assert len(labels) == 1\n        coord_name, label = next(iter(labels.items()))\n\n        if isinstance(label, slice):\n            indexer = _query_slice(self.index, label, coord_name, method, tolerance)\n        elif is_dict_like(label):\n            raise ValueError(\n                \"cannot use a dict-like object for selection on \"\n                \"a dimension that does not have a MultiIndex\"\n            )\n        else:\n            label_array = normalize_label(label, dtype=self.coord_dtype)\n            if label_array.ndim == 0:\n                label_value = as_scalar(label_array)\n                if isinstance(self.index, pd.CategoricalIndex):\n                    if method is not None:\n                        raise ValueError(\n                            \"'method' is not supported when indexing using a CategoricalIndex.\"\n                        )\n                    if tolerance is not None:\n                        raise ValueError(\n                            \"'tolerance' is not supported when indexing using a CategoricalIndex.\"\n                        )\n                    indexer = self.index.get_loc(label_value)\n                else:\n                    if method is not None:\n                        indexer = get_indexer_nd(\n                            self.index, label_array, method, tolerance\n                        )\n                        if np.any(indexer < 0):\n                            raise KeyError(\n                                f\"not all values found in index {coord_name!r}\"\n                            )\n                    else:\n                        try:\n                            indexer = self.index.get_loc(label_value)\n                        except KeyError as e:\n                            raise KeyError(\n                                f\"not all values found in index {coord_name!r}. \"\n                                \"Try setting the `method` keyword argument (example: method='nearest').\"\n                            ) from e\n\n            elif label_array.dtype.kind == \"b\":\n                indexer = label_array\n            ",
+      "relations": [
+        "calls next",
+        "calls isinstance",
+        "calls IndexSelResult",
+        "calls TypeError",
+        "calls len",
+        "calls iter",
+        "calls _query_slice",
+        "calls is_dict_like"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 32.438598,
+        "dense": 0.369779,
+        "symbol": 23.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 74.25
+      },
+      "ranks": {
+        "bm25": 129,
+        "dense": 126,
+        "symbol": 12,
+        "path": null,
+        "test": null,
+        "graph": 28
+      },
+      "final_score": 0.00713376,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/tests/test_dask.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/tests/test_dask.py:TestDataArrayAndDataset.test_concat_loads_variables",
+      "qualified_name": "TestDataArrayAndDataset.test_concat_loads_variables",
+      "parent_class": "TestDataArrayAndDataset",
+      "parent_module": "xarray.tests.test_dask",
+      "start_line": 424,
+      "end_line": 546,
+      "signature": "def test_concat_loads_variables(self)",
+      "snippet": "    def test_concat_loads_variables(self):\n        # Test that concat() computes not-in-memory variables at most once\n        # and loads them in the output, while leaving the input unaltered.\n        d1 = build_dask_array(\"d1\")\n        c1 = build_dask_array(\"c1\")\n        d2 = build_dask_array(\"d2\")\n        c2 = build_dask_array(\"c2\")\n        d3 = build_dask_array(\"d3\")\n        c3 = build_dask_array(\"c3\")\n        # Note: c is a non-index coord.\n        # Index coords are loaded by IndexVariable.__init__.\n        ds1 = Dataset(data_vars={\"d\": (\"x\", d1)}, coords={\"c\": (\"x\", c1)})\n        ds2 = Dataset(data_vars={\"d\": (\"x\", d2)}, coords={\"c\": (\"x\", c2)})\n        ds3 = Dataset(data_vars={\"d\": (\"x\", d3)}, coords={\"c\": (\"x\", c3)})\n\n        assert kernel_call_count == 0\n        out = xr.concat(\n            [ds1, ds2, ds3], dim=\"n\", data_vars=\"different\", coords=\"different\"\n        )\n        # each kernel is computed exactly once\n        assert kernel_call_count == 6\n        # variables are loaded in the output\n        assert isinstance(out[\"d\"].data, np.ndarray)\n        assert isinstance(out[\"c\"].data, np.ndarray)\n\n        out = xr.concat([ds1, ds2, ds3], dim=\"n\", data_vars=\"all\", coords=\"all\")\n        # no extra kernel calls\n        assert kernel_call_count == 6\n        assert isinstance(out[\"d\"].data, dask.array.Array)\n        assert isinstance(out[\"c\"].data, dask.array.Array)\n\n        out = xr.concat([ds1, ds2, ds3], dim=\"n\", data_vars=[\"d\"], coords=[\"c\"])\n        # no extra kernel calls\n        assert kernel_call_count == 6\n        assert isinstance(out[\"d\"].data, dask.array.Array)\n        assert isinstance(out[\"c\"].data, dask.array.Array)\n\n        out = xr.concat([ds1, ds2, ds3], dim=\"n\", data_vars=[], coords=[])\n        # variables are loaded once as we are validating th",
+      "relations": [
+        "calls build_dask_array",
+        "calls Dataset",
+        "calls concat",
+        "calls isinstance",
+        "calls compute"
+      ],
+      "rationale": [
+        "public test or API usage provides compatibility evidence"
+      ],
+      "signals": {
+        "test": 29.0
+      },
+      "ranks": {
+        "test": 1
+      },
+      "final_score": 0.00356688,
+      "evidence_kind": "test"
+    },
+    {
+      "path": "xarray/tests/test_dataset.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/tests/test_dataset.py:TestDataset.test_isel_fancy",
+      "qualified_name": "TestDataset.test_isel_fancy",
+      "parent_class": "TestDataset",
+      "parent_module": "xarray.tests.test_dataset",
+      "start_line": 1142,
+      "end_line": 1293,
+      "signature": "def test_isel_fancy(self) -> None",
+      "snippet": "    def test_isel_fancy(self) -> None:\n        # isel with fancy indexing.\n        data = create_test_data()\n\n        pdim1 = [1, 2, 3]\n        pdim2 = [4, 5, 1]\n        pdim3 = [1, 2, 3]\n        actual = data.isel(\n            dim1=((\"test_coord\",), pdim1),\n            dim2=((\"test_coord\",), pdim2),\n            dim3=((\"test_coord\",), pdim3),\n        )\n        assert \"test_coord\" in actual.dims\n        assert actual.coords[\"test_coord\"].shape == (len(pdim1),)\n\n        # Should work with DataArray\n        actual = data.isel(\n            dim1=DataArray(pdim1, dims=\"test_coord\"),\n            dim2=((\"test_coord\",), pdim2),\n            dim3=((\"test_coord\",), pdim3),\n        )\n        assert \"test_coord\" in actual.dims\n        assert actual.coords[\"test_coord\"].shape == (len(pdim1),)\n        expected = data.isel(\n            dim1=((\"test_coord\",), pdim1),\n            dim2=((\"test_coord\",), pdim2),\n            dim3=((\"test_coord\",), pdim3),\n        )\n        assert_identical(actual, expected)\n\n        # DataArray with coordinate\n        idx1 = DataArray(pdim1, dims=[\"a\"], coords={\"a\": np.random.randn(3)})\n        idx2 = DataArray(pdim2, dims=[\"b\"], coords={\"b\": np.random.randn(3)})\n        idx3 = DataArray(pdim3, dims=[\"c\"], coords={\"c\": np.random.randn(3)})\n        # Should work with DataArray\n        actual = data.isel(dim1=idx1, dim2=idx2, dim3=idx3)\n        assert \"a\" in actual.dims\n        assert \"b\" in actual.dims\n        assert \"c\" in actual.dims\n        assert \"time\" in actual.coords\n        assert \"dim2\" in actual.coords\n        assert \"dim3\" in actual.coords\n        expected = data.isel(\n            dim1=((\"a\",), pdim1), dim2=((\"b\",), pdim2), dim3=((\"c\",), pdim3)\n        )\n        expected = expected.assign_coords(a=idx1[\"a\"], b=idx2[\"b\"], c=idx3[\"c\"])\n        assert",
+      "relations": [
+        "calls create_test_data",
+        "calls isel",
+        "calls assert_identical",
+        "calls DataArray",
+        "calls assign_coords",
+        "calls assert_array_equal",
+        "calls Dataset",
+        "calls assert_equal"
+      ],
+      "rationale": [
+        "public test or API usage provides compatibility evidence"
+      ],
+      "signals": {
+        "test": 25.0
+      },
+      "ranks": {
+        "test": 2
+      },
+      "final_score": 0.00178344,
+      "evidence_kind": "test"
+    },
+    {
+      "path": "xarray/core/variable.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "xarray/core/variable.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "xarray/core/_reductions.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "xarray/core/_reductions.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "xarray/core/_typed_ops.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "xarray/core/_typed_ops.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "xarray/core/indexing.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "xarray/core/indexing.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    },
+    {
+      "path": "xarray/core/groupby.py",
+      "function_id": null,
+      "qualified_name": null,
+      "parent_class": null,
+      "parent_module": "xarray/core/groupby.py",
+      "start_line": null,
+      "end_line": null,
+      "signature": "",
+      "snippet": "",
+      "relations": [],
+      "rationale": [
+        "file-level candidate retained after function reranking"
+      ],
+      "signals": {},
+      "ranks": {},
+      "final_score": 0.0,
+      "evidence_kind": "file_reference"
+    }
+  ],
+  "ranked": [
+    {
+      "rank": 1,
+      "path": "xarray/core/concat.py",
+      "score": 0.01080394,
+      "snippet": "# lines 26-37\ndef concat(\n    objs: Iterable[T_Dataset],\n    dim: Hashable | T_DataArray | pd.Index,\n    data_vars: ConcatOptions | list[Hashable] = \"all\",\n    coords: ConcatOptions | list[Hashable] = \"different\",\n    compat: CompatOptions = \"equals\",\n    positions: Iterable[Iterable[int]] | None = None,\n    fill_value: object = dtypes.NA,\n    join: JoinOptions = \"outer\",\n    combine_attrs: CombineAttrsOptions = \"override\",\n) -> T_Dataset:\n    ...\n\n# lines 41-52\ndef concat(\n    objs: Iterable[T_DataArray],\n    dim: Hashable | T_DataArray | pd.Index,\n    data_vars: ConcatOptions | list[Hashable] = \"all\",\n    coords: ConcatOptions | list[Hashable] = \"different\",\n    compat: CompatOptions = \"equals\",\n    positions: Iterable[Iterable[int]] | None = None,\n    fill_value: object = dtypes.NA,\n    join: JoinOptions = \"outer\",\n    combine_attrs: CombineAttrsOptions = \"override\",\n) -> T_DataArray:\n    ...\n\n# lines 55-258\ndef concat(\n    objs,\n    dim,\n    data_vars=\"all\",\n    coords=\"different\",\n    compat: CompatOptions = \"equals\",\n    positions=None,\n    fill_value=dtypes.NA,\n    join: JoinOptions = \"outer\",\n    combine_attrs: CombineAttrsOptions = \"override\",\n):\n    \"\"\"Concatenate xarray objects along a new or existing dimension.\n\n    Parameters\n    ----------\n    objs : sequence of Dataset and DataArray\n        xarray objects to concatenate together. Each object is expected to\n        consist of variables and coordinates with matching shapes except for\n        along the concatenated dimension.\n    dim : Hashable or DataArray or pandas.Index\n        Name of the dimension to concatenate along. This can either be a new\n        dimension name, in which case it is added along axis=0, or an existing\n        dimension name, in which case the location of the dimension is\n        unchanged. If dimension is provided as a DataArray or Index, its name\n        is used as the dimension to concatenate along and the values are added\n        as a coordinate.\n    data_vars : {\"minimal\", \"different\", \"all\"} or list of Hashable, optional\n        These data variables will be concatenated together:\n          * \"mini"
+    },
+    {
+      "rank": 2,
+      "path": "xarray/core/dataset.py",
+      "score": 0.01054118,
+      "snippet": "# lines 154-188\ndef _get_virtual_variable(\n    variables, key: Hashable, dim_sizes: Mapping = None\n) -> tuple[Hashable, Hashable, Variable]:\n    \"\"\"Get a virtual variable (e.g., 'time.year') from a dict of xarray.Variable\n    objects (if possible)\n\n    \"\"\"\n    from .dataarray import DataArray\n\n    if dim_sizes is None:\n        dim_sizes = {}\n\n    if key in dim_sizes:\n        data = pd.Index(range(dim_sizes[key]), name=key)\n        variable = IndexVariable((key,), data)\n        return key, key, variable\n\n    if not isinstance(key, str):\n        raise KeyError(key)\n\n    split_key = key.split(\".\", 1)\n    if len(split_key) != 2:\n        raise KeyError(key)\n\n    ref_name, var_name = split_key\n    ref_var = variables[ref_name]\n\n    if _contains_datetime_like_objects(ref_var):\n        ref_var = DataArray(ref_var)\n        data = getattr(ref_var.dt, var_name).data\n    else:\n        data = getattr(ref_var, var_name).data\n    virtual_var = Variable(ref_var.dims, data)\n\n    return ref_name, var_name, virtual_var\n\n# lines 191-193\ndef _assert_empty(args: tuple, msg: str = \"%s\") -> None:\n    if args:\n        raise ValueError(msg % args)\n\n# lines 196-252\ndef _get_chunk(var, chunks):\n    \"\"\"\n    Return map from each dim to chunk sizes, accounting for backend's preferred chunks.\n    \"\"\"\n\n    import dask.array as da\n\n    if isinstance(var, IndexVariable):\n        return {}\n    dims = var.dims\n    shape = var.shape\n\n    # Determine the explicit requested chunks.\n    preferred_chunks = var.encoding.get(\"preferred_chunks\", {})\n    preferred_chunk_shape = tuple(\n        preferred_chunks.get(dim, size) for dim, size in zip(dims, shape)\n    )\n    if isinstance(chunks, Number) or (chunks == \"auto\"):\n        chunks = dict.fromkeys(dims, chunks)\n    chunk_shape = tuple(\n        chunks.get(dim, None) or preferred_chunk_sizes\n        for dim, preferred_chunk_sizes in zip(dims, preferred_chunk_shape)\n    )\n    chunk_shape = da.core.normalize_chunks(\n        chunk_shape, shape=shape, dtype=var.dtype, previous_chunks=preferred_chunk_shape\n    )\n\n    # Warn where requested chunks break preferred chunks, provided that the variable\n    # contains data.\n    if var.size:\n        for dim, size, chunk_sizes in zip(dims, shape, chunk_shape):\n            try:\n                preferred_chunk_sizes = preferred_chunks[dim]\n            except KeyError:\n        "
+    },
+    {
+      "rank": 3,
+      "path": "xarray/core/indexes.py",
+      "score": 0.01043305,
+      "snippet": "# lines 38-39\n    def from_variables(cls, variables: Mapping[Any, Variable]) -> Index:\n        raise NotImplementedError()\n\n# lines 42-48\n    def concat(\n        cls: type[T_Index],\n        indexes: Sequence[T_Index],\n        dim: Hashable,\n        positions: Iterable[Iterable[int]] = None,\n    ) -> T_Index:\n        raise NotImplementedError()\n\n# lines 51-54\n    def stack(cls, variables: Mapping[Any, Variable], dim: Hashable) -> Index:\n        raise NotImplementedError(\n            f\"{cls!r} cannot be used for creating an index of stacked coordinates\"\n        )"
+    },
+    {
+      "rank": 4,
+      "path": "xarray/core/parallel.py",
+      "score": 0.00966421,
+      "snippet": "# lines 38-39\ndef unzip(iterable):\n    return zip(*iterable)\n\n# lines 42-48\ndef assert_chunks_compatible(a: Dataset, b: Dataset):\n    a = a.unify_chunks()\n    b = b.unify_chunks()\n\n    for dim in set(a.chunks).intersection(set(b.chunks)):\n        if a.chunks[dim] != b.chunks[dim]:\n            raise ValueError(f\"Chunk sizes along dimension {dim!r} are not equal.\")\n\n# lines 51-72\ndef check_result_variables(\n    result: DataArray | Dataset, expected: Mapping[str, Any], kind: str\n):\n\n    if kind == \"coords\":\n        nice_str = \"coordinate\"\n    elif kind == \"data_vars\":\n        nice_str = \"data\"\n\n    # check that coords and data variables are as expected\n    missing = expected[kind] - set(getattr(result, kind))\n    if missing:\n        raise ValueError(\n            \"Result from applying user function does not contain \"\n            f\"{nice_str} variables {missing}.\"\n        )\n    extra = set(getattr(result, kind)) - expected[kind]\n    if extra:\n        raise ValueError(\n            \"Result from applying user function has unexpected \"\n            f\"{nice_str} variables {extra}.\"\n        )"
+    },
+    {
+      "rank": 5,
+      "path": "xarray/core/dataarray.py",
+      "score": 0.00832792,
+      "snippet": "# lines 99-174\ndef _infer_coords_and_dims(\n    shape, coords, dims\n) -> tuple[dict[Hashable, Variable], tuple[Hashable, ...]]:\n    \"\"\"All the logic for creating a new DataArray\"\"\"\n\n    if (\n        coords is not None\n        and not utils.is_dict_like(coords)\n        and len(coords) != len(shape)\n    ):\n        raise ValueError(\n            f\"coords is not dict-like, but it has {len(coords)} items, \"\n            f\"which does not match the {len(shape)} dimensions of the \"\n            \"data\"\n        )\n\n    if isinstance(dims, str):\n        dims = (dims,)\n\n    if dims is None:\n        dims = [f\"dim_{n}\" for n in range(len(shape))]\n        if coords is not None and len(coords) == len(shape):\n            # try to infer dimensions from coords\n            if utils.is_dict_like(coords):\n                dims = list(coords.keys())\n            else:\n                for n, (dim, coord) in enumerate(zip(dims, coords)):\n                    coord = as_variable(coord, name=dims[n]).to_index_variable()\n                    dims[n] = coord.name\n        dims = tuple(dims)\n    elif len(dims) != len(shape):\n        raise ValueError(\n            \"different number of dimensions on data \"\n            f\"and dims: {len(sha\n\n# lines 177-192\ndef _check_data_shape(data, coords, dims):\n    if data is dtypes.NA:\n        data = np.nan\n    if coords is not None and utils.is_scalar(data, include_0d=False):\n        if utils.is_dict_like(coords):\n            if dims is None:\n                return data\n            else:\n                data_shape = tuple(\n                    as_variable(coords[k], k).size if k in coords.keys() else 1\n                    for k in dims\n                )\n        else:\n            data_shape = tuple(as_variable(coord, \"foo\").size for coord in coords)\n        data = np.full(data_shape, data)\n    return data\n\n# lines 198-199\n    def __init__(self, data_array: DataArray):\n        self.data_array = data_array"
+    },
+    {
+      "rank": 6,
+      "path": "xarray/core/combine.py",
+      "score": 0.00799118,
+      "snippet": "# lines 21-22\ndef _infer_concat_order_from_positions(datasets):\n    return dict(_infer_tile_ids_from_nested_list(datasets, ()))\n\n# lines 25-51\ndef _infer_tile_ids_from_nested_list(entry, current_pos):\n    \"\"\"\n    Given a list of lists (of lists...) of objects, returns a iterator\n    which returns a tuple containing the index of each object in the nested\n    list structure as the key, and the object. This can then be called by the\n    dict constructor to create a dictionary of the objects organised by their\n    position in the original nested list.\n\n    Recursively traverses the given structure, while keeping track of the\n    current position. Should work for any type of object which isn't a list.\n\n    Parameters\n    ----------\n    entry : list[list[obj, obj, ...], ...]\n        List of lists of arbitrary depth, containing objects in the order\n        they are to be concatenated.\n\n    Returns\n    -------\n    combined_tile_ids : dict[tuple(int, ...), obj]\n    \"\"\"\n\n    if isinstance(entry, list):\n        for i, item in enumerate(entry):\n            yield from _infer_tile_ids_from_nested_list(item, current_pos + (i,))\n    else:\n        yield current_pos, entry\n\n# lines 54-78\ndef _ensure_same_types(series, dim):\n\n    if series.dtype == object:\n        types = set(series.map(type))\n        if len(types) > 1:\n            try:\n                import cftime\n\n                cftimes = any(issubclass(t, cftime.datetime) for t in types)\n            except ImportError:\n                cftimes = False\n\n            types = \", \".join(t.__name__ for t in types)\n\n            error_msg = (\n                f\"Cannot combine along dimension '{dim}' with mixed types.\"\n                f\" Found: {types}.\"\n            )\n            if cftimes:\n                error_msg = (\n                    f\"{error_msg} If importing data directly from a file then \"\n                    f\"setting `use_cftime=True` may fix this issue.\"\n                )\n\n            raise TypeError(error_msg)"
+    },
+    {
+      "rank": 7,
+      "path": "xarray/backends/api.py",
+      "score": 0.00736793,
+      "snippet": "# lines 83-99\ndef _get_default_engine_remote_uri() -> Literal[\"netcdf4\", \"pydap\"]:\n    engine: Literal[\"netcdf4\", \"pydap\"]\n    try:\n        import netCDF4  # noqa: F401\n\n        engine = \"netcdf4\"\n    except ImportError:  # pragma: no cover\n        try:\n            import pydap  # noqa: F401\n\n            engine = \"pydap\"\n        except ImportError:\n            raise ValueError(\n                \"netCDF4 or pydap is required for accessing \"\n                \"remote datasets via OPeNDAP\"\n            )\n    return engine\n\n# lines 102-109\ndef _get_default_engine_gz() -> Literal[\"scipy\"]:\n    try:\n        import scipy  # noqa: F401\n\n        engine: Final = \"scipy\"\n    except ImportError:  # pragma: no cover\n        raise ValueError(\"scipy is required for accessing .gz files\")\n    return engine\n\n# lines 112-128\ndef _get_default_engine_netcdf() -> Literal[\"netcdf4\", \"scipy\"]:\n    engine: Literal[\"netcdf4\", \"scipy\"]\n    try:\n        import netCDF4  # noqa: F401\n\n        engine = \"netcdf4\"\n    except ImportError:  # pragma: no cover\n        try:\n            import scipy.io.netcdf  # noqa: F401\n\n            engine = \"scipy\"\n        except ImportError:\n            raise ValueError(\n                \"cannot read or write netCDF files without \"\n                \"netCDF4-python or scipy installed\"\n            )\n    return engine"
+    },
+    {
+      "rank": 8,
+      "path": "xarray/core/alignment.py",
+      "score": 0.00735331,
+      "snippet": "# lines 39-91\ndef reindex_variables(\n    variables: Mapping[Any, Variable],\n    dim_pos_indexers: Mapping[Any, Any],\n    copy: bool = True,\n    fill_value: Any = dtypes.NA,\n    sparse: bool = False,\n) -> dict[Hashable, Variable]:\n    \"\"\"Conform a dictionary of variables onto a new set of variables reindexed\n    with dimension positional indexers and possibly filled with missing values.\n\n    Not public API.\n\n    \"\"\"\n    new_variables = {}\n    dim_sizes = calculate_dimensions(variables)\n\n    masked_dims = set()\n    unchanged_dims = set()\n    for dim, indxr in dim_pos_indexers.items():\n        # Negative values in dim_pos_indexers mean values missing in the new index\n        # See ``Index.reindex_like``.\n        if (indxr < 0).any():\n            masked_dims.add(dim)\n        elif np.array_equal(indxr, np.arange(dim_sizes.get(dim, 0))):\n            unchanged_dims.add(dim)\n\n    for name, var in variables.items():\n        if isinstance(fill_value, dict):\n            fill_value_ = fill_value.get(name, dtypes.NA)\n        else:\n            fill_value_ = fill_value\n\n        if sparse:\n            var = var._as_sparse(fill_value=fill_value_)\n        indxr = tuple(\n            slice(None) if d in unchanged_d\n\n# lines 133-179\n    def __init__(\n        self,\n        objects: Iterable[DataAlignable],\n        join: str = \"inner\",\n        indexes: Mapping[Any, Any] = None,\n        exclude_dims: Iterable = frozenset(),\n        exclude_vars: Iterable[Hashable] = frozenset(),\n        method: str = None,\n        tolerance: int | float | Iterable[int | float] | None = None,\n        copy: bool = True,\n        fill_value: Any = dtypes.NA,\n        sparse: bool = False,\n    ):\n        self.objects = tuple(objects)\n        self.objects_matching_indexes = ()\n\n        if join not in [\"inner\", \"outer\", \"override\", \"exact\", \"left\", \"right\"]:\n            raise ValueError(f\"invalid value for join: {join}\")\n        self.join = join\n\n        self.copy = copy\n        self.fill_value = fill_value\n        self.sparse = sparse\n\n        if method is None and tolerance is None:\n            self.reindex_kwargs = {}\n        else:\n            self.reindex_kwargs = {\"method\": method, \"tolerance\": tolerance}\n\n        if isinstance(exclude_dims, str):\n            exclude_dims = [exclude_dims]\n        self.exclude_dims = frozenset(exclude_dims)\n        self.exclude_vars = frozenset(exclude_vars)\n\n        if indexes is None:\n            i\n\n# lines 181-241\n    def _normalize_indexes(\n        self,\n        indexes: Mapping[Any, Any],\n    ) -> tuple[NormalizedIndexes, NormalizedIndexVars]:\n        \"\"\"Normalize the indexes/indexers used for re-indexing or alignment.\n\n        Return dictionaries of xarray Index objects and coordinate variables\n        such that we can group matching indexes based on the dictionary keys.\n\n        \"\"\"\n        if isinstance(indexes, Indexes):\n            xr_variables = dict(indexes.variables)\n        else:\n            xr_variables = {}\n\n        xr_indexes: dict[Hashable, Index] = {}\n        for k, idx in indexes.items():\n            if not isinstance(idx, Index):\n                if getattr(idx, \"dims\", (k,)) != (k,):\n                    raise ValueError(\n                        f\"Indexer has dimensions {idx.dims} that are different \"\n                        f\"from that to be indexed along '{k}'\"\n                    )\n                data = as_compatible_data(idx)\n                pd_idx = safe_cast_to_index(data)\n                pd_idx.name = k\n                if isinstance(pd_idx, pd.MultiIndex):\n                    idx = PandasMultiIndex(pd_idx, k)\n                else:\n                    idx = PandasInde"
+    },
+    {
+      "rank": 9,
+      "path": "xarray/core/coordinates.py",
+      "score": 0.00734296,
+      "snippet": "# lines 28-29\n    def __getitem__(self, key: Hashable) -> DataArray:\n        raise NotImplementedError()\n\n# lines 31-32\n    def __setitem__(self, key: Hashable, value: Any) -> None:\n        self.update({key: value})\n\n# lines 35-36\n    def _names(self) -> set[Hashable]:\n        raise NotImplementedError()"
+    },
+    {
+      "rank": 10,
+      "path": "xarray/core/computation.py",
+      "score": 0.00728946,
+      "snippet": "# lines 50-55\ndef _first_of_type(args, kind):\n    \"\"\"Return either first object of type 'kind' or raise if not found.\"\"\"\n    for arg in args:\n        if isinstance(arg, kind):\n            return arg\n    raise ValueError(\"This should be unreachable.\")\n\n# lines 58-60\ndef _all_of_type(args, kind):\n    \"\"\"Return all objects of type 'kind'\"\"\"\n    return [arg for arg in args if isinstance(arg, kind)]\n\n# lines 84-89\n    def __init__(self, input_core_dims, output_core_dims=((),)):\n        self.input_core_dims = tuple(tuple(a) for a in input_core_dims)\n        self.output_core_dims = tuple(tuple(a) for a in output_core_dims)\n        self._all_input_core_dims = None\n        self._all_output_core_dims = None\n        self._all_core_dims = None"
+    }
+  ],
+  "ranked_files": [
+    {
+      "rank": 1,
+      "path": "xarray/core/concat.py",
+      "score": 0.01080394
+    },
+    {
+      "rank": 2,
+      "path": "xarray/core/dataset.py",
+      "score": 0.01054118
+    },
+    {
+      "rank": 3,
+      "path": "xarray/core/indexes.py",
+      "score": 0.01043305
+    },
+    {
+      "rank": 4,
+      "path": "xarray/core/parallel.py",
+      "score": 0.00966421
+    },
+    {
+      "rank": 5,
+      "path": "xarray/core/dataset.py",
+      "score": 0.00930378
+    },
+    {
+      "rank": 6,
+      "path": "xarray/core/dataset.py",
+      "score": 0.00901731
+    },
+    {
+      "rank": 7,
+      "path": "xarray/core/dataset.py",
+      "score": 0.00883413
+    },
+    {
+      "rank": 8,
+      "path": "xarray/core/dataset.py",
+      "score": 0.00873408
+    },
+    {
+      "rank": 9,
+      "path": "xarray/core/dataset.py",
+      "score": 0.00862165
+    },
+    {
+      "rank": 10,
+      "path": "xarray/core/dataarray.py",
+      "score": 0.00832792
+    },
+    {
+      "rank": 11,
+      "path": "xarray/core/combine.py",
+      "score": 0.00799118
+    },
+    {
+      "rank": 12,
+      "path": "xarray/core/dataset.py",
+      "score": 0.00797538
+    },
+    {
+      "rank": 13,
+      "path": "xarray/core/concat.py",
+      "score": 0.007967
+    },
+    {
+      "rank": 14,
+      "path": "xarray/core/dataset.py",
+      "score": 0.00787162
+    },
+    {
+      "rank": 15,
+      "path": "xarray/backends/api.py",
+      "score": 0.00736793
+    },
+    {
+      "rank": 16,
+      "path": "xarray/core/alignment.py",
+      "score": 0.00735331
+    },
+    {
+      "rank": 17,
+      "path": "xarray/core/coordinates.py",
+      "score": 0.00734296
+    },
+    {
+      "rank": 18,
+      "path": "xarray/core/dataset.py",
+      "score": 0.00729573
+    },
+    {
+      "rank": 19,
+      "path": "xarray/core/computation.py",
+      "score": 0.00728946
+    },
+    {
+      "rank": 20,
+      "path": "xarray/core/indexes.py",
+      "score": 0.00713376
+    },
+    {
+      "rank": 21,
+      "path": "xarray/tests/test_dask.py",
+      "score": 0.00356688
+    },
+    {
+      "rank": 22,
+      "path": "xarray/tests/test_dataset.py",
+      "score": 0.00178344
+    },
+    {
+      "rank": 23,
+      "path": "xarray/core/variable.py",
+      "score": 0.0
+    },
+    {
+      "rank": 24,
+      "path": "xarray/core/_reductions.py",
+      "score": 0.0
+    },
+    {
+      "rank": 25,
+      "path": "xarray/core/_typed_ops.py",
+      "score": 0.0
+    },
+    {
+      "rank": 26,
+      "path": "xarray/core/indexing.py",
+      "score": 0.0
+    },
+    {
+      "rank": 27,
+      "path": "xarray/core/groupby.py",
+      "score": 0.0
+    }
+  ],
+  "ranked_paths": [
+    "xarray/core/concat.py",
+    "xarray/core/dataset.py",
+    "xarray/core/indexes.py",
+    "xarray/core/parallel.py",
+    "xarray/core/dataarray.py",
+    "xarray/core/combine.py",
+    "xarray/backends/api.py",
+    "xarray/core/alignment.py",
+    "xarray/core/coordinates.py",
+    "xarray/core/computation.py",
+    "xarray/tests/test_dask.py",
+    "xarray/tests/test_dataset.py",
+    "xarray/core/variable.py",
+    "xarray/core/_reductions.py",
+    "xarray/core/_typed_ops.py",
+    "xarray/core/indexing.py",
+    "xarray/core/groupby.py"
+  ],
+  "delivered_evidence": [
+    {
+      "path": "xarray/core/concat.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/concat.py:_dataset_concat",
+      "qualified_name": "_dataset_concat",
+      "parent_class": null,
+      "parent_module": "xarray.core.concat",
+      "start_line": 430,
+      "end_line": 617,
+      "signature": "def _dataset_concat(",
+      "snippet": "def _dataset_concat(\n    datasets: list[T_Dataset],\n    dim: str | T_DataArray | pd.Index,\n    data_vars: str | list[str],\n    coords: str | list[str],\n    compat: CompatOptions,\n    positions: Iterable[Iterable[int]] | None,\n    fill_value: object = dtypes.NA,\n    join: JoinOptions = \"outer\",\n    combine_attrs: CombineAttrsOptions = \"override\",\n) -> T_Dataset:\n    \"\"\"\n    Concatenate a sequence of datasets along a new or existing dimension\n    \"\"\"\n    from .dataarray import DataArray\n    from .dataset import Dataset\n\n    datasets = list(datasets)\n\n    if not all(isinstance(dataset, Dataset) for dataset in datasets):\n        raise TypeError(\n            \"The elements in the input list need to be either all 'Dataset's or all 'DataArray's\"\n        )\n\n    if isinstance(dim, DataArray):\n        dim_var = dim.variable\n    elif isinstance(dim, Variable):\n        dim_var = dim\n    else:\n        dim_var = None\n\n    dim, index = _calc_concat_dim_index(dim)\n\n    # Make sure we're working on a copy (we'll be loading variables)\n    datasets = [ds.copy() for ds in datasets]\n    datasets = list(\n        align(*datasets, join=join, copy=False, exclude=[dim], fill_value=fill_value)\n    )\n\n    dim_coords, dims_sizes, coord_names, data_names = _parse_datasets(datasets)\n    dim_names = set(dim_coords)\n    unlabeled_dims = dim_names - coord_names\n\n    both_data_and_coords = coord_names & data_names\n    if both_data_and_coords:\n        raise ValueError(\n            f\"{both_data_and_coords!r} is a coordinate in some datasets but not others.\"\n        )\n    # we don't want the concat dimension in the result dataset yet\n    dim_coords.pop(dim, None)\n    dims_sizes.pop(dim, None)\n\n    # case where concat dimension is a coordinate or data_var but not a dimension\n    if (dim in coord_names or dim in data_names) and dim not in dim_names:\n        # TODO: Overriding type because .expand_dims has incorrect typing:\n        datasets = [cast(T_Dataset, ds.expand_dims(dim)) for ds in datasets]\n\n    # determine which variables to concatenate\n    concat_over, equals, concat_dim_lengths = _calc_concat_over(\n        datasets, dim, dim_names, data_vars, coords, compat\n    )\n\n    # determine which variables to merge, and then merge them according to compat\n    variables_to_merge = (coord_names | data_names) - concat_over - unlabeled_dims\n\n    result_vars = {}\n    result_indexes = {}\n\n    if variable",
+      "relations": [
+        "calls list",
+        "calls isinstance",
+        "calls _calc_concat_dim_index",
+        "calls _parse_datasets",
+        "calls set",
+        "calls pop",
+        "calls _calc_concat_over",
+        "calls update"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 51.016778,
+        "dense": 0.340541,
+        "symbol": 23.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 159.75
+      },
+      "ranks": {
+        "bm25": 4,
+        "dense": 162,
+        "symbol": 8,
+        "path": null,
+        "test": null,
+        "graph": 2
+      },
+      "final_score": 0.01080394,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/dataset.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.set_index",
+      "qualified_name": "Dataset.set_index",
+      "parent_class": "Dataset",
+      "parent_module": "xarray.core.dataset",
+      "start_line": 3968,
+      "end_line": 4106,
+      "signature": "def set_index(",
+      "snippet": "    def set_index(\n        self,\n        indexes: Mapping[Any, Hashable | Sequence[Hashable]] | None = None,\n        append: bool = False,\n        **indexes_kwargs: Hashable | Sequence[Hashable],\n    ) -> Dataset:\n        \"\"\"Set Dataset (multi-)indexes using one or more existing coordinates\n        or variables.\n\n        Parameters\n        ----------\n        indexes : {dim: index, ...}\n            Mapping from names matching dimensions and values given\n            by (lists of) the names of existing coordinates or variables to set\n            as new (multi-)index.\n        append : bool, default: False\n            If True, append the supplied index(es) to the existing index(es).\n            Otherwise replace the existing index(es) (default).\n        **indexes_kwargs : optional\n            The keyword arguments form of ``indexes``.\n            One of indexes or indexes_kwargs must be provided.\n\n        Returns\n        -------\n        obj : Dataset\n            Another dataset, with this dataset's data but replaced coordinates.\n\n        Examples\n        --------\n        >>> arr = xr.DataArray(\n        ...     data=np.ones((2, 3)),\n        ...     dims=[\"x\", \"y\"],\n        ...     coords={\"x\": range(2), \"y\": range(3), \"a\": (\"x\", [3, 4])},\n        ... )\n        >>> ds = xr.Dataset({\"v\": arr})\n        >>> ds\n        <xarray.Dataset>\n        Dimensions:  (x: 2, y: 3)\n        Coordinates:\n          * x        (x) int64 0 1\n          * y        (y) int64 0 1 2\n            a        (x) int64 3 4\n        Data variables:\n            v        (x, y) float64 1.0 1.0 1.0 1.0 1.0 1.0\n        >>> ds.set_index(x=\"a\")\n        <xarray.Dataset>\n        Dimensions:  (x: 2, y: 3)\n        Coordinates:\n          * x        (x) int64 3 4\n          * y        (y) int64 0 1 2\n        Data variables:\n            v        (x, y) float64 1.0 1.0 1.0 1.0 1.0 1.0\n\n        See Also\n        --------\n        Dataset.reset_index\n        Dataset.swap_dims\n        \"\"\"\n        dim_coords = either_dict_or_kwargs(indexes, indexes_kwargs, \"set_index\")\n\n        new_indexes: dict[Hashable, Index] = {}\n        new_variables: dict[Hashable, IndexVariable] = {}\n        maybe_drop_indexes: list[Hashable] = []\n        drop_variables: list[Hashable] = []\n        replace_dims: dict[Hashable, Hashable] = {}\n\n        for dim, _var_names in dim_coords.items():\n            if isinstance(_var_names, str) or not isin",
+      "relations": [
+        "calls either_dict_or_kwargs",
+        "calls items",
+        "calls update",
+        "calls _replace_with_new_dims",
+        "calls get_all_coords",
+        "calls any",
+        "calls set",
+        "calls isinstance"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 56.080322,
+        "dense": 0.232132,
+        "symbol": 31.0,
+        "path": 0.0,
+        "test": 0.174242,
+        "graph": 113.5
+      },
+      "ranks": {
+        "bm25": 1,
+        "dense": 865,
+        "symbol": 1,
+        "path": null,
+        "test": 159,
+        "graph": 7
+      },
+      "final_score": 0.01054118,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/indexes.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/indexes.py:PandasMultiIndex.sel",
+      "qualified_name": "PandasMultiIndex.sel",
+      "parent_class": "PandasMultiIndex",
+      "parent_module": "xarray.core.indexes",
+      "start_line": 771,
+      "end_line": 916,
+      "signature": "def sel(self, labels, method=None, tolerance=None) -> IndexSelResult",
+      "snippet": "    def sel(self, labels, method=None, tolerance=None) -> IndexSelResult:\n        from .dataarray import DataArray\n        from .variable import Variable\n\n        if method is not None or tolerance is not None:\n            raise ValueError(\n                \"multi-index does not support ``method`` and ``tolerance``\"\n            )\n\n        new_index = None\n        scalar_coord_values = {}\n\n        # label(s) given for multi-index level(s)\n        if all([lbl in self.index.names for lbl in labels]):\n            label_values = {}\n            for k, v in labels.items():\n                label_array = normalize_label(v, dtype=self.level_coords_dtype[k])\n                try:\n                    label_values[k] = as_scalar(label_array)\n                except ValueError:\n                    # label should be an item not an array-like\n                    raise ValueError(\n                        \"Vectorized selection is not \"\n                        f\"available along coordinate {k!r} (multi-index level)\"\n                    )\n\n            has_slice = any([isinstance(v, slice) for v in label_values.values()])\n\n            if len(label_values) == self.index.nlevels and not has_slice:\n                indexer = self.index.get_loc(\n                    tuple(label_values[k] for k in self.index.names)\n                )\n            else:\n                indexer, new_index = self.index.get_loc_level(\n                    tuple(label_values.values()), level=tuple(label_values.keys())\n                )\n                scalar_coord_values.update(label_values)\n                # GH2619. Raise a KeyError if nothing is chosen\n                if indexer.dtype.kind == \"b\" and indexer.sum() == 0:\n                    raise KeyError(f\"{labels} not found\")\n\n        # assume one label value given for the multi-index \"array\" (dimension)\n        else:\n            if len(labels) > 1:\n                coord_name = next(iter(set(labels) - set(self.index.names)))\n                raise ValueError(\n                    f\"cannot provide labels for both coordinate {coord_name!r} (multi-index array) \"\n                    f\"and one or more coordinates among {self.index.names!r} (multi-index levels)\"\n                )\n\n            coord_name, label = next(iter(labels.items()))\n\n            if is_dict_like(label):\n                invalid_levels = [\n                    name for name in label if name not in se",
+      "relations": [
+        "calls all",
+        "calls ValueError",
+        "calls items",
+        "calls any",
+        "calls next",
+        "calls is_dict_like",
+        "calls isinstance",
+        "calls create_variables"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 44.96478,
+        "dense": 0.361679,
+        "symbol": 29.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 147.0
+      },
+      "ranks": {
+        "bm25": 16,
+        "dense": 128,
+        "symbol": 3,
+        "path": null,
+        "test": null,
+        "graph": 3
+      },
+      "final_score": 0.01043305,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/parallel.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/parallel.py:map_blocks",
+      "qualified_name": "map_blocks",
+      "parent_class": null,
+      "parent_module": "xarray.core.parallel",
+      "start_line": 164,
+      "end_line": 589,
+      "signature": "def map_blocks(",
+      "snippet": "def map_blocks(\n    func: Callable[..., T_Xarray],\n    obj: DataArray | Dataset,\n    args: Sequence[Any] = (),\n    kwargs: Mapping[str, Any] = None,\n    template: DataArray | Dataset | None = None,\n) -> T_Xarray:\n    \"\"\"Apply a function to each block of a DataArray or Dataset.\n\n    .. warning::\n        This function is experimental and its signature may change.\n\n    Parameters\n    ----------\n    func : callable\n        User-provided function that accepts a DataArray or Dataset as its first\n        parameter ``obj``. The function will receive a subset or 'block' of ``obj`` (see below),\n        corresponding to one chunk along each chunked dimension. ``func`` will be\n        executed as ``func(subset_obj, *subset_args, **kwargs)``.\n\n        This function must return either a single DataArray or a single Dataset.\n\n        This function cannot add a new chunked dimension.\n    obj : DataArray, Dataset\n        Passed to the function as its first argument, one block at a time.\n    args : sequence\n        Passed to func after unpacking and subsetting any xarray objects by blocks.\n        xarray objects in args must be aligned with obj, otherwise an error is raised.\n    kwargs : mapping\n        Passed verbatim to func after unpacking. xarray objects, if any, will not be\n        subset to blocks. Passing dask collections in kwargs is not allowed.\n    template : DataArray or Dataset, optional\n        xarray object representing the final result after compute is called. If not provided,\n        the function will be first run on mocked-up data, that looks like ``obj`` but\n        has sizes 0, to determine properties of the returned object such as dtype,\n        variable names, attributes, new dimensions and new indexes (if any).\n        ``template`` must be provided if the function changes the size of existing dimensions.\n        When provided, ``attrs`` on variables in `template` are copied over to the result. Any\n        ``attrs`` set by ``func`` will be ignored.\n\n    Returns\n    -------\n    A single DataArray or Dataset with dask backend, reassembled from the outputs of the\n    function.\n\n    Notes\n    -----\n    This function is designed for when ``func`` needs to manipulate a whole xarray object\n    subset to each block. Each block is loaded into memory. In the more common case where\n    ``func`` can work on numpy arrays, it is recommended to use ``apply_ufunc``.\n\n   ",
+      "relations": [
+        "calls values",
+        "calls unzip",
+        "calls align",
+        "calls tuple",
+        "calls dict",
+        "calls isinstance",
+        "calls defaultdict",
+        "calls format"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 48.18243,
+        "dense": 0.119971,
+        "symbol": 26.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 166.0
+      },
+      "ranks": {
+        "bm25": 7,
+        "dense": 2281,
+        "symbol": 5,
+        "path": null,
+        "test": null,
+        "graph": 1
+      },
+      "final_score": 0.00966421,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/dataset.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.expand_dims",
+      "qualified_name": "Dataset.expand_dims",
+      "parent_class": "Dataset",
+      "parent_module": "xarray.core.dataset",
+      "start_line": 3827,
+      "end_line": 3964,
+      "signature": "def expand_dims(",
+      "snippet": "    def expand_dims(\n        self,\n        dim: None | Hashable | Sequence[Hashable] | Mapping[Any, Any] = None,\n        axis: None | int | Sequence[int] = None,\n        **dim_kwargs: Any,\n    ) -> Dataset:\n        \"\"\"Return a new object with an additional axis (or axes) inserted at\n        the corresponding position in the array shape.  The new object is a\n        view into the underlying array, not a copy.\n\n        If dim is already a scalar coordinate, it will be promoted to a 1D\n        coordinate consisting of a single value.\n\n        Parameters\n        ----------\n        dim : hashable, sequence of hashable, mapping, or None\n            Dimensions to include on the new variable. If provided as hashable\n            or sequence of hashable, then dimensions are inserted with length\n            1. If provided as a mapping, then the keys are the new dimensions\n            and the values are either integers (giving the length of the new\n            dimensions) or array-like (giving the coordinates of the new\n            dimensions).\n        axis : int, sequence of int, or None, default: None\n            Axis position(s) where new axis is to be inserted (position(s) on\n            the result array). If a sequence of integers is passed,\n            multiple axes are inserted. In this case, dim arguments should be\n            same length list. If axis=None is passed, all the axes will be\n            inserted to the start of the result array.\n        **dim_kwargs : int or sequence or ndarray\n            The keywords are arbitrary dimensions being inserted and the values\n            are either the lengths of the new dims (if int is given), or their\n            coordinates. Note, this is an alternative to passing a dict to the\n            dim kwarg and will only be used if dim is None.\n\n        Returns\n        -------\n        expanded : Dataset\n            This object, but with additional dimension(s).\n\n        See Also\n        --------\n        DataArray.expand_dims\n        \"\"\"\n        if dim is None:\n            pass\n        elif isinstance(dim, Mapping):\n            # We're later going to modify dim in place; don't tamper with\n            # the input\n            dim = dict(dim)\n        elif isinstance(dim, int):\n            raise TypeError(\n                \"dim should be hashable or sequence of hashables or mapping\"\n            )\n        elif isinstance(dim, str",
+      "relations": [
+        "calls either_dict_or_kwargs",
+        "calls isinstance",
+        "calls dict",
+        "calls copy",
+        "calls items",
+        "calls _replace_with_new_dims",
+        "calls list",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 45.864886,
+        "dense": 0.232232,
+        "symbol": 23.0,
+        "path": 0.0,
+        "test": 0.174242,
+        "graph": 146.5
+      },
+      "ranks": {
+        "bm25": 14,
+        "dense": 863,
+        "symbol": 10,
+        "path": null,
+        "test": 109,
+        "graph": 4
+      },
+      "final_score": 0.00930378,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/dataarray.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataarray.py:DataArray.reset_coords",
+      "qualified_name": "DataArray.reset_coords",
+      "parent_class": "DataArray",
+      "parent_module": "xarray.core.dataarray",
+      "start_line": 917,
+      "end_line": 947,
+      "signature": "def reset_coords(",
+      "snippet": "    def reset_coords(\n        self: T_DataArray,\n        names: Hashable | Iterable[Hashable] | None = None,\n        drop: bool = False,\n    ) -> T_DataArray | Dataset:\n        \"\"\"Given names of coordinates, reset them to become variables.\n\n        Parameters\n        ----------\n        names : Hashable or iterable of Hashable, optional\n            Name(s) of non-index coordinates in this dataset to reset into\n            variables. By default, all non-index coordinates are reset.\n        drop : bool, default: False\n            If True, remove coordinates instead of converting them into\n            variables.\n\n        Returns\n        -------\n        Dataset, or DataArray if ``drop == True``\n        \"\"\"\n        if names is None:\n            names = set(self.coords) - set(self._indexes)\n        dataset = self.coords.to_dataset().reset_coords(names, drop)\n        if drop:\n            return self._replace(coords=dataset._variables)\n        if self.name is None:\n            raise ValueError(\n                \"cannot reset_coords with drop=False on an unnamed DataArrray\"\n            )\n        dataset[self.name] = self.variable\n        return dataset",
+      "relations": [
+        "calls reset_coords",
+        "calls _replace",
+        "calls ValueError",
+        "calls set",
+        "calls to_dataset"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion",
+        "test or API usage shares issue symbols"
+      ],
+      "signals": {
+        "bm25": 46.840622,
+        "dense": 0.214652,
+        "symbol": 23.0,
+        "path": 0.0,
+        "test": 0.25,
+        "graph": 31.75
+      },
+      "ranks": {
+        "bm25": 284,
+        "dense": 1131,
+        "symbol": 340,
+        "path": null,
+        "test": 12,
+        "graph": 271
+      },
+      "final_score": 0.00832792,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/combine.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/combine.py:combine_by_coords",
+      "qualified_name": "combine_by_coords",
+      "parent_class": null,
+      "parent_module": "xarray.core.combine",
+      "start_line": 664,
+      "end_line": 999,
+      "signature": "def combine_by_coords(",
+      "snippet": "def combine_by_coords(\n    data_objects: Iterable[Dataset | DataArray] = [],\n    compat: CompatOptions = \"no_conflicts\",\n    data_vars: Literal[\"all\", \"minimal\", \"different\"] | list[str] = \"all\",\n    coords: str = \"different\",\n    fill_value: object = dtypes.NA,\n    join: JoinOptions = \"outer\",\n    combine_attrs: CombineAttrsOptions = \"no_conflicts\",\n    datasets: Iterable[Dataset] = None,\n) -> Dataset | DataArray:\n    \"\"\"\n\n    Attempt to auto-magically combine the given datasets (or data arrays)\n    into one by using dimension coordinates.\n\n    This function attempts to combine a group of datasets along any number of\n    dimensions into a single entity by inspecting coords and metadata and using\n    a combination of concat and merge.\n\n    Will attempt to order the datasets such that the values in their dimension\n    coordinates are monotonic along all dimensions. If it cannot determine the\n    order in which to concatenate the datasets, it will raise a ValueError.\n    Non-coordinate dimensions will be ignored, as will any coordinate\n    dimensions which do not vary between each dataset.\n\n    Aligns coordinates, but different variables on datasets can cause it\n    to fail under some scenarios. In complex cases, you may need to clean up\n    your data and use concat/merge explicitly (also see `combine_nested`).\n\n    Works well if, for example, you have N years of data and M data variables,\n    and each combination of a distinct time period and set of data variables is\n    saved as its own dataset. Also useful for if you have a simulation which is\n    parallelized in multiple dimensions, but has global coordinates saved in\n    each file specifying the positions of points within the global domain.\n\n    Parameters\n    ----------\n    data_objects : Iterable of Datasets or DataArrays\n        Data objects to combine.\n\n    compat : {\"identical\", \"equals\", \"broadcast_equals\", \"no_conflicts\", \"override\"}, optional\n        String indicating how to compare variables of the same name for\n        potential conflicts:\n\n        - \"broadcast_equals\": all values must be equal when variables are\n          broadcast against each other to ensure common dimensions.\n        - \"equals\": all values and dimensions must be the same.\n        - \"identical\": all values, dimensions and attributes must be the\n          same.\n        - \"no_conflicts\": only values which are not null in both d",
+      "relations": [
+        "calls any",
+        "calls merge",
+        "calls warn",
+        "calls Dataset",
+        "calls all",
+        "calls sorted",
+        "calls groupby",
+        "calls isinstance"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 44.935163,
+        "dense": 0.217024,
+        "symbol": 21.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 59.0
+      },
+      "ranks": {
+        "bm25": 17,
+        "dense": 1055,
+        "symbol": 14,
+        "path": null,
+        "test": null,
+        "graph": 63
+      },
+      "final_score": 0.00799118,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/backends/api.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/backends/api.py:open_mfdataset",
+      "qualified_name": "open_mfdataset",
+      "parent_class": null,
+      "parent_module": "xarray.backends.api",
+      "start_line": 733,
+      "end_line": 1046,
+      "signature": "def open_mfdataset(",
+      "snippet": "def open_mfdataset(\n    paths: str | NestedSequence[str | os.PathLike],\n    chunks: T_Chunks = None,\n    concat_dim: str\n    | DataArray\n    | Index\n    | Sequence[str]\n    | Sequence[DataArray]\n    | Sequence[Index]\n    | None = None,\n    compat: CompatOptions = \"no_conflicts\",\n    preprocess: Callable[[Dataset], Dataset] | None = None,\n    engine: T_Engine = None,\n    data_vars: Literal[\"all\", \"minimal\", \"different\"] | list[str] = \"all\",\n    coords=\"different\",\n    combine: Literal[\"by_coords\", \"nested\"] = \"by_coords\",\n    parallel: bool = False,\n    join: JoinOptions = \"outer\",\n    attrs_file: str | os.PathLike | None = None,\n    combine_attrs: CombineAttrsOptions = \"override\",\n    **kwargs,\n) -> Dataset:\n    \"\"\"Open multiple files as a single dataset.\n\n    If combine='by_coords' then the function ``combine_by_coords`` is used to combine\n    the datasets into one before returning the result, and if combine='nested' then\n    ``combine_nested`` is used. The filepaths must be structured according to which\n    combining function is used, the details of which are given in the documentation for\n    ``combine_by_coords`` and ``combine_nested``. By default ``combine='by_coords'``\n    will be used. Requires dask to be installed. See documentation for\n    details on dask [1]_. Global attributes from the ``attrs_file`` are used\n    for the combined dataset.\n\n    Parameters\n    ----------\n    paths : str or nested sequence of paths\n        Either a string glob in the form ``\"path/to/my/files/*.nc\"`` or an explicit list of\n        files to open. Paths can be given as strings or as pathlib Paths. If\n        concatenation along more than one dimension is desired, then ``paths`` must be a\n        nested list-of-lists (see ``combine_nested`` for details). (A string glob will\n        be expanded to a 1-dimensional list.)\n    chunks : int, dict, 'auto' or None, optional\n        Dictionary with keys given by dimension names and values given by chunk sizes.\n        In general, these should divide the dimensions of each dataset. If int, chunk\n        each dimension by ``chunks``. By default, chunks will be chosen to load entire\n        input files into memory at once. This has a major impact on performance: please\n        see the full documentation for more details [2]_.\n    concat_dim : str, DataArray, Index or a Sequence of these or None, optional\n        Dimensions to conca",
+      "relations": [
+        "calls isinstance",
+        "calls dict",
+        "calls set_close",
+        "calls OSError",
+        "calls _infer_concat_order_from_positions",
+        "calls delayed",
+        "calls open_",
+        "calls getattr_"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 44.258365,
+        "dense": 0.209124,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 62.0
+      },
+      "ranks": {
+        "bm25": 19,
+        "dense": 1183,
+        "symbol": 77,
+        "path": null,
+        "test": null,
+        "graph": 45
+      },
+      "final_score": 0.00736793,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/alignment.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/alignment.py:deep_align",
+      "qualified_name": "deep_align",
+      "parent_class": null,
+      "parent_module": "xarray.core.alignment",
+      "start_line": 768,
+      "end_line": 848,
+      "signature": "def deep_align(",
+      "snippet": "def deep_align(\n    objects: Iterable[Any],\n    join: JoinOptions = \"inner\",\n    copy=True,\n    indexes=None,\n    exclude=frozenset(),\n    raise_on_invalid=True,\n    fill_value=dtypes.NA,\n):\n    \"\"\"Align objects for merging, recursing into dictionary values.\n\n    This function is not public API.\n    \"\"\"\n    from .dataarray import DataArray\n    from .dataset import Dataset\n\n    if indexes is None:\n        indexes = {}\n\n    def is_alignable(obj):\n        return isinstance(obj, (DataArray, Dataset))\n\n    positions = []\n    keys = []\n    out = []\n    targets = []\n    no_key = object()\n    not_replaced = object()\n    for position, variables in enumerate(objects):\n        if is_alignable(variables):\n            positions.append(position)\n            keys.append(no_key)\n            targets.append(variables)\n            out.append(not_replaced)\n        elif is_dict_like(variables):\n            current_out = {}\n            for k, v in variables.items():\n                if is_alignable(v) and k not in indexes:\n                    # Skip variables in indexes for alignment, because these\n                    # should to be overwritten instead:\n                    # https://github.com/pydata/xarray/issues/725\n                    # https://github.com/pydata/xarray/issues/3377\n                    # TODO(shoyer): doing this here feels super-hacky -- can we\n                    # move it explicitly into merge instead?\n                    positions.append(position)\n                    keys.append(k)\n                    targets.append(v)\n                    current_out[k] = not_replaced\n                else:\n                    current_out[k] = v\n            out.append(current_out)\n        elif raise_on_invalid:\n            raise ValueError(\n                \"object to align is neither an xarray.Dataset, \"\n                \"an xarray.DataArray nor a dictionary: {!r}\".format(variables)\n            )\n        else:\n            out.append(variables)\n\n    aligned = align(\n        *targets,\n        join=join,\n        copy=copy,\n        indexes=indexes,\n        exclude=exclude,\n        fill_value=fill_value,\n    )\n\n    for position, key, aligned_obj in zip(positions, keys, aligned):\n        if key is no_key:\n            out[position] = aligned_obj\n        else:\n            out[position][key] = aligned_obj  # type: ignore[index]  # maybe someone can fix this?\n\n    # something went wrong: ",
+      "relations": [
+        "calls frozenset",
+        "calls object",
+        "calls enumerate",
+        "calls align",
+        "calls zip",
+        "calls isinstance",
+        "calls is_alignable",
+        "calls is_dict_like"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 46.991521,
+        "dense": 0.346792,
+        "symbol": 8.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 76.0
+      },
+      "ranks": {
+        "bm25": 10,
+        "dense": 161,
+        "symbol": 431,
+        "path": null,
+        "test": null,
+        "graph": 24
+      },
+      "final_score": 0.00735331,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/coordinates.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/coordinates.py:drop_coords",
+      "qualified_name": "drop_coords",
+      "parent_class": null,
+      "parent_module": "xarray.core.coordinates",
+      "start_line": 422,
+      "end_line": 450,
+      "signature": "def drop_coords(",
+      "snippet": "def drop_coords(\n    coords_to_drop: set[Hashable], variables, indexes: Indexes\n) -> tuple[dict, dict]:\n    \"\"\"Drop index variables associated with variables in coords_to_drop.\"\"\"\n    # Only warn when we're dropping the dimension with the multi-indexed coordinate\n    # If asked to drop a subset of the levels in a multi-index, we raise an error\n    # later but skip the warning here.\n    new_variables = dict(variables.copy())\n    new_indexes = dict(indexes.copy())\n    for key in coords_to_drop & set(indexes):\n        maybe_midx = indexes[key]\n        idx_coord_names = set(indexes.get_all_coords(key))\n        if (\n            isinstance(maybe_midx, PandasMultiIndex)\n            and key == maybe_midx.dim\n            and (idx_coord_names - coords_to_drop)\n        ):\n            warnings.warn(\n                f\"Updating MultiIndexed coordinate {key!r} would corrupt indices for \"\n                f\"other variables: {list(maybe_midx.index.names)!r}. \"\n                f\"This will raise an error in the future. Use `.drop_vars({idx_coord_names!r})` before \"\n                \"assigning new coordinate values.\",\n                DeprecationWarning,\n                stacklevel=4,\n            )\n            for k in idx_coord_names:\n                del new_variables[k]\n                del new_indexes[k]\n    return new_variables, new_indexes",
+      "relations": [
+        "calls dict",
+        "calls copy",
+        "calls set",
+        "calls get_all_coords",
+        "calls isinstance",
+        "calls warn",
+        "calls list"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 43.250993,
+        "dense": 0.372569,
+        "symbol": 14.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 49.0
+      },
+      "ranks": {
+        "bm25": 21,
+        "dense": 122,
+        "symbol": 84,
+        "path": null,
+        "test": null,
+        "graph": 120
+      },
+      "final_score": 0.00734296,
+      "evidence_kind": "function"
+    },
+    {
+      "path": "xarray/core/computation.py",
+      "function_id": "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/computation.py:apply_ufunc",
+      "qualified_name": "apply_ufunc",
+      "parent_class": null,
+      "parent_module": "xarray.core.computation",
+      "start_line": 846,
+      "end_line": 1217,
+      "signature": "def apply_ufunc(",
+      "snippet": "def apply_ufunc(\n    func: Callable,\n    *args: Any,\n    input_core_dims: Sequence[Sequence] = None,\n    output_core_dims: Sequence[Sequence] | None = ((),),\n    exclude_dims: AbstractSet = frozenset(),\n    vectorize: bool = False,\n    join: JoinOptions = \"exact\",\n    dataset_join: str = \"exact\",\n    dataset_fill_value: object = _NO_FILL_VALUE,\n    keep_attrs: bool | str | None = None,\n    kwargs: Mapping | None = None,\n    dask: str = \"forbidden\",\n    output_dtypes: Sequence | None = None,\n    output_sizes: Mapping[Any, int] | None = None,\n    meta: Any = None,\n    dask_gufunc_kwargs: dict[str, Any] | None = None,\n) -> Any:\n    \"\"\"Apply a vectorized function for unlabeled arrays on xarray objects.\n\n    The function will be mapped over the data variable(s) of the input\n    arguments using xarray's standard rules for labeled computation, including\n    alignment, broadcasting, looping over GroupBy/Dataset variables, and\n    merging of coordinates.\n\n    Parameters\n    ----------\n    func : callable\n        Function to call like ``func(*args, **kwargs)`` on unlabeled arrays\n        (``.data``) that returns an array or tuple of arrays. If multiple\n        arguments with non-matching dimensions are supplied, this function is\n        expected to vectorize (broadcast) over axes of positional arguments in\n        the style of NumPy universal functions [1]_ (if this is not the case,\n        set ``vectorize=True``). If this function returns multiple outputs, you\n        must set ``output_core_dims`` as well.\n    *args : Dataset, DataArray, DataArrayGroupBy, DatasetGroupBy, Variable, \\\n        numpy.ndarray, dask.array.Array or scalar\n        Mix of labeled and/or unlabeled arrays to which to apply the function.\n    input_core_dims : sequence of sequence, optional\n        List of the same length as ``args`` giving the list of core dimensions\n        on each input argument that should not be broadcast. By default, we\n        assume there are no core dimensions on any input arguments.\n\n        For example, ``input_core_dims=[[], ['time']]`` indicates that all\n        dimensions on the first argument and all dimensions other than 'time'\n        on the second argument should be broadcast.\n\n        Core dimensions are automatically moved to the last axes of input\n        variables before applying ``func``, which facilitates using NumPy style\n        generalized ufuncs [2]_.\n",
+      "relations": [
+        "calls frozenset",
+        "calls _UFuncSignature",
+        "calls isinstance",
+        "calls partial",
+        "calls any",
+        "calls _get_keep_attrs",
+        "calls apply_groupby_func",
+        "calls len"
+      ],
+      "rationale": [
+        "symbol name or call matches the issue",
+        "module/path terms match the issue",
+        "reached through invocation or co-location graph expansion"
+      ],
+      "signals": {
+        "bm25": 46.004409,
+        "dense": 0.208065,
+        "symbol": 16.0,
+        "path": 0.0,
+        "test": 0.0,
+        "graph": 60.25
+      },
+      "ranks": {
+        "bm25": 13,
+        "dense": 1188,
+        "symbol": 52,
+        "path": null,
+        "test": null,
+        "graph": 55
+      },
+      "final_score": 0.00728946,
+      "evidence_kind": "function"
+    }
+  ],
+  "metadata": {
+    "weights": {
+      "bm25": 0.3,
+      "dense": 0.25,
+      "symbol": 0.2,
+      "path": 0.1,
+      "graph": 0.1,
+      "test": 0.02,
+      "rerank": 0.05,
+      "rrf_k": 60,
+      "file_candidates": 50,
+      "function_candidates": 20,
+      "dense_files": 12,
+      "dense_functions_per_file": 12,
+      "dense_function_limit": 96,
+      "test_candidates": 3,
+      "graph_hops": 1
+    },
+    "files_considered": 51,
+    "coarse_file_ranking": false,
+    "functions_considered": 5751,
+    "signal_candidates": {
+      "bm25": 2676,
+      "dense": 2610,
+      "symbol": 2055,
+      "path": 95,
+      "test": 358,
+      "graph": 1628
+    },
+    "function_dense": {
+      "mode": "file_proxy",
+      "reason": "bounded function embeddings did not improve dev localization"
+    }
+  },
+  "provenance": {
+    "manifest_sha256": "e522d78098bceb29afd9fe83e4add7c0e5d222e8440209a48c0cd337036a5af3",
+    "function_index_sha256": "9a565db5fdc91528b2a286e4003143db2ab3ea2bb77fdb654a4cde9f223f8880",
+    "dense_matrix_sha256": "d0459e1f2515734ca16963168af88477a1276d9d8651bc2d8480dfa4c46c8f93",
+    "model": "/home/three/ir-work/models/SweRankEmbed-Small",
+    "sequence_length": 256
+  },
+  "timing": {
+    "total_seconds": 9.185
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "attempt": 1,
+  "action": "REVISE_PATCH",
+  "should_retrieve": false,
+  "reason": "relevant evidence is present; fix the previous patch",
+  "attribution": {
+    "category": "PATCH_ERROR",
+    "confidence": 0.85,
+    "evidence": [
+      "patch changed 1 source file(s)",
+      "patch overlaps supplied evidence: xarray/core/dataset.py"
+    ],
+    "suggested_action": "retain the current evidence and repair the patch; skip another retrieval"
+  }
+}

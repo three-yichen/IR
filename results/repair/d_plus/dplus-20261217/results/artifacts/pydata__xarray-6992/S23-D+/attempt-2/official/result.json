@@ -1,0 +1,37 @@
+{
+  "status": "infrastructure-error",
+  "resolved": false,
+  "f2p_passed": null,
+  "f2p_total": null,
+  "p2p_ran": null,
+  "p2p_regressions": [],
+  "timed_out": false,
+  "process": {
+    "command": [
+      "/home/three/ir-work/venvs/swerank/bin/python",
+      "-m",
+      "scripts.s23.evaluate_patch_official",
+      "--qid",
+      "pydata__xarray-6992",
+      "--patch",
+      "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/pydata__xarray-6992/S23-D+/attempts/attempt-2/patch.diff",
+      "--tree",
+      "/mnt/f/IR/.ir_agent_workspaces/pydata__xarray-6992/S23-D+-a2-8cda5efa69eb4ea692ae07aea4ed2d14/repo",
+      "--spec",
+      "/home/three/ir-work/s23/gates/pydata__xarray-6992/test_spec.json",
+      "--image",
+      "swebench/sweb.eval.x86_64.pydata_1776_xarray-6992:latest",
+      "--out",
+      "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/pydata__xarray-6992/S23-D+/attempts/attempt-2/official",
+      "--run-id",
+      "pydata__xarray-6992-S23-D+-a2-971e0e2f",
+      "--timeout",
+      "1200"
+    ],
+    "exit_code": 1,
+    "seconds": 2.02,
+    "stdout_tail": "",
+    "stderr_tail": "Traceback (most recent call last):\n  File \"/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/docker/api/client.py\", line 275, in _raise_for_status\n    response.raise_for_status()\n  File \"/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/requests/models.py\", line 1167, in raise_for_status\n    raise HTTPError(http_error_msg, response=self)\nrequests.exceptions.HTTPError: 400 Client Error: Bad Request for url: http+docker://localhost/v1.54/containers/create?name=sweb.eval.pydata__xarray-6992.pydata__xarray-6992-S23-D%2B-a2-971e0e2f&platform=linux%2Fx86_64\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/swebench/harness/docker_build.py\", line 479, in build_container\n    container = client.containers.create(\n                ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/docker/models/containers.py\", line 936, in create\n    resp = self.client.api.create_container(**create_kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/docker/api/container.py\", line 440, in create_container\n    return self.create_container_from_config(config, name, platform)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/docker/api/container.py\", line 457, in create_container_from_config\n    return self._result(res, True)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/docker/api/client.py\", line 281, in _result\n    self._raise_for_status(response)\n  File \"/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/docker/api/client.py\", line 277, in _raise_for_status\n    raise create_api_error_from_http_exception(e) from e\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/docker/errors.py\", line 39, in create_api_error_from_http_exception\n    raise cls(e, response=response, explanation=explanation) from e\ndocker.errors.APIError: 400 Client Error for http+docker://localhost/v1.54/containers/create?name=sweb.eval.pydata__xarray-6992.pydata__xarray-6992-S23-D%2B-a2-971e0e2f&platform=linux%2Fx86_64: Bad Request (\"Invalid container name (sweb.eval.pydata__xarray-6992.pydata__xarray-6992-S23-D+-a2-971e0e2f), only [a-zA-Z0-9][a-zA-Z0-9_.-] are allowed\")\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/mnt/f/IR/IR/scripts/s23/evaluate_patch_official.py\", line 197, in <module>\n    main()\n  File \"/mnt/f/IR/IR/scripts/s23/evaluate_patch_official.py\", line 76, in main\n    container = build_container(spec, client, args.run_id, logger, False, False)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/three/ir-work/venvs/swebench_legacy/lib/python3.12/site-packages/swebench/harness/docker_build.py\", line 495, in build_container\n    raise BuildImageError(test_spec.instance_id, str(e), logger) from e\nswebench.harness.docker_build.BuildImageError: Error building image pydata__xarray-6992: 400 Client Error for http+docker://localhost/v1.54/containers/create?name=sweb.eval.pydata__xarray-6992.pydata__xarray-6992-S23-D%2B-a2-971e0e2f&platform=linux%2Fx86_64: Bad Request (\"Invalid container name (sweb.eval.pydata__xarray-6992.pydata__xarray-6992-S23-D+-a2-971e0e2f), only [a-zA-Z0-9][a-zA-Z0-9_.-] are allowed\")\nCheck (/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/pydata__xarray-6992/S23-D+/attempts/attempt-2/official/official-instance.log) for more information.\n",
+    "timed_out": false
+  }
+}

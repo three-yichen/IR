@@ -1,0 +1,24 @@
+Testing against Django installed in '/repo/django'
+Importing application template_tests
+Skipping setup of unused database(s): default, other.
+System check identified no issues (0 silenced).
+
+--- stderr ---
+test_if_equal (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: test_if_equal (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_if_equal
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+  File "/repo/tests/template_tests/syntax_tests/test_if_equal.py", line 2, in <module>
+    from django.template.defaulttags import IfEqualNode
+ImportError: cannot import name 'IfEqualNode' from 'django.template.defaulttags' (/repo/django/template/defaulttags.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

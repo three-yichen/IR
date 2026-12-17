@@ -15,7 +15,7 @@ from typing import Callable
 from codeir.config import settings
 from codeir.events import EventBus, events
 from codeir.workspace import capture_patch
-from scripts.s23.token_usage import aggregate_usage_records, normalize_usage
+from scripts.s23.token_usage import aggregate_usage_records, api_equivalent_cost, normalize_usage
 
 
 class CodexError(RuntimeError):
@@ -63,7 +63,8 @@ def backend_path_for_executable(path: Path | str, executable: str) -> str:
     return translated
 
 
-def build_prompt(issue: str, evidence_prompt: str, feedback: str | None, *, soft_timeout: int, hard_timeout: int) -> str:
+def build_prompt(issue: str, evidence_prompt: str, feedback: str | None, *,
+                 soft_timeout: int, hard_timeout: int, optimized: bool = False) -> str:
     sections = [
         "You are repairing a Python project in an isolated CodeIR workspace.",
         "Make the smallest source change that fixes the reported behavior. Do not modify tests to make them pass. "
@@ -80,6 +81,13 @@ def build_prompt(issue: str, evidence_prompt: str, feedback: str | None, *, soft
         f"A soft limit is {soft_timeout} seconds and the process is stopped at {hard_timeout} seconds. "
         "Reserve time to leave the best available patch in the worktree before either limit.",
     ])
+    if optimized:
+        finish_at = max(30, min(soft_timeout, hard_timeout - 60))
+        sections.extend([
+            "Prioritize the supplied function evidence. Avoid repeating broad repository scans.",
+            f"Save the smallest useful source patch within {finish_at} seconds, then do only a focused check.",
+            "Do not write a narrative report, create examples or temporary files, or leave unrelated changes.",
+        ])
     return "\n".join(sections)
 
 
@@ -127,13 +135,17 @@ class CodexRunner:
         hard_timeout: int | None = None,
         cancel_check: Callable[[], bool] | None = None,
         event_sink: Callable[[str, dict], None] | None = None,
+        optimized_prompt: bool = False,
     ) -> dict:
         soft = int(soft_timeout or settings.codex_soft_timeout)
         hard = int(hard_timeout or settings.codex_hard_timeout)
         if hard < soft:
             hard = soft
         output_dir.mkdir(parents=True, exist_ok=True)
-        prompt = build_prompt(issue, evidence_prompt, feedback, soft_timeout=soft, hard_timeout=hard)
+        prompt = build_prompt(
+            issue, evidence_prompt, feedback, soft_timeout=soft, hard_timeout=hard,
+            optimized=optimized_prompt,
+        )
         (output_dir / "prompt.md").write_text(prompt, encoding="utf-8")
         executable = self.executable()
         if not executable:
@@ -203,6 +215,7 @@ class CodexRunner:
             usage = aggregate_usage_records(usage_records)
         else:
             usage = normalize_usage(event_path)
+        cost = api_equivalent_cost(usage)
         status = "cancelled" if cancelled else ("timeout" if timed_out else ("completed" if proc.returncode == 0 else "process_error"))
         record = {
             "attempt": attempt, "status": status, "exit_code": proc.returncode,
@@ -211,8 +224,9 @@ class CodexRunner:
             "patch_before_timeout": bool(timed_out and capture["patch"].strip()),
             "patch": capture["patch"], "patch_path": str(patch_path), "patch_files": capture["changed_files"],
             "patch_bytes": capture["patch_bytes"], "patch_lines": capture["patch_lines"],
-            "git_status": capture["git_status"], "usage": usage,
+            "git_status": capture["git_status"], "usage": usage, "cost": cost,
             "events_path": str(event_path), "prompt_path": str(output_dir / "prompt.md"),
+            "prompt_chars": len(prompt), "d_plus_prompt": optimized_prompt,
             "model": settings.codex_model, "reasoning_effort": settings.reasoning_effort,
         }
         (output_dir / "repair.json").write_text(json.dumps({k: v for k, v in record.items() if k != "patch"}, indent=2) + "\n", encoding="utf-8")
@@ -259,11 +273,13 @@ def _poll_usage(event_path: Path, offset: int, usage_path: Path, live_path: Path
         data = handle.read()
         new_offset = handle.tell()
     records = []
+    events = []
     for raw in data.splitlines():
         try:
             event = json.loads(raw.decode("utf-8", errors="replace"))
         except Exception:
             continue
+        events.append(event)
         if event.get("type") == "turn.completed" and isinstance(event.get("usage"), dict):
             record = {"timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "usage": event["usage"]}
             records.append(record)
@@ -278,5 +294,11 @@ def _poll_usage(event_path: Path, offset: int, usage_path: Path, live_path: Path
                 except Exception:
                     pass
         aggregate = aggregate_usage_records(existing)
-        live_path.write_text(json.dumps(aggregate, indent=2) + "\n", encoding="utf-8")
+        live_path.write_text(json.dumps({
+            **aggregate,
+            "status": "usage_received",
+            "completion_events": records,
+            "events": events[-80:],
+            "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }, indent=2) + "\n", encoding="utf-8")
     return new_offset, records

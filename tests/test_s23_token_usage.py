@@ -6,6 +6,7 @@ from pathlib import Path
 
 from scripts.s23.token_usage import aggregate_usage_records, aggregate_usages, cost_per_success, normalize_usage
 from scripts.s23.summarize_r2_usage import aggregate_invocation_records, main
+from scripts.s23.summarize_d_plus import aggregate_attempt_records
 
 
 class TokenUsageTests(unittest.TestCase):
@@ -68,6 +69,26 @@ class TokenUsageTests(unittest.TestCase):
         result = aggregate_invocation_records([exact, missing])
         self.assertEqual(result["token_value_kind"], "missing")
         self.assertIsNone(result["input_tokens"])
+
+    def test_exact_attempt_subtotal_ignores_missing_calls_in_the_same_case(self):
+        row = {
+            "token_value_kind": "missing", "input_tokens": None,
+            "cached_input_tokens": None, "output_tokens": None,
+            "total_tokens": None, "exact_calls": 1, "lower_bound_calls": 0,
+            "missing_calls": 1, "exact_usage_subtotal": {
+                "input_tokens": 100, "cached_input_tokens": 20,
+                "output_tokens": 10, "total_tokens": 110,
+                "api_equivalent_cost_usd": 0.000351,
+                "calls": 1,
+            },
+            "retrieval_seconds": 0, "retrieval_calls": 0,
+            "codex_seconds": 0, "test_seconds": 0, "total_seconds": 0,
+            "attempts": 2, "timeouts": 0, "resolved": False, "pass_at_1": False,
+        }
+        aggregate = aggregate_attempt_records([row])
+        self.assertEqual(aggregate["token_value_kind"], "missing")
+        self.assertEqual(aggregate["exact_recorded_subtotal"]["total_tokens"], 110)
+        self.assertEqual(aggregate["exact_recorded_subtotal"]["calls"], 1)
 
     def test_invocation_without_usage_is_preserved_as_missing(self):
         import contextlib

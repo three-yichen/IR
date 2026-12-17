@@ -1,0 +1,9 @@
+{
+  "qid": "matplotlib__matplotlib-25775",
+  "arm": "S23-D+",
+  "completed_attempts": 2,
+  "last_workspace": "/mnt/f/IR/.ir_agent_workspaces/matplotlib__matplotlib-25775/S23-D+-a2-63e33d682e584b1b9affae510635b547/repo",
+  "last_retrieval": "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/matplotlib__matplotlib-25775/S23-D+/initial/retrieval_d_plus.json",
+  "resolved": true,
+  "updated_at": 1797503214.4014173
+}

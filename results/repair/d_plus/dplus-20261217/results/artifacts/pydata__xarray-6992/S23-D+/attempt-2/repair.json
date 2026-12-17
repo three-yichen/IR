@@ -1,0 +1,98 @@
+{
+  "qid": "pydata__xarray-6992",
+  "label": "S23-D+-a2",
+  "seconds": 592.21,
+  "timed_out": false,
+  "exit_code": 0,
+  "codex_status": "normal_exit",
+  "invocation": {
+    "bug_id": "pydata__xarray-6992",
+    "arm": "S23-D+",
+    "round": 2,
+    "invocation_id": "dplus-20261217:pydata__xarray-6992:S23-D+:a2:5c403c580bd04635bcfe794cdb259090",
+    "batch_id": "dplus-20261217",
+    "started_at": "2026-12-17T17:09:26+0800",
+    "model": "gpt-6-sol",
+    "reasoning_effort": "medium",
+    "soft_timeout_seconds": 480,
+    "hard_timeout_seconds": 600,
+    "label": "S23-D+-a2",
+    "workspace": "/mnt/f/IR/.ir_agent_workspaces/pydata__xarray-6992/S23-D+-a2-8cda5efa69eb4ea692ae07aea4ed2d14/repo",
+    "strategy": "D+",
+    "prompt_sha256": "19557c6f2fe6a51b3bdbf57b8b195a4868ce8c7dc1c226d4177b976bceae0403"
+  },
+  "soft_timed_out": true,
+  "hard_terminated": false,
+  "patch_before_timeout": false,
+  "usage": {
+    "input_tokens": 1347533,
+    "cached_input_tokens": 1262687,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 16183,
+    "reasoning_output_tokens": 0,
+    "total_tokens": 1363716,
+    "token_value_kind": "exact",
+    "calls": 1,
+    "missing_calls": 0,
+    "lower_bound_calls": 0,
+    "exact_calls": 1
+  },
+  "usage_records": [
+    {
+      "invocation_id": "dplus-20261217:pydata__xarray-6992:S23-D+:a2:5c403c580bd04635bcfe794cdb259090",
+      "sequence": 1,
+      "observed_at": "2026-12-17T17:19:08+0800",
+      "elapsed_seconds": 582.132,
+      "usage": {
+        "input_tokens": 1347533,
+        "cached_input_tokens": 1262687,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 16183,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "changed_files": [
+    "xarray/core/dataset.py"
+  ],
+  "patch_paths": [
+    "xarray/core/dataset.py"
+  ],
+  "event_paths": [],
+  "git_status_paths": [
+    "xarray/core/dataset.py"
+  ],
+  "events_without_git_change": [],
+  "git_changes_without_event": [
+    "xarray/core/dataset.py"
+  ],
+  "excluded_generated_paths": [],
+  "worktree_dirty": true,
+  "patch_bytes": 628,
+  "patch_lines": 15,
+  "prompt_chars": 17828,
+  "evidence_mode": "ir",
+  "context_file_limit": 10,
+  "context_files": [
+    "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/concat.py:_dataset_concat",
+    "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.set_index",
+    "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/indexes.py:PandasMultiIndex.sel",
+    "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/parallel.py:map_blocks",
+    "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/combine.py:combine_by_coords",
+    "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/backends/api.py:open_mfdataset",
+    "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/alignment.py:deep_align",
+    "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/computation.py:apply_ufunc",
+    "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/coordinates.py:drop_coords",
+    "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataarray.py:DataArray.reset_coords",
+    "pydata/xarray@45c0a114e2b7b27b83c9618bc05b36afac82183c:xarray/core/dataset.py:Dataset.expand_dims",
+    "file:xarray/core/variable.py:None:None",
+    "file:xarray/core/_reductions.py:None:None"
+  ],
+  "context_delivery_error": false,
+  "feedback_applied": true,
+  "model": "gpt-6-sol",
+  "model_requested": "gpt-6-sol",
+  "reasoning_effort": "medium",
+  "workspace": "/mnt/f/IR/.ir_agent_workspaces/pydata__xarray-6992/S23-D+-a2-8cda5efa69eb4ea692ae07aea4ed2d14/repo",
+  "patch_path": "/mnt/f/IR/IR/results/repair/d_plus/dplus-20261217/runs/pydata__xarray-6992/S23-D+/attempts/attempt-2/patch.diff"
+}

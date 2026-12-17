@@ -16,8 +16,8 @@ must stay outside the CodeIR index and outside the Codex context.
 
 1. Open the CodeIR activity bar and connect the workspace.
 2. Build or reuse the index for committed HEAD.
-3. Copy the Bug description from ../issue.md into Search and run strategy D.
-4. Start a repair with the default D strategy and the test command below.
+3. Copy the Bug description from ../issue.md into Search and run strategy D+.
+4. Start a repair with the default D+ strategy and the test command below.
 5. Review the native diff, apply it, then undo it with the rollback action.
 
 Test command:
