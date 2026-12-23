@@ -1,0 +1,50 @@
+diff --git a/lib/matplotlib/text.py b/lib/matplotlib/text.py
+index 4591316..122da98 100644
+--- a/lib/matplotlib/text.py
++++ b/lib/matplotlib/text.py
+@@ -175,6 +175,7 @@ class Text(Artist):
+         self.set_usetex(usetex)
+         self.set_parse_math(parse_math if parse_math is not None else
+                             mpl.rcParams['text.parse_math'])
++        self.set_antialiased(mpl.rcParams['text.antialiased'])
+         self.set_wrap(wrap)
+         self.set_verticalalignment(verticalalignment)
+         self.set_horizontalalignment(horizontalalignment)
+@@ -318,6 +319,7 @@ class Text(Artist):
+         self._horizontalalignment = other._horizontalalignment
+         self._fontproperties = other._fontproperties.copy()
+         self._usetex = other._usetex
++        self._antialiased = other._antialiased
+         self._rotation = other._rotation
+         self._transform_rotates_text = other._transform_rotates_text
+         self._picker = other._picker
+@@ -736,6 +738,7 @@ class Text(Artist):
+             gc = renderer.new_gc()
+             gc.set_foreground(self.get_color())
+             gc.set_alpha(self.get_alpha())
++            gc.set_antialiased(self.get_antialiased())
+             gc.set_url(self._url)
+             self._set_gc_clip(gc)
+ 
+@@ -774,6 +777,21 @@ class Text(Artist):
+         """Return the color of the text."""
+         return self._color
+ 
++    def get_antialiased(self):
++        """Return whether antialiased rendering is used."""
++        return self._antialiased
++
++    def set_antialiased(self, antialiased):
++        """
++        Set whether to use antialiased rendering.
++
++        Parameters
++        ----------
++        antialiased : bool
++        """
++        self._antialiased = antialiased
++        self.stale = True
++
+     def get_fontproperties(self):
+         """Return the `.font_manager.FontProperties`."""
+         return self._fontproperties

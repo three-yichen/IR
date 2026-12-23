@@ -1,0 +1,11 @@
+﻿rank,file,historical_final_score,bm25_rank,dense_rank
+1,src/orderflow/services/order_service.py,0.01545906,4,9
+2,src/orderflow/services/inventory_service.py,0.01475976,7,4
+3,src/orderflow/services/shipping_service.py,0.01264564,2,5
+4,src/orderflow/domain/models.py,0.01226166,3,12
+5,src/orderflow/services/stock.py,0.01178642,13,6
+6,src/orderflow/api/handlers.py,0.0114367,12,15
+7,src/orderflow/repositories/order_repository.py,0.01117057,15,16
+8,tests/test_cancellation.py,0.00942623,1,1
+9,tests/test_partial_shipping.py,0.0089565,6,2
+10,tests/test_orderflow.py,0.00874767,8,3

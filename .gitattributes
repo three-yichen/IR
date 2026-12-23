@@ -1,0 +1,6 @@
+# Preserve captured logs, patches, prompts, and line endings verbatim.
+* text=auto
+reports/final_presentation/artifacts/*.log -whitespace
+reports/final_presentation/artifacts/*.diff -whitespace
+reports/final_presentation/artifacts/*_prompt.md -whitespace
+examples/*.bundle binary

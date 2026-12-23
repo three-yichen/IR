@@ -1,0 +1,20 @@
+{
+  "vsix": "CodeIR-v0.2.0.vsix",
+  "vs_code_cli_version": "1.131.0",
+  "isolated_user_data_and_extension_dirs": true,
+  "install_command_exit_code": 0,
+  "listed_extension": "codeir.codeir-intelligent-code-retrieval-repair@0.2.0",
+  "bundled_backend_present": true,
+  "activation_smoke": "passed",
+  "registered_commands": [
+    "codeir.connectBackend",
+    "codeir.indexCurrentRevision",
+    "codeir.installRuntime",
+    "codeir.openSettings",
+    "codeir.openWorkbench",
+    "codeir.restartBackend",
+    "codeir.showBackendLogs"
+  ],
+  "activation_subscriptions": 13,
+  "real_ui_interaction": "not automated; extension activation was exercised with a VS Code host stub"
+}

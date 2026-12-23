@@ -127,6 +127,24 @@ select { appearance: auto; }
 .control-grid label { color: var(--muted); font-size: 10px; display: block; min-width: 0; }
 .control-grid label > input, .control-grid label > select { margin-top: 3px; }
 .control-grid label.wide { grid-column: 1 / -1; }
+.static-control {
+  display: flex; align-items: center; min-height: 27px; margin-top: 3px; padding: 4px 7px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--text) 3%, transparent);
+  color: var(--text); font-size: 10.5px;
+}
+.runtime-card { padding: 11px; margin-bottom: 10px; }
+.runtime-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.runtime-head h3 { margin-top: 1px; }
+.runtime-head .hint { margin-top: 3px; }
+.runtime-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.runtime-item { display: flex; align-items: flex-start; gap: 7px; padding: 7px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.runtime-item strong, .runtime-item span { display: block; }
+.runtime-item strong { font-size: 9px; letter-spacing: .08em; }
+.runtime-item span:last-child { color: var(--muted); font-size: 9.7px; overflow-wrap: anywhere; }
+.runtime-dot { width: 7px; height: 7px; margin-top: 3px; border-radius: 50%; flex: 0 0 auto; background: var(--muted); }
+.runtime-dot.ready { background: var(--success); box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 14%, transparent); }
+.runtime-dot.pending { background: var(--warning); }
+.runtime-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .form-footer { display: flex; justify-content: space-between; align-items: center; gap: 9px; }
 .hint { color: var(--muted); font-size: 9.8px; line-height: 1.4; }
 .button-row { display: flex; gap: 6px; flex: 0 0 auto; }
@@ -242,6 +260,7 @@ select { appearance: auto; }
 @media (max-width: 340px) {
   .brand span { display: none; }
   .control-grid, .control-grid.two { grid-template-columns: 1fr; }
+  .runtime-grid { grid-template-columns: 1fr; }
   .control-grid label.wide { grid-column: auto; }
   .form-footer { align-items: flex-start; flex-direction: column; }
   .button-row { width: 100%; }

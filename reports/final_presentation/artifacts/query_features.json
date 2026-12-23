@@ -1,0 +1,104 @@
+{
+  "orderflow": {
+    "query": "When an order is partially shipped and then cancelled, the system incorrectly restores the entire ordered quantity to inventory. For example, a customer orders 10 units and 4 units have already been shipped. Cancelling the order should release only the remaining 6 unshipped units, but the system restores all 10 units. Locate the relevant code responsible for this incorrect inventory behavior.",
+    "features": {
+      "chars": 395,
+      "words": 61,
+      "backticked_spans": 0,
+      "backticked_identifiers": 0,
+      "code_identifiers": 0,
+      "mentioned_paths": [],
+      "error_keywords": 0,
+      "has_traceback": false,
+      "code_fences": 0,
+      "exact_anchors": 0,
+      "anchor_density": 0.0
+    },
+    "route_dense_available": {
+      "rule": "R3",
+      "strategy": "hedged-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=0, words=61)",
+      "version": "route-v2"
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": false,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 0,
+        "detail": ""
+      },
+      {
+        "name": "code symbols",
+        "value": 0,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 0,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 61,
+        "detail": "0 exact anchors"
+      }
+    ]
+  },
+  "matplotlib": {
+    "query": "[ENH]: Add get/set_antialiased to Text objects\n### Problem\n\nCurrently, Text objects always retrieve their antialiasing state via the global rcParams[\"text.antialias\"], unlike other artists for which this can be configured on a per-artist basis via `set_antialiased` (and read via `set_antialiased`).\n\n### Proposed solution\n\nAdd similar getters/setters on Text objects (also adjusting Annotations accordingly, if needed) and use that info in the drawing stage.\n\nShould be relatively easy to implement, except that the slight fiddling needed with backends requires some understanding of backend code (I think we need to replace the access to `rcParams[\"text.antialiased\"]` by going through the GraphicsContext state).\n",
+    "features": {
+      "chars": 716,
+      "words": 98,
+      "backticked_spans": 3,
+      "backticked_identifiers": 2,
+      "code_identifiers": 2,
+      "mentioned_paths": [],
+      "error_keywords": 0,
+      "has_traceback": false,
+      "code_fences": 0,
+      "exact_anchors": 2,
+      "anchor_density": 2.041
+    },
+    "route_dense_available": {
+      "rule": "R3",
+      "strategy": "hedged-fusion",
+      "w_bm25": 0.5,
+      "w_dense": 0.5,
+      "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=2, error_keywords=0, words=98)",
+      "version": "route-v2"
+    },
+    "signals": [
+      {
+        "name": "traceback",
+        "value": false,
+        "detail": "traceback / File line"
+      },
+      {
+        "name": "file paths",
+        "value": 0,
+        "detail": ""
+      },
+      {
+        "name": "code symbols",
+        "value": 2,
+        "detail": "syntax-bearing backticks"
+      },
+      {
+        "name": "error keywords",
+        "value": 0,
+        "detail": "exception names"
+      },
+      {
+        "name": "words",
+        "value": 98,
+        "detail": "2 exact anchors"
+      }
+    ]
+  }
+}

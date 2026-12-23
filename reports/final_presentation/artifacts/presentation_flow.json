@@ -1,0 +1,171 @@
+{
+  "orderflow": {
+    "nodes": [
+      {
+        "id": "issue",
+        "label": "订单 10 件，先发 4 件后取消",
+        "kind": "input"
+      },
+      {
+        "id": "query",
+        "label": "Query 特征：395 chars / 61 words / 0 anchors / R3",
+        "kind": "analysis"
+      },
+      {
+        "id": "retrieval",
+        "label": "BM25 + Dense + Symbol + Path + Graph + Test",
+        "kind": "retrieval"
+      },
+      {
+        "id": "fusion",
+        "label": "加权 RRF k=60 + rerank + coarse file prior",
+        "kind": "fusion"
+      },
+      {
+        "id": "evidence",
+        "label": "10 函数 / 0 文件块 / 2204 估算 Token",
+        "kind": "context"
+      },
+      {
+        "id": "patch",
+        "label": "取消时释放 outstanding=6",
+        "kind": "patch"
+      },
+      {
+        "id": "test",
+        "label": "首轮 13/13 passed",
+        "kind": "test"
+      },
+      {
+        "id": "complete",
+        "label": "COMPLETE; should_retrieve=false",
+        "kind": "decision"
+      }
+    ],
+    "edges": [
+      [
+        "issue",
+        "query"
+      ],
+      [
+        "query",
+        "retrieval"
+      ],
+      [
+        "retrieval",
+        "fusion"
+      ],
+      [
+        "fusion",
+        "evidence"
+      ],
+      [
+        "evidence",
+        "patch"
+      ],
+      [
+        "patch",
+        "test"
+      ],
+      [
+        "test",
+        "complete"
+      ]
+    ],
+    "facts": {
+      "base_tests": "11 passed, 2 failed",
+      "final_tests": "13 passed",
+      "attempts": 1,
+      "decision": "COMPLETE",
+      "should_retrieve": false
+    }
+  },
+  "matplotlib": {
+    "nodes": [
+      {
+        "id": "issue",
+        "label": "Text 增加 get/set_antialiased",
+        "kind": "input"
+      },
+      {
+        "id": "query",
+        "label": "716 chars / 98 words / 2 exact anchors / R3",
+        "kind": "analysis"
+      },
+      {
+        "id": "retrieval",
+        "label": "9789 functions considered; file-proxy Dense",
+        "kind": "retrieval"
+      },
+      {
+        "id": "evidence",
+        "label": "29 candidates -> 12 retained; 4943 ???? Token",
+        "kind": "context"
+      },
+      {
+        "id": "attempt1",
+        "label": "Round 1: 8 SVG changed; source patch 0 B",
+        "kind": "failure"
+      },
+      {
+        "id": "feedback",
+        "label": "Feedback: revise only the source patch",
+        "kind": "feedback"
+      },
+      {
+        "id": "attempt2",
+        "label": "Round 2: same Evidence Pack; workspace source edits",
+        "kind": "patch"
+      },
+      {
+        "id": "official",
+        "label": "Official: 7/7 F2P; 89 P2P; 0 regressions",
+        "kind": "test"
+      }
+    ],
+    "edges": [
+      [
+        "issue",
+        "query"
+      ],
+      [
+        "query",
+        "retrieval"
+      ],
+      [
+        "retrieval",
+        "evidence"
+      ],
+      [
+        "evidence",
+        "attempt1"
+      ],
+      [
+        "attempt1",
+        "feedback"
+      ],
+      [
+        "feedback",
+        "attempt2"
+      ],
+      [
+        "evidence",
+        "attempt2"
+      ],
+      [
+        "attempt2",
+        "official"
+      ]
+    ],
+    "facts": {
+      "base_tests": "9 failed, 92 passed, 8 skipped",
+      "attempts": 2,
+      "round1_patch_bytes": 0,
+      "round2_patch_bytes": 1759,
+      "supplemental_retrieval": false,
+      "official_f2p": "7/7",
+      "official_p2p_ran": 89,
+      "official_p2p_regressions": 0
+    }
+  }
+}

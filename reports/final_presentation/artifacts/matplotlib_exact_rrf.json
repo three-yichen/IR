@@ -1,0 +1,336 @@
+{
+  "audit_kind": "frozen pure retrieval replay",
+  "dense_status": null,
+  "rows": [
+    {
+      "rank": 1,
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:RendererCairo.draw_text",
+      "qualified_name": "RendererCairo.draw_text",
+      "path": "lib/matplotlib/backends/backend_cairo.py",
+      "historical_final_score": 0.00989787,
+      "base_rrf": 0.009584572104246285,
+      "agreement_actual": 5,
+      "computed_final_score": 0.009983929275256547,
+      "delta": 8.60592752565479e-05,
+      "components": {
+        "bm25": {
+          "rank": 4,
+          "rrf_addend": 0.0046875
+        },
+        "dense": {
+          "rank": 3004,
+          "rrf_addend": 8.159268929503917e-05
+        },
+        "symbol": {
+          "rank": 5,
+          "rrf_addend": 0.003076923076923077
+        },
+        "path": {
+          "rank": 514,
+          "rrf_addend": 0.00017421602787456446
+        },
+        "graph": {
+          "rank": 4,
+          "rrf_addend": 0.0015625
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:GraphicsContextCairo.set_antialiased",
+      "qualified_name": "GraphicsContextCairo.set_antialiased",
+      "path": "lib/matplotlib/backends/backend_cairo.py",
+      "historical_final_score": 0.00871297,
+      "base_rrf": 0.008437710371188876,
+      "agreement_actual": 5,
+      "computed_final_score": 0.008789281636655079,
+      "delta": 7.63116366550784e-05,
+      "components": {
+        "bm25": {
+          "rank": 1,
+          "rrf_addend": 0.0049180327868852455
+        },
+        "dense": {
+          "rank": 2948,
+          "rrf_addend": 8.311170212765957e-05
+        },
+        "symbol": {
+          "rank": 3,
+          "rrf_addend": 0.0031746031746031746
+        },
+        "path": {
+          "rank": 523,
+          "rrf_addend": 0.00017152658662092626
+        },
+        "graph": {
+          "rank": 1068,
+          "rrf_addend": 8.865248226950355e-05
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/textpath.py:TextPath.__init__",
+      "qualified_name": "TextPath.__init__",
+      "path": "lib/matplotlib/textpath.py",
+      "historical_final_score": 0.0079503,
+      "base_rrf": 0.0076938348947413575,
+      "agreement_actual": 4,
+      "computed_final_score": 0.007950296057899403,
+      "delta": -3.94210059734279e-09,
+      "components": {
+        "bm25": {
+          "rank": 7,
+          "rrf_addend": 0.004477611940298508
+        },
+        "dense": {
+          "rank": 513,
+          "rrf_addend": 0.0004363001745200698
+        },
+        "symbol": {
+          "rank": 88,
+          "rrf_addend": 0.0013513513513513514
+        },
+        "path": {
+          "rank": null,
+          "rrf_addend": 0.0
+        },
+        "graph": {
+          "rank": 10,
+          "rrf_addend": 0.0014285714285714286
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/legend.py:Legend.__init__",
+      "qualified_name": "Legend.__init__",
+      "path": "lib/matplotlib/legend.py",
+      "historical_final_score": 0.00770952,
+      "base_rrf": 0.007460825784671452,
+      "agreement_actual": 4,
+      "computed_final_score": 0.007709519977493835,
+      "delta": -2.2506165334168493e-11,
+      "components": {
+        "bm25": {
+          "rank": 33,
+          "rrf_addend": 0.0032258064516129032
+        },
+        "dense": {
+          "rank": 3990,
+          "rrf_addend": 6.17283950617284e-05
+        },
+        "symbol": {
+          "rank": 14,
+          "rrf_addend": 0.002702702702702703
+        },
+        "path": {
+          "rank": null,
+          "rrf_addend": 0.0
+        },
+        "graph": {
+          "rank": 8,
+          "rrf_addend": 0.0014705882352941176
+        }
+      }
+    },
+    {
+      "rank": 5,
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backend_bases.py:GraphicsContextBase.set_antialiased",
+      "qualified_name": "GraphicsContextBase.set_antialiased",
+      "path": "lib/matplotlib/backend_bases.py",
+      "historical_final_score": 0.00759357,
+      "base_rrf": 0.0073361008399875265,
+      "agreement_actual": 5,
+      "computed_final_score": 0.007641771708320341,
+      "delta": 4.820170832034107e-05,
+      "components": {
+        "bm25": {
+          "rank": 3,
+          "rrf_addend": 0.0047619047619047615
+        },
+        "dense": {
+          "rank": 3226,
+          "rrf_addend": 7.608034083992696e-05
+        },
+        "symbol": {
+          "rank": 42,
+          "rrf_addend": 0.00196078431372549
+        },
+        "path": {
+          "rank": 165,
+          "rrf_addend": 0.00044444444444444447
+        },
+        "graph": {
+          "rank": 1091,
+          "rrf_addend": 8.688097306689836e-05
+        }
+      }
+    },
+    {
+      "rank": 6,
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/text.py:Text._preprocess_math",
+      "qualified_name": "Text._preprocess_math",
+      "path": "lib/matplotlib/text.py",
+      "historical_final_score": 0.00673319,
+      "base_rrf": 0.0065182205174126855,
+      "agreement_actual": 5,
+      "computed_final_score": 0.006789813038971548,
+      "delta": 5.662303897154778e-05,
+      "components": {
+        "bm25": {
+          "rank": 14,
+          "rrf_addend": 0.004054054054054054
+        },
+        "dense": {
+          "rank": 84,
+          "rrf_addend": 0.001736111111111111
+        },
+        "symbol": {
+          "rank": 269,
+          "rrf_addend": 0.0006079027355623101
+        },
+        "path": {
+          "rank": 1183,
+          "rrf_addend": 8.045052292839905e-05
+        },
+        "graph": {
+          "rank": 2488,
+          "rrf_addend": 3.924646781789639e-05
+        }
+      }
+    },
+    {
+      "rank": 7,
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/pyplot.py:_get_backend_mod",
+      "qualified_name": "_get_backend_mod",
+      "path": "lib/matplotlib/pyplot.py",
+      "historical_final_score": 0.00672255,
+      "base_rrf": 0.00650569653543108,
+      "agreement_actual": 4,
+      "computed_final_score": 0.006722553086612117,
+      "delta": 3.0866121169398353e-09,
+      "components": {
+        "bm25": {
+          "rank": 2,
+          "rrf_addend": 0.004838709677419355
+        },
+        "dense": {
+          "rank": 5153,
+          "rrf_addend": 4.79570305006714e-05
+        },
+        "symbol": {
+          "rank": 142,
+          "rrf_addend": 0.0009900990099009901
+        },
+        "path": {
+          "rank": null,
+          "rrf_addend": 0.0
+        },
+        "graph": {
+          "rank": 99,
+          "rrf_addend": 0.000628930817610063
+        }
+      }
+    },
+    {
+      "rank": 8,
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/backend_cairo.py:RendererCairo.get_text_width_height_descent",
+      "qualified_name": "RendererCairo.get_text_width_height_descent",
+      "path": "lib/matplotlib/backends/backend_cairo.py",
+      "historical_final_score": 0.00659088,
+      "base_rrf": 0.006384199931430384,
+      "agreement_actual": 5,
+      "computed_final_score": 0.006650208261906651,
+      "delta": 5.9328261906650866e-05,
+      "components": {
+        "bm25": {
+          "rank": 152,
+          "rrf_addend": 0.0014150943396226414
+        },
+        "dense": {
+          "rank": 3001,
+          "rrf_addend": 8.167265599477295e-05
+        },
+        "symbol": {
+          "rank": 4,
+          "rrf_addend": 0.003125
+        },
+        "path": {
+          "rank": 517,
+          "rrf_addend": 0.0001733102253032929
+        },
+        "graph": {
+          "rank": 3,
+          "rrf_addend": 0.0015873015873015873
+        }
+      }
+    },
+    {
+      "rank": 9,
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/pyplot.py:switch_backend",
+      "qualified_name": "switch_backend",
+      "path": "lib/matplotlib/pyplot.py",
+      "historical_final_score": 0.00649611,
+      "base_rrf": 0.006286554793265053,
+      "agreement_actual": 4,
+      "computed_final_score": 0.006496106619707222,
+      "delta": -3.3802927783266323e-09,
+      "components": {
+        "bm25": {
+          "rank": 9,
+          "rrf_addend": 0.004347826086956522
+        },
+        "dense": {
+          "rank": 5554,
+          "rrf_addend": 4.453152832205201e-05
+        },
+        "symbol": {
+          "rank": 651,
+          "rrf_addend": 0.00028129395218002813
+        },
+        "path": {
+          "rank": null,
+          "rrf_addend": 0.0
+        },
+        "graph": {
+          "rank": 2,
+          "rrf_addend": 0.0016129032258064516
+        }
+      }
+    },
+    {
+      "rank": 10,
+      "function_id": "matplotlib/matplotlib@26224d96066b5c60882296c551f54ca7732c0af0:lib/matplotlib/backends/_backend_pdf_ps.py:RendererPDFPSBase.get_text_width_height_descent",
+      "qualified_name": "RendererPDFPSBase.get_text_width_height_descent",
+      "path": "lib/matplotlib/backends/_backend_pdf_ps.py",
+      "historical_final_score": 0.00639961,
+      "base_rrf": 0.0062030938998756235,
+      "agreement_actual": 5,
+      "computed_final_score": 0.006461556145703775,
+      "delta": 6.194614570377479e-05,
+      "components": {
+        "bm25": {
+          "rank": 169,
+          "rrf_addend": 0.0013100436681222707
+        },
+        "dense": {
+          "rank": 573,
+          "rrf_addend": 0.00039494470774091627
+        },
+        "symbol": {
+          "rank": 12,
+          "rrf_addend": 0.002777777777777778
+        },
+        "path": {
+          "rank": 385,
+          "rrf_addend": 0.00022471910112359551
+        },
+        "graph": {
+          "rank": 7,
+          "rrf_addend": 0.0014925373134328358
+        }
+      }
+    }
+  ]
+}

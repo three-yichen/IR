@@ -1,0 +1,4305 @@
+{
+  "status": "reproduction_using_frozen_source_and_existing_index",
+  "index_id": "abbcdfeba7af842f-commit-33317b4846f1ac85",
+  "commit": "33317b4846f1ac854bf8298dc7083311945a0b7d",
+  "n_files": 21,
+  "n_functions": 89,
+  "model": "/home/three/ir-work/models/SweRankEmbed-Small",
+  "queries": {
+    "Q1": {
+      "query": "OrderService.cancel raises InvalidTransition.",
+      "features": {
+        "chars": 45,
+        "words": 3,
+        "backticked_spans": 0,
+        "backticked_identifiers": 0,
+        "code_identifiers": 0,
+        "mentioned_paths": [],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 0,
+        "exact_anchors": 0,
+        "anchor_density": 0.0
+      },
+      "routing": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=0, words=3)",
+        "version": "route-v2"
+      },
+      "weights": {
+        "bm25": 0.3,
+        "dense": 0.25,
+        "symbol": 0.2,
+        "path": 0.1,
+        "graph": 0.1,
+        "test": 0.02,
+        "rerank": 0.05,
+        "rrf_k": 60,
+        "file_candidates": 50,
+        "function_candidates": 20,
+        "dense_files": 12,
+        "dense_functions_per_file": 12,
+        "dense_function_limit": 96,
+        "test_candidates": 3,
+        "graph_hops": 1
+      },
+      "file_top10": [
+        {
+          "rank": 1,
+          "path": "src/orderflow/services/order_service.py",
+          "score": 0.01621399,
+          "bm25_rank": 3,
+          "dense_rank": 3
+        },
+        {
+          "rank": 2,
+          "path": "src/orderflow/services/shipping_service.py",
+          "score": 0.01479996,
+          "bm25_rank": 4,
+          "dense_rank": 5
+        },
+        {
+          "rank": 3,
+          "path": "src/orderflow/domain/enums.py",
+          "score": 0.0137116,
+          "bm25_rank": 7,
+          "dense_rank": 15
+        },
+        {
+          "rank": 4,
+          "path": "src/orderflow/api/handlers.py",
+          "score": 0.01331492,
+          "bm25_rank": 6,
+          "dense_rank": 9
+        },
+        {
+          "rank": 5,
+          "path": "src/orderflow/services/payment_service.py",
+          "score": 0.01289382,
+          "bm25_rank": 11,
+          "dense_rank": 7
+        },
+        {
+          "rank": 6,
+          "path": "src/orderflow/services/inventory_service.py",
+          "score": 0.01203528,
+          "bm25_rank": 10,
+          "dense_rank": 8
+        },
+        {
+          "rank": 7,
+          "path": "src/orderflow/repositories/order_repository.py",
+          "score": 0.01138669,
+          "bm25_rank": 14,
+          "dense_rank": 13
+        },
+        {
+          "rank": 8,
+          "path": "tests/test_cancellation.py",
+          "score": 0.00942623,
+          "bm25_rank": 1,
+          "dense_rank": 1
+        },
+        {
+          "rank": 9,
+          "path": "tests/test_orderflow.py",
+          "score": 0.00927419,
+          "bm25_rank": 2,
+          "dense_rank": 2
+        },
+        {
+          "rank": 10,
+          "path": "tests/test_partial_shipping.py",
+          "score": 0.00890625,
+          "bm25_rank": 5,
+          "dense_rank": 4
+        }
+      ],
+      "signal_top10": {
+        "bm25": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 9.8805040268
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/enums.py:InvalidTransition",
+            "path": "src/orderflow/domain/enums.py",
+            "function": "InvalidTransition",
+            "score": 8.7441283587
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService",
+            "score": 7.1672912377
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.ship",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.ship",
+            "score": 6.8947185518
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.dispatch",
+            "score": 6.610471874
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.pay",
+            "score": 6.3388940424
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.cancel",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.cancel",
+            "score": 6.0139323141
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService",
+            "score": 5.3681491421
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler",
+            "score": 4.3646381484
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.__init__",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.__init__",
+            "score": 2.3969848517
+          }
+        ],
+        "dense": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 0.5927535892
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.pay",
+            "score": 0.4554467499
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/enums.py:InvalidTransition",
+            "path": "src/orderflow/domain/enums.py",
+            "function": "InvalidTransition",
+            "score": 0.3960254192
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService",
+            "score": 0.3907878399
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.ship",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.ship",
+            "score": 0.3788796961
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.dispatch",
+            "score": 0.3688299954
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler",
+            "score": 0.3441904783
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/payment_service.py:PaymentService",
+            "path": "src/orderflow/services/payment_service.py",
+            "function": "PaymentService",
+            "score": 0.3230041265
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/payment_service.py:PaymentService.pay",
+            "path": "src/orderflow/services/payment_service.py",
+            "function": "PaymentService.pay",
+            "score": 0.3227747679
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.cancel",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.cancel",
+            "score": 0.3164676428
+          }
+        ],
+        "symbol": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 15.0
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.dispatch",
+            "score": 12.0
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.pay",
+            "score": 12.0
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.cancel",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.cancel",
+            "score": 8.0
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.create_order",
+            "score": 8.0
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.ship",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.ship",
+            "score": 7.0
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/enums.py:InvalidTransition",
+            "path": "src/orderflow/domain/enums.py",
+            "function": "InvalidTransition",
+            "score": 6.0
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService",
+            "score": 6.0
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.__init__",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.__init__",
+            "score": 6.0
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.create",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.create",
+            "score": 5.0
+          }
+        ],
+        "path": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository",
+            "score": 5.0
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository.__init__",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository.__init__",
+            "score": 5.0
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository.save",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository.save",
+            "score": 5.0
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository.get",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository.get",
+            "score": 5.0
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository.list",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository.list",
+            "score": 5.0
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository._flush",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository._flush",
+            "score": 5.0
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService",
+            "score": 5.0
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.__init__",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.__init__",
+            "score": 5.0
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.reserve_for",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.reserve_for",
+            "score": 5.0
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.release_reservation",
+            "score": 5.0
+          }
+        ],
+        "graph": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 26.0
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.ship",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.ship",
+            "score": 24.0
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.pay",
+            "score": 23.0
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.create_order",
+            "score": 20.25
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.dispatch",
+            "score": 16.75
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.create",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.create",
+            "score": 5.25
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.outstanding_quantities",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.outstanding_quantities",
+            "score": 4.5
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.shipped_quantities",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.shipped_quantities",
+            "score": 4.5
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/enums.py:InvalidTransition",
+            "path": "src/orderflow/domain/enums.py",
+            "function": "InvalidTransition",
+            "score": 4.0
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/models.py:OrderEvent",
+            "path": "src/orderflow/domain/models.py",
+            "function": "OrderEvent",
+            "score": 4.0
+          }
+        ],
+        "test": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.dispatch",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.dispatch",
+            "score": 0.2511655012
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.pay",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.pay",
+            "score": 0.2511655012
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.create_order",
+            "score": 0.2511655012
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.dispatch",
+            "score": 0.2511655012
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.pay",
+            "score": 0.2511655012
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/payment_service.py:PaymentService.pay",
+            "path": "src/orderflow/services/payment_service.py",
+            "function": "PaymentService.pay",
+            "score": 0.2511655012
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.cancel",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.cancel",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 0.1742424242
+          }
+        ]
+      },
+      "final_top10": [
+        {
+          "rank": 1,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService.cancel",
+          "lines": [
+            48,
+            58
+          ],
+          "raw_scores": {
+            "bm25": 9.880504,
+            "dense": 0.592754,
+            "symbol": 15.0,
+            "path": 0.0,
+            "test": 0.174242,
+            "graph": 26.0
+          },
+          "ranks": {
+            "bm25": 1,
+            "dense": 1,
+            "symbol": 1,
+            "graph": 1,
+            "test": 8,
+            "path": 17
+          },
+          "rrf_contributions": {
+            "bm25": 0.004918032787,
+            "dense": 0.004098360656,
+            "symbol": 0.003278688525,
+            "graph": 0.001639344262,
+            "test": 0.000294117647,
+            "path": 0.001298701299
+          },
+          "base_rrf": 0.015527245175,
+          "agreement_count_current_source": 5,
+          "rerank_factor": 1.0416666667,
+          "coarse_file_rank": 1,
+          "coarse_factor": 1.0024590164,
+          "computed_final": 0.0162139864,
+          "reported_final": 0.01621399,
+          "difference": 3.6e-09,
+          "relations": [
+            "calls get",
+            "calls release_reservation",
+            "calls save",
+            "calls append",
+            "calls is_cancellable",
+            "calls InvalidTransition",
+            "calls refund",
+            "calls OrderEvent"
+          ]
+        },
+        {
+          "rank": 2,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService.pay",
+          "lines": [
+            38,
+            46
+          ],
+          "raw_scores": {
+            "bm25": 6.338894,
+            "dense": 0.455447,
+            "symbol": 12.0,
+            "path": 0.0,
+            "test": 0.251166,
+            "graph": 23.0
+          },
+          "ranks": {
+            "bm25": 6,
+            "dense": 2,
+            "symbol": 3,
+            "graph": 3,
+            "test": 5,
+            "path": 16
+          },
+          "rrf_contributions": {
+            "bm25": 0.004545454545,
+            "dense": 0.004032258065,
+            "symbol": 0.003174603175,
+            "graph": 0.001587301587,
+            "test": 0.000307692308,
+            "path": 0.001315789474
+          },
+          "base_rrf": 0.014963099153,
+          "agreement_count_current_source": 5,
+          "rerank_factor": 1.0416666667,
+          "coarse_file_rank": 1,
+          "coarse_factor": 1.0024590164,
+          "computed_final": 0.0156248892,
+          "reported_final": 0.01562489,
+          "difference": 8e-10,
+          "relations": [
+            "calls get",
+            "calls pay",
+            "calls save",
+            "calls append",
+            "calls InvalidTransition",
+            "calls OrderEvent"
+          ]
+        },
+        {
+          "rank": 3,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService.dispatch",
+          "lines": [
+            60,
+            67
+          ],
+          "raw_scores": {
+            "bm25": 6.610472,
+            "dense": 0.36883,
+            "symbol": 12.0,
+            "path": 0.0,
+            "test": 0.251166,
+            "graph": 16.75
+          },
+          "ranks": {
+            "bm25": 5,
+            "dense": 6,
+            "symbol": 2,
+            "graph": 5,
+            "test": 4,
+            "path": 18
+          },
+          "rrf_contributions": {
+            "bm25": 0.004615384615,
+            "dense": 0.003787878788,
+            "symbol": 0.003225806452,
+            "graph": 0.001538461538,
+            "test": 0.0003125,
+            "path": 0.001282051282
+          },
+          "base_rrf": 0.014762082675,
+          "agreement_count_current_source": 5,
+          "rerank_factor": 1.0416666667,
+          "coarse_file_rank": 1,
+          "coarse_factor": 1.0024590164,
+          "computed_final": 0.0154149822,
+          "reported_final": 0.01541498,
+          "difference": -2.2e-09,
+          "relations": [
+            "calls ship",
+            "calls append",
+            "calls InvalidTransition",
+            "calls OrderEvent"
+          ]
+        },
+        {
+          "rank": 4,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.ship",
+          "path": "src/orderflow/services/shipping_service.py",
+          "function": "ShippingService.ship",
+          "lines": [
+            19,
+            47
+          ],
+          "raw_scores": {
+            "bm25": 6.894719,
+            "dense": 0.37888,
+            "symbol": 7.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 24.0
+          },
+          "ranks": {
+            "bm25": 4,
+            "dense": 5,
+            "symbol": 6,
+            "graph": 2,
+            "test": null,
+            "path": 30
+          },
+          "rrf_contributions": {
+            "bm25": 0.0046875,
+            "dense": 0.003846153846,
+            "symbol": 0.00303030303,
+            "graph": 0.001612903226,
+            "test": 0.0,
+            "path": 0.001111111111
+          },
+          "base_rrf": 0.014287971213,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 2,
+          "coarse_factor": 1.0024193548,
+          "computed_final": 0.0147999568,
+          "reported_final": 0.01479996,
+          "difference": 3.2e-09,
+          "relations": [
+            "calls get",
+            "calls outstanding_quantities",
+            "calls items",
+            "calls commit_selection",
+            "calls Shipment",
+            "calls append",
+            "calls save",
+            "calls InvalidTransition"
+          ]
+        },
+        {
+          "rank": 5,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService",
+          "lines": [
+            15,
+            67
+          ],
+          "raw_scores": {
+            "bm25": 7.167291,
+            "dense": 0.297991,
+            "symbol": 6.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 1.25
+          },
+          "ranks": {
+            "bm25": 3,
+            "dense": 13,
+            "symbol": 8,
+            "graph": 22,
+            "test": null,
+            "path": 13
+          },
+          "rrf_contributions": {
+            "bm25": 0.004761904762,
+            "dense": 0.003424657534,
+            "symbol": 0.002941176471,
+            "graph": 0.001219512195,
+            "test": 0.0,
+            "path": 0.001369863014
+          },
+          "base_rrf": 0.013717113976,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 1,
+          "coarse_factor": 1.0024590164,
+          "computed_final": 0.0142092061,
+          "reported_final": 0.01420921,
+          "difference": 3.9e-09,
+          "relations": []
+        },
+        {
+          "rank": 6,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/enums.py:InvalidTransition",
+          "path": "src/orderflow/domain/enums.py",
+          "function": "InvalidTransition",
+          "lines": [
+            34,
+            35
+          ],
+          "raw_scores": {
+            "bm25": 8.744128,
+            "dense": 0.396025,
+            "symbol": 6.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 4.0
+          },
+          "ranks": {
+            "bm25": 2,
+            "dense": 3,
+            "symbol": 7,
+            "graph": 9,
+            "test": null,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.004838709677,
+            "dense": 0.003968253968,
+            "symbol": 0.002985074627,
+            "graph": 0.001449275362,
+            "test": 0.0,
+            "path": 0.0
+          },
+          "base_rrf": 0.013241313635,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 11,
+          "coarse_factor": 1.0021126761,
+          "computed_final": 0.0137115978,
+          "reported_final": 0.0137116,
+          "difference": 2.2e-09,
+          "relations": []
+        },
+        {
+          "rank": 7,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService.create_order",
+          "lines": [
+            29,
+            36
+          ],
+          "raw_scores": {
+            "bm25": 2.068063,
+            "dense": 0.242709,
+            "symbol": 8.0,
+            "path": 0.0,
+            "test": 0.251166,
+            "graph": 20.25
+          },
+          "ranks": {
+            "bm25": 18,
+            "dense": 25,
+            "symbol": 5,
+            "graph": 4,
+            "test": 3,
+            "path": 15
+          },
+          "rrf_contributions": {
+            "bm25": 0.003846153846,
+            "dense": 0.002941176471,
+            "symbol": 0.003076923077,
+            "graph": 0.0015625,
+            "test": 0.000317460317,
+            "path": 0.001333333333
+          },
+          "base_rrf": 0.013077547044,
+          "agreement_count_current_source": 5,
+          "rerank_factor": 1.0416666667,
+          "coarse_file_rank": 1,
+          "coarse_factor": 1.0024590164,
+          "computed_final": 0.0136559427,
+          "reported_final": 0.01365594,
+          "difference": -2.7e-09,
+          "relations": [
+            "calls Order",
+            "calls reserve_for",
+            "calls save",
+            "calls append",
+            "calls ValueError",
+            "calls OrderEvent",
+            "calls uuid4"
+          ]
+        },
+        {
+          "rank": 8,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.__init__",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService.__init__",
+          "lines": [
+            16,
+            27
+          ],
+          "raw_scores": {
+            "bm25": 2.396985,
+            "dense": 0.269637,
+            "symbol": 6.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 1.25
+          },
+          "ranks": {
+            "bm25": 10,
+            "dense": 19,
+            "symbol": 9,
+            "graph": 23,
+            "test": null,
+            "path": 14
+          },
+          "rrf_contributions": {
+            "bm25": 0.004285714286,
+            "dense": 0.003164556962,
+            "symbol": 0.002898550725,
+            "graph": 0.001204819277,
+            "test": 0.0,
+            "path": 0.001351351351
+          },
+          "base_rrf": 0.012904992601,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 1,
+          "coarse_factor": 1.0024590164,
+          "computed_final": 0.0133679504,
+          "reported_final": 0.01336795,
+          "difference": -4e-10,
+          "relations": []
+        },
+        {
+          "rank": 9,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.cancel",
+          "path": "src/orderflow/api/handlers.py",
+          "function": "OrderHandler.cancel",
+          "lines": [
+            42,
+            43
+          ],
+          "raw_scores": {
+            "bm25": 6.013932,
+            "dense": 0.316468,
+            "symbol": 8.0,
+            "path": 0.0,
+            "test": 0.174242,
+            "graph": 2.25
+          },
+          "ranks": {
+            "bm25": 7,
+            "dense": 10,
+            "symbol": 4,
+            "graph": 18,
+            "test": 7,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.00447761194,
+            "dense": 0.003571428571,
+            "symbol": 0.003125,
+            "graph": 0.001282051282,
+            "test": 0.000298507463,
+            "path": 0.0
+          },
+          "base_rrf": 0.012754599256,
+          "agreement_count_current_source": 5,
+          "rerank_factor": 1.0416666667,
+          "coarse_file_rank": 9,
+          "coarse_factor": 1.002173913,
+          "computed_final": 0.0133149236,
+          "reported_final": 0.01331492,
+          "difference": -3.6e-09,
+          "relations": [
+            "calls cancel"
+          ]
+        },
+        {
+          "rank": 10,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/payment_service.py:PaymentService.pay",
+          "path": "src/orderflow/services/payment_service.py",
+          "function": "PaymentService.pay",
+          "lines": [
+            38,
+            39
+          ],
+          "raw_scores": {
+            "bm25": 2.304053,
+            "dense": 0.322775,
+            "symbol": 3.0,
+            "path": 0.0,
+            "test": 0.251166,
+            "graph": 1.0
+          },
+          "ranks": {
+            "bm25": 12,
+            "dense": 9,
+            "symbol": 38,
+            "graph": 35,
+            "test": 6,
+            "path": 26
+          },
+          "rrf_contributions": {
+            "bm25": 0.004166666667,
+            "dense": 0.003623188406,
+            "symbol": 0.002040816327,
+            "graph": 0.001052631579,
+            "test": 0.000303030303,
+            "path": 0.001162790698
+          },
+          "base_rrf": 0.012349123979,
+          "agreement_count_current_source": 5,
+          "rerank_factor": 1.0416666667,
+          "coarse_file_rank": 4,
+          "coarse_factor": 1.00234375,
+          "computed_final": 0.01289382,
+          "reported_final": 0.01289382,
+          "difference": -0.0,
+          "relations": [
+            "calls capture"
+          ]
+        }
+      ],
+      "program_vs_manual_max_abs_error": 3.9e-09,
+      "search_matches_hybrid_rank": true
+    },
+    "Q2": {
+      "query": "Inventory is incorrectly restored after cancellation.",
+      "features": {
+        "chars": 53,
+        "words": 6,
+        "backticked_spans": 0,
+        "backticked_identifiers": 0,
+        "code_identifiers": 0,
+        "mentioned_paths": [],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 0,
+        "exact_anchors": 0,
+        "anchor_density": 0.0
+      },
+      "routing": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=0, words=6)",
+        "version": "route-v2"
+      },
+      "weights": {
+        "bm25": 0.3,
+        "dense": 0.25,
+        "symbol": 0.2,
+        "path": 0.1,
+        "graph": 0.1,
+        "test": 0.02,
+        "rerank": 0.05,
+        "rrf_k": 60,
+        "file_candidates": 50,
+        "function_candidates": 20,
+        "dense_files": 12,
+        "dense_functions_per_file": 12,
+        "dense_function_limit": 96,
+        "test_candidates": 3,
+        "graph_hops": 1
+      },
+      "file_top10": [
+        {
+          "rank": 1,
+          "path": "src/orderflow/services/inventory_service.py",
+          "score": 0.01520286,
+          "bm25_rank": 7,
+          "dense_rank": 2
+        },
+        {
+          "rank": 2,
+          "path": "src/orderflow/services/order_service.py",
+          "score": 0.01335751,
+          "bm25_rank": 2,
+          "dense_rank": 8
+        },
+        {
+          "rank": 3,
+          "path": "tests/test_cancellation.py",
+          "score": 0.01103913,
+          "bm25_rank": 1,
+          "dense_rank": 1
+        },
+        {
+          "rank": 4,
+          "path": "src/orderflow/services/stock.py",
+          "score": 0.01018224,
+          "bm25_rank": 4,
+          "dense_rank": 3
+        },
+        {
+          "rank": 5,
+          "path": "src/orderflow/services/shipping_service.py",
+          "score": 0.00910118,
+          "bm25_rank": 8,
+          "dense_rank": 9
+        },
+        {
+          "rank": 6,
+          "path": "tests/conftest.py",
+          "score": 0.00873134,
+          "bm25_rank": 5,
+          "dense_rank": 7
+        },
+        {
+          "rank": 7,
+          "path": "README.md",
+          "score": 0.00871212,
+          "bm25_rank": 6,
+          "dense_rank": 6
+        },
+        {
+          "rank": 8,
+          "path": "src/orderflow/__init__.py",
+          "score": 0.00867986,
+          "bm25_rank": 3,
+          "dense_rank": 11
+        },
+        {
+          "rank": 9,
+          "path": "src/orderflow/domain/models.py",
+          "score": 0.00821429,
+          "bm25_rank": 10,
+          "dense_rank": 10
+        },
+        {
+          "rank": 10,
+          "path": "tests/test_partial_shipping.py",
+          "score": 0.0079186,
+          "bm25_rank": 21,
+          "dense_rank": 4
+        }
+      ],
+      "signal_top10": {
+        "bm25": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.return_committed",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.return_committed",
+            "score": 4.6600379027
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.__init__",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.__init__",
+            "score": 3.0414071074
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.__init__",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.__init__",
+            "score": 2.912657916
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.__init__",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.__init__",
+            "score": 2.7495622997
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.available",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.available",
+            "score": 2.7161645843
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.reserve_for",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.reserve_for",
+            "score": 2.65174543
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.release_reservation",
+            "score": 2.6054012904
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.commit_selection",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.commit_selection",
+            "score": 2.5903111363
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService",
+            "score": 2.5695940507
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService",
+            "score": 2.0913833215
+          }
+        ],
+        "dense": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService",
+            "score": 0.3687802851
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.release_reservation",
+            "score": 0.3055263758
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.reserve_for",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.reserve_for",
+            "score": 0.3001392186
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.available",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.available",
+            "score": 0.287237972
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 0.2850400805
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.ship",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.ship",
+            "score": 0.2682770789
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.reserve",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.reserve",
+            "score": 0.2678891718
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.return_committed",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.return_committed",
+            "score": 0.2630288005
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger",
+            "score": 0.2628057003
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.__init__",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.__init__",
+            "score": 0.2470268011
+          }
+        ],
+        "symbol": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/models.py:Order.is_cancellable",
+            "path": "src/orderflow/domain/models.py",
+            "function": "Order.is_cancellable",
+            "score": 3.0
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService",
+            "score": 3.0
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.__init__",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.__init__",
+            "score": 3.0
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.available",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.available",
+            "score": 3.0
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.commit_selection",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.commit_selection",
+            "score": 3.0
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.release_reservation",
+            "score": 3.0
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.reserve_for",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.reserve_for",
+            "score": 3.0
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 2.0
+          }
+        ],
+        "path": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService",
+            "score": 5.0
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.__init__",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.__init__",
+            "score": 5.0
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.reserve_for",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.reserve_for",
+            "score": 5.0
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.release_reservation",
+            "score": 5.0
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.commit_selection",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.commit_selection",
+            "score": 5.0
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.available",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.available",
+            "score": 5.0
+          }
+        ],
+        "graph": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 11.0
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.ship",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.ship",
+            "score": 8.0
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.pay",
+            "score": 6.75
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.dispatch",
+            "score": 4.75
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.create_order",
+            "score": 4.5
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.available",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.available",
+            "score": 3.25
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.commit_selection",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.commit_selection",
+            "score": 3.25
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.release_reservation",
+            "score": 3.25
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.shipped_quantities",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.shipped_quantities",
+            "score": 3.25
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.reserve_for",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.reserve_for",
+            "score": 2.25
+          }
+        ],
+        "test": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.cancel",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.cancel",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.dispatch",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.dispatch",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.pay",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.pay",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.create_order",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.dispatch",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.pay",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/payment_service.py:PaymentService.pay",
+            "path": "src/orderflow/services/payment_service.py",
+            "function": "PaymentService.pay",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository.get",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository.get",
+            "score": 0.0833333333
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.get",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.get",
+            "score": 0.0833333333
+          }
+        ]
+      },
+      "final_top10": [
+        {
+          "rank": 1,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.available",
+          "path": "src/orderflow/services/inventory_service.py",
+          "function": "InventoryService.available",
+          "lines": [
+            25,
+            26
+          ],
+          "raw_scores": {
+            "bm25": 2.716165,
+            "dense": 0.287238,
+            "symbol": 3.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 3.25
+          },
+          "ranks": {
+            "bm25": 5,
+            "dense": 4,
+            "symbol": 4,
+            "graph": 6,
+            "test": null,
+            "path": 6
+          },
+          "rrf_contributions": {
+            "bm25": 0.004615384615,
+            "dense": 0.00390625,
+            "symbol": 0.003125,
+            "graph": 0.001515151515,
+            "test": 0.0,
+            "path": 0.001515151515
+          },
+          "base_rrf": 0.014676937646,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 2,
+          "coarse_factor": 1.0024193548,
+          "computed_final": 0.0152028612,
+          "reported_final": 0.01520286,
+          "difference": -1.2e-09,
+          "relations": [
+            "calls get"
+          ]
+        },
+        {
+          "rank": 2,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+          "path": "src/orderflow/services/inventory_service.py",
+          "function": "InventoryService",
+          "lines": [
+            9,
+            26
+          ],
+          "raw_scores": {
+            "bm25": 2.569594,
+            "dense": 0.36878,
+            "symbol": 3.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 1.25
+          },
+          "ranks": {
+            "bm25": 9,
+            "dense": 1,
+            "symbol": 2,
+            "graph": 18,
+            "test": null,
+            "path": 1
+          },
+          "rrf_contributions": {
+            "bm25": 0.004347826087,
+            "dense": 0.004098360656,
+            "symbol": 0.003225806452,
+            "graph": 0.001282051282,
+            "test": 0.0,
+            "path": 0.001639344262
+          },
+          "base_rrf": 0.014593388739,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 2,
+          "coarse_factor": 1.0024193548,
+          "computed_final": 0.0151163185,
+          "reported_final": 0.01511632,
+          "difference": 1.5e-09,
+          "relations": []
+        },
+        {
+          "rank": 3,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+          "path": "src/orderflow/services/inventory_service.py",
+          "function": "InventoryService.release_reservation",
+          "lines": [
+            17,
+            19
+          ],
+          "raw_scores": {
+            "bm25": 2.605401,
+            "dense": 0.305526,
+            "symbol": 3.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 3.25
+          },
+          "ranks": {
+            "bm25": 7,
+            "dense": 2,
+            "symbol": 6,
+            "graph": 8,
+            "test": null,
+            "path": 4
+          },
+          "rrf_contributions": {
+            "bm25": 0.00447761194,
+            "dense": 0.004032258065,
+            "symbol": 0.00303030303,
+            "graph": 0.001470588235,
+            "test": 0.0,
+            "path": 0.0015625
+          },
+          "base_rrf": 0.01457326127,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 2,
+          "coarse_factor": 1.0024193548,
+          "computed_final": 0.0150954698,
+          "reported_final": 0.01509547,
+          "difference": 2e-10,
+          "relations": [
+            "calls release"
+          ]
+        },
+        {
+          "rank": 4,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.reserve_for",
+          "path": "src/orderflow/services/inventory_service.py",
+          "function": "InventoryService.reserve_for",
+          "lines": [
+            13,
+            15
+          ],
+          "raw_scores": {
+            "bm25": 2.651745,
+            "dense": 0.300139,
+            "symbol": 3.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 2.25
+          },
+          "ranks": {
+            "bm25": 6,
+            "dense": 3,
+            "symbol": 7,
+            "graph": 10,
+            "test": null,
+            "path": 3
+          },
+          "rrf_contributions": {
+            "bm25": 0.004545454545,
+            "dense": 0.003968253968,
+            "symbol": 0.002985074627,
+            "graph": 0.001428571429,
+            "test": 0.0,
+            "path": 0.001587301587
+          },
+          "base_rrf": 0.014514656156,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 2,
+          "coarse_factor": 1.0024193548,
+          "computed_final": 0.0150347647,
+          "reported_final": 0.01503476,
+          "difference": -4.7e-09,
+          "relations": [
+            "calls reserve"
+          ]
+        },
+        {
+          "rank": 5,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.__init__",
+          "path": "src/orderflow/services/inventory_service.py",
+          "function": "InventoryService.__init__",
+          "lines": [
+            10,
+            11
+          ],
+          "raw_scores": {
+            "bm25": 2.749562,
+            "dense": 0.247027,
+            "symbol": 3.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 1.25
+          },
+          "ranks": {
+            "bm25": 4,
+            "dense": 10,
+            "symbol": 3,
+            "graph": 19,
+            "test": null,
+            "path": 2
+          },
+          "rrf_contributions": {
+            "bm25": 0.0046875,
+            "dense": 0.003571428571,
+            "symbol": 0.003174603175,
+            "graph": 0.001265822785,
+            "test": 0.0,
+            "path": 0.001612903226
+          },
+          "base_rrf": 0.014312257757,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 2,
+          "coarse_factor": 1.0024193548,
+          "computed_final": 0.0148251137,
+          "reported_final": 0.01482511,
+          "difference": -3.7e-09,
+          "relations": []
+        },
+        {
+          "rank": 6,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.commit_selection",
+          "path": "src/orderflow/services/inventory_service.py",
+          "function": "InventoryService.commit_selection",
+          "lines": [
+            21,
+            23
+          ],
+          "raw_scores": {
+            "bm25": 2.590311,
+            "dense": 0.242162,
+            "symbol": 3.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 3.25
+          },
+          "ranks": {
+            "bm25": 8,
+            "dense": 11,
+            "symbol": 5,
+            "graph": 7,
+            "test": null,
+            "path": 5
+          },
+          "rrf_contributions": {
+            "bm25": 0.004411764706,
+            "dense": 0.003521126761,
+            "symbol": 0.003076923077,
+            "graph": 0.001492537313,
+            "test": 0.0,
+            "path": 0.001538461538
+          },
+          "base_rrf": 0.014040813395,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 2,
+          "coarse_factor": 1.0024193548,
+          "computed_final": 0.0145439425,
+          "reported_final": 0.01454394,
+          "difference": -2.5e-09,
+          "relations": [
+            "calls items",
+            "calls ship"
+          ]
+        },
+        {
+          "rank": 7,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService.cancel",
+          "lines": [
+            48,
+            58
+          ],
+          "raw_scores": {
+            "bm25": 1.424888,
+            "dense": 0.28504,
+            "symbol": 2.0,
+            "path": 0.0,
+            "test": 0.174242,
+            "graph": 11.0
+          },
+          "ranks": {
+            "bm25": 14,
+            "dense": 5,
+            "symbol": 8,
+            "graph": 1,
+            "test": 4,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.004054054054,
+            "dense": 0.003846153846,
+            "symbol": 0.002941176471,
+            "graph": 0.001639344262,
+            "test": 0.0003125,
+            "path": 0.0
+          },
+          "base_rrf": 0.012793228633,
+          "agreement_count_current_source": 5,
+          "rerank_factor": 1.0416666667,
+          "coarse_file_rank": 4,
+          "coarse_factor": 1.00234375,
+          "computed_final": 0.0133575133,
+          "reported_final": 0.01335751,
+          "difference": -3.3e-09,
+          "relations": [
+            "calls get",
+            "calls release_reservation",
+            "calls save",
+            "calls append",
+            "calls is_cancellable",
+            "calls InvalidTransition",
+            "calls refund",
+            "calls OrderEvent"
+          ]
+        },
+        {
+          "rank": 8,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.return_committed",
+          "path": "src/orderflow/services/stock.py",
+          "function": "StockLedger.return_committed",
+          "lines": [
+            49,
+            55
+          ],
+          "raw_scores": {
+            "bm25": 4.660038,
+            "dense": 0.263029,
+            "symbol": 0.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 2.0
+          },
+          "ranks": {
+            "bm25": 1,
+            "dense": 8,
+            "symbol": null,
+            "graph": 16,
+            "test": null,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.004918032787,
+            "dense": 0.003676470588,
+            "symbol": 0.0,
+            "graph": 0.001315789474,
+            "test": 0.0,
+            "path": 0.0
+          },
+          "base_rrf": 0.009910292849,
+          "agreement_count_current_source": 3,
+          "rerank_factor": 1.025,
+          "coarse_file_rank": 3,
+          "coarse_factor": 1.0023809524,
+          "computed_final": 0.010182236,
+          "reported_final": 0.01018224,
+          "difference": 4e-09,
+          "relations": [
+            "calls max",
+            "calls min"
+          ]
+        },
+        {
+          "rank": 9,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService.create_order",
+          "lines": [
+            29,
+            36
+          ],
+          "raw_scores": {
+            "bm25": 1.491411,
+            "dense": 0.145516,
+            "symbol": 0.0,
+            "path": 0.0,
+            "test": 0.174242,
+            "graph": 4.5
+          },
+          "ranks": {
+            "bm25": 13,
+            "dense": 25,
+            "symbol": null,
+            "graph": 5,
+            "test": 5,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.004109589041,
+            "dense": 0.002941176471,
+            "symbol": 0.0,
+            "graph": 0.001538461538,
+            "test": 0.000307692308,
+            "path": 0.0
+          },
+          "base_rrf": 0.008896919358,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 4,
+          "coarse_factor": 1.00234375,
+          "computed_final": 0.0092150306,
+          "reported_final": 0.00921503,
+          "difference": -6e-10,
+          "relations": [
+            "calls Order",
+            "calls reserve_for",
+            "calls save",
+            "calls append",
+            "calls ValueError",
+            "calls OrderEvent",
+            "calls uuid4"
+          ]
+        },
+        {
+          "rank": 10,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.ship",
+          "path": "src/orderflow/services/shipping_service.py",
+          "function": "ShippingService.ship",
+          "lines": [
+            19,
+            47
+          ],
+          "raw_scores": {
+            "bm25": 0.981048,
+            "dense": 0.183137,
+            "symbol": 0.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 8.0
+          },
+          "ranks": {
+            "bm25": 15,
+            "dense": 17,
+            "symbol": null,
+            "graph": 2,
+            "test": null,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.004,
+            "dense": 0.003246753247,
+            "symbol": 0.0,
+            "graph": 0.001612903226,
+            "test": 0.0,
+            "path": 0.0
+          },
+          "base_rrf": 0.008859656473,
+          "agreement_count_current_source": 3,
+          "rerank_factor": 1.025,
+          "coarse_file_rank": 8,
+          "coarse_factor": 1.0022058824,
+          "computed_final": 0.0091011798,
+          "reported_final": 0.00910118,
+          "difference": 2e-10,
+          "relations": [
+            "calls get",
+            "calls outstanding_quantities",
+            "calls items",
+            "calls commit_selection",
+            "calls Shipment",
+            "calls append",
+            "calls save",
+            "calls InvalidTransition"
+          ]
+        }
+      ],
+      "program_vs_manual_max_abs_error": 4.7e-09,
+      "search_matches_hybrid_rank": true
+    },
+    "Q3": {
+      "query": "Which functions call release_reservation?",
+      "features": {
+        "chars": 41,
+        "words": 4,
+        "backticked_spans": 0,
+        "backticked_identifiers": 0,
+        "code_identifiers": 0,
+        "mentioned_paths": [],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 0,
+        "exact_anchors": 0,
+        "anchor_density": 0.0
+      },
+      "routing": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=0, words=4)",
+        "version": "route-v2"
+      },
+      "weights": {
+        "bm25": 0.3,
+        "dense": 0.25,
+        "symbol": 0.2,
+        "path": 0.1,
+        "graph": 0.1,
+        "test": 0.02,
+        "rerank": 0.05,
+        "rrf_k": 60,
+        "file_candidates": 50,
+        "function_candidates": 20,
+        "dense_files": 12,
+        "dense_functions_per_file": 12,
+        "dense_function_limit": 96,
+        "test_candidates": 3,
+        "graph_hops": 1
+      },
+      "file_top10": [
+        {
+          "rank": 1,
+          "path": "src/orderflow/services/order_service.py",
+          "score": 0.01446067,
+          "bm25_rank": 2,
+          "dense_rank": 13
+        },
+        {
+          "rank": 2,
+          "path": "src/orderflow/services/inventory_service.py",
+          "score": 0.01430567,
+          "bm25_rank": 1,
+          "dense_rank": 1
+        },
+        {
+          "rank": 3,
+          "path": "src/orderflow/services/stock.py",
+          "score": 0.01386505,
+          "bm25_rank": 4,
+          "dense_rank": 8
+        },
+        {
+          "rank": 4,
+          "path": "tests/test_cancellation.py",
+          "score": 0.00912698,
+          "bm25_rank": 3,
+          "dense_rank": 3
+        },
+        {
+          "rank": 5,
+          "path": "README.md",
+          "score": 0.0089565,
+          "bm25_rank": 6,
+          "dense_rank": 2
+        },
+        {
+          "rank": 6,
+          "path": "tests/test_orderflow.py",
+          "score": 0.00884615,
+          "bm25_rank": 5,
+          "dense_rank": 5
+        },
+        {
+          "rank": 7,
+          "path": "src/orderflow/api/__init__.py",
+          "score": 0.00861639,
+          "bm25_rank": 9,
+          "dense_rank": 4
+        },
+        {
+          "rank": 8,
+          "path": "src/orderflow/__init__.py",
+          "score": 0.00825163,
+          "bm25_rank": 8,
+          "dense_rank": 12
+        },
+        {
+          "rank": 9,
+          "path": "pyproject.toml",
+          "score": 0.00822912,
+          "bm25_rank": 7,
+          "dense_rank": 14
+        },
+        {
+          "rank": 10,
+          "path": "src/orderflow/domain/__init__.py",
+          "score": 0.00809859,
+          "bm25_rank": 11,
+          "dense_rank": 11
+        }
+      ],
+      "signal_top10": {
+        "bm25": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.release_reservation",
+            "score": 9.1658080323
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService",
+            "score": 5.0667255852
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 4.4070457253
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.release",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.release",
+            "score": 3.8802205145
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService",
+            "score": 2.0466116181
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger",
+            "score": 1.06750557
+          }
+        ],
+        "dense": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.release_reservation",
+            "score": 0.437130034
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.release",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.release",
+            "score": 0.2687084675
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService",
+            "score": 0.2541458607
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 0.1827474684
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger",
+            "score": 0.1724984497
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.ship",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.ship",
+            "score": 0.1580915153
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.reserve",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.reserve",
+            "score": 0.1517457366
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.reserve_for",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.reserve_for",
+            "score": 0.1395663172
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/enums.py:InvalidTransition",
+            "path": "src/orderflow/domain/enums.py",
+            "function": "InvalidTransition",
+            "score": 0.138543874
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.create_order",
+            "score": 0.1317438632
+          }
+        ],
+        "symbol": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.release_reservation",
+            "score": 8.0
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 4.0
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.release",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.release",
+            "score": 3.0
+          }
+        ],
+        "path": [],
+        "graph": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 9.0
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.pay",
+            "score": 5.5
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.ship",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.ship",
+            "score": 4.0
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.create_order",
+            "score": 3.5
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.dispatch",
+            "score": 3.5
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.release_reservation",
+            "score": 3.0
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.release",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.release",
+            "score": 2.25
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.available",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.available",
+            "score": 1.5
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.get",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.get",
+            "score": 1.5
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.return_committed",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.return_committed",
+            "score": 1.5
+          }
+        ],
+        "test": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.cancel",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.cancel",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository.get",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository.get",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.create_order",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.get",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.get",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.dispatch",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.dispatch",
+            "score": 0.0909090909
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.pay",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.pay",
+            "score": 0.0909090909
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.dispatch",
+            "score": 0.0909090909
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.pay",
+            "score": 0.0909090909
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/payment_service.py:PaymentService.pay",
+            "path": "src/orderflow/services/payment_service.py",
+            "function": "PaymentService.pay",
+            "score": 0.0909090909
+          }
+        ]
+      },
+      "final_top10": [
+        {
+          "rank": 1,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService.cancel",
+          "lines": [
+            48,
+            58
+          ],
+          "raw_scores": {
+            "bm25": 4.407046,
+            "dense": 0.182747,
+            "symbol": 4.0,
+            "path": 0.0,
+            "test": 0.174242,
+            "graph": 9.0
+          },
+          "ranks": {
+            "bm25": 3,
+            "dense": 4,
+            "symbol": 2,
+            "graph": 1,
+            "test": 3,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.004761904762,
+            "dense": 0.00390625,
+            "symbol": 0.003225806452,
+            "graph": 0.001639344262,
+            "test": 0.000317460317,
+            "path": 0.0
+          },
+          "base_rrf": 0.013850765793,
+          "agreement_count_current_source": 5,
+          "rerank_factor": 1.0416666667,
+          "coarse_file_rank": 6,
+          "coarse_factor": 1.0022727273,
+          "computed_final": 0.0144606717,
+          "reported_final": 0.01446067,
+          "difference": -1.7e-09,
+          "relations": [
+            "calls get",
+            "calls release_reservation",
+            "calls save",
+            "calls append",
+            "calls is_cancellable",
+            "calls InvalidTransition",
+            "calls refund",
+            "calls OrderEvent"
+          ]
+        },
+        {
+          "rank": 2,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+          "path": "src/orderflow/services/inventory_service.py",
+          "function": "InventoryService.release_reservation",
+          "lines": [
+            17,
+            19
+          ],
+          "raw_scores": {
+            "bm25": 9.165808,
+            "dense": 0.43713,
+            "symbol": 8.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 3.0
+          },
+          "ranks": {
+            "bm25": 1,
+            "dense": 1,
+            "symbol": 1,
+            "graph": 6,
+            "test": null,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.004918032787,
+            "dense": 0.004098360656,
+            "symbol": 0.003278688525,
+            "graph": 0.001515151515,
+            "test": 0.0,
+            "path": 0.0
+          },
+          "base_rrf": 0.013810233482,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 1,
+          "coarse_factor": 1.0024590164,
+          "computed_final": 0.0143056662,
+          "reported_final": 0.01430567,
+          "difference": 3.8e-09,
+          "relations": [
+            "calls release"
+          ]
+        },
+        {
+          "rank": 3,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.release",
+          "path": "src/orderflow/services/stock.py",
+          "function": "StockLedger.release",
+          "lines": [
+            33,
+            38
+          ],
+          "raw_scores": {
+            "bm25": 3.880221,
+            "dense": 0.268708,
+            "symbol": 3.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 2.25
+          },
+          "ranks": {
+            "bm25": 4,
+            "dense": 2,
+            "symbol": 3,
+            "graph": 7,
+            "test": null,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.0046875,
+            "dense": 0.004032258065,
+            "symbol": 0.003174603175,
+            "graph": 0.001492537313,
+            "test": 0.0,
+            "path": 0.0
+          },
+          "base_rrf": 0.013386898553,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 5,
+          "coarse_factor": 1.0023076923,
+          "computed_final": 0.0138650511,
+          "reported_final": 0.01386505,
+          "difference": -1.1e-09,
+          "relations": [
+            "calls max"
+          ]
+        },
+        {
+          "rank": 4,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+          "path": "src/orderflow/services/inventory_service.py",
+          "function": "InventoryService",
+          "lines": [
+            9,
+            26
+          ],
+          "raw_scores": {
+            "bm25": 5.066726,
+            "dense": 0.254146,
+            "symbol": 0.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 0.25
+          },
+          "ranks": {
+            "bm25": 2,
+            "dense": 3,
+            "symbol": null,
+            "graph": 31,
+            "test": null,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.004838709677,
+            "dense": 0.003968253968,
+            "symbol": 0.0,
+            "graph": 0.001098901099,
+            "test": 0.0,
+            "path": 0.0
+          },
+          "base_rrf": 0.009905864745,
+          "agreement_count_current_source": 3,
+          "rerank_factor": 1.025,
+          "coarse_file_rank": 1,
+          "coarse_factor": 1.0024590164,
+          "computed_final": 0.010178479,
+          "reported_final": 0.01017848,
+          "difference": 1e-09,
+          "relations": []
+        },
+        {
+          "rank": 5,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger",
+          "path": "src/orderflow/services/stock.py",
+          "function": "StockLedger",
+          "lines": [
+            11,
+            66
+          ],
+          "raw_scores": {
+            "bm25": 1.067506,
+            "dense": 0.172498,
+            "symbol": 0.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 0.25
+          },
+          "ranks": {
+            "bm25": 6,
+            "dense": 5,
+            "symbol": null,
+            "graph": 33,
+            "test": null,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.004545454545,
+            "dense": 0.003846153846,
+            "symbol": 0.0,
+            "graph": 0.001075268817,
+            "test": 0.0,
+            "path": 0.0
+          },
+          "base_rrf": 0.009466877209,
+          "agreement_count_current_source": 3,
+          "rerank_factor": 1.025,
+          "coarse_file_rank": 5,
+          "coarse_factor": 1.0023076923,
+          "computed_final": 0.0097259419,
+          "reported_final": 0.00972594,
+          "difference": -1.9e-09,
+          "relations": []
+        },
+        {
+          "rank": 6,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService",
+          "lines": [
+            15,
+            67
+          ],
+          "raw_scores": {
+            "bm25": 2.046612,
+            "dense": 0.101327,
+            "symbol": 0.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 0.25
+          },
+          "ranks": {
+            "bm25": 5,
+            "dense": 14,
+            "symbol": null,
+            "graph": 32,
+            "test": null,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.004615384615,
+            "dense": 0.003378378378,
+            "symbol": 0.0,
+            "graph": 0.001086956522,
+            "test": 0.0,
+            "path": 0.0
+          },
+          "base_rrf": 0.009080719516,
+          "agreement_count_current_source": 3,
+          "rerank_factor": 1.025,
+          "coarse_file_rank": 6,
+          "coarse_factor": 1.0022727273,
+          "computed_final": 0.0093288915,
+          "reported_final": 0.00932889,
+          "difference": -1.5e-09,
+          "relations": []
+        },
+        {
+          "rank": 7,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService.create_order",
+          "lines": [
+            29,
+            36
+          ],
+          "raw_scores": {
+            "bm25": 0.0,
+            "dense": 0.131744,
+            "symbol": 0.0,
+            "path": 0.0,
+            "test": 0.174242,
+            "graph": 3.5
+          },
+          "ranks": {
+            "bm25": null,
+            "dense": 10,
+            "symbol": null,
+            "graph": 4,
+            "test": 4,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.0,
+            "dense": 0.003571428571,
+            "symbol": 0.0,
+            "graph": 0.0015625,
+            "test": 0.0003125,
+            "path": 0.0
+          },
+          "base_rrf": 0.005446428571,
+          "agreement_count_current_source": 3,
+          "rerank_factor": 1.025,
+          "coarse_file_rank": 6,
+          "coarse_factor": 1.0022727273,
+          "computed_final": 0.005595277,
+          "reported_final": 0.00559528,
+          "difference": 3e-09,
+          "relations": [
+            "calls Order",
+            "calls reserve_for",
+            "calls save",
+            "calls append",
+            "calls ValueError",
+            "calls OrderEvent",
+            "calls uuid4"
+          ]
+        },
+        {
+          "rank": 8,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/enums.py:InvalidTransition",
+          "path": "src/orderflow/domain/enums.py",
+          "function": "InvalidTransition",
+          "lines": [
+            34,
+            35
+          ],
+          "raw_scores": {
+            "bm25": 0.0,
+            "dense": 0.138544,
+            "symbol": 0.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 1.0
+          },
+          "ranks": {
+            "bm25": null,
+            "dense": 9,
+            "symbol": null,
+            "graph": 11,
+            "test": null,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.0,
+            "dense": 0.003623188406,
+            "symbol": 0.0,
+            "graph": 0.001408450704,
+            "test": 0.0,
+            "path": 0.0
+          },
+          "base_rrf": 0.00503163911,
+          "agreement_count_current_source": 2,
+          "rerank_factor": 1.0166666667,
+          "coarse_file_rank": 16,
+          "coarse_factor": 1.0019736842,
+          "computed_final": 0.0051255961,
+          "reported_final": 0.0051256,
+          "difference": 3.9e-09,
+          "relations": []
+        },
+        {
+          "rank": 9,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.ship",
+          "path": "src/orderflow/services/stock.py",
+          "function": "StockLedger.ship",
+          "lines": [
+            40,
+            47
+          ],
+          "raw_scores": {
+            "bm25": 0.0,
+            "dense": 0.158092,
+            "symbol": 0.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 0.5
+          },
+          "ranks": {
+            "bm25": null,
+            "dense": 6,
+            "symbol": null,
+            "graph": 29,
+            "test": null,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.0,
+            "dense": 0.003787878788,
+            "symbol": 0.0,
+            "graph": 0.001123595506,
+            "test": 0.0,
+            "path": 0.0
+          },
+          "base_rrf": 0.004911474293,
+          "agreement_count_current_source": 2,
+          "rerank_factor": 1.0166666667,
+          "coarse_file_rank": 5,
+          "coarse_factor": 1.0023076923,
+          "computed_final": 0.0050048553,
+          "reported_final": 0.00500486,
+          "difference": 4.7e-09,
+          "relations": [
+            "calls InsufficientStock"
+          ]
+        },
+        {
+          "rank": 10,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.available",
+          "path": "src/orderflow/services/inventory_service.py",
+          "function": "InventoryService.available",
+          "lines": [
+            25,
+            26
+          ],
+          "raw_scores": {
+            "bm25": 0.0,
+            "dense": 0.105892,
+            "symbol": 0.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 1.5
+          },
+          "ranks": {
+            "bm25": null,
+            "dense": 13,
+            "symbol": null,
+            "graph": 8,
+            "test": null,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.0,
+            "dense": 0.003424657534,
+            "symbol": 0.0,
+            "graph": 0.001470588235,
+            "test": 0.0,
+            "path": 0.0
+          },
+          "base_rrf": 0.00489524577,
+          "agreement_count_current_source": 2,
+          "rerank_factor": 1.0166666667,
+          "coarse_file_rank": 1,
+          "coarse_factor": 1.0024590164,
+          "computed_final": 0.0049890713,
+          "reported_final": 0.00498907,
+          "difference": -1.3e-09,
+          "relations": [
+            "calls get"
+          ]
+        }
+      ],
+      "program_vs_manual_max_abs_error": 4.7e-09,
+      "search_matches_hybrid_rank": true
+    },
+    "Q4": {
+      "query": "When an order is partially shipped and then cancelled, the system incorrectly restores the entire ordered quantity to inventory. For example, a customer orders 10 units and 4 units have already been shipped. Cancelling the order should release only the remaining 6 unshipped units, but the system restores all 10 units. Locate the relevant code responsible for this incorrect inventory behavior.",
+      "features": {
+        "chars": 395,
+        "words": 61,
+        "backticked_spans": 0,
+        "backticked_identifiers": 0,
+        "code_identifiers": 0,
+        "mentioned_paths": [],
+        "error_keywords": 0,
+        "has_traceback": false,
+        "code_fences": 0,
+        "exact_anchors": 0,
+        "anchor_density": 0.0
+      },
+      "routing": {
+        "rule": "R3",
+        "strategy": "hedged-fusion",
+        "w_bm25": 0.5,
+        "w_dense": 0.5,
+        "reason": "mixed or weak evidence, keeping balanced fusion (code_symbols=0, error_keywords=0, words=61)",
+        "version": "route-v2"
+      },
+      "weights": {
+        "bm25": 0.3,
+        "dense": 0.25,
+        "symbol": 0.2,
+        "path": 0.1,
+        "graph": 0.1,
+        "test": 0.02,
+        "rerank": 0.05,
+        "rrf_k": 60,
+        "file_candidates": 50,
+        "function_candidates": 20,
+        "dense_files": 12,
+        "dense_functions_per_file": 12,
+        "dense_function_limit": 96,
+        "test_candidates": 3,
+        "graph_hops": 1
+      },
+      "file_top10": [
+        {
+          "rank": 1,
+          "path": "src/orderflow/services/order_service.py",
+          "score": 0.01545906,
+          "bm25_rank": 4,
+          "dense_rank": 9
+        },
+        {
+          "rank": 2,
+          "path": "src/orderflow/services/inventory_service.py",
+          "score": 0.01475976,
+          "bm25_rank": 7,
+          "dense_rank": 4
+        },
+        {
+          "rank": 3,
+          "path": "src/orderflow/services/shipping_service.py",
+          "score": 0.01264564,
+          "bm25_rank": 2,
+          "dense_rank": 5
+        },
+        {
+          "rank": 4,
+          "path": "src/orderflow/domain/models.py",
+          "score": 0.01226166,
+          "bm25_rank": 3,
+          "dense_rank": 12
+        },
+        {
+          "rank": 5,
+          "path": "src/orderflow/services/stock.py",
+          "score": 0.01178642,
+          "bm25_rank": 13,
+          "dense_rank": 6
+        },
+        {
+          "rank": 6,
+          "path": "src/orderflow/api/handlers.py",
+          "score": 0.0114367,
+          "bm25_rank": 12,
+          "dense_rank": 15
+        },
+        {
+          "rank": 7,
+          "path": "src/orderflow/repositories/order_repository.py",
+          "score": 0.01117057,
+          "bm25_rank": 15,
+          "dense_rank": 16
+        },
+        {
+          "rank": 8,
+          "path": "tests/test_cancellation.py",
+          "score": 0.00942623,
+          "bm25_rank": 1,
+          "dense_rank": 1
+        },
+        {
+          "rank": 9,
+          "path": "tests/test_partial_shipping.py",
+          "score": 0.0089565,
+          "bm25_rank": 6,
+          "dense_rank": 2
+        },
+        {
+          "rank": 10,
+          "path": "tests/test_orderflow.py",
+          "score": 0.00874767,
+          "bm25_rank": 8,
+          "dense_rank": 3
+        }
+      ],
+      "signal_top10": {
+        "bm25": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.ship",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.ship",
+            "score": 16.8930602276
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService",
+            "score": 14.2148296733
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/enums.py:OrderStatus",
+            "path": "src/orderflow/domain/enums.py",
+            "function": "OrderStatus",
+            "score": 13.5023854684
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService",
+            "score": 11.0127172229
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.release_reservation",
+            "score": 9.0258425112
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 8.8094527202
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.release",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.release",
+            "score": 8.6532675625
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.create_order",
+            "score": 7.8592881666
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService",
+            "score": 7.7031009019
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/models.py:Order",
+            "path": "src/orderflow/domain/models.py",
+            "function": "Order",
+            "score": 7.154031837
+          }
+        ],
+        "dense": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService",
+            "score": 0.3928245902
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.ship",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.ship",
+            "score": 0.3727629781
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService",
+            "score": 0.3726478517
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.ship",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.ship",
+            "score": 0.3470903337
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/models.py:Order",
+            "path": "src/orderflow/domain/models.py",
+            "function": "Order",
+            "score": 0.3383150697
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 0.3316884339
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.release_reservation",
+            "score": 0.3311059475
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger",
+            "score": 0.3215833902
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.release",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.release",
+            "score": 0.2987543344
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.shipped_quantities",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.shipped_quantities",
+            "score": 0.293663919
+          }
+        ],
+        "symbol": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/models.py:Order.quantity_for",
+            "path": "src/orderflow/domain/models.py",
+            "function": "Order.quantity_for",
+            "score": 9.0
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 9.0
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.release_reservation",
+            "score": 8.0
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.shipped_quantity",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.shipped_quantity",
+            "score": 8.0
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.create_order",
+            "score": 7.0
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/models.py:Order.is_cancellable",
+            "path": "src/orderflow/domain/models.py",
+            "function": "Order.is_cancellable",
+            "score": 6.0
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.reserve_for",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.reserve_for",
+            "score": 6.0
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.create",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.create",
+            "score": 5.0
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.dispatch",
+            "score": 5.0
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.pay",
+            "score": 5.0
+          }
+        ],
+        "path": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository",
+            "score": 5.0
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository.__init__",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository.__init__",
+            "score": 5.0
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository.save",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository.save",
+            "score": 5.0
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository.get",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository.get",
+            "score": 5.0
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository.list",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository.list",
+            "score": 5.0
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository._flush",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository._flush",
+            "score": 5.0
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService",
+            "score": 5.0
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.__init__",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.__init__",
+            "score": 5.0
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.reserve_for",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.reserve_for",
+            "score": 5.0
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+            "path": "src/orderflow/services/inventory_service.py",
+            "function": "InventoryService.release_reservation",
+            "score": 5.0
+          }
+        ],
+        "graph": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 26.5
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.ship",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.ship",
+            "score": 24.5
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.pay",
+            "score": 23.0
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.create_order",
+            "score": 21.5
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.dispatch",
+            "score": 15.75
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.outstanding_quantities",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.outstanding_quantities",
+            "score": 6.75
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.shipped_quantities",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.shipped_quantities",
+            "score": 6.75
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.shipped_quantity",
+            "path": "src/orderflow/services/shipping_service.py",
+            "function": "ShippingService.shipped_quantity",
+            "score": 5.5
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.create",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.create",
+            "score": 4.75
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/models.py:OrderEvent",
+            "path": "src/orderflow/domain/models.py",
+            "function": "OrderEvent",
+            "score": 4.75
+          }
+        ],
+        "test": [
+          {
+            "rank": 1,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/repositories/order_repository.py:OrderRepository.get",
+            "path": "src/orderflow/repositories/order_repository.py",
+            "function": "OrderRepository.get",
+            "score": 0.2511655012
+          },
+          {
+            "rank": 2,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.create_order",
+            "score": 0.2511655012
+          },
+          {
+            "rank": 3,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.get",
+            "path": "src/orderflow/services/stock.py",
+            "function": "StockLedger.get",
+            "score": 0.2511655012
+          },
+          {
+            "rank": 4,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.cancel",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.cancel",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 5,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.cancel",
+            "score": 0.1742424242
+          },
+          {
+            "rank": 6,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.dispatch",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.dispatch",
+            "score": 0.1678321678
+          },
+          {
+            "rank": 7,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.pay",
+            "path": "src/orderflow/api/handlers.py",
+            "function": "OrderHandler.pay",
+            "score": 0.1678321678
+          },
+          {
+            "rank": 8,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.dispatch",
+            "score": 0.1678321678
+          },
+          {
+            "rank": 9,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+            "path": "src/orderflow/services/order_service.py",
+            "function": "OrderService.pay",
+            "score": 0.1678321678
+          },
+          {
+            "rank": 10,
+            "id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/payment_service.py:PaymentService.pay",
+            "path": "src/orderflow/services/payment_service.py",
+            "function": "PaymentService.pay",
+            "score": 0.1678321678
+          }
+        ]
+      },
+      "final_top10": [
+        {
+          "rank": 1,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService.cancel",
+          "lines": [
+            48,
+            58
+          ],
+          "raw_scores": {
+            "bm25": 8.809453,
+            "dense": 0.331688,
+            "symbol": 9.0,
+            "path": 0.0,
+            "test": 0.174242,
+            "graph": 26.5
+          },
+          "ranks": {
+            "bm25": 6,
+            "dense": 6,
+            "symbol": 2,
+            "graph": 1,
+            "test": 5,
+            "path": 17
+          },
+          "rrf_contributions": {
+            "bm25": 0.004545454545,
+            "dense": 0.003787878788,
+            "symbol": 0.003225806452,
+            "graph": 0.001639344262,
+            "test": 0.000307692308,
+            "path": 0.001298701299
+          },
+          "base_rrf": 0.014804877654,
+          "agreement_count_current_source": 5,
+          "rerank_factor": 1.0416666667,
+          "coarse_file_rank": 2,
+          "coarse_factor": 1.0024193548,
+          "computed_final": 0.0154590582,
+          "reported_final": 0.01545906,
+          "difference": 1.8e-09,
+          "relations": [
+            "calls get",
+            "calls release_reservation",
+            "calls save",
+            "calls append",
+            "calls is_cancellable",
+            "calls InvalidTransition",
+            "calls refund",
+            "calls OrderEvent"
+          ]
+        },
+        {
+          "rank": 2,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+          "path": "src/orderflow/services/inventory_service.py",
+          "function": "InventoryService.release_reservation",
+          "lines": [
+            17,
+            19
+          ],
+          "raw_scores": {
+            "bm25": 9.025843,
+            "dense": 0.331106,
+            "symbol": 8.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 3.25
+          },
+          "ranks": {
+            "bm25": 5,
+            "dense": 7,
+            "symbol": 3,
+            "graph": 17,
+            "test": null,
+            "path": 10
+          },
+          "rrf_contributions": {
+            "bm25": 0.004615384615,
+            "dense": 0.003731343284,
+            "symbol": 0.003174603175,
+            "graph": 0.001298701299,
+            "test": 0.0,
+            "path": 0.001428571429
+          },
+          "base_rrf": 0.014248603801,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 1,
+          "coarse_factor": 1.0024590164,
+          "computed_final": 0.0147597627,
+          "reported_final": 0.01475976,
+          "difference": -2.7e-09,
+          "relations": [
+            "calls release"
+          ]
+        },
+        {
+          "rank": 3,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService.create_order",
+          "lines": [
+            29,
+            36
+          ],
+          "raw_scores": {
+            "bm25": 7.859288,
+            "dense": 0.193901,
+            "symbol": 7.0,
+            "path": 0.0,
+            "test": 0.251166,
+            "graph": 21.5
+          },
+          "ranks": {
+            "bm25": 8,
+            "dense": 31,
+            "symbol": 5,
+            "graph": 4,
+            "test": 2,
+            "path": 15
+          },
+          "rrf_contributions": {
+            "bm25": 0.004411764706,
+            "dense": 0.002747252747,
+            "symbol": 0.003076923077,
+            "graph": 0.0015625,
+            "test": 0.000322580645,
+            "path": 0.001333333333
+          },
+          "base_rrf": 0.013454354509,
+          "agreement_count_current_source": 5,
+          "rerank_factor": 1.0416666667,
+          "coarse_file_rank": 2,
+          "coarse_factor": 1.0024193548,
+          "computed_final": 0.0140488598,
+          "reported_final": 0.01404886,
+          "difference": 2e-10,
+          "relations": [
+            "calls Order",
+            "calls reserve_for",
+            "calls save",
+            "calls append",
+            "calls ValueError",
+            "calls OrderEvent",
+            "calls uuid4"
+          ]
+        },
+        {
+          "rank": 4,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+          "path": "src/orderflow/services/inventory_service.py",
+          "function": "InventoryService",
+          "lines": [
+            9,
+            26
+          ],
+          "raw_scores": {
+            "bm25": 7.703101,
+            "dense": 0.392825,
+            "symbol": 3.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 0.5
+          },
+          "ranks": {
+            "bm25": 9,
+            "dense": 1,
+            "symbol": 30,
+            "graph": 50,
+            "test": null,
+            "path": 7
+          },
+          "rrf_contributions": {
+            "bm25": 0.004347826087,
+            "dense": 0.004098360656,
+            "symbol": 0.002222222222,
+            "graph": 0.000909090909,
+            "test": 0.0,
+            "path": 0.001492537313
+          },
+          "base_rrf": 0.013070037187,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 1,
+          "coarse_factor": 1.0024590164,
+          "computed_final": 0.0135389158,
+          "reported_final": 0.01353892,
+          "difference": 4.2e-09,
+          "relations": []
+        },
+        {
+          "rank": 5,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.reserve_for",
+          "path": "src/orderflow/services/inventory_service.py",
+          "function": "InventoryService.reserve_for",
+          "lines": [
+            13,
+            15
+          ],
+          "raw_scores": {
+            "bm25": 4.729225,
+            "dense": 0.269198,
+            "symbol": 6.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 2.5
+          },
+          "ranks": {
+            "bm25": 24,
+            "dense": 17,
+            "symbol": 7,
+            "graph": 20,
+            "test": null,
+            "path": 9
+          },
+          "rrf_contributions": {
+            "bm25": 0.003571428571,
+            "dense": 0.003246753247,
+            "symbol": 0.002985074627,
+            "graph": 0.00125,
+            "test": 0.0,
+            "path": 0.001449275362
+          },
+          "base_rrf": 0.012502531807,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 1,
+          "coarse_factor": 1.0024590164,
+          "computed_final": 0.0129510516,
+          "reported_final": 0.01295105,
+          "difference": -1.6e-09,
+          "relations": [
+            "calls reserve"
+          ]
+        },
+        {
+          "rank": 6,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService",
+          "lines": [
+            15,
+            67
+          ],
+          "raw_scores": {
+            "bm25": 11.012717,
+            "dense": 0.239977,
+            "symbol": 3.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 1.0
+          },
+          "ranks": {
+            "bm25": 4,
+            "dense": 19,
+            "symbol": 34,
+            "graph": 40,
+            "test": null,
+            "path": 13
+          },
+          "rrf_contributions": {
+            "bm25": 0.0046875,
+            "dense": 0.003164556962,
+            "symbol": 0.002127659574,
+            "graph": 0.001,
+            "test": 0.0,
+            "path": 0.001369863014
+          },
+          "base_rrf": 0.01234957955,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 2,
+          "coarse_factor": 1.0024193548,
+          "computed_final": 0.0127921062,
+          "reported_final": 0.01279211,
+          "difference": 3.8e-09,
+          "relations": []
+        },
+        {
+          "rank": 7,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.shipped_quantity",
+          "path": "src/orderflow/services/shipping_service.py",
+          "function": "ShippingService.shipped_quantity",
+          "lines": [
+            77,
+            78
+          ],
+          "raw_scores": {
+            "bm25": 6.337244,
+            "dense": 0.236085,
+            "symbol": 8.0,
+            "path": 0.0,
+            "test": 0.076923,
+            "graph": 5.5
+          },
+          "ranks": {
+            "bm25": 13,
+            "dense": 20,
+            "symbol": 4,
+            "graph": 8,
+            "test": 11,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.004109589041,
+            "dense": 0.003125,
+            "symbol": 0.003125,
+            "graph": 0.001470588235,
+            "test": 0.000281690141,
+            "path": 0.0
+          },
+          "base_rrf": 0.012111867417,
+          "agreement_count_current_source": 5,
+          "rerank_factor": 1.0416666667,
+          "coarse_file_rank": 5,
+          "coarse_factor": 1.0023076923,
+          "computed_final": 0.0126456436,
+          "reported_final": 0.01264564,
+          "difference": -3.6e-09,
+          "relations": [
+            "calls get",
+            "calls shipped_quantities"
+          ]
+        },
+        {
+          "rank": 8,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService.pay",
+          "lines": [
+            38,
+            46
+          ],
+          "raw_scores": {
+            "bm25": 4.89763,
+            "dense": 0.14209,
+            "symbol": 5.0,
+            "path": 0.0,
+            "test": 0.167832,
+            "graph": 23.0
+          },
+          "ranks": {
+            "bm25": 22,
+            "dense": 46,
+            "symbol": 10,
+            "graph": 3,
+            "test": 9,
+            "path": 16
+          },
+          "rrf_contributions": {
+            "bm25": 0.003658536585,
+            "dense": 0.002358490566,
+            "symbol": 0.002857142857,
+            "graph": 0.001587301587,
+            "test": 0.000289855072,
+            "path": 0.001315789474
+          },
+          "base_rrf": 0.012067116142,
+          "agreement_count_current_source": 5,
+          "rerank_factor": 1.0416666667,
+          "coarse_file_rank": 2,
+          "coarse_factor": 1.0024193548,
+          "computed_final": 0.0126003237,
+          "reported_final": 0.01260032,
+          "difference": -3.7e-09,
+          "relations": [
+            "calls get",
+            "calls pay",
+            "calls save",
+            "calls append",
+            "calls InvalidTransition",
+            "calls OrderEvent"
+          ]
+        },
+        {
+          "rank": 9,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/models.py:Order",
+          "path": "src/orderflow/domain/models.py",
+          "function": "Order",
+          "lines": [
+            47,
+            66
+          ],
+          "raw_scores": {
+            "bm25": 7.154032,
+            "dense": 0.338315,
+            "symbol": 3.0,
+            "path": 0.0,
+            "test": 0.0,
+            "graph": 1.5
+          },
+          "ranks": {
+            "bm25": 10,
+            "dense": 5,
+            "symbol": 17,
+            "graph": 30,
+            "test": null,
+            "path": null
+          },
+          "rrf_contributions": {
+            "bm25": 0.004285714286,
+            "dense": 0.003846153846,
+            "symbol": 0.002597402597,
+            "graph": 0.001111111111,
+            "test": 0.0,
+            "path": 0.0
+          },
+          "base_rrf": 0.01184038184,
+          "agreement_count_current_source": 4,
+          "rerank_factor": 1.0333333333,
+          "coarse_file_rank": 9,
+          "coarse_factor": 1.002173913,
+          "computed_final": 0.0122616592,
+          "reported_final": 0.01226166,
+          "difference": 8e-10,
+          "relations": []
+        },
+        {
+          "rank": 10,
+          "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+          "path": "src/orderflow/services/order_service.py",
+          "function": "OrderService.dispatch",
+          "lines": [
+            60,
+            67
+          ],
+          "raw_scores": {
+            "bm25": 0.919933,
+            "dense": 0.232002,
+            "symbol": 5.0,
+            "path": 0.0,
+            "test": 0.167832,
+            "graph": 15.75
+          },
+          "ranks": {
+            "bm25": 54,
+            "dense": 21,
+            "symbol": 9,
+            "graph": 5,
+            "test": 8,
+            "path": 18
+          },
+          "rrf_contributions": {
+            "bm25": 0.002631578947,
+            "dense": 0.003086419753,
+            "symbol": 0.002898550725,
+            "graph": 0.001538461538,
+            "test": 0.000294117647,
+            "path": 0.001282051282
+          },
+          "base_rrf": 0.011731179893,
+          "agreement_count_current_source": 5,
+          "rerank_factor": 1.0416666667,
+          "coarse_file_rank": 2,
+          "coarse_factor": 1.0024193548,
+          "computed_final": 0.0122495435,
+          "reported_final": 0.01224954,
+          "difference": -3.5e-09,
+          "relations": [
+            "calls ship",
+            "calls append",
+            "calls InvalidTransition",
+            "calls OrderEvent"
+          ]
+        }
+      ],
+      "program_vs_manual_max_abs_error": 4.2e-09,
+      "search_matches_hybrid_rank": true
+    }
+  },
+  "graph_analysis_q4": {
+    "seed_count": 17,
+    "seeds": [
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.ship",
+        "path": "src/orderflow/services/shipping_service.py",
+        "function": "ShippingService.ship"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService",
+        "path": "src/orderflow/services/shipping_service.py",
+        "function": "ShippingService"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/enums.py:OrderStatus",
+        "path": "src/orderflow/domain/enums.py",
+        "function": "OrderStatus"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService",
+        "path": "src/orderflow/services/order_service.py",
+        "function": "OrderService"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+        "path": "src/orderflow/services/inventory_service.py",
+        "function": "InventoryService.release_reservation"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+        "path": "src/orderflow/services/order_service.py",
+        "function": "OrderService.cancel"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.release",
+        "path": "src/orderflow/services/stock.py",
+        "function": "StockLedger.release"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+        "path": "src/orderflow/services/order_service.py",
+        "function": "OrderService.create_order"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+        "path": "src/orderflow/services/inventory_service.py",
+        "function": "InventoryService"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/models.py:Order",
+        "path": "src/orderflow/domain/models.py",
+        "function": "Order"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/models.py:Order.quantity_for",
+        "path": "src/orderflow/domain/models.py",
+        "function": "Order.quantity_for"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.shipped_quantity",
+        "path": "src/orderflow/services/shipping_service.py",
+        "function": "ShippingService.shipped_quantity"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/models.py:Order.is_cancellable",
+        "path": "src/orderflow/domain/models.py",
+        "function": "Order.is_cancellable"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.reserve_for",
+        "path": "src/orderflow/services/inventory_service.py",
+        "function": "InventoryService.reserve_for"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/api/handlers.py:OrderHandler.create",
+        "path": "src/orderflow/api/handlers.py",
+        "function": "OrderHandler.create"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+        "path": "src/orderflow/services/order_service.py",
+        "function": "OrderService.dispatch"
+      },
+      {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+        "path": "src/orderflow/services/order_service.py",
+        "function": "OrderService.pay"
+      }
+    ],
+    "targets": {
+      "InventoryService.release_reservation": {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+        "is_seed": true,
+        "graph_rank": 17,
+        "graph_score": 3.25,
+        "ast_call_names": [
+          "release"
+        ],
+        "invokes_edges_to": [
+          "StockLedger.release"
+        ],
+        "invokes_edges_from": [
+          "OrderService.cancel"
+        ]
+      },
+      "OrderService.cancel": {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+        "is_seed": true,
+        "graph_rank": 1,
+        "graph_score": 26.5,
+        "ast_call_names": [
+          "get",
+          "release_reservation",
+          "save",
+          "append",
+          "is_cancellable",
+          "InvalidTransition",
+          "refund",
+          "OrderEvent"
+        ],
+        "invokes_edges_to": [
+          "InvalidTransition",
+          "InventoryService.release_reservation",
+          "Order.is_cancellable",
+          "OrderEvent",
+          "OrderRepository.get",
+          "OrderRepository.save",
+          "PaymentGateway.refund",
+          "PaymentService.refund",
+          "StockLedger.get"
+        ],
+        "invokes_edges_from": [
+          "OrderHandler.cancel",
+          "test_cancel_after_partial_dispatch_restores_only_unshipped_units",
+          "test_cancel_after_partial_dispatch_twice_is_rejected",
+          "test_cancel_unshipped_order_restores_reservation",
+          "test_full_shipment_then_cancel_is_blocked"
+        ]
+      },
+      "ShippingService.outstanding_quantities": {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.outstanding_quantities",
+        "is_seed": false,
+        "graph_rank": 6,
+        "graph_score": 6.75,
+        "ast_call_names": [
+          "shipped_quantities",
+          "isinstance",
+          "get"
+        ],
+        "invokes_edges_to": [
+          "OrderRepository.get",
+          "ShippingService.shipped_quantities",
+          "StockLedger.get"
+        ],
+        "invokes_edges_from": [
+          "ShippingService.ship"
+        ]
+      },
+      "StockLedger.release": {
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/stock.py:StockLedger.release",
+        "is_seed": true,
+        "graph_rank": 22,
+        "graph_score": 2.0,
+        "ast_call_names": [
+          "max"
+        ],
+        "invokes_edges_to": [],
+        "invokes_edges_from": [
+          "InventoryService.release_reservation"
+        ]
+      }
+    },
+    "graph_hops": 1,
+    "score_rules": {
+      "caller": "0.75/(level+1)",
+      "callee": "1.0/(level+1)",
+      "same_file": "0.25/(level+1)"
+    }
+  },
+  "encoder_example": {
+    "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+    "path": "src/orderflow/services/inventory_service.py",
+    "qualified_name": "InventoryService.release_reservation",
+    "lines": [
+      17,
+      19
+    ],
+    "exact_input_string": "src/orderflow/services/inventory_service.py\nInventoryService.release_reservation\ndef release_reservation(self, order\n\n    def release_reservation(self, order: Order) -> None:\n        for line in order.lines:\n            self.ledger.release(line.sku, line.quantity)",
+    "input_chars": 264,
+    "tokenizer_class": "BertTokenizerFast",
+    "tokenizer_name_or_path": "/home/three/ir-work/models/SweRankEmbed-Small",
+    "token_strings": [
+      "[CLS]",
+      "sr",
+      "##c",
+      "/",
+      "order",
+      "##flow",
+      "/",
+      "services",
+      "/",
+      "inventory",
+      "_",
+      "service",
+      ".",
+      "p",
+      "##y",
+      "inventory",
+      "##ser",
+      "##vic",
+      "##e",
+      ".",
+      "release",
+      "_",
+      "reservation",
+      "def",
+      "release",
+      "_",
+      "reservation",
+      "(",
+      "self",
+      ",",
+      "order",
+      "def",
+      "release",
+      "_",
+      "reservation",
+      "(",
+      "self",
+      ",",
+      "order",
+      ":",
+      "order",
+      ")",
+      "-",
+      ">",
+      "none",
+      ":",
+      "for",
+      "line",
+      "in",
+      "order",
+      ".",
+      "lines",
+      ":",
+      "self",
+      ".",
+      "ledger",
+      ".",
+      "release",
+      "(",
+      "line",
+      ".",
+      "sk",
+      "##u",
+      ",",
+      "line",
+      ".",
+      "quantity",
+      ")",
+      "[SEP]"
+    ],
+    "raw_token_count_with_special_tokens": 69,
+    "effective_token_count_at_max_seq_length": 69,
+    "model_max_seq_length_setting": 256,
+    "runtime_device": "cpu",
+    "backbone_parameter_count": 136731648,
+    "backbone_parameter_dtype": "torch.float32",
+    "vector_dimension": 768,
+    "vector_dtype": "float32",
+    "vector_first10": [
+      0.00104765,
+      -0.00303932,
+      -0.00419264,
+      0.0424794,
+      0.00930124,
+      -0.04848053,
+      -0.03414548,
+      -0.00647447,
+      0.00088616,
+      0.01646099
+    ],
+    "vector_l2_norm": 1.0,
+    "stored_vector_max_abs_difference": 1.285e-07,
+    "stored_vector_first10": [
+      0.0010477,
+      -0.00303932,
+      -0.00419264,
+      0.04247938,
+      0.00930119,
+      -0.04848058,
+      -0.03414547,
+      -0.0064745,
+      0.00088616,
+      0.01646097
+    ],
+    "query_prefix": "Represent this query for searching relevant code: ",
+    "q4_query_vector_first10": [
+      0.02150727,
+      -0.04636998,
+      -0.0255673,
+      0.02840492,
+      0.02037509,
+      -0.05696286,
+      0.01791112,
+      0.00282346,
+      0.0632292,
+      -0.01882049
+    ],
+    "q4_query_vector_l2_norm": 1.0,
+    "q4_cosine_with_code": 0.3311059475,
+    "all_query_cosines_with_code": {
+      "Q1": 0.2435898036,
+      "Q2": 0.3055263758,
+      "Q3": 0.4371300638,
+      "Q4": 0.3311059475
+    }
+  },
+  "bm25_example": {
+    "query": "When an order is partially shipped and then cancelled, the system incorrectly restores the entire ordered quantity to inventory. For example, a customer orders 10 units and 4 units have already been shipped. Cancelling the order should release only the remaining 6 unshipped units, but the system restores all 10 units. Locate the relevant code responsible for this incorrect inventory behavior.",
+    "query_tokens": [
+      "order",
+      "partially",
+      "shipped",
+      "cancelled",
+      "system",
+      "incorrectly",
+      "restores",
+      "entire",
+      "ordered",
+      "quantity",
+      "inventory",
+      "example",
+      "customer",
+      "orders",
+      "10",
+      "units",
+      "units",
+      "already",
+      "shipped",
+      "cancelling",
+      "order",
+      "release",
+      "only",
+      "remaining",
+      "unshipped",
+      "units",
+      "system",
+      "restores",
+      "all",
+      "10",
+      "units",
+      "locate",
+      "relevant",
+      "code",
+      "responsible",
+      "incorrect",
+      "inventory",
+      "behavior"
+    ],
+    "unique_query_terms": [
+      "10",
+      "all",
+      "already",
+      "behavior",
+      "cancelled",
+      "cancelling",
+      "code",
+      "customer",
+      "entire",
+      "example",
+      "incorrect",
+      "incorrectly",
+      "inventory",
+      "locate",
+      "only",
+      "order",
+      "ordered",
+      "orders",
+      "partially",
+      "quantity",
+      "release",
+      "relevant",
+      "remaining",
+      "responsible",
+      "restores",
+      "shipped",
+      "system",
+      "units",
+      "unshipped"
+    ],
+    "n_documents": 71,
+    "loaded_index_bm25_n_documents_including_tests": 89,
+    "document_length": 32,
+    "average_document_length": 54.6478873239,
+    "k1": 1.2,
+    "b": 0.75,
+    "matching_terms": [
+      {
+        "term": "inventory",
+        "tf": 2,
+        "df": 13,
+        "idf": 1.6739764336,
+        "length_norm_denominator": 2.8270103093,
+        "contribution": 2.6054012904
+      },
+      {
+        "term": "order",
+        "tf": 4,
+        "df": 44,
+        "idf": 0.4811769298,
+        "length_norm_denominator": 4.8270103093,
+        "contribution": 0.87722145
+      },
+      {
+        "term": "quantity",
+        "tf": 1,
+        "df": 27,
+        "idf": 0.9624801143,
+        "length_norm_denominator": 1.8270103093,
+        "contribution": 1.1589733461
+      },
+      {
+        "term": "release",
+        "tf": 4,
+        "df": 6,
+        "idf": 2.4048639421,
+        "length_norm_denominator": 4.8270103093,
+        "contribution": 4.3842464247
+      }
+    ],
+    "sum_contributions": 9.0258425112,
+    "program_bm25_raw": 9.0258425112
+  }
+}

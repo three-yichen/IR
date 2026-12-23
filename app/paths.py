@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-WORK = Path(os.environ.get("IR_WORK", "/home/three/ir-work"))
+WORK = Path(os.environ.get("IR_WORK", "~/.ir-work")).expanduser()
 DATASET = WORK / "datasets/SWEbenchCodeRetrieval"
 REPOS = WORK / "repos"
 GRAPHS = WORK / "graphs"

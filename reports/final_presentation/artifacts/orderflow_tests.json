@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "executed": true,
+  "command": "/home/three/ir-work/venvs/swerank/bin/python -m pytest -q  ",
+  "target_tests": [],
+  "regression_tests": [],
+  "exit_code": 0,
+  "seconds": 1.51,
+  "timed_out": false,
+  "cancelled": false,
+  "output": ".............                                                            [100%]\n13 passed in 0.42s\n",
+  "log_path": "/home/three/.codeir/jobs/d76d061531bb402fbca2f16c574b849e/attempt-1/tests.log",
+  "python_path": "/home/three/ir-work/venvs/swerank/bin/python",
+  "python_source": "backend configuration",
+  "python_version": "3.12.3",
+  "pytest_version": "9.2.0",
+  "tests_total": 13,
+  "tests_passed": 13,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "warnings": 0,
+  "failing_tests": [],
+  "traceback_files": [],
+  "exception_types": [],
+  "failure_signals": {
+    "failing_tests": [],
+    "traceback_files": [],
+    "traceback_frames": [],
+    "exception_types": [],
+    "messages": [
+      ".............                                                            [100%]\n13 passed in 0.42s\n"
+    ]
+  },
+  "strict_swebench_success": false,
+  "strict_subset_verified": false,
+  "success_definition": "Configured target and regression selectors completed successfully; this is not SWE-bench F2P/P2P grading unless supplied by the user."
+}

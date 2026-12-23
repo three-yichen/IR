@@ -1,0 +1,540 @@
+{
+  "prompt": "# CodeIR evidence pack\nRevision: HEAD (commit)\nCommit: 33317b4846f1ac854bf8298dc7083311945a0b7d\nMethod: D+ · Selective adaptive\n\nOnly the following files and functions were retrieved from the selected revision.\n## src/orderflow/services/order_service.py :: OrderService.cancel (lines 48-58)\nSignature: def cancel(self, order_id\nRelations: calls get, calls release_reservation, calls save, calls append, calls is_cancellable, calls InvalidTransition, calls refund, calls OrderEvent\n```python\n    def cancel(self, order_id: str, reason: str = \"\") -> Order:\n        order = self.repository.get(order_id)\n        if not order.is_cancellable():\n            raise InvalidTransition(f\"order {order.status.value} cannot be cancelled\")\n        self.inventory.release_reservation(order)\n        order.status = OrderStatus.CANCELLED\n        self.repository.save(order)\n        if order.payment_status == PaymentStatus.CAPTURED:\n            self.payments.refund(order)\n        self.events.append(OrderEvent(\"order.cancelled\", order.order_id, {\"reason\": reason}))\n        return order\n```\n## src/orderflow/services/order_service.py :: OrderService.create_order (lines 29-36)\nSignature: def create_order(self, customer_id\nRelations: calls Order, calls reserve_for, calls save, calls append, calls ValueError, calls OrderEvent, calls uuid4\n```python\n    def create_order(self, customer_id: str, lines: list[OrderLine]) -> Order:\n        if not lines:\n            raise ValueError(\"an order needs at least one line\")\n        order = Order(order_id=f\"ord-{uuid4().hex[:10]}\", customer_id=customer_id, lines=lines)\n        self.inventory.reserve_for(order)\n        self.repository.save(order)\n        self.events.append(OrderEvent(\"order.created\", order.order_id))\n        return order\n```\n## src/orderflow/services/order_service.py :: OrderService.pay (lines 38-46)\nSignature: def pay(self, order_id\nRelations: calls get, calls pay, calls save, calls append, calls InvalidTransition, calls OrderEvent\n```python\n    def pay(self, order_id: str) -> Order:\n        order = self.repository.get(order_id)\n        if order.status != OrderStatus.PENDING:\n            raise InvalidTransition(\"only pending orders can be paid\")\n        self.payments.pay(order)\n        order.status = OrderStatus.PAID\n        self.repository.save(order)\n        self.events.append(OrderEvent(\"order.paid\", order.order_id))\n        return order\n```\n## src/orderflow/services/order_service.py :: OrderService.dispatch (lines 60-67)\nSignature: def dispatch(self, order_id\nRelations: calls ship, calls append, calls InvalidTransition, calls OrderEvent\n```python\n    def dispatch(self, order_id: str, quantities: dict[str, int] | None = None):\n        if self.shipping is None:\n            raise InvalidTransition(\"shipping is not configured\")\n        shipment = self.shipping.ship(order_id, quantities)\n        self.events.append(\n            OrderEvent(\"order.dispatched\", order_id, {\"quantities\": shipment.quantities})\n        )\n        return shipment\n```\n## src/orderflow/services/shipping_service.py :: ShippingService.shipped_quantity (lines 77-78)\nSignature: def shipped_quantity(self, order_id\nRelations: calls get, calls shipped_quantities\n```python\n    def shipped_quantity(self, order_id: str, sku: str) -> int:\n        return self.shipped_quantities(order_id).get(sku, 0)\n```\n## src/orderflow/services/inventory_service.py :: InventoryService.release_reservation (lines 17-19)\nSignature: def release_reservation(self, order\nRelations: calls release\n```python\n    def release_reservation(self, order: Order) -> None:\n        for line in order.lines:\n            self.ledger.release(line.sku, line.quantity)\n```\n## src/orderflow/services/inventory_service.py :: InventoryService.reserve_for (lines 13-15)\nSignature: def reserve_for(self, order\nRelations: calls reserve\n```python\n    def reserve_for(self, order: Order) -> None:\n        for line in order.lines:\n            self.ledger.reserve(line.sku, line.quantity)\n```\n## src/orderflow/services/inventory_service.py :: InventoryService (lines 9-26)\nSignature: class InventoryService\nRelations: \n```python\nclass InventoryService:\n    def __init__(self, ledger: StockLedger) -> None:\n        self.ledger = ledger\n\n    def reserve_for(self, order: Order) -> None:\n        for line in order.lines:\n            self.ledger.reserve(line.sku, line.quantity)\n\n    def release_reservation(self, order: Order) -> None:\n        for line in order.lines:\n            self.ledger.release(line.sku, line.quantity)\n\n    def commit_selection(self, quantities: dict[str, int]) -> None:\n        for sku, quantity in quantities.items():\n            self.ledger.ship(sku, quantity)\n\n    def available(self, sku: str) -> int:\n        return self.ledger.get(sku).available\n```\n## src/orderflow/services/order_service.py :: OrderService (lines 15-67)\nSignature: class OrderService\nRelations: \n```python\nclass OrderService:\n    def __init__(\n        self,\n        repository: OrderRepository,\n        inventory: InventoryService,\n        payments: PaymentService,\n        shipping: ShippingService | None = None,\n    ) -> None:\n        self.repository = repository\n        self.inventory = inventory\n        self.payments = payments\n        self.shipping = shipping\n        self.events: list[OrderEvent] = []\n\n    def create_order(self, customer_id: str, lines: list[OrderLine]) -> Order:\n        if not lines:\n            raise ValueError(\"an order needs at least one line\")\n        order = Order(order_id=f\"ord-{uuid4().hex[:10]}\", customer_id=customer_id, lines=lines)\n        self.inventory.reserve_for(order)\n        self.repository.save(order)\n        self.events.append(OrderEvent(\"order.created\", order.order_id))\n        return order\n\n    def pay(self, order_id: str) -> Order:\n        order = self.repository.get(order_id)\n        if order.status != OrderStatus.PENDING:\n            raise InvalidTransition(\"only pending orders can be paid\")\n        self.payments.pay(order)\n        order.status = OrderStatus.PAID\n        self.repository.save(order)\n        self.events.append(OrderEvent(\"order.paid\", order.order_id))\n        return order\n\n    def cancel(self, order_id: str, reason: str = \"\") -> Order:\n        order = self.repository.get(order_id)\n        if not order.is_cancellable():\n            raise InvalidTransition(f\"order {order.status.value} cannot be cancelled\")\n        self.inventory.release_reservation(order)\n        order.status = OrderStatus.CANCELLED\n        self.repository.save(order)\n        if order.payment_status == PaymentStatus.CAPTURED:\n            self.payments.refund(order)\n        self.events.append(OrderEvent(\"order.cancelled\", order.order_id, {\"reason\": reason}))\n        return order\n\n    def dispatch(self, order_id: str, quantities: dict[str, int] | None = None):\n        if self.shipping is None:\n            raise InvalidTransition(\"shipping is not configured\")\n        shipment = self.shipping.ship(order_id, quantities)\n        self.events.append(\n            OrderEvent(\"order.dispatched\", order_id, {\"quantities\": shipment.quantities})\n        )\n        return shipment\n```\n## src/orderflow/domain/models.py :: Order (lines 47-66)\nSignature: class Order\nRelations: \n```python\nclass Order:\n    order_id: str\n    customer_id: str\n    lines: list[OrderLine]\n    status: OrderStatus = OrderStatus.PENDING\n    payment_status: PaymentStatus = PaymentStatus.PENDING\n\n    @property\n    def total(self) -> Money:\n        currency = self.lines[0].unit_price.currency if self.lines else \"USD\"\n        total = Money(Decimal(\"0\"), currency)\n        for line in self.lines:\n            total = total + line.subtotal\n        return total\n\n    def quantity_for(self, sku: str) -> int:\n        return sum(line.quantity for line in self.lines if line.sku == sku)\n\n    def is_cancellable(self) -> bool:\n        return self.status in {OrderStatus.PENDING, OrderStatus.PAID, OrderStatus.PARTIALLY_SHIPPED}\n```",
+  "files": [
+    "src/orderflow/services/order_service.py",
+    "src/orderflow/services/order_service.py",
+    "src/orderflow/services/order_service.py",
+    "src/orderflow/services/order_service.py",
+    "src/orderflow/services/shipping_service.py",
+    "src/orderflow/services/inventory_service.py",
+    "src/orderflow/services/inventory_service.py",
+    "src/orderflow/services/inventory_service.py",
+    "src/orderflow/services/order_service.py",
+    "src/orderflow/domain/models.py"
+  ],
+  "functions": [
+    "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+    "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+    "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+    "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+    "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.shipped_quantity",
+    "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+    "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.reserve_for",
+    "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+    "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService",
+    "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/models.py:Order"
+  ],
+  "evidence": {
+    "files": [],
+    "functions": [
+      {
+        "path": "src/orderflow/services/order_service.py",
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.cancel",
+        "qualified_name": "OrderService.cancel",
+        "parent_class": "OrderService",
+        "parent_module": "src.orderflow.services.order_service",
+        "start_line": 48,
+        "end_line": 58,
+        "signature": "def cancel(self, order_id",
+        "snippet": "    def cancel(self, order_id: str, reason: str = \"\") -> Order:\n        order = self.repository.get(order_id)\n        if not order.is_cancellable():\n            raise InvalidTransition(f\"order {order.status.value} cannot be cancelled\")\n        self.inventory.release_reservation(order)\n        order.status = OrderStatus.CANCELLED\n        self.repository.save(order)\n        if order.payment_status == PaymentStatus.CAPTURED:\n            self.payments.refund(order)\n        self.events.append(OrderEvent(\"order.cancelled\", order.order_id, {\"reason\": reason}))\n        return order",
+        "relations": [
+          "calls get",
+          "calls release_reservation",
+          "calls save",
+          "calls append",
+          "calls is_cancellable",
+          "calls InvalidTransition",
+          "calls refund",
+          "calls OrderEvent"
+        ],
+        "rationale": [
+          "symbol name or call matches the issue",
+          "module/path terms match the issue",
+          "reached through invocation or co-location graph expansion",
+          "test or API usage shares issue symbols"
+        ],
+        "signals": {
+          "bm25": 8.809453,
+          "dense": 0.331688,
+          "symbol": 9.0,
+          "path": 0.0,
+          "test": 0.174242,
+          "graph": 26.5
+        },
+        "ranks": {
+          "bm25": 6,
+          "dense": 6,
+          "symbol": 2,
+          "path": null,
+          "test": 5,
+          "graph": 1
+        },
+        "final_score": 0.01545906,
+        "evidence_kind": "function",
+        "rank": 1,
+        "file_rank": 1,
+        "revision": "HEAD",
+        "commit": "33317b4846f1ac854bf8298dc7083311945a0b7d",
+        "source_kind": "commit",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "symbol",
+          "test",
+          "graph"
+        ]
+      },
+      {
+        "path": "src/orderflow/services/order_service.py",
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.create_order",
+        "qualified_name": "OrderService.create_order",
+        "parent_class": "OrderService",
+        "parent_module": "src.orderflow.services.order_service",
+        "start_line": 29,
+        "end_line": 36,
+        "signature": "def create_order(self, customer_id",
+        "snippet": "    def create_order(self, customer_id: str, lines: list[OrderLine]) -> Order:\n        if not lines:\n            raise ValueError(\"an order needs at least one line\")\n        order = Order(order_id=f\"ord-{uuid4().hex[:10]}\", customer_id=customer_id, lines=lines)\n        self.inventory.reserve_for(order)\n        self.repository.save(order)\n        self.events.append(OrderEvent(\"order.created\", order.order_id))\n        return order",
+        "relations": [
+          "calls Order",
+          "calls reserve_for",
+          "calls save",
+          "calls append",
+          "calls ValueError",
+          "calls OrderEvent",
+          "calls uuid4"
+        ],
+        "rationale": [
+          "symbol name or call matches the issue",
+          "module/path terms match the issue",
+          "reached through invocation or co-location graph expansion",
+          "test or API usage shares issue symbols"
+        ],
+        "signals": {
+          "bm25": 7.859288,
+          "dense": 0.193901,
+          "symbol": 7.0,
+          "path": 0.0,
+          "test": 0.251166,
+          "graph": 21.5
+        },
+        "ranks": {
+          "bm25": 8,
+          "dense": 31,
+          "symbol": 5,
+          "path": null,
+          "test": 2,
+          "graph": 4
+        },
+        "final_score": 0.01404886,
+        "evidence_kind": "function",
+        "rank": 3,
+        "file_rank": 1,
+        "revision": "HEAD",
+        "commit": "33317b4846f1ac854bf8298dc7083311945a0b7d",
+        "source_kind": "commit",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "symbol",
+          "test",
+          "graph"
+        ]
+      },
+      {
+        "path": "src/orderflow/services/order_service.py",
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.pay",
+        "qualified_name": "OrderService.pay",
+        "parent_class": "OrderService",
+        "parent_module": "src.orderflow.services.order_service",
+        "start_line": 38,
+        "end_line": 46,
+        "signature": "def pay(self, order_id",
+        "snippet": "    def pay(self, order_id: str) -> Order:\n        order = self.repository.get(order_id)\n        if order.status != OrderStatus.PENDING:\n            raise InvalidTransition(\"only pending orders can be paid\")\n        self.payments.pay(order)\n        order.status = OrderStatus.PAID\n        self.repository.save(order)\n        self.events.append(OrderEvent(\"order.paid\", order.order_id))\n        return order",
+        "relations": [
+          "calls get",
+          "calls pay",
+          "calls save",
+          "calls append",
+          "calls InvalidTransition",
+          "calls OrderEvent"
+        ],
+        "rationale": [
+          "symbol name or call matches the issue",
+          "module/path terms match the issue",
+          "reached through invocation or co-location graph expansion",
+          "test or API usage shares issue symbols"
+        ],
+        "signals": {
+          "bm25": 4.89763,
+          "dense": 0.14209,
+          "symbol": 5.0,
+          "path": 0.0,
+          "test": 0.167832,
+          "graph": 23.0
+        },
+        "ranks": {
+          "bm25": 22,
+          "dense": 46,
+          "symbol": 10,
+          "path": null,
+          "test": 9,
+          "graph": 3
+        },
+        "final_score": 0.01260032,
+        "evidence_kind": "function",
+        "rank": 8,
+        "file_rank": 1,
+        "revision": "HEAD",
+        "commit": "33317b4846f1ac854bf8298dc7083311945a0b7d",
+        "source_kind": "commit",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "symbol",
+          "test",
+          "graph"
+        ]
+      },
+      {
+        "path": "src/orderflow/services/order_service.py",
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService.dispatch",
+        "qualified_name": "OrderService.dispatch",
+        "parent_class": "OrderService",
+        "parent_module": "src.orderflow.services.order_service",
+        "start_line": 60,
+        "end_line": 67,
+        "signature": "def dispatch(self, order_id",
+        "snippet": "    def dispatch(self, order_id: str, quantities: dict[str, int] | None = None):\n        if self.shipping is None:\n            raise InvalidTransition(\"shipping is not configured\")\n        shipment = self.shipping.ship(order_id, quantities)\n        self.events.append(\n            OrderEvent(\"order.dispatched\", order_id, {\"quantities\": shipment.quantities})\n        )\n        return shipment",
+        "relations": [
+          "calls ship",
+          "calls append",
+          "calls InvalidTransition",
+          "calls OrderEvent"
+        ],
+        "rationale": [
+          "symbol name or call matches the issue",
+          "module/path terms match the issue",
+          "reached through invocation or co-location graph expansion",
+          "test or API usage shares issue symbols"
+        ],
+        "signals": {
+          "bm25": 0.919933,
+          "dense": 0.232002,
+          "symbol": 5.0,
+          "path": 0.0,
+          "test": 0.167832,
+          "graph": 15.75
+        },
+        "ranks": {
+          "bm25": 54,
+          "dense": 21,
+          "symbol": 9,
+          "path": null,
+          "test": 8,
+          "graph": 5
+        },
+        "final_score": 0.01224954,
+        "evidence_kind": "function",
+        "rank": 10,
+        "file_rank": 1,
+        "revision": "HEAD",
+        "commit": "33317b4846f1ac854bf8298dc7083311945a0b7d",
+        "source_kind": "commit",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "symbol",
+          "test",
+          "graph"
+        ]
+      },
+      {
+        "path": "src/orderflow/services/shipping_service.py",
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/shipping_service.py:ShippingService.shipped_quantity",
+        "qualified_name": "ShippingService.shipped_quantity",
+        "parent_class": "ShippingService",
+        "parent_module": "src.orderflow.services.shipping_service",
+        "start_line": 77,
+        "end_line": 78,
+        "signature": "def shipped_quantity(self, order_id",
+        "snippet": "    def shipped_quantity(self, order_id: str, sku: str) -> int:\n        return self.shipped_quantities(order_id).get(sku, 0)",
+        "relations": [
+          "calls get",
+          "calls shipped_quantities"
+        ],
+        "rationale": [
+          "symbol name or call matches the issue",
+          "reached through invocation or co-location graph expansion",
+          "test or API usage shares issue symbols"
+        ],
+        "signals": {
+          "bm25": 6.337244,
+          "dense": 0.236085,
+          "symbol": 8.0,
+          "path": 0.0,
+          "test": 0.076923,
+          "graph": 5.5
+        },
+        "ranks": {
+          "bm25": 13,
+          "dense": 20,
+          "symbol": 4,
+          "path": null,
+          "test": 11,
+          "graph": 8
+        },
+        "final_score": 0.01264564,
+        "evidence_kind": "function",
+        "rank": 7,
+        "file_rank": 3,
+        "revision": "HEAD",
+        "commit": "33317b4846f1ac854bf8298dc7083311945a0b7d",
+        "source_kind": "commit",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "symbol",
+          "test",
+          "graph"
+        ]
+      },
+      {
+        "path": "src/orderflow/services/inventory_service.py",
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.release_reservation",
+        "qualified_name": "InventoryService.release_reservation",
+        "parent_class": "InventoryService",
+        "parent_module": "src.orderflow.services.inventory_service",
+        "start_line": 17,
+        "end_line": 19,
+        "signature": "def release_reservation(self, order",
+        "snippet": "    def release_reservation(self, order: Order) -> None:\n        for line in order.lines:\n            self.ledger.release(line.sku, line.quantity)",
+        "relations": [
+          "calls release"
+        ],
+        "rationale": [
+          "symbol name or call matches the issue",
+          "module/path terms match the issue",
+          "reached through invocation or co-location graph expansion"
+        ],
+        "signals": {
+          "bm25": 9.025843,
+          "dense": 0.331106,
+          "symbol": 8.0,
+          "path": 0.0,
+          "test": 0.0,
+          "graph": 3.25
+        },
+        "ranks": {
+          "bm25": 5,
+          "dense": 7,
+          "symbol": 3,
+          "path": null,
+          "test": null,
+          "graph": 17
+        },
+        "final_score": 0.01475976,
+        "evidence_kind": "function",
+        "rank": 2,
+        "file_rank": 2,
+        "revision": "HEAD",
+        "commit": "33317b4846f1ac854bf8298dc7083311945a0b7d",
+        "source_kind": "commit",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "symbol",
+          "graph"
+        ]
+      },
+      {
+        "path": "src/orderflow/services/inventory_service.py",
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService.reserve_for",
+        "qualified_name": "InventoryService.reserve_for",
+        "parent_class": "InventoryService",
+        "parent_module": "src.orderflow.services.inventory_service",
+        "start_line": 13,
+        "end_line": 15,
+        "signature": "def reserve_for(self, order",
+        "snippet": "    def reserve_for(self, order: Order) -> None:\n        for line in order.lines:\n            self.ledger.reserve(line.sku, line.quantity)",
+        "relations": [
+          "calls reserve"
+        ],
+        "rationale": [
+          "symbol name or call matches the issue",
+          "module/path terms match the issue",
+          "reached through invocation or co-location graph expansion"
+        ],
+        "signals": {
+          "bm25": 4.729225,
+          "dense": 0.269198,
+          "symbol": 6.0,
+          "path": 0.0,
+          "test": 0.0,
+          "graph": 2.5
+        },
+        "ranks": {
+          "bm25": 24,
+          "dense": 17,
+          "symbol": 7,
+          "path": null,
+          "test": null,
+          "graph": 20
+        },
+        "final_score": 0.01295105,
+        "evidence_kind": "function",
+        "rank": 5,
+        "file_rank": 2,
+        "revision": "HEAD",
+        "commit": "33317b4846f1ac854bf8298dc7083311945a0b7d",
+        "source_kind": "commit",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "symbol",
+          "graph"
+        ]
+      },
+      {
+        "path": "src/orderflow/services/inventory_service.py",
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/inventory_service.py:InventoryService",
+        "qualified_name": "InventoryService",
+        "parent_class": null,
+        "parent_module": "src.orderflow.services.inventory_service",
+        "start_line": 9,
+        "end_line": 26,
+        "signature": "class InventoryService",
+        "snippet": "class InventoryService:\n    def __init__(self, ledger: StockLedger) -> None:\n        self.ledger = ledger\n\n    def reserve_for(self, order: Order) -> None:\n        for line in order.lines:\n            self.ledger.reserve(line.sku, line.quantity)\n\n    def release_reservation(self, order: Order) -> None:\n        for line in order.lines:\n            self.ledger.release(line.sku, line.quantity)\n\n    def commit_selection(self, quantities: dict[str, int]) -> None:\n        for sku, quantity in quantities.items():\n            self.ledger.ship(sku, quantity)\n\n    def available(self, sku: str) -> int:\n        return self.ledger.get(sku).available",
+        "relations": [],
+        "rationale": [
+          "symbol name or call matches the issue",
+          "module/path terms match the issue",
+          "reached through invocation or co-location graph expansion"
+        ],
+        "signals": {
+          "bm25": 7.703101,
+          "dense": 0.392825,
+          "symbol": 3.0,
+          "path": 0.0,
+          "test": 0.0,
+          "graph": 0.5
+        },
+        "ranks": {
+          "bm25": 9,
+          "dense": 1,
+          "symbol": 30,
+          "path": null,
+          "test": null,
+          "graph": 50
+        },
+        "final_score": 0.01353892,
+        "evidence_kind": "function",
+        "rank": 4,
+        "file_rank": 2,
+        "revision": "HEAD",
+        "commit": "33317b4846f1ac854bf8298dc7083311945a0b7d",
+        "source_kind": "commit",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "symbol",
+          "graph"
+        ]
+      },
+      {
+        "path": "src/orderflow/services/order_service.py",
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/services/order_service.py:OrderService",
+        "qualified_name": "OrderService",
+        "parent_class": null,
+        "parent_module": "src.orderflow.services.order_service",
+        "start_line": 15,
+        "end_line": 67,
+        "signature": "class OrderService",
+        "snippet": "class OrderService:\n    def __init__(\n        self,\n        repository: OrderRepository,\n        inventory: InventoryService,\n        payments: PaymentService,\n        shipping: ShippingService | None = None,\n    ) -> None:\n        self.repository = repository\n        self.inventory = inventory\n        self.payments = payments\n        self.shipping = shipping\n        self.events: list[OrderEvent] = []\n\n    def create_order(self, customer_id: str, lines: list[OrderLine]) -> Order:\n        if not lines:\n            raise ValueError(\"an order needs at least one line\")\n        order = Order(order_id=f\"ord-{uuid4().hex[:10]}\", customer_id=customer_id, lines=lines)\n        self.inventory.reserve_for(order)\n        self.repository.save(order)\n        self.events.append(OrderEvent(\"order.created\", order.order_id))\n        return order\n\n    def pay(self, order_id: str) -> Order:\n        order = self.repository.get(order_id)\n        if order.status != OrderStatus.PENDING:\n            raise InvalidTransition(\"only pending orders can be paid\")\n        self.payments.pay(order)\n        order.status = OrderStatus.PAID\n        self.repository.save(order)\n        self.events.append(OrderEvent(\"order.paid\", order.order_id))\n        return order\n\n    def cancel(self, order_id: str, reason: str = \"\") -> Order:\n        order = self.repository.get(order_id)\n        if not order.is_cancellable():\n            raise InvalidTransition(f\"order {order.status.value} cannot be cancelled\")\n        self.inventory.release_reservation(order)\n        order.status = OrderStatus.CANCELLED\n        self.repository.save(order)\n        if order.payment_status == PaymentStatus.CAPTURED:\n            self.payments.refund(order)\n        self.events.append(OrderEvent(\"order.cancelled\", order.order_id, {\"reason\": reason}))\n        return order\n\n    def dispatch(self, order_id: str, quantities: dict[str, int] | None = None):\n        if self.shipping is None:\n            raise InvalidTransition(\"shipping is not configured\")\n        shipment = self.shipping.ship(order_id, quantities)\n        self.events.append(\n            OrderEvent(\"order.dispatched\", order_id, {\"quantities\": shipment.quantities})\n        )\n        return shipment",
+        "relations": [],
+        "rationale": [
+          "symbol name or call matches the issue",
+          "module/path terms match the issue",
+          "reached through invocation or co-location graph expansion"
+        ],
+        "signals": {
+          "bm25": 11.012717,
+          "dense": 0.239977,
+          "symbol": 3.0,
+          "path": 0.0,
+          "test": 0.0,
+          "graph": 1.0
+        },
+        "ranks": {
+          "bm25": 4,
+          "dense": 19,
+          "symbol": 34,
+          "path": null,
+          "test": null,
+          "graph": 40
+        },
+        "final_score": 0.01279211,
+        "evidence_kind": "function",
+        "rank": 6,
+        "file_rank": 1,
+        "revision": "HEAD",
+        "commit": "33317b4846f1ac854bf8298dc7083311945a0b7d",
+        "source_kind": "commit",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "symbol",
+          "graph"
+        ]
+      },
+      {
+        "path": "src/orderflow/domain/models.py",
+        "function_id": "abbcdfeba7af842f@33317b4846f1ac854bf8298dc7083311945a0b7d:src/orderflow/domain/models.py:Order",
+        "qualified_name": "Order",
+        "parent_class": null,
+        "parent_module": "src.orderflow.domain.models",
+        "start_line": 47,
+        "end_line": 66,
+        "signature": "class Order",
+        "snippet": "class Order:\n    order_id: str\n    customer_id: str\n    lines: list[OrderLine]\n    status: OrderStatus = OrderStatus.PENDING\n    payment_status: PaymentStatus = PaymentStatus.PENDING\n\n    @property\n    def total(self) -> Money:\n        currency = self.lines[0].unit_price.currency if self.lines else \"USD\"\n        total = Money(Decimal(\"0\"), currency)\n        for line in self.lines:\n            total = total + line.subtotal\n        return total\n\n    def quantity_for(self, sku: str) -> int:\n        return sum(line.quantity for line in self.lines if line.sku == sku)\n\n    def is_cancellable(self) -> bool:\n        return self.status in {OrderStatus.PENDING, OrderStatus.PAID, OrderStatus.PARTIALLY_SHIPPED}",
+        "relations": [],
+        "rationale": [
+          "symbol name or call matches the issue",
+          "reached through invocation or co-location graph expansion"
+        ],
+        "signals": {
+          "bm25": 7.154032,
+          "dense": 0.338315,
+          "symbol": 3.0,
+          "path": 0.0,
+          "test": 0.0,
+          "graph": 1.5
+        },
+        "ranks": {
+          "bm25": 10,
+          "dense": 5,
+          "symbol": 17,
+          "path": null,
+          "test": null,
+          "graph": 30
+        },
+        "final_score": 0.01226166,
+        "evidence_kind": "function",
+        "rank": 9,
+        "file_rank": 4,
+        "revision": "HEAD",
+        "commit": "33317b4846f1ac854bf8298dc7083311945a0b7d",
+        "source_kind": "commit",
+        "matched_by": [
+          "bm25",
+          "dense",
+          "symbol",
+          "graph"
+        ]
+      }
+    ]
+  },
+  "estimated_tokens": 2204,
+  "token_budget": 5000,
+  "truncated": true,
+  "deduplicated_file_blocks": 4
+}

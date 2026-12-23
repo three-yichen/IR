@@ -1,0 +1,85 @@
+diff --git a/lib/matplotlib/backends/backend_agg.py b/lib/matplotlib/backends/backend_agg.py
+index 7d038a9..127b693 100644
+--- a/lib/matplotlib/backends/backend_agg.py
++++ b/lib/matplotlib/backends/backend_agg.py
+@@ -205,8 +205,7 @@ class RendererAgg(RendererBase):
+         # We pass '0' for angle here, since it will be rotated (in raster
+         # space) in the following call to draw_text_image).
+         font.set_text(s, 0, flags=get_hinting_flag())
+-        font.draw_glyphs_to_bitmap(
+-            antialiased=mpl.rcParams['text.antialiased'])
++        font.draw_glyphs_to_bitmap(antialiased=gc.get_antialiased())
+         d = font.get_descent() / 64.0
+         # The descent needs to be adjusted for the angle.
+         xo, yo = font.get_bitmap_offset()
+diff --git a/lib/matplotlib/backends/backend_cairo.py b/lib/matplotlib/backends/backend_cairo.py
+index 9ccadcd..13be6d1 100644
+--- a/lib/matplotlib/backends/backend_cairo.py
++++ b/lib/matplotlib/backends/backend_cairo.py
+@@ -205,7 +205,7 @@ class RendererCairo(RendererBase):
+             ctx.set_font_size(self.points_to_pixels(prop.get_size_in_points()))
+             opts = cairo.FontOptions()
+             opts.set_antialias(
+-                cairo.ANTIALIAS_DEFAULT if mpl.rcParams["text.antialiased"]
++                cairo.ANTIALIAS_DEFAULT if gc.get_antialiased()
+                 else cairo.ANTIALIAS_NONE)
+             ctx.set_font_options(opts)
+             if angle:
+@@ -309,6 +309,7 @@ class GraphicsContextCairo(GraphicsContextBase):
+             self.ctx.set_source_rgba(rgb[0], rgb[1], rgb[2], rgb[3])
+ 
+     def set_antialiased(self, b):
++        super().set_antialiased(b)
+         self.ctx.set_antialias(
+             cairo.ANTIALIAS_DEFAULT if b else cairo.ANTIALIAS_NONE)
+ 
+diff --git a/lib/matplotlib/text.py b/lib/matplotlib/text.py
+index 4591316..122da98 100644
+--- a/lib/matplotlib/text.py
++++ b/lib/matplotlib/text.py
+@@ -175,6 +175,7 @@ class Text(Artist):
+         self.set_usetex(usetex)
+         self.set_parse_math(parse_math if parse_math is not None else
+                             mpl.rcParams['text.parse_math'])
++        self.set_antialiased(mpl.rcParams['text.antialiased'])
+         self.set_wrap(wrap)
+         self.set_verticalalignment(verticalalignment)
+         self.set_horizontalalignment(horizontalalignment)
+@@ -318,6 +319,7 @@ class Text(Artist):
+         self._horizontalalignment = other._horizontalalignment
+         self._fontproperties = other._fontproperties.copy()
+         self._usetex = other._usetex
++        self._antialiased = other._antialiased
+         self._rotation = other._rotation
+         self._transform_rotates_text = other._transform_rotates_text
+         self._picker = other._picker
+@@ -736,6 +738,7 @@ class Text(Artist):
+             gc = renderer.new_gc()
+             gc.set_foreground(self.get_color())
+             gc.set_alpha(self.get_alpha())
++            gc.set_antialiased(self.get_antialiased())
+             gc.set_url(self._url)
+             self._set_gc_clip(gc)
+ 
+@@ -774,6 +777,21 @@ class Text(Artist):
+         """Return the color of the text."""
+         return self._color
+ 
++    def get_antialiased(self):
++        """Return whether antialiased rendering is used."""
++        return self._antialiased
++
++    def set_antialiased(self, antialiased):
++        """
++        Set whether to use antialiased rendering.
++
++        Parameters
++        ----------
++        antialiased : bool
++        """
++        self._antialiased = antialiased
++        self.stale = True
++
+     def get_fontproperties(self):
+         """Return the `.font_manager.FontProperties`."""
+         return self._fontproperties

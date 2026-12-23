@@ -50,7 +50,7 @@ export class WorkbenchViewProvider implements vscode.WebviewViewProvider {
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand"><img src="${icon}" alt=""><div><strong>CodeIR</strong><span>Intelligent Retrieval &amp; Repair</span></div></div>
+      <div class="brand"><img src="${icon}" alt=""><div><strong>CodeIR</strong><span>Adaptive Retrieval &amp; Repair</span></div></div>
       <button id="connection-pill" class="connection-pill" data-action="connect" title="Connect or start backend"><span class="status-dot"></span><span id="connection-label">Connecting</span></button>
     </header>
     <nav class="tabs" aria-label="CodeIR views">
@@ -63,6 +63,7 @@ export class WorkbenchViewProvider implements vscode.WebviewViewProvider {
     <main>
       <section id="panel-workspace" class="panel active">
         <div class="section-heading"><div><p class="eyebrow">Workspace</p><h1 id="project-name">No project connected</h1></div><button class="ghost small" data-action="openSettings">Settings</button></div>
+        <div id="runtime-card" class="card runtime-card"></div>
         <div id="workspace-content" class="stack"><div class="empty-state"><span class="empty-mark">IR</span><h2>Open a Python Git project</h2><p>CodeIR will inspect the selected revision, build a version-keyed index, and keep committed code separate from your working tree.</p><button class="primary" data-action="connect">Connect workspace</button></div></div>
       </section>
       <section id="panel-search" class="panel">
@@ -71,7 +72,7 @@ export class WorkbenchViewProvider implements vscode.WebviewViewProvider {
           <label class="field-label" for="search-query">Natural-language issue</label>
           <textarea id="search-query" rows="5" placeholder="Describe the behavior, include traceback text or symbol names if available…"></textarea>
           <div class="control-grid">
-            <label>Strategy<select id="search-method"><option value="D+" selected>D+ · Selective adaptive</option><option value="D">D · Adaptive</option><option value="B">B · File hybrid</option><option value="C">C · File + function</option><option value="E">E · Feedback retry</option><option value="A">A · Native Codex</option></select></label>
+            <label>Mode<span class="static-control">Adaptive hybrid retrieval</span></label>
             <label>Revision<select id="search-revision"><option value="HEAD">Committed HEAD</option><option value="WORKTREE">Working tree</option></select></label>
             <label>Results<select id="search-topk"><option>8</option><option selected>12</option><option>20</option></select></label>
           </div>
@@ -85,7 +86,7 @@ export class WorkbenchViewProvider implements vscode.WebviewViewProvider {
           <label class="field-label" for="repair-issue">Bug description</label>
           <textarea id="repair-issue" rows="6" placeholder="What should happen? What currently happens? Include errors and symbols."></textarea>
           <div class="control-grid two">
-            <label>Strategy<select id="repair-method"><option value="D+" selected>D+ · Selective adaptive</option><option value="D">D · Adaptive</option><option value="A">A · Native Codex</option><option value="B">B · File retrieval</option><option value="C">C · File + function</option><option value="E">E · Feedback retry</option></select></label>
+            <label>Mode<span class="static-control">Selective adaptive repair</span></label>
             <label>Revision<select id="repair-revision"><option value="HEAD">Committed HEAD</option><option value="WORKTREE">Working tree</option></select></label>
             <label class="wide">Test command<input id="repair-test-command" placeholder="{python} -m pytest -q {targets} {regression}" title="Runs in the isolated workspace. {python} resolves to the validated project or backend interpreter; {targets} and {regression} expand to the selectors below."></label>
             <label class="wide">Python path<input id="repair-test-python" placeholder="Project or backend interpreter; leave empty for automatic selection" title="Accepts Windows, WSL, relative project, or command paths. CodeIR validates Python and pytest before invoking Codex."></label>

@@ -3,5 +3,7 @@ src/**
 node_modules/**
 tsconfig.json
 package-lock.json
-*.map
+**/*.map
 *.vsix
+resources/backend/**/__pycache__/**
+resources/backend/**/*.pyc

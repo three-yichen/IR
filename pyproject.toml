@@ -3,34 +3,34 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ir-defect-retrieval"
-version = "0.1.0"
-description = "Auditable CPU-first retrieval baselines for software issue localization"
+name = "codeir"
+version = "0.2.0"
+description = "Adaptive hybrid code retrieval and automated bug repair"
+readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.11"
-dependencies = []
-
-[project.optional-dependencies]
-app = [
-  "numpy",
-  "networkx",
-  "pyarrow",
-  "fastapi",
-  "uvicorn",
-  "sentence-transformers",
-  "torch",
-]
-product = [
+dependencies = [
   "fastapi>=0.110",
   "uvicorn>=0.27",
   "pydantic>=2",
-  "numpy",
-  "networkx",
-  "sentence-transformers>=3",
-  "torch",
+  "numpy>=1.26",
+  "networkx>=3.2",
+]
+
+[project.optional-dependencies]
+dense = [
+  "sentence-transformers>=3,<4",
+  "torch>=2.2,<3",
+  "transformers>=4.40,<5",
+  "einops>=0.8,<1",
+  "safetensors>=0.4,<1",
 ]
 dev = [
   "pytest>=8",
   "httpx>=0.27",
+]
+research = [
+  "pyarrow",
 ]
 
 [project.scripts]

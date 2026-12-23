@@ -1,0 +1,3895 @@
+{
+  "audit_kind": "reconstructed coarse file ranking from frozen D+ source, index and Dense assets",
+  "dense_status": null,
+  "fused_file_ranking": [
+    {
+      "rank": 1,
+      "path": "lib/matplotlib/backend_bases.py",
+      "score": 0.08304226169991805
+    },
+    {
+      "rank": 2,
+      "path": "lib/matplotlib/backends/backend_pdf.py",
+      "score": 0.05643965594835336
+    },
+    {
+      "rank": 3,
+      "path": "lib/matplotlib/axes/_base.py",
+      "score": 0.05015205038531821
+    },
+    {
+      "rank": 4,
+      "path": "lib/matplotlib/artist.py",
+      "score": 0.04303374477832146
+    },
+    {
+      "rank": 5,
+      "path": "lib/matplotlib/figure.py",
+      "score": 0.03939574576204551
+    },
+    {
+      "rank": 6,
+      "path": "lib/matplotlib/collections.py",
+      "score": 0.03404326420859283
+    },
+    {
+      "rank": 7,
+      "path": "lib/matplotlib/__init__.py",
+      "score": 0.03330460848635588
+    },
+    {
+      "rank": 8,
+      "path": "lib/matplotlib/backends/backend_cairo.py",
+      "score": 0.028611152476390712
+    },
+    {
+      "rank": 9,
+      "path": "lib/matplotlib/patches.py",
+      "score": 0.02787637049444197
+    },
+    {
+      "rank": 10,
+      "path": "lib/matplotlib/widgets.py",
+      "score": 0.027617237845144228
+    },
+    {
+      "rank": 11,
+      "path": "lib/matplotlib/axes/_axes.py",
+      "score": 0.027272926031549793
+    },
+    {
+      "rank": 12,
+      "path": "lib/matplotlib/text.py",
+      "score": 0.027127894591205043
+    },
+    {
+      "rank": 13,
+      "path": "lib/matplotlib/backends/backend_wx.py",
+      "score": 0.02645668580523214
+    },
+    {
+      "rank": 14,
+      "path": "lib/matplotlib/ticker.py",
+      "score": 0.02518894278721341
+    },
+    {
+      "rank": 15,
+      "path": "lib/matplotlib/axis.py",
+      "score": 0.023675760552987053
+    },
+    {
+      "rank": 16,
+      "path": "lib/matplotlib/animation.py",
+      "score": 0.02283474950748493
+    },
+    {
+      "rank": 17,
+      "path": "lib/matplotlib/_mathtext.py",
+      "score": 0.022230867263225946
+    },
+    {
+      "rank": 18,
+      "path": "lib/matplotlib/pyplot.py",
+      "score": 0.02159921143904922
+    },
+    {
+      "rank": 19,
+      "path": "lib/matplotlib/backends/backend_ps.py",
+      "score": 0.020759348364993567
+    },
+    {
+      "rank": 20,
+      "path": "lib/matplotlib/backends/backend_pgf.py",
+      "score": 0.01989540490567262
+    },
+    {
+      "rank": 21,
+      "path": "lib/matplotlib/backends/_backend_tk.py",
+      "score": 0.019377967268443333
+    },
+    {
+      "rank": 22,
+      "path": "lib/matplotlib/backends/backend_qt.py",
+      "score": 0.01792764927145948
+    },
+    {
+      "rank": 23,
+      "path": "lib/mpl_toolkits/axisartist/axis_artist.py",
+      "score": 0.01752695676851931
+    },
+    {
+      "rank": 24,
+      "path": "lib/matplotlib/backends/backend_gtk4.py",
+      "score": 0.01589820644880763
+    },
+    {
+      "rank": 25,
+      "path": "lib/matplotlib/dates.py",
+      "score": 0.01568415985527838
+    },
+    {
+      "rank": 26,
+      "path": "lib/matplotlib/cbook.py",
+      "score": 0.015471044752922632
+    },
+    {
+      "rank": 27,
+      "path": "lib/matplotlib/backends/backend_svg.py",
+      "score": 0.015432839738619402
+    },
+    {
+      "rank": 28,
+      "path": "lib/matplotlib/backends/backend_agg.py",
+      "score": 0.01520585689932958
+    },
+    {
+      "rank": 29,
+      "path": "lib/matplotlib/dviread.py",
+      "score": 0.015139636636560526
+    },
+    {
+      "rank": 30,
+      "path": "lib/matplotlib/image.py",
+      "score": 0.015018383657220342
+    },
+    {
+      "rank": 31,
+      "path": "lib/matplotlib/backends/backend_gtk3.py",
+      "score": 0.014713685826284925
+    },
+    {
+      "rank": 32,
+      "path": "lib/matplotlib/offsetbox.py",
+      "score": 0.014391114823204801
+    },
+    {
+      "rank": 33,
+      "path": "lib/matplotlib/transforms.py",
+      "score": 0.013470243872492741
+    },
+    {
+      "rank": 34,
+      "path": "lib/mpl_toolkits/mplot3d/axes3d.py",
+      "score": 0.013165028554883764
+    },
+    {
+      "rank": 35,
+      "path": "lib/matplotlib/font_manager.py",
+      "score": 0.01269761442980709
+    },
+    {
+      "rank": 36,
+      "path": "galleries/examples/text_labels_and_annotations/line_with_text.py",
+      "score": 0.011213085376649633
+    },
+    {
+      "rank": 37,
+      "path": "lib/matplotlib/lines.py",
+      "score": 0.010887788636351026
+    },
+    {
+      "rank": 38,
+      "path": "lib/matplotlib/backend_tools.py",
+      "score": 0.010703249902884317
+    },
+    {
+      "rank": 39,
+      "path": "lib/matplotlib/backends/_backend_gtk.py",
+      "score": 0.010552304512491823
+    },
+    {
+      "rank": 40,
+      "path": "lib/mpl_toolkits/axes_grid1/anchored_artists.py",
+      "score": 0.010344184683533007
+    },
+    {
+      "rank": 41,
+      "path": "lib/matplotlib/colorbar.py",
+      "score": 0.010242388644209986
+    },
+    {
+      "rank": 42,
+      "path": "galleries/examples/text_labels_and_annotations/demo_text_path.py",
+      "score": 0.009894555623389832
+    },
+    {
+      "rank": 43,
+      "path": "lib/matplotlib/textpath.py",
+      "score": 0.009805639283132137
+    },
+    {
+      "rank": 44,
+      "path": "lib/matplotlib/backends/_backend_pdf_ps.py",
+      "score": 0.009748213985217398
+    },
+    {
+      "rank": 45,
+      "path": "lib/matplotlib/legend.py",
+      "score": 0.00952149808020205
+    },
+    {
+      "rank": 46,
+      "path": "lib/matplotlib/path.py",
+      "score": 0.009460415759929626
+    },
+    {
+      "rank": 47,
+      "path": "lib/matplotlib/contour.py",
+      "score": 0.009314674955971412
+    },
+    {
+      "rank": 48,
+      "path": "lib/matplotlib/legend_handler.py",
+      "score": 0.009266270012090813
+    },
+    {
+      "rank": 49,
+      "path": "lib/matplotlib/backends/backend_webagg_core.py",
+      "score": 0.009217648163109271
+    },
+    {
+      "rank": 50,
+      "path": "galleries/examples/text_labels_and_annotations/angle_annotation.py",
+      "score": 0.009124323463839502
+    },
+    {
+      "rank": 51,
+      "path": "lib/matplotlib/table.py",
+      "score": 0.008903398748971236
+    },
+    {
+      "rank": 52,
+      "path": "lib/matplotlib/backends/backend_mixed.py",
+      "score": 0.008882215704612438
+    },
+    {
+      "rank": 53,
+      "path": "galleries/examples/text_labels_and_annotations/rainbow_text.py",
+      "score": 0.008878529972279971
+    },
+    {
+      "rank": 54,
+      "path": "lib/matplotlib/backends/backend_macosx.py",
+      "score": 0.008507596619079762
+    },
+    {
+      "rank": 55,
+      "path": "lib/mpl_toolkits/mplot3d/art3d.py",
+      "score": 0.00834216494168431
+    },
+    {
+      "rank": 56,
+      "path": "galleries/examples/text_labels_and_annotations/font_family_rc.py",
+      "score": 0.007916375566163876
+    },
+    {
+      "rank": 57,
+      "path": "lib/matplotlib/sphinxext/plot_directive.py",
+      "score": 0.007763063424541903
+    },
+    {
+      "rank": 58,
+      "path": "lib/matplotlib/colors.py",
+      "score": 0.007681419604972942
+    },
+    {
+      "rank": 59,
+      "path": "lib/mpl_toolkits/mplot3d/axis3d.py",
+      "score": 0.007676448964107459
+    },
+    {
+      "rank": 60,
+      "path": "lib/matplotlib/projections/polar.py",
+      "score": 0.007528292999552481
+    },
+    {
+      "rank": 61,
+      "path": "lib/matplotlib/backends/qt_editor/_formlayout.py",
+      "score": 0.007498031887477083
+    },
+    {
+      "rank": 62,
+      "path": "lib/matplotlib/tri/_triinterpolate.py",
+      "score": 0.007436737911719244
+    },
+    {
+      "rank": 63,
+      "path": "lib/matplotlib/backends/backend_webagg.py",
+      "score": 0.007430328306752414
+    },
+    {
+      "rank": 64,
+      "path": "galleries/examples/axes_grid1/simple_anchored_artists.py",
+      "score": 0.007321931326783842
+    },
+    {
+      "rank": 65,
+      "path": "lib/matplotlib/backends/backend_template.py",
+      "score": 0.007219201383203422
+    },
+    {
+      "rank": 66,
+      "path": "lib/matplotlib/backends/backend_nbagg.py",
+      "score": 0.007117929028145313
+    },
+    {
+      "rank": 67,
+      "path": "galleries/examples/misc/anchored_artists.py",
+      "score": 0.006799967816395244
+    },
+    {
+      "rank": 68,
+      "path": "galleries/examples/text_labels_and_annotations/angles_on_bracket_arrows.py",
+      "score": 0.006691919591898367
+    },
+    {
+      "rank": 69,
+      "path": "galleries/examples/text_labels_and_annotations/font_table.py",
+      "score": 0.006617927119673699
+    },
+    {
+      "rank": 70,
+      "path": "lib/matplotlib/backend_managers.py",
+      "score": 0.006607202308286593
+    },
+    {
+      "rank": 71,
+      "path": "galleries/users_explain/text/annotations.py",
+      "score": 0.006483157707294218
+    },
+    {
+      "rank": 72,
+      "path": "galleries/examples/text_labels_and_annotations/mathtext_asarray.py",
+      "score": 0.006262990550219826
+    },
+    {
+      "rank": 73,
+      "path": "lib/matplotlib/texmanager.py",
+      "score": 0.006205846189305859
+    },
+    {
+      "rank": 74,
+      "path": "galleries/examples/text_labels_and_annotations/legend_demo.py",
+      "score": 0.006150493235230569
+    },
+    {
+      "rank": 75,
+      "path": "galleries/users_explain/text/text_intro.py",
+      "score": 0.0061395073148741465
+    },
+    {
+      "rank": 76,
+      "path": "galleries/examples/text_labels_and_annotations/mathtext_examples.py",
+      "score": 0.00607459940022482
+    },
+    {
+      "rank": 77,
+      "path": "lib/matplotlib/backends/backend_gtk3cairo.py",
+      "score": 0.006060249352932281
+    },
+    {
+      "rank": 78,
+      "path": "lib/matplotlib/cm.py",
+      "score": 0.006044819773913818
+    },
+    {
+      "rank": 79,
+      "path": "galleries/examples/text_labels_and_annotations/usetex_fonteffects.py",
+      "score": 0.006017629428646378
+    },
+    {
+      "rank": 80,
+      "path": "lib/matplotlib/backends/backend_gtk4agg.py",
+      "score": 0.006015309275899777
+    },
+    {
+      "rank": 81,
+      "path": "lib/matplotlib/backends/backend_gtk4cairo.py",
+      "score": 0.005995261976670084
+    },
+    {
+      "rank": 82,
+      "path": "lib/matplotlib/backends/backend_gtk3agg.py",
+      "score": 0.00593584589690103
+    },
+    {
+      "rank": 83,
+      "path": "lib/mpl_toolkits/axisartist/axislines.py",
+      "score": 0.0059288540202057085
+    },
+    {
+      "rank": 84,
+      "path": "lib/matplotlib/backends/backend_wxagg.py",
+      "score": 0.005767247575551012
+    },
+    {
+      "rank": 85,
+      "path": "lib/matplotlib/_text_helpers.py",
+      "score": 0.005760518407730498
+    },
+    {
+      "rank": 86,
+      "path": "galleries/examples/text_labels_and_annotations/align_ylabels.py",
+      "score": 0.005684478129570017
+    },
+    {
+      "rank": 87,
+      "path": "lib/matplotlib/rcsetup.py",
+      "score": 0.00565164003931379
+    },
+    {
+      "rank": 88,
+      "path": "lib/matplotlib/backends/backend_qtagg.py",
+      "score": 0.005582917429110936
+    },
+    {
+      "rank": 89,
+      "path": "lib/matplotlib/_api/deprecation.py",
+      "score": 0.00537856155197425
+    },
+    {
+      "rank": 90,
+      "path": "setupext.py",
+      "score": 0.0053632601577148185
+    },
+    {
+      "rank": 91,
+      "path": "lib/matplotlib/backends/backend_tkcairo.py",
+      "score": 0.005212952252425938
+    },
+    {
+      "rank": 92,
+      "path": "lib/matplotlib/patheffects.py",
+      "score": 0.005149957520803558
+    },
+    {
+      "rank": 93,
+      "path": "galleries/examples/text_labels_and_annotations/arrow_demo.py",
+      "score": 0.005035604492126231
+    },
+    {
+      "rank": 94,
+      "path": "lib/matplotlib/spines.py",
+      "score": 0.005013854561218209
+    },
+    {
+      "rank": 95,
+      "path": "lib/matplotlib/style/core.py",
+      "score": 0.004990337704974859
+    },
+    {
+      "rank": 96,
+      "path": "lib/matplotlib/_afm.py",
+      "score": 0.004913952147188387
+    },
+    {
+      "rank": 97,
+      "path": "lib/matplotlib/markers.py",
+      "score": 0.004894408355555444
+    },
+    {
+      "rank": 98,
+      "path": "lib/matplotlib/backends/backend_wxcairo.py",
+      "score": 0.004735522964689631
+    },
+    {
+      "rank": 99,
+      "path": "lib/matplotlib/mathtext.py",
+      "score": 0.004688922502349802
+    },
+    {
+      "rank": 100,
+      "path": "lib/matplotlib/backends/backend_qtcairo.py",
+      "score": 0.004634915867037437
+    },
+    {
+      "rank": 101,
+      "path": "lib/matplotlib/testing/compare.py",
+      "score": 0.004445550260612562
+    },
+    {
+      "rank": 102,
+      "path": "lib/matplotlib/gridspec.py",
+      "score": 0.004422344181538055
+    },
+    {
+      "rank": 103,
+      "path": "lib/matplotlib/testing/__init__.py",
+      "score": 0.00438130806344563
+    },
+    {
+      "rank": 104,
+      "path": "lib/matplotlib/backends/backend_tkagg.py",
+      "score": 0.0043596308164912945
+    },
+    {
+      "rank": 105,
+      "path": "lib/matplotlib/backends/qt_compat.py",
+      "score": 0.004310447991235963
+    },
+    {
+      "rank": 106,
+      "path": "lib/matplotlib/testing/decorators.py",
+      "score": 0.004216770492399921
+    },
+    {
+      "rank": 107,
+      "path": "lib/matplotlib/sphinxext/mathmpl.py",
+      "score": 0.004155318760120225
+    },
+    {
+      "rank": 108,
+      "path": "galleries/users_explain/artists/imshow_extent.py",
+      "score": 0.004119374332677004
+    },
+    {
+      "rank": 109,
+      "path": "lib/matplotlib/backends/backend_qt5.py",
+      "score": 0.004059202751776228
+    },
+    {
+      "rank": 110,
+      "path": "doc/sphinxext/custom_roles.py",
+      "score": 0.003988021414545337
+    },
+    {
+      "rank": 111,
+      "path": "lib/matplotlib/layout_engine.py",
+      "score": 0.003962328499414152
+    },
+    {
+      "rank": 112,
+      "path": "lib/matplotlib/quiver.py",
+      "score": 0.003941791904985517
+    },
+    {
+      "rank": 113,
+      "path": "lib/mpl_toolkits/axes_grid1/axes_divider.py",
+      "score": 0.003748198835049093
+    },
+    {
+      "rank": 114,
+      "path": "lib/matplotlib/scale.py",
+      "score": 0.003705942247368134
+    },
+    {
+      "rank": 115,
+      "path": "lib/matplotlib/_type1font.py",
+      "score": 0.0036564691268329984
+    },
+    {
+      "rank": 116,
+      "path": "lib/mpl_toolkits/axisartist/grid_helper_curvelinear.py",
+      "score": 0.0036146363733593548
+    },
+    {
+      "rank": 117,
+      "path": "lib/matplotlib/streamplot.py",
+      "score": 0.003558837747464035
+    },
+    {
+      "rank": 118,
+      "path": "galleries/users_explain/animations/blitting.py",
+      "score": 0.0035395446496893006
+    },
+    {
+      "rank": 119,
+      "path": "lib/matplotlib/backends/qt_editor/figureoptions.py",
+      "score": 0.0033268715676370783
+    },
+    {
+      "rank": 120,
+      "path": "tools/gh_api.py",
+      "score": 0.0032525027960492786
+    },
+    {
+      "rank": 121,
+      "path": "lib/matplotlib/projections/geo.py",
+      "score": 0.003239740015706579
+    },
+    {
+      "rank": 122,
+      "path": "galleries/examples/misc/demo_agg_filter.py",
+      "score": 0.0032321947672979212
+    },
+    {
+      "rank": 123,
+      "path": "galleries/examples/user_interfaces/embedding_in_wx3_sgskip.py",
+      "score": 0.0032010602887551655
+    },
+    {
+      "rank": 124,
+      "path": "lib/mpl_toolkits/axisartist/axisline_style.py",
+      "score": 0.0031474639815123944
+    },
+    {
+      "rank": 125,
+      "path": "galleries/examples/user_interfaces/embedding_in_wx4_sgskip.py",
+      "score": 0.0031209797714031725
+    },
+    {
+      "rank": 126,
+      "path": "galleries/examples/user_interfaces/embedding_in_wx5_sgskip.py",
+      "score": 0.0030813227859876665
+    },
+    {
+      "rank": 127,
+      "path": "galleries/examples/user_interfaces/embedding_in_wx2_sgskip.py",
+      "score": 0.0030163927776871184
+    },
+    {
+      "rank": 128,
+      "path": "doc/sphinxext/missing_references.py",
+      "score": 0.0029446362371620986
+    },
+    {
+      "rank": 129,
+      "path": "galleries/examples/user_interfaces/embedding_in_qt_sgskip.py",
+      "score": 0.002927044437033526
+    },
+    {
+      "rank": 130,
+      "path": "galleries/examples/user_interfaces/embedding_in_gtk4_panzoom_sgskip.py",
+      "score": 0.002924668746395002
+    },
+    {
+      "rank": 131,
+      "path": "galleries/examples/scales/custom_scale.py",
+      "score": 0.0028978629446885537
+    },
+    {
+      "rank": 132,
+      "path": "lib/mpl_toolkits/axes_grid1/inset_locator.py",
+      "score": 0.0028919535181708297
+    },
+    {
+      "rank": 133,
+      "path": "lib/mpl_toolkits/axes_grid1/parasite_axes.py",
+      "score": 0.0028898920089883108
+    },
+    {
+      "rank": 134,
+      "path": "galleries/examples/user_interfaces/embedding_in_gtk4_sgskip.py",
+      "score": 0.00286847451233739
+    },
+    {
+      "rank": 135,
+      "path": "galleries/examples/units/basic_units.py",
+      "score": 0.002866001359307299
+    },
+    {
+      "rank": 136,
+      "path": "galleries/examples/user_interfaces/embedding_in_tk_sgskip.py",
+      "score": 0.002860961390507375
+    },
+    {
+      "rank": 137,
+      "path": "galleries/examples/event_handling/cursor_demo.py",
+      "score": 0.0028588796083725432
+    },
+    {
+      "rank": 138,
+      "path": "galleries/examples/widgets/textbox.py",
+      "score": 0.0028573727392723486
+    },
+    {
+      "rank": 139,
+      "path": "lib/matplotlib/_constrained_layout.py",
+      "score": 0.002841209368144977
+    },
+    {
+      "rank": 140,
+      "path": "galleries/examples/misc/custom_projection.py",
+      "score": 0.0028207502378713905
+    },
+    {
+      "rank": 141,
+      "path": "galleries/examples/user_interfaces/mathtext_wx_sgskip.py",
+      "score": 0.002770592905383382
+    },
+    {
+      "rank": 142,
+      "path": "galleries/examples/style_sheets/style_sheets_reference.py",
+      "score": 0.0027481424331356934
+    },
+    {
+      "rank": 143,
+      "path": "lib/mpl_toolkits/axisartist/floating_axes.py",
+      "score": 0.0027436665343882442
+    },
+    {
+      "rank": 144,
+      "path": "lib/mpl_toolkits/axes_grid1/axes_size.py",
+      "score": 0.0026902002830484707
+    },
+    {
+      "rank": 145,
+      "path": "galleries/examples/user_interfaces/fourier_demo_wx_sgskip.py",
+      "score": 0.0026698299952285756
+    },
+    {
+      "rank": 146,
+      "path": "lib/mpl_toolkits/axes_grid1/mpl_axes.py",
+      "score": 0.0026680412769436493
+    },
+    {
+      "rank": 147,
+      "path": "galleries/examples/axes_grid1/demo_axes_divider.py",
+      "score": 0.0026276746289466335
+    },
+    {
+      "rank": 148,
+      "path": "lib/matplotlib/axes/_secondary_axes.py",
+      "score": 0.0025791705124185993
+    },
+    {
+      "rank": 149,
+      "path": "lib/matplotlib/testing/_markers.py",
+      "score": 0.002486913837666428
+    },
+    {
+      "rank": 150,
+      "path": "galleries/examples/mplot3d/pathpatch3d.py",
+      "score": 0.00247919834531219
+    },
+    {
+      "rank": 151,
+      "path": "galleries/examples/widgets/annotated_cursor.py",
+      "score": 0.0024788228630156853
+    },
+    {
+      "rank": 152,
+      "path": "galleries/examples/misc/logos2.py",
+      "score": 0.0024631618397091687
+    },
+    {
+      "rank": 153,
+      "path": "lib/matplotlib/_tight_layout.py",
+      "score": 0.002452836890530076
+    },
+    {
+      "rank": 154,
+      "path": "lib/matplotlib/sankey.py",
+      "score": 0.0023899195967622662
+    },
+    {
+      "rank": 155,
+      "path": "lib/matplotlib/tri/_triangulation.py",
+      "score": 0.002372822015284729
+    },
+    {
+      "rank": 156,
+      "path": "lib/matplotlib/container.py",
+      "score": 0.0023322400008079776
+    },
+    {
+      "rank": 157,
+      "path": "doc/sphinxext/github.py",
+      "score": 0.0023120943799300993
+    },
+    {
+      "rank": 158,
+      "path": "lib/matplotlib/_layoutgrid.py",
+      "score": 0.002307148571937637
+    },
+    {
+      "rank": 159,
+      "path": "doc/conf.py",
+      "score": 0.0022606198917926937
+    },
+    {
+      "rank": 160,
+      "path": "lib/matplotlib/bezier.py",
+      "score": 0.0022474491010034273
+    },
+    {
+      "rank": 161,
+      "path": "lib/mpl_toolkits/axisartist/grid_finder.py",
+      "score": 0.0022312780647071057
+    },
+    {
+      "rank": 162,
+      "path": "galleries/examples/event_handling/poly_editor.py",
+      "score": 0.0022210901251350315
+    },
+    {
+      "rank": 163,
+      "path": "lib/matplotlib/tri/_tricontour.py",
+      "score": 0.0022195499022128083
+    },
+    {
+      "rank": 164,
+      "path": "galleries/examples/user_interfaces/mpl_with_glade3_sgskip.py",
+      "score": 0.002174736682579374
+    },
+    {
+      "rank": 165,
+      "path": "galleries/examples/widgets/menu.py",
+      "score": 0.002144272689007601
+    },
+    {
+      "rank": 166,
+      "path": "lib/matplotlib/category.py",
+      "score": 0.002142419232133126
+    },
+    {
+      "rank": 167,
+      "path": "galleries/examples/axes_grid1/demo_axes_grid2.py",
+      "score": 0.0021148612339001857
+    },
+    {
+      "rank": 168,
+      "path": "lib/matplotlib/_pylab_helpers.py",
+      "score": 0.0020904375227968628
+    },
+    {
+      "rank": 169,
+      "path": "lib/matplotlib/_api/__init__.py",
+      "score": 0.0020879708447514612
+    },
+    {
+      "rank": 170,
+      "path": "galleries/examples/user_interfaces/mplcvd.py",
+      "score": 0.0020842058522737156
+    },
+    {
+      "rank": 171,
+      "path": "galleries/examples/specialty_plots/radar_chart.py",
+      "score": 0.00207963832110645
+    },
+    {
+      "rank": 172,
+      "path": "galleries/examples/mplot3d/view_planes_3d.py",
+      "score": 0.002075210589651023
+    },
+    {
+      "rank": 173,
+      "path": "tools/subset.py",
+      "score": 0.0020069109592726806
+    },
+    {
+      "rank": 174,
+      "path": "lib/matplotlib/_enums.py",
+      "score": 0.001978996628161144
+    },
+    {
+      "rank": 175,
+      "path": "galleries/examples/showcase/anatomy.py",
+      "score": 0.0019634648117620255
+    },
+    {
+      "rank": 176,
+      "path": "galleries/examples/lines_bars_and_markers/marker_reference.py",
+      "score": 0.0019151569941267535
+    },
+    {
+      "rank": 177,
+      "path": "galleries/examples/widgets/mouse_cursor.py",
+      "score": 0.0019060390906978177
+    },
+    {
+      "rank": 178,
+      "path": "lib/matplotlib/units.py",
+      "score": 0.0019011761395598798
+    },
+    {
+      "rank": 179,
+      "path": "tools/boilerplate.py",
+      "score": 0.0018945357223353154
+    },
+    {
+      "rank": 180,
+      "path": "setup.py",
+      "score": 0.0018455665178771005
+    },
+    {
+      "rank": 181,
+      "path": "galleries/examples/axisartist/simple_axis_pad.py",
+      "score": 0.0018371163690554556
+    },
+    {
+      "rank": 182,
+      "path": "tools/run_examples.py",
+      "score": 0.0018360797394777494
+    },
+    {
+      "rank": 183,
+      "path": "galleries/examples/images_contours_and_fields/image_annotated_heatmap.py",
+      "score": 0.0018240046151812089
+    },
+    {
+      "rank": 184,
+      "path": "lib/mpl_toolkits/axes_grid1/axes_grid.py",
+      "score": 0.0018195191036003008
+    },
+    {
+      "rank": 185,
+      "path": "galleries/examples/axisartist/demo_floating_axes.py",
+      "score": 0.0017896626087588567
+    },
+    {
+      "rank": 186,
+      "path": "galleries/examples/subplots_axes_and_figures/auto_subplots_adjust.py",
+      "score": 0.0017842713885143089
+    },
+    {
+      "rank": 187,
+      "path": "lib/matplotlib/tri/_triplot.py",
+      "score": 0.0017473640999049348
+    },
+    {
+      "rank": 188,
+      "path": "doc/sphinxext/mock_gui_toolkits.py",
+      "score": 0.0017389407484236347
+    },
+    {
+      "rank": 189,
+      "path": "galleries/examples/event_handling/pong_sgskip.py",
+      "score": 0.0017279078674574395
+    },
+    {
+      "rank": 190,
+      "path": "galleries/examples/shapes_and_collections/hatch_style_reference.py",
+      "score": 0.0017252123003796771
+    },
+    {
+      "rank": 191,
+      "path": "galleries/examples/subplots_axes_and_figures/gridspec_nested.py",
+      "score": 0.0017028766479205211
+    },
+    {
+      "rank": 192,
+      "path": "lib/matplotlib/projections/__init__.py",
+      "score": 0.0016923781950170704
+    },
+    {
+      "rank": 193,
+      "path": "lib/matplotlib/tri/_trirefine.py",
+      "score": 0.0016650650233046886
+    },
+    {
+      "rank": 194,
+      "path": "doc/sphinxext/redirect_from.py",
+      "score": 0.0016353075375164523
+    },
+    {
+      "rank": 195,
+      "path": "galleries/examples/specialty_plots/advanced_hillshading.py",
+      "score": 0.0016177865082366138
+    },
+    {
+      "rank": 196,
+      "path": "galleries/examples/lines_bars_and_markers/curve_error_band.py",
+      "score": 0.0016145784156359174
+    },
+    {
+      "rank": 197,
+      "path": "galleries/examples/color/colormap_reference.py",
+      "score": 0.0015925287012477649
+    },
+    {
+      "rank": 198,
+      "path": "doc/sphinxext/skip_deprecated.py",
+      "score": 0.0015873720014582433
+    },
+    {
+      "rank": 199,
+      "path": "galleries/examples/axes_grid1/simple_axes_divider1.py",
+      "score": 0.0015824493425649494
+    },
+    {
+      "rank": 200,
+      "path": "galleries/examples/event_handling/data_browser.py",
+      "score": 0.001570720854705583
+    },
+    {
+      "rank": 201,
+      "path": "galleries/examples/animation/strip_chart.py",
+      "score": 0.0015585100179867472
+    },
+    {
+      "rank": 202,
+      "path": "galleries/examples/event_handling/timers.py",
+      "score": 0.001555646962602295
+    },
+    {
+      "rank": 203,
+      "path": "lib/matplotlib/_docstring.py",
+      "score": 0.001555166588700764
+    },
+    {
+      "rank": 204,
+      "path": "lib/matplotlib/hatch.py",
+      "score": 0.0015423259551207102
+    },
+    {
+      "rank": 205,
+      "path": "galleries/examples/lines_bars_and_markers/hat_graph.py",
+      "score": 0.0015387545602391537
+    },
+    {
+      "rank": 206,
+      "path": "galleries/examples/style_sheets/grayscale.py",
+      "score": 0.0015331638783783546
+    },
+    {
+      "rank": 207,
+      "path": "tools/embed_js.py",
+      "score": 0.0015273107742529756
+    },
+    {
+      "rank": 208,
+      "path": "lib/matplotlib/tri/_tritools.py",
+      "score": 0.00150871390704596
+    },
+    {
+      "rank": 209,
+      "path": "lib/matplotlib/tri/_tripcolor.py",
+      "score": 0.0014806068096877667
+    },
+    {
+      "rank": 210,
+      "path": "galleries/users_explain/colors/colormapnorms.py",
+      "score": 0.0014705882352941176
+    },
+    {
+      "rank": 211,
+      "path": "doc/sphinxext/math_symbol_table.py",
+      "score": 0.0014522621184029896
+    },
+    {
+      "rank": 212,
+      "path": "lib/matplotlib/_fontconfig_pattern.py",
+      "score": 0.0014430173262734952
+    },
+    {
+      "rank": 213,
+      "path": "galleries/examples/axisartist/axis_direction.py",
+      "score": 0.0014404144079954554
+    },
+    {
+      "rank": 214,
+      "path": "galleries/examples/event_handling/pick_event_demo.py",
+      "score": 0.0014387821466077234
+    },
+    {
+      "rank": 215,
+      "path": "tools/triage_tests.py",
+      "score": 0.001429763344159377
+    },
+    {
+      "rank": 216,
+      "path": "galleries/examples/specialty_plots/sankey_links.py",
+      "score": 0.0014154991113887875
+    },
+    {
+      "rank": 217,
+      "path": "galleries/examples/specialty_plots/skewt.py",
+      "score": 0.0014043123187348404
+    },
+    {
+      "rank": 218,
+      "path": "lib/matplotlib/mlab.py",
+      "score": 0.0013888360321569104
+    },
+    {
+      "rank": 219,
+      "path": "galleries/examples/widgets/span_selector.py",
+      "score": 0.0013656670994003548
+    },
+    {
+      "rank": 220,
+      "path": "galleries/examples/subplots_axes_and_figures/custom_figure_class.py",
+      "score": 0.0013655029173008624
+    },
+    {
+      "rank": 221,
+      "path": "galleries/examples/ticks/date_index_formatter.py",
+      "score": 0.0013612988808652576
+    },
+    {
+      "rank": 222,
+      "path": "lib/matplotlib/testing/jpl_units/UnitDbl.py",
+      "score": 0.0013538842823517193
+    },
+    {
+      "rank": 223,
+      "path": "lib/matplotlib/tri/_trifinder.py",
+      "score": 0.0013491125852513877
+    },
+    {
+      "rank": 224,
+      "path": "doc/sphinxext/gallery_order.py",
+      "score": 0.0013440860215053765
+    },
+    {
+      "rank": 225,
+      "path": "galleries/examples/color/named_colors.py",
+      "score": 0.0013430819176212347
+    },
+    {
+      "rank": 226,
+      "path": "tools/make_icons.py",
+      "score": 0.0013342369690004742
+    },
+    {
+      "rank": 227,
+      "path": "galleries/examples/lines_bars_and_markers/horizontal_barchart_distribution.py",
+      "score": 0.0013297230070757563
+    },
+    {
+      "rank": 228,
+      "path": "galleries/examples/event_handling/resample.py",
+      "score": 0.0013264619594666172
+    },
+    {
+      "rank": 229,
+      "path": "lib/matplotlib/testing/jpl_units/Epoch.py",
+      "score": 0.0013261487805473027
+    },
+    {
+      "rank": 230,
+      "path": "galleries/examples/user_interfaces/toolmanager_sgskip.py",
+      "score": 0.0013255589034793576
+    },
+    {
+      "rank": 231,
+      "path": "galleries/examples/lines_bars_and_markers/gradient_bar.py",
+      "score": 0.0013195991091314032
+    },
+    {
+      "rank": 232,
+      "path": "galleries/examples/event_handling/close_event.py",
+      "score": 0.0013157894736842105
+    },
+    {
+      "rank": 233,
+      "path": "galleries/examples/event_handling/path_editor.py",
+      "score": 0.0012835590515538112
+    },
+    {
+      "rank": 234,
+      "path": "galleries/examples/lines_bars_and_markers/scatter_hist.py",
+      "score": 0.001279506672159183
+    },
+    {
+      "rank": 235,
+      "path": "galleries/examples/axisartist/demo_ticklabel_alignment.py",
+      "score": 0.0012776449491930665
+    },
+    {
+      "rank": 236,
+      "path": "galleries/examples/subplots_axes_and_figures/axes_zoom_effect.py",
+      "score": 0.0012634262733717634
+    },
+    {
+      "rank": 237,
+      "path": "galleries/examples/showcase/integral.py",
+      "score": 0.001256281407035176
+    },
+    {
+      "rank": 238,
+      "path": "galleries/examples/misc/demo_ribbon_box.py",
+      "score": 0.001238322505930873
+    },
+    {
+      "rank": 239,
+      "path": "galleries/examples/subplots_axes_and_figures/subfigures.py",
+      "score": 0.001235475602407082
+    },
+    {
+      "rank": 240,
+      "path": "galleries/examples/lines_bars_and_markers/filled_step.py",
+      "score": 0.001234316760963406
+    },
+    {
+      "rank": 241,
+      "path": "galleries/examples/axisartist/simple_axis_direction03.py",
+      "score": 0.0012267795495643596
+    },
+    {
+      "rank": 242,
+      "path": "galleries/examples/event_handling/looking_glass.py",
+      "score": 0.0012217396598611845
+    },
+    {
+      "rank": 243,
+      "path": "galleries/examples/user_interfaces/pylab_with_gtk3_sgskip.py",
+      "score": 0.001196209266990514
+    },
+    {
+      "rank": 244,
+      "path": "lib/matplotlib/testing/widgets.py",
+      "score": 0.0011928996303996304
+    },
+    {
+      "rank": 245,
+      "path": "galleries/examples/animation/animated_histogram.py",
+      "score": 0.0011789744076998602
+    },
+    {
+      "rank": 246,
+      "path": "galleries/examples/subplots_axes_and_figures/gridspec_multicolumn.py",
+      "score": 0.001175508691331476
+    },
+    {
+      "rank": 247,
+      "path": "lib/matplotlib/_internal_utils.py",
+      "score": 0.0011685849990575533
+    },
+    {
+      "rank": 248,
+      "path": "galleries/examples/user_interfaces/wxcursor_demo_sgskip.py",
+      "score": 0.0011652199686227915
+    },
+    {
+      "rank": 249,
+      "path": "lib/matplotlib/_cm.py",
+      "score": 0.0011551272057260292
+    },
+    {
+      "rank": 250,
+      "path": "lib/matplotlib/_blocking_input.py",
+      "score": 0.0011515994289268347
+    },
+    {
+      "rank": 251,
+      "path": "lib/matplotlib/axes/__init__.py",
+      "score": 0.001139993572511267
+    },
+    {
+      "rank": 252,
+      "path": "galleries/examples/user_interfaces/embedding_webagg_sgskip.py",
+      "score": 0.0011390022127454017
+    },
+    {
+      "rank": 253,
+      "path": "galleries/examples/lines_bars_and_markers/linestyles.py",
+      "score": 0.0011368107427864329
+    },
+    {
+      "rank": 254,
+      "path": "galleries/examples/misc/packed_bubbles.py",
+      "score": 0.0011321980550918884
+    },
+    {
+      "rank": 255,
+      "path": "galleries/examples/axisartist/demo_axis_direction.py",
+      "score": 0.0011282707533683744
+    },
+    {
+      "rank": 256,
+      "path": "galleries/examples/ticks/tick-formatters.py",
+      "score": 0.0011188723439852768
+    },
+    {
+      "rank": 257,
+      "path": "galleries/examples/widgets/rectangle_selector.py",
+      "score": 0.0011166169493962048
+    },
+    {
+      "rank": 258,
+      "path": "galleries/examples/animation/bayes_update.py",
+      "score": 0.0011096740046294975
+    },
+    {
+      "rank": 259,
+      "path": "galleries/examples/user_interfaces/pylab_with_gtk4_sgskip.py",
+      "score": 0.0011050649768103962
+    },
+    {
+      "rank": 260,
+      "path": "galleries/examples/event_handling/viewlims.py",
+      "score": 0.0011012973715357095
+    },
+    {
+      "rank": 261,
+      "path": "galleries/examples/animation/rain.py",
+      "score": 0.0010966977430392065
+    },
+    {
+      "rank": 262,
+      "path": "galleries/examples/animation/multiple_axes.py",
+      "score": 0.0010963353742984181
+    },
+    {
+      "rank": 263,
+      "path": "galleries/examples/subplots_axes_and_figures/demo_tight_layout.py",
+      "score": 0.001090767915874942
+    },
+    {
+      "rank": 264,
+      "path": "galleries/examples/ticks/tick_labels_from_values.py",
+      "score": 0.0010683760683760685
+    },
+    {
+      "rank": 265,
+      "path": "galleries/examples/user_interfaces/gtk3_spreadsheet_sgskip.py",
+      "score": 0.001062154037529635
+    },
+    {
+      "rank": 266,
+      "path": "galleries/examples/widgets/check_buttons.py",
+      "score": 0.0010571676587301587
+    },
+    {
+      "rank": 267,
+      "path": "galleries/users_explain/axes/constrainedlayout_guide.py",
+      "score": 0.0010518747145168796
+    },
+    {
+      "rank": 268,
+      "path": "tools/github_stats.py",
+      "score": 0.001051151895595418
+    },
+    {
+      "rank": 269,
+      "path": "galleries/examples/user_interfaces/gtk4_spreadsheet_sgskip.py",
+      "score": 0.001050571659051768
+    },
+    {
+      "rank": 270,
+      "path": "galleries/examples/images_contours_and_fields/contour_label_demo.py",
+      "score": 0.0010483702447023654
+    },
+    {
+      "rank": 271,
+      "path": "galleries/examples/event_handling/lasso_demo.py",
+      "score": 0.0010468856428615004
+    },
+    {
+      "rank": 272,
+      "path": "galleries/examples/event_handling/legend_picking.py",
+      "score": 0.0010450242138792501
+    },
+    {
+      "rank": 273,
+      "path": "galleries/examples/widgets/lasso_selector_demo_sgskip.py",
+      "score": 0.0010276192534503905
+    },
+    {
+      "rank": 274,
+      "path": "galleries/examples/axisartist/demo_floating_axis.py",
+      "score": 0.0010259801926468593
+    },
+    {
+      "rank": 275,
+      "path": "galleries/examples/axisartist/demo_curvelinear_grid.py",
+      "score": 0.0010258400510776916
+    },
+    {
+      "rank": 276,
+      "path": "galleries/examples/pie_and_polar_charts/pie_and_donut_labels.py",
+      "score": 0.0010245901639344263
+    },
+    {
+      "rank": 277,
+      "path": "galleries/examples/axes_grid1/demo_edge_colorbar.py",
+      "score": 0.0010188604337528818
+    },
+    {
+      "rank": 278,
+      "path": "galleries/examples/shapes_and_collections/fancybox_demo.py",
+      "score": 0.0010164976910585015
+    },
+    {
+      "rank": 279,
+      "path": "lib/mpl_toolkits/axisartist/angle_helper.py",
+      "score": 0.0010093423740729665
+    },
+    {
+      "rank": 280,
+      "path": "lib/matplotlib/testing/conftest.py",
+      "score": 0.0010063459114136608
+    },
+    {
+      "rank": 281,
+      "path": "galleries/users_explain/axes/legend_guide.py",
+      "score": 0.0009933034510988831
+    },
+    {
+      "rank": 282,
+      "path": "galleries/examples/animation/unchained.py",
+      "score": 0.0009918390306138483
+    },
+    {
+      "rank": 283,
+      "path": "galleries/examples/axisartist/demo_curvelinear_grid2.py",
+      "score": 0.0009918055921773394
+    },
+    {
+      "rank": 284,
+      "path": "lib/matplotlib/testing/jpl_units/StrConverter.py",
+      "score": 0.0009863775179515047
+    },
+    {
+      "rank": 285,
+      "path": "tools/check_typehints.py",
+      "score": 0.0009813283391284686
+    },
+    {
+      "rank": 286,
+      "path": "lib/matplotlib/testing/jpl_units/EpochConverter.py",
+      "score": 0.0009714198599637151
+    },
+    {
+      "rank": 287,
+      "path": "galleries/examples/axisartist/demo_ticklabel_direction.py",
+      "score": 0.0009653667500382828
+    },
+    {
+      "rank": 288,
+      "path": "lib/mpl_toolkits/axes_grid1/axes_rgb.py",
+      "score": 0.000964426402835702
+    },
+    {
+      "rank": 289,
+      "path": "galleries/examples/animation/animate_decay.py",
+      "score": 0.000960444176122448
+    },
+    {
+      "rank": 290,
+      "path": "lib/matplotlib/_tight_bbox.py",
+      "score": 0.0009549899776428717
+    },
+    {
+      "rank": 291,
+      "path": "galleries/examples/units/evans_test.py",
+      "score": 0.0009519315380928426
+    },
+    {
+      "rank": 292,
+      "path": "galleries/examples/ticks/custom_ticker1.py",
+      "score": 0.0009505703422053232
+    },
+    {
+      "rank": 293,
+      "path": "tools/cache_zenodo_svg.py",
+      "score": 0.0009489589898587174
+    },
+    {
+      "rank": 294,
+      "path": "lib/matplotlib/stackplot.py",
+      "score": 0.0009488529277961916
+    },
+    {
+      "rank": 295,
+      "path": "galleries/examples/subplots_axes_and_figures/demo_constrained_layout.py",
+      "score": 0.0009475500856728614
+    },
+    {
+      "rank": 296,
+      "path": "galleries/examples/subplots_axes_and_figures/fahrenheit_celsius_scales.py",
+      "score": 0.0009455638669505113
+    },
+    {
+      "rank": 297,
+      "path": "galleries/users_explain/colors/colormap-manipulation.py",
+      "score": 0.0009430680285771669
+    },
+    {
+      "rank": 298,
+      "path": "galleries/users_explain/colors/colormaps.py",
+      "score": 0.0009354545500533818
+    },
+    {
+      "rank": 299,
+      "path": "galleries/examples/userdemo/demo_gridspec01.py",
+      "score": 0.0009334020409969778
+    },
+    {
+      "rank": 300,
+      "path": "galleries/examples/statistics/errorbars_and_boxes.py",
+      "score": 0.0009285693776175299
+    },
+    {
+      "rank": 301,
+      "path": "tools/memleak.py",
+      "score": 0.0009078823307156626
+    },
+    {
+      "rank": 302,
+      "path": "lib/mpl_toolkits/mplot3d/proj3d.py",
+      "score": 0.0009072540983949764
+    },
+    {
+      "rank": 303,
+      "path": "galleries/examples/widgets/polygon_selector_demo.py",
+      "score": 0.0008924361970602003
+    },
+    {
+      "rank": 304,
+      "path": "galleries/examples/images_contours_and_fields/affine_image.py",
+      "score": 0.0008876894661330092
+    },
+    {
+      "rank": 305,
+      "path": "galleries/examples/animation/simple_scatter.py",
+      "score": 0.0008838281828586818
+    },
+    {
+      "rank": 306,
+      "path": "galleries/examples/mplot3d/lorenz_attractor.py",
+      "score": 0.0008833922261484099
+    },
+    {
+      "rank": 307,
+      "path": "galleries/examples/ticks/tick-locators.py",
+      "score": 0.0008826934117783466
+    },
+    {
+      "rank": 308,
+      "path": "galleries/examples/images_contours_and_fields/shading_example.py",
+      "score": 0.0008799501562212164
+    },
+    {
+      "rank": 309,
+      "path": "galleries/examples/showcase/mandelbrot.py",
+      "score": 0.0008755630321088645
+    },
+    {
+      "rank": 310,
+      "path": "galleries/examples/axes_grid1/inset_locator_demo2.py",
+      "score": 0.0008741540444730906
+    },
+    {
+      "rank": 311,
+      "path": "galleries/examples/animation/random_walk.py",
+      "score": 0.000871989074125269
+    },
+    {
+      "rank": 312,
+      "path": "galleries/examples/images_contours_and_fields/layer_images.py",
+      "score": 0.0008710801393728223
+    },
+    {
+      "rank": 313,
+      "path": "galleries/users_explain/customizing.py",
+      "score": 0.0008650519031141869
+    },
+    {
+      "rank": 314,
+      "path": "galleries/examples/event_handling/figure_axes_enter_leave.py",
+      "score": 0.0008593436746619742
+    },
+    {
+      "rank": 315,
+      "path": "galleries/users_explain/animations/animations.py",
+      "score": 0.0008564127129221088
+    },
+    {
+      "rank": 316,
+      "path": "galleries/examples/pyplots/pyplot_two_subplots.py",
+      "score": 0.0008532423208191126
+    },
+    {
+      "rank": 317,
+      "path": "galleries/examples/animation/double_pendulum.py",
+      "score": 0.000852674055663952
+    },
+    {
+      "rank": 318,
+      "path": "galleries/examples/misc/coords_report.py",
+      "score": 0.0008503401360544217
+    },
+    {
+      "rank": 319,
+      "path": "galleries/examples/userdemo/demo_gridspec03.py",
+      "score": 0.0008483986872630567
+    },
+    {
+      "rank": 320,
+      "path": "doc/users/generate_credits.py",
+      "score": 0.0008474603661688279
+    },
+    {
+      "rank": 321,
+      "path": "lib/matplotlib/testing/jpl_units/Duration.py",
+      "score": 0.0008442699742164854
+    },
+    {
+      "rank": 322,
+      "path": "galleries/examples/misc/multiprocess_sgskip.py",
+      "score": 0.0008372561987758066
+    },
+    {
+      "rank": 323,
+      "path": "galleries/examples/mplot3d/mixed_subplots.py",
+      "score": 0.0008250825082508251
+    },
+    {
+      "rank": 324,
+      "path": "galleries/examples/axes_grid1/demo_axes_rgb.py",
+      "score": 0.0008217917660563825
+    },
+    {
+      "rank": 325,
+      "path": "lib/matplotlib/testing/jpl_units/UnitDblConverter.py",
+      "score": 0.0008195490045172355
+    },
+    {
+      "rank": 326,
+      "path": "galleries/examples/event_handling/keypress_demo.py",
+      "score": 0.0008176616473652563
+    },
+    {
+      "rank": 327,
+      "path": "galleries/examples/statistics/customized_violin.py",
+      "score": 0.0008077088140032206
+    },
+    {
+      "rank": 328,
+      "path": "galleries/examples/subplots_axes_and_figures/axes_margins.py",
+      "score": 0.0008064516129032258
+    },
+    {
+      "rank": 329,
+      "path": "galleries/examples/images_contours_and_fields/colormap_normalizations.py",
+      "score": 0.0008012820512820513
+    },
+    {
+      "rank": 330,
+      "path": "galleries/examples/lines_bars_and_markers/stackplot_demo.py",
+      "score": 0.000799363588472083
+    },
+    {
+      "rank": 331,
+      "path": "galleries/users_explain/axes/tight_layout_guide.py",
+      "score": 0.0007959922100540063
+    },
+    {
+      "rank": 332,
+      "path": "galleries/examples/lines_bars_and_markers/fill.py",
+      "score": 0.0007936507936507937
+    },
+    {
+      "rank": 333,
+      "path": "galleries/examples/images_contours_and_fields/pcolormesh_grids.py",
+      "score": 0.0007910350045299021
+    },
+    {
+      "rank": 334,
+      "path": "galleries/users_explain/axes/mosaic.py",
+      "score": 0.0007896933772170114
+    },
+    {
+      "rank": 335,
+      "path": "galleries/examples/widgets/radio_buttons.py",
+      "score": 0.0007876903153597422
+    },
+    {
+      "rank": 336,
+      "path": "galleries/tutorials/lifecycle.py",
+      "score": 0.0007861635220125787
+    },
+    {
+      "rank": 337,
+      "path": "galleries/examples/images_contours_and_fields/tricontour_smooth_delaunay.py",
+      "score": 0.00078125
+    },
+    {
+      "rank": 338,
+      "path": "galleries/examples/ticks/date_formatters_locators.py",
+      "score": 0.0007707575485138107
+    },
+    {
+      "rank": 339,
+      "path": "galleries/users_explain/axes/arranging_axes.py",
+      "score": 0.0007692275733705588
+    },
+    {
+      "rank": 340,
+      "path": "galleries/examples/widgets/range_slider.py",
+      "score": 0.0007569349164921546
+    },
+    {
+      "rank": 341,
+      "path": "galleries/examples/subplots_axes_and_figures/secondary_axis.py",
+      "score": 0.000744047619047619
+    },
+    {
+      "rank": 342,
+      "path": "galleries/examples/animation/simple_anim.py",
+      "score": 0.0007425207756232687
+    },
+    {
+      "rank": 343,
+      "path": "galleries/examples/user_interfaces/web_application_server_sgskip.py",
+      "score": 0.000741839762611276
+    },
+    {
+      "rank": 344,
+      "path": "galleries/examples/userdemo/custom_boxstyle01.py",
+      "score": 0.0007415946463934079
+    },
+    {
+      "rank": 345,
+      "path": "galleries/examples/animation/pause_resume.py",
+      "score": 0.0007381621902133792
+    },
+    {
+      "rank": 346,
+      "path": "galleries/examples/ticks/date_precision_and_epochs.py",
+      "score": 0.0007307385596859281
+    },
+    {
+      "rank": 347,
+      "path": "galleries/examples/widgets/slider_snap_demo.py",
+      "score": 0.0007304018228941824
+    },
+    {
+      "rank": 348,
+      "path": "galleries/examples/mplot3d/scatter3d.py",
+      "score": 0.0007288629737609329
+    },
+    {
+      "rank": 349,
+      "path": "galleries/examples/widgets/slider_demo.py",
+      "score": 0.0007270607889428745
+    },
+    {
+      "rank": 350,
+      "path": "galleries/examples/images_contours_and_fields/multi_image.py",
+      "score": 0.0007253119397846399
+    },
+    {
+      "rank": 351,
+      "path": "galleries/examples/statistics/barchart_demo.py",
+      "score": 0.0007163709366051593
+    },
+    {
+      "rank": 352,
+      "path": "galleries/examples/images_contours_and_fields/image_transparency_blend.py",
+      "score": 0.0007163323782234957
+    },
+    {
+      "rank": 353,
+      "path": "galleries/examples/event_handling/zoom_window.py",
+      "score": 0.0007157221482557159
+    },
+    {
+      "rank": 354,
+      "path": "galleries/examples/userdemo/connectionstyle_demo.py",
+      "score": 0.0007123741868211739
+    },
+    {
+      "rank": 355,
+      "path": "galleries/examples/widgets/buttons.py",
+      "score": 0.0007082103665078342
+    },
+    {
+      "rank": 356,
+      "path": "galleries/examples/event_handling/pick_event_demo2.py",
+      "score": 0.0007049025931534765
+    },
+    {
+      "rank": 357,
+      "path": "galleries/examples/style_sheets/bmh.py",
+      "score": 0.0007042253521126761
+    },
+    {
+      "rank": 358,
+      "path": "galleries/examples/images_contours_and_fields/trigradient_demo.py",
+      "score": 0.0007022471910112359
+    },
+    {
+      "rank": 359,
+      "path": "galleries/examples/mplot3d/polys3d.py",
+      "score": 0.0006983240223463687
+    },
+    {
+      "rank": 360,
+      "path": "galleries/examples/event_handling/image_slices_viewer.py",
+      "score": 0.0006930030130565785
+    },
+    {
+      "rank": 361,
+      "path": "galleries/examples/scales/scales.py",
+      "score": 0.0006906077348066298
+    },
+    {
+      "rank": 362,
+      "path": "galleries/examples/event_handling/trifinder_event_demo.py",
+      "score": 0.0006900351944177757
+    },
+    {
+      "rank": 363,
+      "path": "galleries/examples/images_contours_and_fields/tricontour_smooth_user.py",
+      "score": 0.0006868131868131869
+    },
+    {
+      "rank": 364,
+      "path": "galleries/examples/statistics/confidence_ellipse.py",
+      "score": 0.0006804656057364726
+    },
+    {
+      "rank": 365,
+      "path": "galleries/examples/specialty_plots/hinton_demo.py",
+      "score": 0.000673903007912028
+    },
+    {
+      "rank": 366,
+      "path": "galleries/examples/shapes_and_collections/donut.py",
+      "score": 0.0006684491978609625
+    },
+    {
+      "rank": 367,
+      "path": "galleries/examples/mplot3d/voxels_torus.py",
+      "score": 0.0006666666666666666
+    },
+    {
+      "rank": 368,
+      "path": "tools/visualize_tests.py",
+      "score": 0.0006639636702589275
+    },
+    {
+      "rank": 369,
+      "path": "lib/matplotlib/testing/jpl_units/__init__.py",
+      "score": 0.0006613756613756613
+    },
+    {
+      "rank": 370,
+      "path": "galleries/users_explain/colors/colors.py",
+      "score": 0.0006596916219346098
+    },
+    {
+      "rank": 371,
+      "path": "galleries/tutorials/pyplot.py",
+      "score": 0.0006561679790026247
+    },
+    {
+      "rank": 372,
+      "path": "galleries/examples/misc/findobj_demo.py",
+      "score": 0.0006487532690176295
+    },
+    {
+      "rank": 373,
+      "path": "galleries/examples/event_handling/coords_demo.py",
+      "score": 0.0006476683937823834
+    },
+    {
+      "rank": 374,
+      "path": "galleries/examples/images_contours_and_fields/colormap_normalizations_symlognorm.py",
+      "score": 0.0006459948320413437
+    },
+    {
+      "rank": 375,
+      "path": "galleries/examples/event_handling/ginput_manual_clabel_sgskip.py",
+      "score": 0.0006426735218508997
+    },
+    {
+      "rank": 376,
+      "path": "galleries/examples/spines/spine_placement_demo.py",
+      "score": 0.0006390643451664991
+    },
+    {
+      "rank": 377,
+      "path": "galleries/examples/statistics/boxplot_demo.py",
+      "score": 0.0006329113924050633
+    },
+    {
+      "rank": 378,
+      "path": "galleries/examples/images_contours_and_fields/image_zcoord.py",
+      "score": 0.0006313131313131314
+    },
+    {
+      "rank": 379,
+      "path": "galleries/examples/animation/dynamic_image.py",
+      "score": 0.000628140703517588
+    },
+    {
+      "rank": 380,
+      "path": "galleries/examples/specialty_plots/leftventricle_bullseye.py",
+      "score": 0.0006237752248484612
+    },
+    {
+      "rank": 381,
+      "path": "galleries/examples/showcase/firefox.py",
+      "score": 0.0006234413965087282
+    },
+    {
+      "rank": 382,
+      "path": "galleries/examples/mplot3d/voxels_rgb.py",
+      "score": 0.0006157635467980296
+    },
+    {
+      "rank": 383,
+      "path": "galleries/examples/mplot3d/voxels_numpy_logo.py",
+      "score": 0.0006112469437652812
+    },
+    {
+      "rank": 384,
+      "path": "lib/matplotlib/testing/jpl_units/UnitDblFormatter.py",
+      "score": 0.0005896226415094339
+    },
+    {
+      "rank": 385,
+      "path": "galleries/users_explain/quick_start.py",
+      "score": 0.0005747126436781609
+    },
+    {
+      "rank": 386,
+      "path": "galleries/examples/userdemo/demo_gridspec06.py",
+      "score": 0.0005681818181818182
+    }
+  ],
+  "priority_paths": [
+    "lib/matplotlib/backends/backend_cairo.py",
+    "lib/matplotlib/pyplot.py",
+    "lib/matplotlib/backend_bases.py",
+    "lib/matplotlib/__init__.py",
+    "lib/matplotlib/patches.py",
+    "lib/matplotlib/textpath.py",
+    "lib/matplotlib/axes/_base.py",
+    "lib/matplotlib/collections.py",
+    "lib/matplotlib/ticker.py",
+    "lib/matplotlib/figure.py",
+    "galleries/examples/text_labels_and_annotations/font_family_rc.py",
+    "galleries/examples/text_labels_and_annotations/angles_on_bracket_arrows.py",
+    "galleries/examples/text_labels_and_annotations/demo_text_path.py",
+    "galleries/examples/text_labels_and_annotations/line_with_text.py",
+    "galleries/examples/text_labels_and_annotations/rainbow_text.py",
+    "galleries/users_explain/text/annotations.py",
+    "lib/matplotlib/backends/_backend_gtk.py",
+    "lib/matplotlib/backends/_backend_pdf_ps.py",
+    "lib/matplotlib/backends/_backend_tk.py",
+    "lib/matplotlib/backends/backend_agg.py",
+    "lib/matplotlib/text.py",
+    "lib/matplotlib/mathtext.py",
+    "lib/matplotlib/_mathtext.py",
+    "galleries/users_explain/text/text_intro.py",
+    "galleries/examples/text_labels_and_annotations/mathtext_asarray.py"
+  ],
+  "ranked_files": [
+    {
+      "rank": 1,
+      "path": "lib/matplotlib/backends/backend_cairo.py",
+      "score": 0.028611152476390712
+    },
+    {
+      "rank": 2,
+      "path": "lib/matplotlib/pyplot.py",
+      "score": 0.02159921143904922
+    },
+    {
+      "rank": 3,
+      "path": "lib/matplotlib/backend_bases.py",
+      "score": 0.08304226169991805
+    },
+    {
+      "rank": 4,
+      "path": "lib/matplotlib/__init__.py",
+      "score": 0.03330460848635588
+    },
+    {
+      "rank": 5,
+      "path": "lib/matplotlib/patches.py",
+      "score": 0.02787637049444197
+    },
+    {
+      "rank": 6,
+      "path": "lib/matplotlib/textpath.py",
+      "score": 0.009805639283132137
+    },
+    {
+      "rank": 7,
+      "path": "lib/matplotlib/axes/_base.py",
+      "score": 0.05015205038531821
+    },
+    {
+      "rank": 8,
+      "path": "lib/matplotlib/collections.py",
+      "score": 0.03404326420859283
+    },
+    {
+      "rank": 9,
+      "path": "lib/matplotlib/ticker.py",
+      "score": 0.02518894278721341
+    },
+    {
+      "rank": 10,
+      "path": "lib/matplotlib/figure.py",
+      "score": 0.03939574576204551
+    },
+    {
+      "rank": 11,
+      "path": "galleries/examples/text_labels_and_annotations/font_family_rc.py",
+      "score": 0.007916375566163876
+    },
+    {
+      "rank": 12,
+      "path": "galleries/examples/text_labels_and_annotations/angles_on_bracket_arrows.py",
+      "score": 0.006691919591898367
+    },
+    {
+      "rank": 13,
+      "path": "galleries/examples/text_labels_and_annotations/demo_text_path.py",
+      "score": 0.009894555623389832
+    },
+    {
+      "rank": 14,
+      "path": "galleries/examples/text_labels_and_annotations/line_with_text.py",
+      "score": 0.011213085376649633
+    },
+    {
+      "rank": 15,
+      "path": "galleries/examples/text_labels_and_annotations/rainbow_text.py",
+      "score": 0.008878529972279971
+    },
+    {
+      "rank": 16,
+      "path": "galleries/users_explain/text/annotations.py",
+      "score": 0.006483157707294218
+    },
+    {
+      "rank": 17,
+      "path": "lib/matplotlib/backends/_backend_gtk.py",
+      "score": 0.010552304512491823
+    },
+    {
+      "rank": 18,
+      "path": "lib/matplotlib/backends/_backend_pdf_ps.py",
+      "score": 0.009748213985217398
+    },
+    {
+      "rank": 19,
+      "path": "lib/matplotlib/backends/_backend_tk.py",
+      "score": 0.019377967268443333
+    },
+    {
+      "rank": 20,
+      "path": "lib/matplotlib/backends/backend_agg.py",
+      "score": 0.01520585689932958
+    },
+    {
+      "rank": 21,
+      "path": "lib/matplotlib/text.py",
+      "score": 0.027127894591205043
+    },
+    {
+      "rank": 22,
+      "path": "lib/matplotlib/mathtext.py",
+      "score": 0.004688922502349802
+    },
+    {
+      "rank": 23,
+      "path": "lib/matplotlib/_mathtext.py",
+      "score": 0.022230867263225946
+    },
+    {
+      "rank": 24,
+      "path": "galleries/users_explain/text/text_intro.py",
+      "score": 0.0061395073148741465
+    },
+    {
+      "rank": 25,
+      "path": "galleries/examples/text_labels_and_annotations/mathtext_asarray.py",
+      "score": 0.006262990550219826
+    },
+    {
+      "rank": 26,
+      "path": "lib/matplotlib/backends/backend_pdf.py",
+      "score": 0.05643965594835336
+    },
+    {
+      "rank": 27,
+      "path": "lib/matplotlib/artist.py",
+      "score": 0.04303374477832146
+    },
+    {
+      "rank": 28,
+      "path": "lib/matplotlib/widgets.py",
+      "score": 0.027617237845144228
+    },
+    {
+      "rank": 29,
+      "path": "lib/matplotlib/axes/_axes.py",
+      "score": 0.027272926031549793
+    },
+    {
+      "rank": 30,
+      "path": "lib/matplotlib/backends/backend_wx.py",
+      "score": 0.02645668580523214
+    },
+    {
+      "rank": 31,
+      "path": "lib/matplotlib/axis.py",
+      "score": 0.023675760552987053
+    },
+    {
+      "rank": 32,
+      "path": "lib/matplotlib/animation.py",
+      "score": 0.02283474950748493
+    },
+    {
+      "rank": 33,
+      "path": "lib/matplotlib/backends/backend_ps.py",
+      "score": 0.020759348364993567
+    },
+    {
+      "rank": 34,
+      "path": "lib/matplotlib/backends/backend_pgf.py",
+      "score": 0.01989540490567262
+    },
+    {
+      "rank": 35,
+      "path": "lib/matplotlib/backends/backend_qt.py",
+      "score": 0.01792764927145948
+    },
+    {
+      "rank": 36,
+      "path": "lib/mpl_toolkits/axisartist/axis_artist.py",
+      "score": 0.01752695676851931
+    },
+    {
+      "rank": 37,
+      "path": "lib/matplotlib/backends/backend_gtk4.py",
+      "score": 0.01589820644880763
+    },
+    {
+      "rank": 38,
+      "path": "lib/matplotlib/dates.py",
+      "score": 0.01568415985527838
+    },
+    {
+      "rank": 39,
+      "path": "lib/matplotlib/cbook.py",
+      "score": 0.015471044752922632
+    },
+    {
+      "rank": 40,
+      "path": "lib/matplotlib/backends/backend_svg.py",
+      "score": 0.015432839738619402
+    },
+    {
+      "rank": 41,
+      "path": "lib/matplotlib/dviread.py",
+      "score": 0.015139636636560526
+    },
+    {
+      "rank": 42,
+      "path": "lib/matplotlib/image.py",
+      "score": 0.015018383657220342
+    },
+    {
+      "rank": 43,
+      "path": "lib/matplotlib/backends/backend_gtk3.py",
+      "score": 0.014713685826284925
+    },
+    {
+      "rank": 44,
+      "path": "lib/matplotlib/offsetbox.py",
+      "score": 0.014391114823204801
+    },
+    {
+      "rank": 45,
+      "path": "lib/matplotlib/transforms.py",
+      "score": 0.013470243872492741
+    },
+    {
+      "rank": 46,
+      "path": "lib/mpl_toolkits/mplot3d/axes3d.py",
+      "score": 0.013165028554883764
+    },
+    {
+      "rank": 47,
+      "path": "lib/matplotlib/font_manager.py",
+      "score": 0.01269761442980709
+    },
+    {
+      "rank": 48,
+      "path": "lib/matplotlib/lines.py",
+      "score": 0.010887788636351026
+    },
+    {
+      "rank": 49,
+      "path": "lib/matplotlib/backend_tools.py",
+      "score": 0.010703249902884317
+    },
+    {
+      "rank": 50,
+      "path": "lib/mpl_toolkits/axes_grid1/anchored_artists.py",
+      "score": 0.010344184683533007
+    },
+    {
+      "rank": 51,
+      "path": "lib/matplotlib/colorbar.py",
+      "score": 0.010242388644209986
+    },
+    {
+      "rank": 52,
+      "path": "lib/matplotlib/legend.py",
+      "score": 0.00952149808020205
+    },
+    {
+      "rank": 53,
+      "path": "lib/matplotlib/path.py",
+      "score": 0.009460415759929626
+    },
+    {
+      "rank": 54,
+      "path": "lib/matplotlib/contour.py",
+      "score": 0.009314674955971412
+    },
+    {
+      "rank": 55,
+      "path": "lib/matplotlib/legend_handler.py",
+      "score": 0.009266270012090813
+    },
+    {
+      "rank": 56,
+      "path": "lib/matplotlib/backends/backend_webagg_core.py",
+      "score": 0.009217648163109271
+    },
+    {
+      "rank": 57,
+      "path": "galleries/examples/text_labels_and_annotations/angle_annotation.py",
+      "score": 0.009124323463839502
+    },
+    {
+      "rank": 58,
+      "path": "lib/matplotlib/table.py",
+      "score": 0.008903398748971236
+    },
+    {
+      "rank": 59,
+      "path": "lib/matplotlib/backends/backend_mixed.py",
+      "score": 0.008882215704612438
+    },
+    {
+      "rank": 60,
+      "path": "lib/matplotlib/backends/backend_macosx.py",
+      "score": 0.008507596619079762
+    },
+    {
+      "rank": 61,
+      "path": "lib/mpl_toolkits/mplot3d/art3d.py",
+      "score": 0.00834216494168431
+    },
+    {
+      "rank": 62,
+      "path": "lib/matplotlib/sphinxext/plot_directive.py",
+      "score": 0.007763063424541903
+    },
+    {
+      "rank": 63,
+      "path": "lib/matplotlib/colors.py",
+      "score": 0.007681419604972942
+    },
+    {
+      "rank": 64,
+      "path": "lib/mpl_toolkits/mplot3d/axis3d.py",
+      "score": 0.007676448964107459
+    },
+    {
+      "rank": 65,
+      "path": "lib/matplotlib/projections/polar.py",
+      "score": 0.007528292999552481
+    },
+    {
+      "rank": 66,
+      "path": "lib/matplotlib/backends/qt_editor/_formlayout.py",
+      "score": 0.007498031887477083
+    },
+    {
+      "rank": 67,
+      "path": "lib/matplotlib/tri/_triinterpolate.py",
+      "score": 0.007436737911719244
+    },
+    {
+      "rank": 68,
+      "path": "lib/matplotlib/backends/backend_webagg.py",
+      "score": 0.007430328306752414
+    },
+    {
+      "rank": 69,
+      "path": "galleries/examples/axes_grid1/simple_anchored_artists.py",
+      "score": 0.007321931326783842
+    },
+    {
+      "rank": 70,
+      "path": "lib/matplotlib/backends/backend_template.py",
+      "score": 0.007219201383203422
+    },
+    {
+      "rank": 71,
+      "path": "lib/matplotlib/backends/backend_nbagg.py",
+      "score": 0.007117929028145313
+    },
+    {
+      "rank": 72,
+      "path": "galleries/examples/misc/anchored_artists.py",
+      "score": 0.006799967816395244
+    },
+    {
+      "rank": 73,
+      "path": "galleries/examples/text_labels_and_annotations/font_table.py",
+      "score": 0.006617927119673699
+    },
+    {
+      "rank": 74,
+      "path": "lib/matplotlib/backend_managers.py",
+      "score": 0.006607202308286593
+    },
+    {
+      "rank": 75,
+      "path": "lib/matplotlib/texmanager.py",
+      "score": 0.006205846189305859
+    },
+    {
+      "rank": 76,
+      "path": "galleries/examples/text_labels_and_annotations/legend_demo.py",
+      "score": 0.006150493235230569
+    },
+    {
+      "rank": 77,
+      "path": "galleries/examples/text_labels_and_annotations/mathtext_examples.py",
+      "score": 0.00607459940022482
+    },
+    {
+      "rank": 78,
+      "path": "lib/matplotlib/backends/backend_gtk3cairo.py",
+      "score": 0.006060249352932281
+    },
+    {
+      "rank": 79,
+      "path": "lib/matplotlib/cm.py",
+      "score": 0.006044819773913818
+    },
+    {
+      "rank": 80,
+      "path": "galleries/examples/text_labels_and_annotations/usetex_fonteffects.py",
+      "score": 0.006017629428646378
+    },
+    {
+      "rank": 81,
+      "path": "lib/matplotlib/backends/backend_gtk4agg.py",
+      "score": 0.006015309275899777
+    },
+    {
+      "rank": 82,
+      "path": "lib/matplotlib/backends/backend_gtk4cairo.py",
+      "score": 0.005995261976670084
+    },
+    {
+      "rank": 83,
+      "path": "lib/matplotlib/backends/backend_gtk3agg.py",
+      "score": 0.00593584589690103
+    },
+    {
+      "rank": 84,
+      "path": "lib/mpl_toolkits/axisartist/axislines.py",
+      "score": 0.0059288540202057085
+    },
+    {
+      "rank": 85,
+      "path": "lib/matplotlib/backends/backend_wxagg.py",
+      "score": 0.005767247575551012
+    },
+    {
+      "rank": 86,
+      "path": "lib/matplotlib/_text_helpers.py",
+      "score": 0.005760518407730498
+    },
+    {
+      "rank": 87,
+      "path": "galleries/examples/text_labels_and_annotations/align_ylabels.py",
+      "score": 0.005684478129570017
+    },
+    {
+      "rank": 88,
+      "path": "lib/matplotlib/rcsetup.py",
+      "score": 0.00565164003931379
+    },
+    {
+      "rank": 89,
+      "path": "lib/matplotlib/backends/backend_qtagg.py",
+      "score": 0.005582917429110936
+    },
+    {
+      "rank": 90,
+      "path": "lib/matplotlib/_api/deprecation.py",
+      "score": 0.00537856155197425
+    },
+    {
+      "rank": 91,
+      "path": "setupext.py",
+      "score": 0.0053632601577148185
+    },
+    {
+      "rank": 92,
+      "path": "lib/matplotlib/backends/backend_tkcairo.py",
+      "score": 0.005212952252425938
+    },
+    {
+      "rank": 93,
+      "path": "lib/matplotlib/patheffects.py",
+      "score": 0.005149957520803558
+    },
+    {
+      "rank": 94,
+      "path": "galleries/examples/text_labels_and_annotations/arrow_demo.py",
+      "score": 0.005035604492126231
+    },
+    {
+      "rank": 95,
+      "path": "lib/matplotlib/spines.py",
+      "score": 0.005013854561218209
+    },
+    {
+      "rank": 96,
+      "path": "lib/matplotlib/style/core.py",
+      "score": 0.004990337704974859
+    },
+    {
+      "rank": 97,
+      "path": "lib/matplotlib/_afm.py",
+      "score": 0.004913952147188387
+    },
+    {
+      "rank": 98,
+      "path": "lib/matplotlib/markers.py",
+      "score": 0.004894408355555444
+    },
+    {
+      "rank": 99,
+      "path": "lib/matplotlib/backends/backend_wxcairo.py",
+      "score": 0.004735522964689631
+    },
+    {
+      "rank": 100,
+      "path": "lib/matplotlib/backends/backend_qtcairo.py",
+      "score": 0.004634915867037437
+    },
+    {
+      "rank": 101,
+      "path": "lib/matplotlib/testing/compare.py",
+      "score": 0.004445550260612562
+    },
+    {
+      "rank": 102,
+      "path": "lib/matplotlib/gridspec.py",
+      "score": 0.004422344181538055
+    },
+    {
+      "rank": 103,
+      "path": "lib/matplotlib/testing/__init__.py",
+      "score": 0.00438130806344563
+    },
+    {
+      "rank": 104,
+      "path": "lib/matplotlib/backends/backend_tkagg.py",
+      "score": 0.0043596308164912945
+    },
+    {
+      "rank": 105,
+      "path": "lib/matplotlib/backends/qt_compat.py",
+      "score": 0.004310447991235963
+    },
+    {
+      "rank": 106,
+      "path": "lib/matplotlib/testing/decorators.py",
+      "score": 0.004216770492399921
+    },
+    {
+      "rank": 107,
+      "path": "lib/matplotlib/sphinxext/mathmpl.py",
+      "score": 0.004155318760120225
+    },
+    {
+      "rank": 108,
+      "path": "galleries/users_explain/artists/imshow_extent.py",
+      "score": 0.004119374332677004
+    },
+    {
+      "rank": 109,
+      "path": "lib/matplotlib/backends/backend_qt5.py",
+      "score": 0.004059202751776228
+    },
+    {
+      "rank": 110,
+      "path": "doc/sphinxext/custom_roles.py",
+      "score": 0.003988021414545337
+    },
+    {
+      "rank": 111,
+      "path": "lib/matplotlib/layout_engine.py",
+      "score": 0.003962328499414152
+    },
+    {
+      "rank": 112,
+      "path": "lib/matplotlib/quiver.py",
+      "score": 0.003941791904985517
+    },
+    {
+      "rank": 113,
+      "path": "lib/mpl_toolkits/axes_grid1/axes_divider.py",
+      "score": 0.003748198835049093
+    },
+    {
+      "rank": 114,
+      "path": "lib/matplotlib/scale.py",
+      "score": 0.003705942247368134
+    },
+    {
+      "rank": 115,
+      "path": "lib/matplotlib/_type1font.py",
+      "score": 0.0036564691268329984
+    },
+    {
+      "rank": 116,
+      "path": "lib/mpl_toolkits/axisartist/grid_helper_curvelinear.py",
+      "score": 0.0036146363733593548
+    },
+    {
+      "rank": 117,
+      "path": "lib/matplotlib/streamplot.py",
+      "score": 0.003558837747464035
+    },
+    {
+      "rank": 118,
+      "path": "galleries/users_explain/animations/blitting.py",
+      "score": 0.0035395446496893006
+    },
+    {
+      "rank": 119,
+      "path": "lib/matplotlib/backends/qt_editor/figureoptions.py",
+      "score": 0.0033268715676370783
+    },
+    {
+      "rank": 120,
+      "path": "tools/gh_api.py",
+      "score": 0.0032525027960492786
+    },
+    {
+      "rank": 121,
+      "path": "lib/matplotlib/projections/geo.py",
+      "score": 0.003239740015706579
+    },
+    {
+      "rank": 122,
+      "path": "galleries/examples/misc/demo_agg_filter.py",
+      "score": 0.0032321947672979212
+    },
+    {
+      "rank": 123,
+      "path": "galleries/examples/user_interfaces/embedding_in_wx3_sgskip.py",
+      "score": 0.0032010602887551655
+    },
+    {
+      "rank": 124,
+      "path": "lib/mpl_toolkits/axisartist/axisline_style.py",
+      "score": 0.0031474639815123944
+    },
+    {
+      "rank": 125,
+      "path": "galleries/examples/user_interfaces/embedding_in_wx4_sgskip.py",
+      "score": 0.0031209797714031725
+    },
+    {
+      "rank": 126,
+      "path": "galleries/examples/user_interfaces/embedding_in_wx5_sgskip.py",
+      "score": 0.0030813227859876665
+    },
+    {
+      "rank": 127,
+      "path": "galleries/examples/user_interfaces/embedding_in_wx2_sgskip.py",
+      "score": 0.0030163927776871184
+    },
+    {
+      "rank": 128,
+      "path": "doc/sphinxext/missing_references.py",
+      "score": 0.0029446362371620986
+    },
+    {
+      "rank": 129,
+      "path": "galleries/examples/user_interfaces/embedding_in_qt_sgskip.py",
+      "score": 0.002927044437033526
+    },
+    {
+      "rank": 130,
+      "path": "galleries/examples/user_interfaces/embedding_in_gtk4_panzoom_sgskip.py",
+      "score": 0.002924668746395002
+    },
+    {
+      "rank": 131,
+      "path": "galleries/examples/scales/custom_scale.py",
+      "score": 0.0028978629446885537
+    },
+    {
+      "rank": 132,
+      "path": "lib/mpl_toolkits/axes_grid1/inset_locator.py",
+      "score": 0.0028919535181708297
+    },
+    {
+      "rank": 133,
+      "path": "lib/mpl_toolkits/axes_grid1/parasite_axes.py",
+      "score": 0.0028898920089883108
+    },
+    {
+      "rank": 134,
+      "path": "galleries/examples/user_interfaces/embedding_in_gtk4_sgskip.py",
+      "score": 0.00286847451233739
+    },
+    {
+      "rank": 135,
+      "path": "galleries/examples/units/basic_units.py",
+      "score": 0.002866001359307299
+    },
+    {
+      "rank": 136,
+      "path": "galleries/examples/user_interfaces/embedding_in_tk_sgskip.py",
+      "score": 0.002860961390507375
+    },
+    {
+      "rank": 137,
+      "path": "galleries/examples/event_handling/cursor_demo.py",
+      "score": 0.0028588796083725432
+    },
+    {
+      "rank": 138,
+      "path": "galleries/examples/widgets/textbox.py",
+      "score": 0.0028573727392723486
+    },
+    {
+      "rank": 139,
+      "path": "lib/matplotlib/_constrained_layout.py",
+      "score": 0.002841209368144977
+    },
+    {
+      "rank": 140,
+      "path": "galleries/examples/misc/custom_projection.py",
+      "score": 0.0028207502378713905
+    },
+    {
+      "rank": 141,
+      "path": "galleries/examples/user_interfaces/mathtext_wx_sgskip.py",
+      "score": 0.002770592905383382
+    },
+    {
+      "rank": 142,
+      "path": "galleries/examples/style_sheets/style_sheets_reference.py",
+      "score": 0.0027481424331356934
+    },
+    {
+      "rank": 143,
+      "path": "lib/mpl_toolkits/axisartist/floating_axes.py",
+      "score": 0.0027436665343882442
+    },
+    {
+      "rank": 144,
+      "path": "lib/mpl_toolkits/axes_grid1/axes_size.py",
+      "score": 0.0026902002830484707
+    },
+    {
+      "rank": 145,
+      "path": "galleries/examples/user_interfaces/fourier_demo_wx_sgskip.py",
+      "score": 0.0026698299952285756
+    },
+    {
+      "rank": 146,
+      "path": "lib/mpl_toolkits/axes_grid1/mpl_axes.py",
+      "score": 0.0026680412769436493
+    },
+    {
+      "rank": 147,
+      "path": "galleries/examples/axes_grid1/demo_axes_divider.py",
+      "score": 0.0026276746289466335
+    },
+    {
+      "rank": 148,
+      "path": "lib/matplotlib/axes/_secondary_axes.py",
+      "score": 0.0025791705124185993
+    },
+    {
+      "rank": 149,
+      "path": "lib/matplotlib/testing/_markers.py",
+      "score": 0.002486913837666428
+    },
+    {
+      "rank": 150,
+      "path": "galleries/examples/mplot3d/pathpatch3d.py",
+      "score": 0.00247919834531219
+    },
+    {
+      "rank": 151,
+      "path": "galleries/examples/widgets/annotated_cursor.py",
+      "score": 0.0024788228630156853
+    },
+    {
+      "rank": 152,
+      "path": "galleries/examples/misc/logos2.py",
+      "score": 0.0024631618397091687
+    },
+    {
+      "rank": 153,
+      "path": "lib/matplotlib/_tight_layout.py",
+      "score": 0.002452836890530076
+    },
+    {
+      "rank": 154,
+      "path": "lib/matplotlib/sankey.py",
+      "score": 0.0023899195967622662
+    },
+    {
+      "rank": 155,
+      "path": "lib/matplotlib/tri/_triangulation.py",
+      "score": 0.002372822015284729
+    },
+    {
+      "rank": 156,
+      "path": "lib/matplotlib/container.py",
+      "score": 0.0023322400008079776
+    },
+    {
+      "rank": 157,
+      "path": "doc/sphinxext/github.py",
+      "score": 0.0023120943799300993
+    },
+    {
+      "rank": 158,
+      "path": "lib/matplotlib/_layoutgrid.py",
+      "score": 0.002307148571937637
+    },
+    {
+      "rank": 159,
+      "path": "doc/conf.py",
+      "score": 0.0022606198917926937
+    },
+    {
+      "rank": 160,
+      "path": "lib/matplotlib/bezier.py",
+      "score": 0.0022474491010034273
+    },
+    {
+      "rank": 161,
+      "path": "lib/mpl_toolkits/axisartist/grid_finder.py",
+      "score": 0.0022312780647071057
+    },
+    {
+      "rank": 162,
+      "path": "galleries/examples/event_handling/poly_editor.py",
+      "score": 0.0022210901251350315
+    },
+    {
+      "rank": 163,
+      "path": "lib/matplotlib/tri/_tricontour.py",
+      "score": 0.0022195499022128083
+    },
+    {
+      "rank": 164,
+      "path": "galleries/examples/user_interfaces/mpl_with_glade3_sgskip.py",
+      "score": 0.002174736682579374
+    },
+    {
+      "rank": 165,
+      "path": "galleries/examples/widgets/menu.py",
+      "score": 0.002144272689007601
+    },
+    {
+      "rank": 166,
+      "path": "lib/matplotlib/category.py",
+      "score": 0.002142419232133126
+    },
+    {
+      "rank": 167,
+      "path": "galleries/examples/axes_grid1/demo_axes_grid2.py",
+      "score": 0.0021148612339001857
+    },
+    {
+      "rank": 168,
+      "path": "lib/matplotlib/_pylab_helpers.py",
+      "score": 0.0020904375227968628
+    },
+    {
+      "rank": 169,
+      "path": "lib/matplotlib/_api/__init__.py",
+      "score": 0.0020879708447514612
+    },
+    {
+      "rank": 170,
+      "path": "galleries/examples/user_interfaces/mplcvd.py",
+      "score": 0.0020842058522737156
+    },
+    {
+      "rank": 171,
+      "path": "galleries/examples/specialty_plots/radar_chart.py",
+      "score": 0.00207963832110645
+    },
+    {
+      "rank": 172,
+      "path": "galleries/examples/mplot3d/view_planes_3d.py",
+      "score": 0.002075210589651023
+    },
+    {
+      "rank": 173,
+      "path": "tools/subset.py",
+      "score": 0.0020069109592726806
+    },
+    {
+      "rank": 174,
+      "path": "lib/matplotlib/_enums.py",
+      "score": 0.001978996628161144
+    },
+    {
+      "rank": 175,
+      "path": "galleries/examples/showcase/anatomy.py",
+      "score": 0.0019634648117620255
+    },
+    {
+      "rank": 176,
+      "path": "galleries/examples/lines_bars_and_markers/marker_reference.py",
+      "score": 0.0019151569941267535
+    },
+    {
+      "rank": 177,
+      "path": "galleries/examples/widgets/mouse_cursor.py",
+      "score": 0.0019060390906978177
+    },
+    {
+      "rank": 178,
+      "path": "lib/matplotlib/units.py",
+      "score": 0.0019011761395598798
+    },
+    {
+      "rank": 179,
+      "path": "tools/boilerplate.py",
+      "score": 0.0018945357223353154
+    },
+    {
+      "rank": 180,
+      "path": "setup.py",
+      "score": 0.0018455665178771005
+    },
+    {
+      "rank": 181,
+      "path": "galleries/examples/axisartist/simple_axis_pad.py",
+      "score": 0.0018371163690554556
+    },
+    {
+      "rank": 182,
+      "path": "tools/run_examples.py",
+      "score": 0.0018360797394777494
+    },
+    {
+      "rank": 183,
+      "path": "galleries/examples/images_contours_and_fields/image_annotated_heatmap.py",
+      "score": 0.0018240046151812089
+    },
+    {
+      "rank": 184,
+      "path": "lib/mpl_toolkits/axes_grid1/axes_grid.py",
+      "score": 0.0018195191036003008
+    },
+    {
+      "rank": 185,
+      "path": "galleries/examples/axisartist/demo_floating_axes.py",
+      "score": 0.0017896626087588567
+    },
+    {
+      "rank": 186,
+      "path": "galleries/examples/subplots_axes_and_figures/auto_subplots_adjust.py",
+      "score": 0.0017842713885143089
+    },
+    {
+      "rank": 187,
+      "path": "lib/matplotlib/tri/_triplot.py",
+      "score": 0.0017473640999049348
+    },
+    {
+      "rank": 188,
+      "path": "doc/sphinxext/mock_gui_toolkits.py",
+      "score": 0.0017389407484236347
+    },
+    {
+      "rank": 189,
+      "path": "galleries/examples/event_handling/pong_sgskip.py",
+      "score": 0.0017279078674574395
+    },
+    {
+      "rank": 190,
+      "path": "galleries/examples/shapes_and_collections/hatch_style_reference.py",
+      "score": 0.0017252123003796771
+    },
+    {
+      "rank": 191,
+      "path": "galleries/examples/subplots_axes_and_figures/gridspec_nested.py",
+      "score": 0.0017028766479205211
+    },
+    {
+      "rank": 192,
+      "path": "lib/matplotlib/projections/__init__.py",
+      "score": 0.0016923781950170704
+    },
+    {
+      "rank": 193,
+      "path": "lib/matplotlib/tri/_trirefine.py",
+      "score": 0.0016650650233046886
+    },
+    {
+      "rank": 194,
+      "path": "doc/sphinxext/redirect_from.py",
+      "score": 0.0016353075375164523
+    },
+    {
+      "rank": 195,
+      "path": "galleries/examples/specialty_plots/advanced_hillshading.py",
+      "score": 0.0016177865082366138
+    },
+    {
+      "rank": 196,
+      "path": "galleries/examples/lines_bars_and_markers/curve_error_band.py",
+      "score": 0.0016145784156359174
+    },
+    {
+      "rank": 197,
+      "path": "galleries/examples/color/colormap_reference.py",
+      "score": 0.0015925287012477649
+    },
+    {
+      "rank": 198,
+      "path": "doc/sphinxext/skip_deprecated.py",
+      "score": 0.0015873720014582433
+    },
+    {
+      "rank": 199,
+      "path": "galleries/examples/axes_grid1/simple_axes_divider1.py",
+      "score": 0.0015824493425649494
+    },
+    {
+      "rank": 200,
+      "path": "galleries/examples/event_handling/data_browser.py",
+      "score": 0.001570720854705583
+    },
+    {
+      "rank": 201,
+      "path": "galleries/examples/animation/strip_chart.py",
+      "score": 0.0015585100179867472
+    },
+    {
+      "rank": 202,
+      "path": "galleries/examples/event_handling/timers.py",
+      "score": 0.001555646962602295
+    },
+    {
+      "rank": 203,
+      "path": "lib/matplotlib/_docstring.py",
+      "score": 0.001555166588700764
+    },
+    {
+      "rank": 204,
+      "path": "lib/matplotlib/hatch.py",
+      "score": 0.0015423259551207102
+    },
+    {
+      "rank": 205,
+      "path": "galleries/examples/lines_bars_and_markers/hat_graph.py",
+      "score": 0.0015387545602391537
+    },
+    {
+      "rank": 206,
+      "path": "galleries/examples/style_sheets/grayscale.py",
+      "score": 0.0015331638783783546
+    },
+    {
+      "rank": 207,
+      "path": "tools/embed_js.py",
+      "score": 0.0015273107742529756
+    },
+    {
+      "rank": 208,
+      "path": "lib/matplotlib/tri/_tritools.py",
+      "score": 0.00150871390704596
+    },
+    {
+      "rank": 209,
+      "path": "lib/matplotlib/tri/_tripcolor.py",
+      "score": 0.0014806068096877667
+    },
+    {
+      "rank": 210,
+      "path": "galleries/users_explain/colors/colormapnorms.py",
+      "score": 0.0014705882352941176
+    },
+    {
+      "rank": 211,
+      "path": "doc/sphinxext/math_symbol_table.py",
+      "score": 0.0014522621184029896
+    },
+    {
+      "rank": 212,
+      "path": "lib/matplotlib/_fontconfig_pattern.py",
+      "score": 0.0014430173262734952
+    },
+    {
+      "rank": 213,
+      "path": "galleries/examples/axisartist/axis_direction.py",
+      "score": 0.0014404144079954554
+    },
+    {
+      "rank": 214,
+      "path": "galleries/examples/event_handling/pick_event_demo.py",
+      "score": 0.0014387821466077234
+    },
+    {
+      "rank": 215,
+      "path": "tools/triage_tests.py",
+      "score": 0.001429763344159377
+    },
+    {
+      "rank": 216,
+      "path": "galleries/examples/specialty_plots/sankey_links.py",
+      "score": 0.0014154991113887875
+    },
+    {
+      "rank": 217,
+      "path": "galleries/examples/specialty_plots/skewt.py",
+      "score": 0.0014043123187348404
+    },
+    {
+      "rank": 218,
+      "path": "lib/matplotlib/mlab.py",
+      "score": 0.0013888360321569104
+    },
+    {
+      "rank": 219,
+      "path": "galleries/examples/widgets/span_selector.py",
+      "score": 0.0013656670994003548
+    },
+    {
+      "rank": 220,
+      "path": "galleries/examples/subplots_axes_and_figures/custom_figure_class.py",
+      "score": 0.0013655029173008624
+    },
+    {
+      "rank": 221,
+      "path": "galleries/examples/ticks/date_index_formatter.py",
+      "score": 0.0013612988808652576
+    },
+    {
+      "rank": 222,
+      "path": "lib/matplotlib/testing/jpl_units/UnitDbl.py",
+      "score": 0.0013538842823517193
+    },
+    {
+      "rank": 223,
+      "path": "lib/matplotlib/tri/_trifinder.py",
+      "score": 0.0013491125852513877
+    },
+    {
+      "rank": 224,
+      "path": "doc/sphinxext/gallery_order.py",
+      "score": 0.0013440860215053765
+    },
+    {
+      "rank": 225,
+      "path": "galleries/examples/color/named_colors.py",
+      "score": 0.0013430819176212347
+    },
+    {
+      "rank": 226,
+      "path": "tools/make_icons.py",
+      "score": 0.0013342369690004742
+    },
+    {
+      "rank": 227,
+      "path": "galleries/examples/lines_bars_and_markers/horizontal_barchart_distribution.py",
+      "score": 0.0013297230070757563
+    },
+    {
+      "rank": 228,
+      "path": "galleries/examples/event_handling/resample.py",
+      "score": 0.0013264619594666172
+    },
+    {
+      "rank": 229,
+      "path": "lib/matplotlib/testing/jpl_units/Epoch.py",
+      "score": 0.0013261487805473027
+    },
+    {
+      "rank": 230,
+      "path": "galleries/examples/user_interfaces/toolmanager_sgskip.py",
+      "score": 0.0013255589034793576
+    },
+    {
+      "rank": 231,
+      "path": "galleries/examples/lines_bars_and_markers/gradient_bar.py",
+      "score": 0.0013195991091314032
+    },
+    {
+      "rank": 232,
+      "path": "galleries/examples/event_handling/close_event.py",
+      "score": 0.0013157894736842105
+    },
+    {
+      "rank": 233,
+      "path": "galleries/examples/event_handling/path_editor.py",
+      "score": 0.0012835590515538112
+    },
+    {
+      "rank": 234,
+      "path": "galleries/examples/lines_bars_and_markers/scatter_hist.py",
+      "score": 0.001279506672159183
+    },
+    {
+      "rank": 235,
+      "path": "galleries/examples/axisartist/demo_ticklabel_alignment.py",
+      "score": 0.0012776449491930665
+    },
+    {
+      "rank": 236,
+      "path": "galleries/examples/subplots_axes_and_figures/axes_zoom_effect.py",
+      "score": 0.0012634262733717634
+    },
+    {
+      "rank": 237,
+      "path": "galleries/examples/showcase/integral.py",
+      "score": 0.001256281407035176
+    },
+    {
+      "rank": 238,
+      "path": "galleries/examples/misc/demo_ribbon_box.py",
+      "score": 0.001238322505930873
+    },
+    {
+      "rank": 239,
+      "path": "galleries/examples/subplots_axes_and_figures/subfigures.py",
+      "score": 0.001235475602407082
+    },
+    {
+      "rank": 240,
+      "path": "galleries/examples/lines_bars_and_markers/filled_step.py",
+      "score": 0.001234316760963406
+    },
+    {
+      "rank": 241,
+      "path": "galleries/examples/axisartist/simple_axis_direction03.py",
+      "score": 0.0012267795495643596
+    },
+    {
+      "rank": 242,
+      "path": "galleries/examples/event_handling/looking_glass.py",
+      "score": 0.0012217396598611845
+    },
+    {
+      "rank": 243,
+      "path": "galleries/examples/user_interfaces/pylab_with_gtk3_sgskip.py",
+      "score": 0.001196209266990514
+    },
+    {
+      "rank": 244,
+      "path": "lib/matplotlib/testing/widgets.py",
+      "score": 0.0011928996303996304
+    },
+    {
+      "rank": 245,
+      "path": "galleries/examples/animation/animated_histogram.py",
+      "score": 0.0011789744076998602
+    },
+    {
+      "rank": 246,
+      "path": "galleries/examples/subplots_axes_and_figures/gridspec_multicolumn.py",
+      "score": 0.001175508691331476
+    },
+    {
+      "rank": 247,
+      "path": "lib/matplotlib/_internal_utils.py",
+      "score": 0.0011685849990575533
+    },
+    {
+      "rank": 248,
+      "path": "galleries/examples/user_interfaces/wxcursor_demo_sgskip.py",
+      "score": 0.0011652199686227915
+    },
+    {
+      "rank": 249,
+      "path": "lib/matplotlib/_cm.py",
+      "score": 0.0011551272057260292
+    },
+    {
+      "rank": 250,
+      "path": "lib/matplotlib/_blocking_input.py",
+      "score": 0.0011515994289268347
+    },
+    {
+      "rank": 251,
+      "path": "lib/matplotlib/axes/__init__.py",
+      "score": 0.001139993572511267
+    },
+    {
+      "rank": 252,
+      "path": "galleries/examples/user_interfaces/embedding_webagg_sgskip.py",
+      "score": 0.0011390022127454017
+    },
+    {
+      "rank": 253,
+      "path": "galleries/examples/lines_bars_and_markers/linestyles.py",
+      "score": 0.0011368107427864329
+    },
+    {
+      "rank": 254,
+      "path": "galleries/examples/misc/packed_bubbles.py",
+      "score": 0.0011321980550918884
+    },
+    {
+      "rank": 255,
+      "path": "galleries/examples/axisartist/demo_axis_direction.py",
+      "score": 0.0011282707533683744
+    },
+    {
+      "rank": 256,
+      "path": "galleries/examples/ticks/tick-formatters.py",
+      "score": 0.0011188723439852768
+    },
+    {
+      "rank": 257,
+      "path": "galleries/examples/widgets/rectangle_selector.py",
+      "score": 0.0011166169493962048
+    },
+    {
+      "rank": 258,
+      "path": "galleries/examples/animation/bayes_update.py",
+      "score": 0.0011096740046294975
+    },
+    {
+      "rank": 259,
+      "path": "galleries/examples/user_interfaces/pylab_with_gtk4_sgskip.py",
+      "score": 0.0011050649768103962
+    },
+    {
+      "rank": 260,
+      "path": "galleries/examples/event_handling/viewlims.py",
+      "score": 0.0011012973715357095
+    },
+    {
+      "rank": 261,
+      "path": "galleries/examples/animation/rain.py",
+      "score": 0.0010966977430392065
+    },
+    {
+      "rank": 262,
+      "path": "galleries/examples/animation/multiple_axes.py",
+      "score": 0.0010963353742984181
+    },
+    {
+      "rank": 263,
+      "path": "galleries/examples/subplots_axes_and_figures/demo_tight_layout.py",
+      "score": 0.001090767915874942
+    },
+    {
+      "rank": 264,
+      "path": "galleries/examples/ticks/tick_labels_from_values.py",
+      "score": 0.0010683760683760685
+    },
+    {
+      "rank": 265,
+      "path": "galleries/examples/user_interfaces/gtk3_spreadsheet_sgskip.py",
+      "score": 0.001062154037529635
+    },
+    {
+      "rank": 266,
+      "path": "galleries/examples/widgets/check_buttons.py",
+      "score": 0.0010571676587301587
+    },
+    {
+      "rank": 267,
+      "path": "galleries/users_explain/axes/constrainedlayout_guide.py",
+      "score": 0.0010518747145168796
+    },
+    {
+      "rank": 268,
+      "path": "tools/github_stats.py",
+      "score": 0.001051151895595418
+    },
+    {
+      "rank": 269,
+      "path": "galleries/examples/user_interfaces/gtk4_spreadsheet_sgskip.py",
+      "score": 0.001050571659051768
+    },
+    {
+      "rank": 270,
+      "path": "galleries/examples/images_contours_and_fields/contour_label_demo.py",
+      "score": 0.0010483702447023654
+    },
+    {
+      "rank": 271,
+      "path": "galleries/examples/event_handling/lasso_demo.py",
+      "score": 0.0010468856428615004
+    },
+    {
+      "rank": 272,
+      "path": "galleries/examples/event_handling/legend_picking.py",
+      "score": 0.0010450242138792501
+    },
+    {
+      "rank": 273,
+      "path": "galleries/examples/widgets/lasso_selector_demo_sgskip.py",
+      "score": 0.0010276192534503905
+    },
+    {
+      "rank": 274,
+      "path": "galleries/examples/axisartist/demo_floating_axis.py",
+      "score": 0.0010259801926468593
+    },
+    {
+      "rank": 275,
+      "path": "galleries/examples/axisartist/demo_curvelinear_grid.py",
+      "score": 0.0010258400510776916
+    },
+    {
+      "rank": 276,
+      "path": "galleries/examples/pie_and_polar_charts/pie_and_donut_labels.py",
+      "score": 0.0010245901639344263
+    },
+    {
+      "rank": 277,
+      "path": "galleries/examples/axes_grid1/demo_edge_colorbar.py",
+      "score": 0.0010188604337528818
+    },
+    {
+      "rank": 278,
+      "path": "galleries/examples/shapes_and_collections/fancybox_demo.py",
+      "score": 0.0010164976910585015
+    },
+    {
+      "rank": 279,
+      "path": "lib/mpl_toolkits/axisartist/angle_helper.py",
+      "score": 0.0010093423740729665
+    },
+    {
+      "rank": 280,
+      "path": "lib/matplotlib/testing/conftest.py",
+      "score": 0.0010063459114136608
+    },
+    {
+      "rank": 281,
+      "path": "galleries/users_explain/axes/legend_guide.py",
+      "score": 0.0009933034510988831
+    },
+    {
+      "rank": 282,
+      "path": "galleries/examples/animation/unchained.py",
+      "score": 0.0009918390306138483
+    },
+    {
+      "rank": 283,
+      "path": "galleries/examples/axisartist/demo_curvelinear_grid2.py",
+      "score": 0.0009918055921773394
+    },
+    {
+      "rank": 284,
+      "path": "lib/matplotlib/testing/jpl_units/StrConverter.py",
+      "score": 0.0009863775179515047
+    },
+    {
+      "rank": 285,
+      "path": "tools/check_typehints.py",
+      "score": 0.0009813283391284686
+    },
+    {
+      "rank": 286,
+      "path": "lib/matplotlib/testing/jpl_units/EpochConverter.py",
+      "score": 0.0009714198599637151
+    },
+    {
+      "rank": 287,
+      "path": "galleries/examples/axisartist/demo_ticklabel_direction.py",
+      "score": 0.0009653667500382828
+    },
+    {
+      "rank": 288,
+      "path": "lib/mpl_toolkits/axes_grid1/axes_rgb.py",
+      "score": 0.000964426402835702
+    },
+    {
+      "rank": 289,
+      "path": "galleries/examples/animation/animate_decay.py",
+      "score": 0.000960444176122448
+    },
+    {
+      "rank": 290,
+      "path": "lib/matplotlib/_tight_bbox.py",
+      "score": 0.0009549899776428717
+    },
+    {
+      "rank": 291,
+      "path": "galleries/examples/units/evans_test.py",
+      "score": 0.0009519315380928426
+    },
+    {
+      "rank": 292,
+      "path": "galleries/examples/ticks/custom_ticker1.py",
+      "score": 0.0009505703422053232
+    },
+    {
+      "rank": 293,
+      "path": "tools/cache_zenodo_svg.py",
+      "score": 0.0009489589898587174
+    },
+    {
+      "rank": 294,
+      "path": "lib/matplotlib/stackplot.py",
+      "score": 0.0009488529277961916
+    },
+    {
+      "rank": 295,
+      "path": "galleries/examples/subplots_axes_and_figures/demo_constrained_layout.py",
+      "score": 0.0009475500856728614
+    },
+    {
+      "rank": 296,
+      "path": "galleries/examples/subplots_axes_and_figures/fahrenheit_celsius_scales.py",
+      "score": 0.0009455638669505113
+    },
+    {
+      "rank": 297,
+      "path": "galleries/users_explain/colors/colormap-manipulation.py",
+      "score": 0.0009430680285771669
+    },
+    {
+      "rank": 298,
+      "path": "galleries/users_explain/colors/colormaps.py",
+      "score": 0.0009354545500533818
+    },
+    {
+      "rank": 299,
+      "path": "galleries/examples/userdemo/demo_gridspec01.py",
+      "score": 0.0009334020409969778
+    },
+    {
+      "rank": 300,
+      "path": "galleries/examples/statistics/errorbars_and_boxes.py",
+      "score": 0.0009285693776175299
+    },
+    {
+      "rank": 301,
+      "path": "tools/memleak.py",
+      "score": 0.0009078823307156626
+    },
+    {
+      "rank": 302,
+      "path": "lib/mpl_toolkits/mplot3d/proj3d.py",
+      "score": 0.0009072540983949764
+    },
+    {
+      "rank": 303,
+      "path": "galleries/examples/widgets/polygon_selector_demo.py",
+      "score": 0.0008924361970602003
+    },
+    {
+      "rank": 304,
+      "path": "galleries/examples/images_contours_and_fields/affine_image.py",
+      "score": 0.0008876894661330092
+    },
+    {
+      "rank": 305,
+      "path": "galleries/examples/animation/simple_scatter.py",
+      "score": 0.0008838281828586818
+    },
+    {
+      "rank": 306,
+      "path": "galleries/examples/mplot3d/lorenz_attractor.py",
+      "score": 0.0008833922261484099
+    },
+    {
+      "rank": 307,
+      "path": "galleries/examples/ticks/tick-locators.py",
+      "score": 0.0008826934117783466
+    },
+    {
+      "rank": 308,
+      "path": "galleries/examples/images_contours_and_fields/shading_example.py",
+      "score": 0.0008799501562212164
+    },
+    {
+      "rank": 309,
+      "path": "galleries/examples/showcase/mandelbrot.py",
+      "score": 0.0008755630321088645
+    },
+    {
+      "rank": 310,
+      "path": "galleries/examples/axes_grid1/inset_locator_demo2.py",
+      "score": 0.0008741540444730906
+    },
+    {
+      "rank": 311,
+      "path": "galleries/examples/animation/random_walk.py",
+      "score": 0.000871989074125269
+    },
+    {
+      "rank": 312,
+      "path": "galleries/examples/images_contours_and_fields/layer_images.py",
+      "score": 0.0008710801393728223
+    },
+    {
+      "rank": 313,
+      "path": "galleries/users_explain/customizing.py",
+      "score": 0.0008650519031141869
+    },
+    {
+      "rank": 314,
+      "path": "galleries/examples/event_handling/figure_axes_enter_leave.py",
+      "score": 0.0008593436746619742
+    },
+    {
+      "rank": 315,
+      "path": "galleries/users_explain/animations/animations.py",
+      "score": 0.0008564127129221088
+    },
+    {
+      "rank": 316,
+      "path": "galleries/examples/pyplots/pyplot_two_subplots.py",
+      "score": 0.0008532423208191126
+    },
+    {
+      "rank": 317,
+      "path": "galleries/examples/animation/double_pendulum.py",
+      "score": 0.000852674055663952
+    },
+    {
+      "rank": 318,
+      "path": "galleries/examples/misc/coords_report.py",
+      "score": 0.0008503401360544217
+    },
+    {
+      "rank": 319,
+      "path": "galleries/examples/userdemo/demo_gridspec03.py",
+      "score": 0.0008483986872630567
+    },
+    {
+      "rank": 320,
+      "path": "doc/users/generate_credits.py",
+      "score": 0.0008474603661688279
+    },
+    {
+      "rank": 321,
+      "path": "lib/matplotlib/testing/jpl_units/Duration.py",
+      "score": 0.0008442699742164854
+    },
+    {
+      "rank": 322,
+      "path": "galleries/examples/misc/multiprocess_sgskip.py",
+      "score": 0.0008372561987758066
+    },
+    {
+      "rank": 323,
+      "path": "galleries/examples/mplot3d/mixed_subplots.py",
+      "score": 0.0008250825082508251
+    },
+    {
+      "rank": 324,
+      "path": "galleries/examples/axes_grid1/demo_axes_rgb.py",
+      "score": 0.0008217917660563825
+    },
+    {
+      "rank": 325,
+      "path": "lib/matplotlib/testing/jpl_units/UnitDblConverter.py",
+      "score": 0.0008195490045172355
+    },
+    {
+      "rank": 326,
+      "path": "galleries/examples/event_handling/keypress_demo.py",
+      "score": 0.0008176616473652563
+    },
+    {
+      "rank": 327,
+      "path": "galleries/examples/statistics/customized_violin.py",
+      "score": 0.0008077088140032206
+    },
+    {
+      "rank": 328,
+      "path": "galleries/examples/subplots_axes_and_figures/axes_margins.py",
+      "score": 0.0008064516129032258
+    },
+    {
+      "rank": 329,
+      "path": "galleries/examples/images_contours_and_fields/colormap_normalizations.py",
+      "score": 0.0008012820512820513
+    },
+    {
+      "rank": 330,
+      "path": "galleries/examples/lines_bars_and_markers/stackplot_demo.py",
+      "score": 0.000799363588472083
+    },
+    {
+      "rank": 331,
+      "path": "galleries/users_explain/axes/tight_layout_guide.py",
+      "score": 0.0007959922100540063
+    },
+    {
+      "rank": 332,
+      "path": "galleries/examples/lines_bars_and_markers/fill.py",
+      "score": 0.0007936507936507937
+    },
+    {
+      "rank": 333,
+      "path": "galleries/examples/images_contours_and_fields/pcolormesh_grids.py",
+      "score": 0.0007910350045299021
+    },
+    {
+      "rank": 334,
+      "path": "galleries/users_explain/axes/mosaic.py",
+      "score": 0.0007896933772170114
+    },
+    {
+      "rank": 335,
+      "path": "galleries/examples/widgets/radio_buttons.py",
+      "score": 0.0007876903153597422
+    },
+    {
+      "rank": 336,
+      "path": "galleries/tutorials/lifecycle.py",
+      "score": 0.0007861635220125787
+    },
+    {
+      "rank": 337,
+      "path": "galleries/examples/images_contours_and_fields/tricontour_smooth_delaunay.py",
+      "score": 0.00078125
+    },
+    {
+      "rank": 338,
+      "path": "galleries/examples/ticks/date_formatters_locators.py",
+      "score": 0.0007707575485138107
+    },
+    {
+      "rank": 339,
+      "path": "galleries/users_explain/axes/arranging_axes.py",
+      "score": 0.0007692275733705588
+    },
+    {
+      "rank": 340,
+      "path": "galleries/examples/widgets/range_slider.py",
+      "score": 0.0007569349164921546
+    },
+    {
+      "rank": 341,
+      "path": "galleries/examples/subplots_axes_and_figures/secondary_axis.py",
+      "score": 0.000744047619047619
+    },
+    {
+      "rank": 342,
+      "path": "galleries/examples/animation/simple_anim.py",
+      "score": 0.0007425207756232687
+    },
+    {
+      "rank": 343,
+      "path": "galleries/examples/user_interfaces/web_application_server_sgskip.py",
+      "score": 0.000741839762611276
+    },
+    {
+      "rank": 344,
+      "path": "galleries/examples/userdemo/custom_boxstyle01.py",
+      "score": 0.0007415946463934079
+    },
+    {
+      "rank": 345,
+      "path": "galleries/examples/animation/pause_resume.py",
+      "score": 0.0007381621902133792
+    },
+    {
+      "rank": 346,
+      "path": "galleries/examples/ticks/date_precision_and_epochs.py",
+      "score": 0.0007307385596859281
+    },
+    {
+      "rank": 347,
+      "path": "galleries/examples/widgets/slider_snap_demo.py",
+      "score": 0.0007304018228941824
+    },
+    {
+      "rank": 348,
+      "path": "galleries/examples/mplot3d/scatter3d.py",
+      "score": 0.0007288629737609329
+    },
+    {
+      "rank": 349,
+      "path": "galleries/examples/widgets/slider_demo.py",
+      "score": 0.0007270607889428745
+    },
+    {
+      "rank": 350,
+      "path": "galleries/examples/images_contours_and_fields/multi_image.py",
+      "score": 0.0007253119397846399
+    },
+    {
+      "rank": 351,
+      "path": "galleries/examples/statistics/barchart_demo.py",
+      "score": 0.0007163709366051593
+    },
+    {
+      "rank": 352,
+      "path": "galleries/examples/images_contours_and_fields/image_transparency_blend.py",
+      "score": 0.0007163323782234957
+    },
+    {
+      "rank": 353,
+      "path": "galleries/examples/event_handling/zoom_window.py",
+      "score": 0.0007157221482557159
+    },
+    {
+      "rank": 354,
+      "path": "galleries/examples/userdemo/connectionstyle_demo.py",
+      "score": 0.0007123741868211739
+    },
+    {
+      "rank": 355,
+      "path": "galleries/examples/widgets/buttons.py",
+      "score": 0.0007082103665078342
+    },
+    {
+      "rank": 356,
+      "path": "galleries/examples/event_handling/pick_event_demo2.py",
+      "score": 0.0007049025931534765
+    },
+    {
+      "rank": 357,
+      "path": "galleries/examples/style_sheets/bmh.py",
+      "score": 0.0007042253521126761
+    },
+    {
+      "rank": 358,
+      "path": "galleries/examples/images_contours_and_fields/trigradient_demo.py",
+      "score": 0.0007022471910112359
+    },
+    {
+      "rank": 359,
+      "path": "galleries/examples/mplot3d/polys3d.py",
+      "score": 0.0006983240223463687
+    },
+    {
+      "rank": 360,
+      "path": "galleries/examples/event_handling/image_slices_viewer.py",
+      "score": 0.0006930030130565785
+    },
+    {
+      "rank": 361,
+      "path": "galleries/examples/scales/scales.py",
+      "score": 0.0006906077348066298
+    },
+    {
+      "rank": 362,
+      "path": "galleries/examples/event_handling/trifinder_event_demo.py",
+      "score": 0.0006900351944177757
+    },
+    {
+      "rank": 363,
+      "path": "galleries/examples/images_contours_and_fields/tricontour_smooth_user.py",
+      "score": 0.0006868131868131869
+    },
+    {
+      "rank": 364,
+      "path": "galleries/examples/statistics/confidence_ellipse.py",
+      "score": 0.0006804656057364726
+    },
+    {
+      "rank": 365,
+      "path": "galleries/examples/specialty_plots/hinton_demo.py",
+      "score": 0.000673903007912028
+    },
+    {
+      "rank": 366,
+      "path": "galleries/examples/shapes_and_collections/donut.py",
+      "score": 0.0006684491978609625
+    },
+    {
+      "rank": 367,
+      "path": "galleries/examples/mplot3d/voxels_torus.py",
+      "score": 0.0006666666666666666
+    },
+    {
+      "rank": 368,
+      "path": "tools/visualize_tests.py",
+      "score": 0.0006639636702589275
+    },
+    {
+      "rank": 369,
+      "path": "lib/matplotlib/testing/jpl_units/__init__.py",
+      "score": 0.0006613756613756613
+    },
+    {
+      "rank": 370,
+      "path": "galleries/users_explain/colors/colors.py",
+      "score": 0.0006596916219346098
+    },
+    {
+      "rank": 371,
+      "path": "galleries/tutorials/pyplot.py",
+      "score": 0.0006561679790026247
+    },
+    {
+      "rank": 372,
+      "path": "galleries/examples/misc/findobj_demo.py",
+      "score": 0.0006487532690176295
+    },
+    {
+      "rank": 373,
+      "path": "galleries/examples/event_handling/coords_demo.py",
+      "score": 0.0006476683937823834
+    },
+    {
+      "rank": 374,
+      "path": "galleries/examples/images_contours_and_fields/colormap_normalizations_symlognorm.py",
+      "score": 0.0006459948320413437
+    },
+    {
+      "rank": 375,
+      "path": "galleries/examples/event_handling/ginput_manual_clabel_sgskip.py",
+      "score": 0.0006426735218508997
+    },
+    {
+      "rank": 376,
+      "path": "galleries/examples/spines/spine_placement_demo.py",
+      "score": 0.0006390643451664991
+    },
+    {
+      "rank": 377,
+      "path": "galleries/examples/statistics/boxplot_demo.py",
+      "score": 0.0006329113924050633
+    },
+    {
+      "rank": 378,
+      "path": "galleries/examples/images_contours_and_fields/image_zcoord.py",
+      "score": 0.0006313131313131314
+    },
+    {
+      "rank": 379,
+      "path": "galleries/examples/animation/dynamic_image.py",
+      "score": 0.000628140703517588
+    },
+    {
+      "rank": 380,
+      "path": "galleries/examples/specialty_plots/leftventricle_bullseye.py",
+      "score": 0.0006237752248484612
+    },
+    {
+      "rank": 381,
+      "path": "galleries/examples/showcase/firefox.py",
+      "score": 0.0006234413965087282
+    },
+    {
+      "rank": 382,
+      "path": "galleries/examples/mplot3d/voxels_rgb.py",
+      "score": 0.0006157635467980296
+    },
+    {
+      "rank": 383,
+      "path": "galleries/examples/mplot3d/voxels_numpy_logo.py",
+      "score": 0.0006112469437652812
+    },
+    {
+      "rank": 384,
+      "path": "lib/matplotlib/testing/jpl_units/UnitDblFormatter.py",
+      "score": 0.0005896226415094339
+    },
+    {
+      "rank": 385,
+      "path": "galleries/users_explain/quick_start.py",
+      "score": 0.0005747126436781609
+    },
+    {
+      "rank": 386,
+      "path": "galleries/examples/userdemo/demo_gridspec06.py",
+      "score": 0.0005681818181818182
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+rank,file,function,estimated_tokens,retained,reason
+1,lib/matplotlib/backends/backend_cairo.py,RendererCairo.draw_text,483,true,fits context budget
+2,lib/matplotlib/textpath.py,TextPath.__init__,442,true,fits context budget
+3,lib/matplotlib/legend.py,Legend.__init__,432,true,fits context budget
+4,lib/matplotlib/backends/_backend_pdf_ps.py,RendererPDFPSBase.get_text_width_height_descent,507,true,fits context budget
+5,lib/matplotlib/backends/backend_agg.py,RendererAgg.get_text_width_height_descent,496,true,fits context budget
+6,lib/matplotlib/animation.py,Animation.save,445,true,fits context budget
+7,lib/matplotlib/patches.py,Patch.update_from,428,true,fits context budget
+8,lib/matplotlib/text.py,Text._preprocess_math,423,true,fits context budget
+9,lib/matplotlib/backend_bases.py,GraphicsContextBase.set_antialiased,303,true,fits context budget
+10,lib/matplotlib/pyplot.py,_get_backend_mod,340,true,fits context budget
+11,lib/matplotlib/__init__.py,RcParams._get,389,true,fits context budget
+12,lib/matplotlib/text.py,Text.set_clip_on,255,true,fits context budget
+13,lib/matplotlib/backends/backend_cairo.py,RendererCairo.get_text_width_height_descent,497,false,excluded by token budget
+14,lib/matplotlib/pyplot.py,switch_backend,434,false,excluded by token budget
+15,lib/matplotlib/backend_bases.py,RendererBase.get_text_width_height_descent,488,false,excluded by token budget
+16,lib/matplotlib/textpath.py,TextToPath.get_text_width_height_descent,468,false,excluded by token budget
+17,lib/matplotlib/backend_bases.py,RendererBase._iter_collection,472,false,excluded by token budget
+18,lib/matplotlib/tests/test_backends_interactive.py,_test_interactive_impl,409,false,excluded by token budget
+19,lib/matplotlib/tests/test_sphinxext.py,test_tinypages,400,false,excluded by token budget
+20,lib/matplotlib/__init__.py,rc_params_from_file,439,false,excluded by token budget
+21,lib/matplotlib/backends/backend_cairo.py,GraphicsContextCairo.set_antialiased,280,false,excluded by token budget
+22,lib/matplotlib/backend_bases.py,GraphicsContextBase.get_antialiased,260,false,excluded by token budget
+23,lib/matplotlib/_mathtext.py,file_reference,106,false,excluded by token budget
+24,lib/matplotlib/artist.py,file_reference,103,false,excluded by token budget
+25,lib/matplotlib/collections.py,file_reference,108,false,excluded by token budget
+26,lib/matplotlib/axes/_base.py,file_reference,107,false,excluded by token budget
+27,lib/matplotlib/backends/backend_pdf.py,file_reference,117,false,excluded by token budget
+28,lib/matplotlib/axis.py,file_reference,101,false,excluded by token budget
+29,lib/matplotlib/path.py,file_reference,101,false,excluded by token budget

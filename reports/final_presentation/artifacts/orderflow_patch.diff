@@ -1,0 +1,37 @@
+diff --git a/src/orderflow/services/inventory_service.py b/src/orderflow/services/inventory_service.py
+index 044529a..7b883be 100644
+--- a/src/orderflow/services/inventory_service.py
++++ b/src/orderflow/services/inventory_service.py
+@@ -14,7 +14,13 @@ class InventoryService:
+         for line in order.lines:
+             self.ledger.reserve(line.sku, line.quantity)
+ 
+-    def release_reservation(self, order: Order) -> None:
++    def release_reservation(
++        self, order: Order, quantities: dict[str, int] | None = None
++    ) -> None:
++        if quantities is not None:
++            for sku, quantity in quantities.items():
++                self.ledger.release(sku, quantity)
++            return
+         for line in order.lines:
+             self.ledger.release(line.sku, line.quantity)
+ 
+diff --git a/src/orderflow/services/order_service.py b/src/orderflow/services/order_service.py
+index dd66edc..a607d2c 100644
+--- a/src/orderflow/services/order_service.py
++++ b/src/orderflow/services/order_service.py
+@@ -49,7 +49,12 @@ class OrderService:
+         order = self.repository.get(order_id)
+         if not order.is_cancellable():
+             raise InvalidTransition(f"order {order.status.value} cannot be cancelled")
+-        self.inventory.release_reservation(order)
++        outstanding = (
++            self.shipping.outstanding_quantities(order)
++            if order.status == OrderStatus.PARTIALLY_SHIPPED and self.shipping is not None
++            else None
++        )
++        self.inventory.release_reservation(order, outstanding)
+         order.status = OrderStatus.CANCELLED
+         self.repository.save(order)
+         if order.payment_status == PaymentStatus.CAPTURED:

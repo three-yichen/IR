@@ -1,10 +1,18 @@
 {
   "name": "codeir-intelligent-code-retrieval-repair",
-  "displayName": "CodeIR — Intelligent Code Retrieval & Repair",
-  "description": "Version-aware code search, Codex repair, real test verification, and safe patch review for Python Git projects.",
+  "displayName": "CodeIR",
+  "description": "Adaptive hybrid code retrieval and automated bug repair for Python Git projects.",
   "version": "0.2.0",
   "publisher": "codeir",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/three-yichen/IR.git"
+  },
+  "homepage": "https://github.com/three-yichen/IR#readme",
+  "bugs": {
+    "url": "https://github.com/three-yichen/IR/issues"
+  },
   "engines": {
     "vscode": "^1.95.0"
   },
@@ -53,6 +61,10 @@
         "title": "CodeIR: Connect or Start Backend"
       },
       {
+        "command": "codeir.installRuntime",
+        "title": "CodeIR: Install Backend Runtime"
+      },
+      {
         "command": "codeir.restartBackend",
         "title": "CodeIR: Restart Backend"
       },
@@ -90,7 +102,7 @@
             "direct"
           ],
           "default": "auto",
-          "description": "How a local backend process is launched. 'wsl' invokes wsl.exe; 'direct' runs the command in the VS Code host."
+          "description": "How the local backend is launched. 'auto' uses direct on native hosts; choose 'wsl' explicitly to launch inside WSL."
         },
         "codeir.backend.command": {
           "type": "string",
@@ -100,12 +112,12 @@
         "codeir.backend.cwd": {
           "type": "string",
           "default": "",
-          "description": "Backend repository/working directory. Defaults to the workspace folder containing codeir/server.py."
+          "description": "Optional source checkout. Leave empty to use the backend bundled with the installed extension."
         },
         "codeir.backend.pythonPath": {
           "type": "string",
           "default": "",
-          "description": "Python executable used when auto-start discovers codeir/server.py."
+          "description": "Optional Python 3.11+ interpreter override. Leave empty to use CodeIR's isolated runtime created by Install Backend Runtime."
         },
         "codeir.backend.pathStyle": {
           "type": "string",
@@ -141,20 +153,12 @@
         "codeir.dense.model": {
           "type": "string",
           "default": "",
-          "description": "Optional SentenceTransformer model path or name for dense indexing."
+          "description": "SentenceTransformer model id or local path. Empty uses Salesforce/SweRankEmbed-Small; weights download on first dense index. Use 'off' for lexical-only operation."
         },
-        "codeir.defaultMethod": {
-          "type": "string",
-          "enum": [
-            "A",
-            "B",
-            "C",
-            "D",
-            "E",
-            "D+"
-          ],
-          "default": "D+",
-          "description": "Default retrieval/repair strategy."
+        "codeir.runtime.installDenseDependencies": {
+          "type": "boolean",
+          "default": true,
+          "description": "Install optional PyTorch and Sentence Transformers dependencies with the backend runtime. Disable for a smaller lexical/structural installation."
         },
         "codeir.test.command": {
           "type": "string",
@@ -173,7 +177,7 @@
     "compile": "tsc -p .",
     "watch": "tsc -p . --watch",
     "vscode:prepublish": "npm run compile",
-    "package": "vsce package --no-dependencies"
+    "package": "vsce package --no-dependencies --allow-missing-repository"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

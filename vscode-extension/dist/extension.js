@@ -46,7 +46,7 @@ function activate(context) {
     const provider = controller.createProvider();
     context.subscriptions.push(vscode.window.registerWebviewViewProvider('codeir.workbench', provider, {
         webviewOptions: { retainContextWhenHidden: true },
-    }), backend, controller, vscode.commands.registerCommand('codeir.openWorkbench', () => controller.reveal()), vscode.commands.registerCommand('codeir.connectBackend', () => controller.connect()), vscode.commands.registerCommand('codeir.restartBackend', async () => {
+    }), backend, controller, vscode.commands.registerCommand('codeir.openWorkbench', () => controller.reveal()), vscode.commands.registerCommand('codeir.connectBackend', () => controller.connect()), vscode.commands.registerCommand('codeir.installRuntime', () => controller.installRuntime()), vscode.commands.registerCommand('codeir.restartBackend', async () => {
         const state = await backend.restart();
         void vscode.window.showInformationMessage(state.connected ? 'CodeIR backend reconnected.' : state.message);
     }), vscode.commands.registerCommand('codeir.indexCurrentRevision', () => controller.indexCurrentRevision()), vscode.commands.registerCommand('codeir.showBackendLogs', () => backend.showLogs()), vscode.commands.registerCommand('codeir.openSettings', () => vscode.commands.executeCommand('workbench.action.openSettings', '@ext:codeir.codeir-intelligent-code-retrieval-repair')));

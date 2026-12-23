@@ -1,0 +1,44 @@
+{
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "vsix": {
+    "entries": 117,
+    "name": "codeir-intelligent-code-retrieval-repair",
+    "display_name": "CodeIR",
+    "version": "0.2.0",
+    "bundled_backend_files": 101
+  },
+  "backend_started": true,
+  "backend_version": "0.2.0",
+  "isolated_venv": true,
+  "dense_dependencies_installed": false,
+  "git_detected": true,
+  "codex_detection": {
+    "available": true,
+    "version": "codex-cli 0.179.0",
+    "windows_binary": true,
+    "workspace_path_mode": "windows",
+    "wslpath_available": true
+  },
+  "dense_status": {
+    "model": null,
+    "component_available": false,
+    "error": "ModuleNotFoundError: No module named 'sentence_transformers'"
+  },
+  "orderflow_commits": 3,
+  "index_status": "ready",
+  "retrieval_method": "D+",
+  "retrieval_top_functions": [
+    "StockLedger.ship",
+    "OrderService.dispatch",
+    "StockLedger.release",
+    "StockLedger",
+    "OrderService.cancel",
+    "StockLedger.return_committed",
+    "ShippingService.ship",
+    "StockItem",
+    "StockLedger.reserve",
+    "InventoryService.release_reservation"
+  ],
+  "repair_invoked": false,
+  "ok": true
+}

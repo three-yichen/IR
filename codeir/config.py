@@ -10,6 +10,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 
+DEFAULT_DENSE_MODEL = "Salesforce/SweRankEmbed-Small"
+DISABLED_VALUES = {"off", "none", "disabled", "false", "0"}
+
+
 def _bool(name: str, default: bool) -> bool:
     value = os.environ.get(name)
     if value is None:
@@ -108,16 +112,16 @@ class Settings:
         return translated / "CodeIR" / "jobs"
 
     def resolved_dense_model(self) -> str | None:
-        """Return a configured model; only auto-detect known local assets."""
-        if self.dense_model:
-            return self.dense_model
-        candidates = [
-            Path("/home/three/ir-work/models/SweRankEmbed-Small"),
-        ]
-        for candidate in candidates:
-            if candidate.exists():
-                return str(candidate)
-        return None
+        """Return the configured encoder or the public on-demand model id.
+
+        The model weights are not redistributed with CodeIR. Sentence Transformers
+        downloads them into the user's Hugging Face cache on the first dense index.
+        Set ``CODEIR_DENSE_MODEL=off`` to require lexical-only operation.
+        """
+        configured = self.dense_model.strip()
+        if configured.lower() in DISABLED_VALUES:
+            return None
+        return configured or DEFAULT_DENSE_MODEL
 
 
 def _windows_local_appdata() -> Path | None:

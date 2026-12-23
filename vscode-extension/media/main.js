@@ -17,7 +17,7 @@
     testRetries: restored.testRetries || [],
     search: restored.search || null,
     searchLoading: false,
-    busy: { connect: false, index: false, search: false, repair: false },
+    busy: { connect: false, install: false, index: false, search: false, repair: false },
     trust: Boolean(restored.trust),
     liveIndex: null,
     defaults: restored.defaults || { method: 'D+', testCommand: '' },
@@ -28,7 +28,7 @@
   const els = {
     banner: $('global-banner'), toast: $('toast'),
     connection: $('connection-pill'), connectionLabel: $('connection-label'),
-    projectName: $('project-name'), workspace: $('workspace-content'),
+    projectName: $('project-name'), runtime: $('runtime-card'), workspace: $('workspace-content'),
     searchScope: $('search-scope'), searchResults: $('search-results'), searchButton: $('search-button'),
     repairState: $('repair-state'), repairOutput: $('repair-output'), repairButton: $('repair-button'),
     cancelRepair: $('cancel-repair'), progressShell: $('repair-progress'),
@@ -118,6 +118,41 @@
     if (!connected && !connecting) {
       showBanner('CodeIR backend is offline. ' + ((app.backend && app.backend.message) || 'Start it from Settings or click the connection pill.'), 'warning');
     } else if (!connecting) hideBanner();
+    renderRuntime();
+  }
+
+  function renderRuntime() {
+    if (!els.runtime) return;
+    const state = app.backend || {};
+    const runtime = state.runtime || {};
+    const diagnostics = state.diagnostics || {};
+    const connected = Boolean(state.connected);
+    const codex = diagnostics.codex || {};
+    const dense = diagnostics.dense || {};
+    const installBusy = Boolean(app.busy.install);
+    const pythonText = diagnostics.python
+      ? 'Python ' + diagnostics.python
+      : runtime.runtimeReady ? 'Isolated runtime ready' : 'Runtime not installed';
+    const gitText = diagnostics.git ? 'Git ' + diagnostics.git : 'Checked after connection';
+    const codexText = connected
+      ? (codex.available ? (codex.version || 'Codex detected') : 'Codex not detected')
+      : 'Checked after connection';
+    const denseText = connected
+      ? (dense.component_available ? 'Dense model downloads on first use' : 'BM25 / structure fallback')
+      : 'BM25 / structure available without downloads';
+    const chips = [
+      ['python', pythonText, Boolean(diagnostics.python || runtime.runtimeReady)],
+      ['git', gitText, Boolean(diagnostics.git)],
+      ['codex', codexText, Boolean(codex.available)],
+      ['dense', denseText, Boolean(dense.component_available || connected)]
+    ].map(([label, text, ok]) => '<div class="runtime-item"><span class="runtime-dot ' + (ok ? 'ready' : 'pending') + '"></span><div><strong>' + esc(label.toUpperCase()) + '</strong><span>' + esc(text) + '</span></div></div>').join('');
+    const mode = runtime.backendRoot
+      ? (runtime.bundled ? 'Bundled backend' : 'Local backend checkout') + ' · ' + String(runtime.transport || 'direct')
+      : 'Backend files not located';
+    const actions = connected
+      ? '<button class="ghost small" data-action="restartBackend">Reconnect</button><button class="ghost small" data-action="showLogs">Logs</button>'
+      : '<button class="primary small" data-action="installRuntime"' + (installBusy ? ' disabled' : '') + '>' + (installBusy ? 'Installing runtime…' : 'Install dependencies & connect') + '</button><button class="ghost small" data-action="connect">Reconnect</button><button class="ghost small" data-action="showLogs">Logs</button>';
+    els.runtime.innerHTML = '<div class="runtime-head"><div><p class="eyebrow">Local runtime</p><h3>' + (connected ? 'CodeIR is ready for this workspace' : 'Set up CodeIR on this machine') + '</h3><p class="hint">' + esc(mode) + '. Python, Git and your own signed-in Codex CLI stay on this computer.</p></div><span class="state-pill ' + (connected ? 'success' : 'idle') + '">' + (connected ? 'Connected' : 'Offline') + '</span></div><div class="runtime-grid">' + chips + '</div><div class="runtime-actions">' + actions + '<button class="ghost small" data-action="openSettings">Settings</button></div>';
   }
 
   function renderWorkspace() {
@@ -171,7 +206,7 @@
     const files = (r.files || []).slice(0, 8).map(item => resultItem(item, 'file')).join('');
     const funcs = (r.functions || []).slice(0, 14).map(item => resultItem(item, 'function')).join('');
     els.searchResults.innerHTML = warnings +
-      '<div class="card card-pad"><div class="tag-row"><span class="tag accent">' + esc(r.method_label || r.method) + '</span><span class="tag mono">' + esc(revisionLabel(app.project, scope.revision)) + '</span><span class="tag">' + esc(r.timing && r.timing.total_ms ? r.timing.total_ms + ' ms' : '') + '</span><span class="tag ' + (r.dense_available ? 'success' : '') + '">' + (r.dense_available ? 'Dense ready' : 'BM25 fallback') + '</span></div><p class="hint" style="margin-top:8px">' + esc(r.routing && r.routing.strategy ? r.routing.strategy + ' · ' + r.routing.reason : '') + '</p></div>' +
+      '<div class="card card-pad"><div class="tag-row"><span class="tag accent">Adaptive hybrid retrieval</span><span class="tag mono">' + esc(revisionLabel(app.project, scope.revision)) + '</span><span class="tag">' + esc(r.timing && r.timing.total_ms ? r.timing.total_ms + ' ms' : '') + '</span><span class="tag ' + (r.dense_available ? 'success' : '') + '">' + (r.dense_available ? 'Dense ready' : 'BM25 fallback') + '</span></div><p class="hint" style="margin-top:8px">' + esc(r.routing && r.routing.strategy ? r.routing.strategy + ' · ' + r.routing.reason : '') + '</p></div>' +
       (funcs ? '<div class="result-group-title"><span>Functions</span><span>' + funcs.length + ' shown</span></div>' + funcs : '') +
       (files ? '<div class="result-group-title"><span>Files</span><span>' + files.length + ' shown</span></div>' + files : '') +
       (!funcs && !files ? '<div class="empty-state compact"><p>No matching code was found in this revision.</p></div>' : '');
@@ -222,7 +257,7 @@
     renderRepairState();
     const task = app.task;
     if (!task) {
-      els.repairOutput.innerHTML = '<div class="empty-state compact"><span class="empty-mark">D+</span><h2>Selective adaptive repair</h2><p>D+ uses deduplicated function evidence and concise test feedback. It retrieves again only when the failure provides a strong missing-evidence signal.</p></div>';
+      els.repairOutput.innerHTML = '<div class="empty-state compact"><span class="empty-mark">IR</span><h2>Adaptive repair</h2><p>CodeIR uses deduplicated function evidence, concise test feedback and an isolated workspace. It retrieves again only when a failure provides a strong missing-evidence signal.</p></div>';
       return;
     }
     const attempts = (task.attempts || []).map(attempt => renderAttempt(task, attempt)).join('');
@@ -342,11 +377,11 @@
   }
 
   function historyRepairMeta(item) {
-    const parts = ['Repair', item.method ? 'Strategy ' + item.method : '', item.revision ? 'Revision ' + revisionLabel(app.project, item.revision) : '', fmtTime(item.created_at)];
+    const parts = ['Repair', item.revision ? 'Revision ' + revisionLabel(app.project, item.revision) : '', fmtTime(item.created_at)];
     return parts.filter(Boolean).join(' · ');
   }
   function historySearchMeta(item) {
-    const parts = ['Search', item.method || '', item.revision ? 'Revision ' + revisionLabel(app.project, item.revision) : '', fmtTime(item.created_at)];
+    const parts = ['Search', item.revision ? 'Revision ' + revisionLabel(app.project, item.revision) : '', fmtTime(item.created_at)];
     return parts.filter(Boolean).join(' · ');
   }
   function historyStats(item) {
@@ -376,13 +411,13 @@
 
   function collectSearch() {
     return {
-      type: 'search', query: $('search-query').value.trim(), method: $('search-method').value,
+      type: 'search', query: $('search-query').value.trim(), method: 'D+',
       revision: $('search-revision').value, topK: Number($('search-topk').value)
     };
   }
   function collectRepair() {
     return {
-      type: 'repair', issue: $('repair-issue').value.trim(), method: $('repair-method').value,
+      type: 'repair', issue: $('repair-issue').value.trim(), method: 'D+',
       revision: $('repair-revision').value, testCommand: $('repair-test-command').value,
       testPythonPath: $('repair-test-python').value,
       targetTests: $('repair-target-tests').value, regressionTests: $('repair-regression-tests').value,
@@ -394,8 +429,6 @@
   function fillRepairForm(request) {
     if (!request) return;
     if (request.issue) $('repair-issue').value = request.issue;
-    const method = String(request.method || '').toUpperCase();
-    if (['A', 'B', 'C', 'D', 'E', 'D+'].includes(method)) $('repair-method').value = method;
     $('repair-revision').value = String(request.revision || 'HEAD').toUpperCase() === 'WORKTREE' ? 'WORKTREE' : 'HEAD';
     $('repair-test-command').value = request.test_command || '';
     $('repair-test-python').value = request.test_python_path || '';
@@ -410,6 +443,7 @@
     if (!target) return;
     const action = target.dataset.action;
     if (action === 'connect') { app.busy.connect = true; renderBackend(); post('connect'); return; }
+    if (action === 'installRuntime') { app.busy.install = true; app.busy.connect = true; renderRuntime(); renderBackend(); post('installRuntime'); return; }
     if (action === 'index') { post('index', { revision: target.dataset.revision || 'HEAD', includeDense: target.dataset.dense !== 'false' }); return; }
     if (action === 'indexSelected') { const select = $('workspace-revision'); post('index', { revision: select ? select.value : 'HEAD', includeDense: true }); return; }
     if (action === 'refreshHistory') { post('refreshHistory'); return; }
@@ -434,7 +468,7 @@
       return;
     }
     if (action === 'loadTask') { post('loadTask', { taskId: target.dataset.taskId }); setTab('repair'); return; }
-    if (action === 'rerunSearch') { $('search-query').value = target.dataset.query || ''; $('search-method').value = target.dataset.method || 'D+'; $('search-revision').value = target.dataset.revision || 'HEAD'; setTab('search'); app.searchLoading = true; renderSearch(); post('search', collectSearch()); return; }
+    if (action === 'rerunSearch') { $('search-query').value = target.dataset.query || ''; $('search-revision').value = target.dataset.revision || 'HEAD'; setTab('search'); app.searchLoading = true; renderSearch(); post('search', collectSearch()); return; }
   });
 
   $('search-form').addEventListener('submit', event => {
@@ -464,13 +498,11 @@
           app.commits = message.data.commits || app.commits;
           app.trust = Boolean(message.data.trust);
           app.defaults = { method: message.data.defaultMethod || 'D+', testCommand: message.data.defaultTestCommand || '' };
-          $('search-method').value = app.defaults.method;
-          $('repair-method').value = app.defaults.method;
           if (!$('repair-test-command').value) $('repair-test-command').value = app.defaults.testCommand;
           renderAll();
         }
         break;
-      case 'backend': app.backend = message.data || app.backend; app.busy.connect = false; renderBackend(); renderWorkspace(); save(); break;
+      case 'backend': app.backend = message.data || app.backend; app.busy.connect = false; app.busy.install = false; renderBackend(); renderWorkspace(); save(); break;
       case 'workspace': app.project = message.data.project; app.commits = message.data.commits || []; app.history = message.data.history || []; app.meta = message.data.meta || null; app.liveIndex = null; renderWorkspace(); renderHistory(); save(); break;
       case 'indexStatus': app.liveIndex = message.data; renderWorkspace(); save(); break;
       case 'trust': app.trust = Boolean(message.trusted); renderTrust(); save(); break;
@@ -486,7 +518,7 @@
       case 'patchRolledBack': if (app.task) { app.task.apply = message.data; renderRepair(); save(); } toast('CodeIR patch rolled back safely.', 'success'); break;
       case 'patchRejected': toast('Patch rejected. The diff remains in task history.', 'success'); break;
       case 'notice': toast(message.message || '', message.level || 'info'); break;
-      case 'error': app.busy.connect = false; app.busy.search = false; app.searchLoading = false; app.busy.repair = false; renderAll(); showBanner(message.message || 'CodeIR operation failed.', 'error'); toast(message.message || 'Operation failed.', 'error'); save(); break;
+      case 'error': app.busy.connect = false; app.busy.install = false; app.busy.search = false; app.searchLoading = false; app.busy.repair = false; renderAll(); showBanner(message.message || 'CodeIR operation failed.', 'error'); toast(message.message || 'Operation failed.', 'error'); save(); break;
       default: break;
     }
   });

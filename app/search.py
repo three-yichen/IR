@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import threading
 import time
+import os
 
 import numpy as np
 
@@ -40,7 +41,7 @@ class Encoder:
 
                     started = time.perf_counter()
                     model = SentenceTransformer(
-                        "/home/three/ir-work/models/SweRankEmbed-Small",
+                        os.environ.get("SWERANK_MODEL", "Salesforce/SweRankEmbed-Small"),
                         trust_remote_code=True,
                         device="cpu",
                     )

@@ -1,0 +1,31 @@
+﻿layer,method,metric,value,unit,note
+retrieval,S23-B,file_r10,0.640152,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-B,file_mrr,0.395202,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-B,function_r10,0.0,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-B,function_mrr,0.0,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-B,retrieval_seconds,13.293273,seconds,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-C,file_r10,0.659091,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-C,file_mrr,0.439394,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-C,function_r10,0.476446,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-C,function_mrr,0.372024,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-C,retrieval_seconds,14.449364,seconds,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-D,file_r10,0.659091,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-D,file_mrr,0.439394,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-D,function_r10,0.476446,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-D,function_mrr,0.372024,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-D,retrieval_seconds,12.294545,seconds,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-E,file_r10,0.659091,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-E,file_mrr,0.439394,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-E,function_r10,0.476446,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-E,function_mrr,0.372024,ratio,22-case initial retrieval record; S23-A has no retrieval arm
+retrieval,S23-E,retrieval_seconds,11.952091,seconds,22-case initial retrieval record; S23-A has no retrieval arm
+repair,S23-A,successes,15,count,official F2P full pass and no P2P regression
+repair,S23-A,pass_at_1,14,count,official F2P full pass and no P2P regression
+repair,S23-B,successes,14,count,official F2P full pass and no P2P regression
+repair,S23-B,pass_at_1,14,count,official F2P full pass and no P2P regression
+repair,S23-C,successes,17,count,official F2P full pass and no P2P regression
+repair,S23-C,pass_at_1,12,count,official F2P full pass and no P2P regression
+repair,S23-D,successes,16,count,official F2P full pass and no P2P regression
+repair,S23-D,pass_at_1,14,count,official F2P full pass and no P2P regression
+repair,S23-E,successes,16,count,official F2P full pass and no P2P regression
+repair,S23-E,pass_at_1,13,count,official F2P full pass and no P2P regression

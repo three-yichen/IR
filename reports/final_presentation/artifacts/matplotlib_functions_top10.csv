@@ -1,0 +1,11 @@
+﻿rank,file,function,historical_final_score,bm25_raw,dense_raw,bm25_rank,dense_rank,symbol_rank,path_rank_logged,graph_rank,test_rank
+1,lib/matplotlib/backends/backend_cairo.py,RendererCairo.draw_text,0.00989787,37.768889,0.181443,4,3004,5,,4,
+2,lib/matplotlib/backends/backend_cairo.py,GraphicsContextCairo.set_antialiased,0.00871297,40.449889,0.183643,1,2948,3,,1068,
+3,lib/matplotlib/textpath.py,TextPath.__init__,0.0079503,34.828408,0.305874,7,513,88,,10,
+4,lib/matplotlib/legend.py,Legend.__init__,0.00770952,25.816276,0.157094,33,3990,14,,8,
+5,lib/matplotlib/backend_bases.py,GraphicsContextBase.set_antialiased,0.00759357,37.937052,0.176284,3,3226,42,,1091,
+6,lib/matplotlib/text.py,Text._preprocess_math,0.00673319,30.598448,0.463272,14,84,269,,2488,
+7,lib/matplotlib/pyplot.py,_get_backend_mod,0.00672255,39.179751,0.137116,2,5153,142,,99,
+8,lib/matplotlib/backends/backend_cairo.py,RendererCairo.get_text_width_height_descent,0.00659088,18.779214,0.181643,152,3001,4,,3,
+9,lib/matplotlib/pyplot.py,switch_backend,0.00649611,33.182061,0.123816,9,5554,651,,2,
+10,lib/matplotlib/backends/_backend_pdf_ps.py,RendererPDFPSBase.get_text_width_height_descent,0.00639961,18.458619,0.279306,169,573,12,,7,

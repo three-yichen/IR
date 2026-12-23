@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "task_id": "d76d061531bb402fbca2f16c574b849e",
+  "project_id": "abbcdfeba7af842f",
+  "kind": "repair",
+  "status": "completed",
+  "phase": "completed",
+  "progress": 100,
+  "created_at": "2026-12-18T02:40:31Z",
+  "updated_at": "2026-12-18T02:47:20Z",
+  "revision": {
+    "requested": "HEAD",
+    "source_kind": "commit",
+    "commit": "33317b4846f1ac854bf8298dc7083311945a0b7d",
+    "short": "33317b4846f1",
+    "subject": "v1.1.1: add request handlers and improve dispatch test coverage",
+    "working_tree": false,
+    "status_fingerprint": null
+  },
+  "request": {
+    "issue": "When an order is partially shipped and then cancelled, the system incorrectly restores the entire ordered quantity to inventory. For example, a customer orders 10 units and 4 units have already been shipped. Cancelling the order should release only the remaining 6 unshipped units, but the system restores all 10 units. Locate the relevant code responsible for this incorrect inventory behavior.",
+    "method": "D+",
+    "revision": "HEAD",
+    "test_command": "{python} -m pytest -q {targets} {regression}",
+    "test_python_path": null,
+    "target_tests": [],
+    "regression_tests": [],
+    "max_attempts": 2,
+    "codex_timeout_seconds": 600,
+    "test_timeout_seconds": 1200,
+    "context_budget_tokens": 5000,
+    "codex_soft_timeout_seconds": 480,
+    "codex_hard_timeout_seconds": 600
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "codex_status": "completed",
+      "codex_seconds": 396.59,
+      "hard_timed_out": false,
+      "soft_timed_out": false,
+      "patch_path": "/home/three/.codeir/jobs/d76d061531bb402fbca2f16c574b849e/attempt-1/patch.diff",
+      "patch_files": [
+        "src/orderflow/services/inventory_service.py",
+        "src/orderflow/services/order_service.py"
+      ],
+      "patch_bytes": 1697,
+      "patch_lines": 37,
+      "usage": {
+        "input_tokens": 483121,
+        "cached_input_tokens": 434735,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 15898,
+        "reasoning_output_tokens": 0,
+        "total_tokens": 499019,
+        "token_value_kind": "exact",
+        "calls": 1,
+        "missing_calls": 0,
+        "lower_bound_calls": 0,
+        "exact_calls": 1
+      },
+      "cost": {
+        "token_value_kind": "exact",
+        "usd": 0.46811875,
+        "noncached_input_tokens": 48386,
+        "cached_input_tokens": 434735,
+        "output_tokens": 15898,
+        "pricing_per_million": {
+          "noncached_input": 2.5,
+          "cached_input": 0.25,
+          "output": 15.0
+        }
+      },
+      "prompt_chars": 9170,
+      "test_status": "passed",
+      "test_seconds": 1.51,
+      "tests_total": 13,
+      "tests_passed": 13,
+      "tests_failed": 0,
+      "strict_subset_verified": false,
+      "failing_tests": [],
+      "decision": {
+        "action": "COMPLETE",
+        "should_retrieve": false,
+        "reason": "configured tests passed"
+      },
+      "outcome": "repaired",
+      "attribution": null
+    }
+  ],
+  "error": null,
+  "cancel_requested": false,
+  "method_definition": {
+    "name": "S23-D+",
+    "retrieval": "function",
+    "failure_feedback": true,
+    "supplemental_retrieval": "selective",
+    "context_optimized": true
+  },
+  "message": "Patch generated and the configured tests passed.",
+  "initial_retrieval": {
+    "method": "D+",
+    "files": 10,
+    "functions": 10,
+    "seconds": 0.187,
+    "estimated_tokens": 2204,
+    "evidence_files": [
+      "src/orderflow/services/order_service.py",
+      "src/orderflow/services/order_service.py",
+      "src/orderflow/services/order_service.py",
+      "src/orderflow/services/order_service.py",
+      "src/orderflow/services/shipping_service.py",
+      "src/orderflow/services/inventory_service.py",
+      "src/orderflow/services/inventory_service.py",
+      "src/orderflow/services/inventory_service.py",
+      "src/orderflow/services/order_service.py",
+      "src/orderflow/domain/models.py"
+    ]
+  },
+  "workspace": {
+    "workspace": "/mnt/c/Users/30500/AppData/Local/CodeIR/jobs/d76d061531bb402fbca2f16c574b849e/workspace",
+    "baseline_commit": "33317b4846f1ac854bf8298dc7083311945a0b7d",
+    "isolated": true,
+    "copied_working_tree_files": 0
+  },
+  "test_preflight": {
+    "available": true,
+    "path": "/home/three/ir-work/venvs/swerank/bin/python",
+    "error": null,
+    "python_version": "3.12.3",
+    "pytest_version": "9.2.0",
+    "source": "backend configuration",
+    "status": "ready",
+    "collect_exit_code": 0,
+    "collect_output": "tests/test_cancellation.py::test_cancel_after_partial_dispatch_restores_only_unshipped_units\ntests/test_cancellation.py::test_cancel_after_partial_dispatch_twice_is_rejected\ntests/test_handlers.py::test_handler_creates_and_dispatches_order\ntests/test_orderflow.py::test_create_order_reserves_stock\ntests/test_orderflow.py::test_pay_order_captures_payment\ntests/test_orderflow.py::test_insufficient_stock_is_rejected\ntests/test_orderflow.py::test_full_shipment_then_cancel_is_blocked\ntests/test_orderflow.py::test_cancel_unshipped_order_restores_reservation\ntests/test_orderflow.py::test_payment_failure_keeps_order_pending\ntests/test_partial_shipping.py::test_partial_dispatch_updates_order_and_stock\ntests/test_partial_shipping.py::test_second_dispatch_completes_outstanding_units\ntests/test_partial_shipping.py::test_dispatch_more_than_outstanding_is_rejected\ntests/test_partial_shipping.py::test_mark_delivered_tracks_shipment\n\n13 tests collected in 0.31s\n",
+    "message": "Python and pytest are ready; collected 13 tests."
+  },
+  "latest_outcome": "repaired",
+  "outcome": "repaired",
+  "finished_at": "2026-12-18T02:47:20Z",
+  "final_patch": {
+    "path": "/home/three/.codeir/jobs/d76d061531bb402fbca2f16c574b849e/patch.diff",
+    "bytes": 1697,
+    "lines": 37,
+    "files": [
+      "src/orderflow/services/inventory_service.py",
+      "src/orderflow/services/order_service.py"
+    ],
+    "present": true
+  },
+  "timing": {
+    "total_seconds": 408.29,
+    "retrieval_seconds": 0.187,
+    "codex_seconds": 396.59,
+    "test_seconds": 1.51,
+    "retrieval_count": 1,
+    "usage": {
+      "input_tokens": 483121,
+      "cached_input_tokens": 434735,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 15898,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 499019,
+      "token_value_kind": "exact",
+      "calls": 1,
+      "missing_calls": 0,
+      "lower_bound_calls": 0,
+      "exact_calls": 1
+    },
+    "cost": {
+      "token_value_kind": "exact",
+      "usd": 0.46811875,
+      "noncached_input_tokens": 48386,
+      "cached_input_tokens": 434735,
+      "output_tokens": 15898,
+      "pricing_per_million": {
+        "noncached_input": 2.5,
+        "cached_input": 0.25,
+        "output": 15.0
+      }
+    }
+  }
+}

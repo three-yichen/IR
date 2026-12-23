@@ -1,0 +1,11 @@
+﻿delivery_rank,fusion_rank,file,function,estimated_tokens,why_selected
+1,1,src/orderflow/services/order_service.py,OrderService.cancel,,????????? release_reservation
+2,3,src/orderflow/services/order_service.py,OrderService.create_order,,????????????
+3,8,src/orderflow/services/order_service.py,OrderService.pay,,???????
+4,10,src/orderflow/services/order_service.py,OrderService.dispatch,,????
+5,7,src/orderflow/services/shipping_service.py,ShippingService.shipped_quantity,,????????
+6,2,src/orderflow/services/inventory_service.py,InventoryService.release_reservation,,??????????????
+7,5,src/orderflow/services/inventory_service.py,InventoryService.reserve_for,,??????
+8,4,src/orderflow/services/inventory_service.py,InventoryService,,????????
+9,6,src/orderflow/services/order_service.py,OrderService,,??????????
+10,9,src/orderflow/domain/models.py,Order,,????????

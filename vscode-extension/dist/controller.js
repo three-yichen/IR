@@ -84,6 +84,17 @@ class WorkbenchController {
             await this.post({ type: 'error', message: state.message });
         }
     }
+    async installRuntime() {
+        await this.post({ type: 'notice', level: 'info', message: 'Installing the isolated CodeIR runtime. This can take several minutes.' });
+        const state = await this.backend.installRuntime();
+        await this.post({ type: 'backend', data: state });
+        if (state.connected) {
+            await this.refresh();
+        }
+        else {
+            await this.post({ type: 'error', message: state.message });
+        }
+    }
     async indexCurrentRevision() {
         const revision = this.indexRevision || 'HEAD';
         await this.startIndex(revision, true, false);
@@ -101,7 +112,7 @@ class WorkbenchController {
                 project: this.project,
                 commits: this.commits,
                 trust: vscode.workspace.isTrusted,
-                defaultMethod: vscode.workspace.getConfiguration('codeir').get('defaultMethod', 'D+'),
+                defaultMethod: 'D+',
                 defaultTestCommand: defaultTestCommand(),
             } });
         void this.connect();
@@ -145,6 +156,9 @@ class WorkbenchController {
                 case 'refresh':
                 case 'connect':
                     await this.connect();
+                    break;
+                case 'installRuntime':
+                    await this.installRuntime();
                     break;
                 case 'restartBackend': {
                     const state = await this.backend.restart();
@@ -271,10 +285,10 @@ class WorkbenchController {
         const body = {
             project_id: this.project.project_id,
             query: String(message.query || ''),
-            method: String(message.method || 'D+'),
+            method: 'D+',
             revision: String(message.revision || 'HEAD'),
             top_k: Number(message.topK || 12),
-            include_functions: String(message.method || 'D+') !== 'B',
+            include_functions: true,
             context_budget_tokens: Number(message.contextBudgetTokens || 5000),
         };
         await this.post({ type: 'searchLoading', loading: true });
@@ -298,7 +312,7 @@ class WorkbenchController {
         const split = (value) => String(value || '').split(/[\n,]/).map(item => item.trim()).filter(Boolean);
         const body = {
             issue: String(message.issue || ''),
-            method: String(message.method || 'D+'),
+            method: 'D+',
             revision: String(message.revision || 'HEAD'),
             test_command: String(message.testCommand || '').trim() || null,
             test_python_path: String(message.testPythonPath || '').trim() || null,

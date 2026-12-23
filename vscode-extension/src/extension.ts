@@ -16,6 +16,7 @@ export function activate(context: vscode.ExtensionContext): void {
     controller,
     vscode.commands.registerCommand('codeir.openWorkbench', () => controller.reveal()),
     vscode.commands.registerCommand('codeir.connectBackend', () => controller.connect()),
+    vscode.commands.registerCommand('codeir.installRuntime', () => controller.installRuntime()),
     vscode.commands.registerCommand('codeir.restartBackend', async () => {
       const state = await backend.restart();
       void vscode.window.showInformationMessage(state.connected ? 'CodeIR backend reconnected.' : state.message);

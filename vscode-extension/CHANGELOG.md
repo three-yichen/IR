@@ -2,6 +2,10 @@
 
 ## 0.2.0
 
+- Package the product backend inside the VSIX and create an isolated runtime on demand.
+- Remove developer-specific paths from the product Dense-model configuration.
+- Present one formal adaptive repair workflow while retaining research APIs.
+- Add cross-platform Quick Start scripts, an OrderFlow Git bundle and release checksums.
 - Add D+ Selective adaptive as the default while preserving A, B, C, D, and E for comparison.
 - Deduplicate file/function evidence, use concise retry feedback, and reserve the final Codex minute for patch saving and exit.
 
